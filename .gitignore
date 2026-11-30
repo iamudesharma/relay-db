@@ -5,3 +5,10 @@
 *.db
 *.db-wal
 *.db-shm
+
+/sdks/dart/.dart_tool/
+/sdks/dart/.packages
+/sdks/python/.venv/
+**/__pycache__/
+
+/dist/

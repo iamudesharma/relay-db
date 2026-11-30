@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "git": {
+    "historical_benchmark_revision": null,
+    "checkout_head_at_import": "4adf584f6b3cfab4f3f1b8ab4b02b7d9c31ba63e",
+    "historical_source_state": "Phase 7.2 changes in the local worktree. The raw captures do not identify a commit or source digest."
+  },
+  "locks_at_import": {
+    "Cargo.lock": {
+      "sha256": "31d3c363ba49e04bd92aaa10afd699e5ac79d0fc1d4f0fc29bdb4073307768db",
+      "packages": {
+        "libsqlite3-sys": "0.40.0",
+        "proptest": "1.12.0",
+        "relay-storage-native": "0.1.0",
+        "rusqlite": "0.42.0",
+        "tempfile": "3.27.0",
+        "tokio": "1.54.1"
+      }
+    },
+    "experiments/native-storage/Cargo.lock": {
+      "sha256": "6023618b44dd22b3be0335f2b6e6811cd43446c4811ea2604cdd492eebacbe1d",
+      "packages": {
+        "libsqlite3-sys": "0.40.0",
+        "redb": "5.0.0",
+        "relay-storage-native": "0.1.0",
+        "rusqlite": "0.42.0",
+        "tempfile": "3.27.0",
+        "tokio": "1.54.1"
+      }
+    }
+  },
+  "host": {
+    "model": "MacBookAir10,1",
+    "cpu": "Apple M1",
+    "logical_cpus": 8,
+    "ram_bytes": 8589934592,
+    "os": "macOS 27.0.1 arm64",
+    "rustc": "1.95.0",
+    "sqlite": "3.54.1",
+    "filesystem": "APFS",
+    "scratch": "/private/tmp",
+    "device": "APPLE SSD AP0256Q, 251 GB, Apple Fabric"
+  },
+  "durability": {
+    "sqlite": "WAL synchronous=FULL with default fullfsync and wal_autocheckpoint=1000; up to 16 logical requests or 1 MiB per physical commit",
+    "redb": "5.0.0 Immediate with two-phase commit in Phase 7.1. Phase 7.2 did not capture an optimized redb runtime arm."
+  },
+  "sqlite_cache": {
+    "page_cache_kib_per_connection": 512,
+    "statement_cache_capacity": 64,
+    "route_cache_capacity": 4096
+  },
+  "sustained_sqlite_workload": {
+    "schema": "Production scoped documents, versions, idempotency receipts, event outbox and catalog",
+    "index": "Scoped document primary key (tenant, partition, collection, record ID); production event access paths",
+    "seed_records_per_partition": 1024,
+    "partitions_per_shard": 8,
+    "payload_text_bytes": 384,
+    "read_pct": 80,
+    "write_batch": 32,
+    "distribution": "uniform",
+    "request_semantics": "Point hit or scoped idempotent upsert, one reader lane and one writer lane per shard, open-loop fixed rate",
+    "retention_events_per_partition": 4096
+  },
+  "sources": {
+    "docs/benchmarks/phase72-baseline-m1.jsonl": {
+      "sha256": "186966d33f79b27260744e48561a6b61868460c75edeef52dc8fecf4547c2da2",
+      "rows": 16
+    },
+    "docs/benchmarks/phase72-concurrency-m1.jsonl": {
+      "sha256": "876e3f39b2ab03a5328bcf21cbd511c73140c2312d228b52df47d224e3c286c4",
+      "rows": 30
+    },
+    "docs/benchmarks/phase72-isolation-m1.jsonl": {
+      "sha256": "756b1c46d56543ab262265fa3b607ba2b097478b52bbc2600828e12b4a2977e1",
+      "rows": 4
+    },
+    "docs/benchmarks/phase72-paced-m1.jsonl": {
+      "sha256": "041f887eafb7f0df8103b862f22f0cb6e3e0509282f170720506c4cb990d0147",
+      "rows": 16
+    },
+    "docs/benchmarks/phase72-sustained-m1.jsonl": {
+      "sha256": "58c8b942e69092dfe878db99c9d2e94a5eba356408e642d5c7b9b924e5fa3f68",
+      "rows": 4
+    }
+  },
+  "sustained": [
+    {
+      "shards": 1,
+      "seconds": 60.0,
+      "seed": 7201,
+      "offered_qps": 1300,
+      "read_qps": 1040.0,
+      "write_rows_per_second": 8320.0,
+      "read_p99_us": 278.527,
+      "write_p99_us": 15204.351,
+      "write_queue_p99_us": 11010.047,
+      "write_refused": 0,
+      "read_refused": 0
+    },
+    {
+      "shards": 4,
+      "seconds": 60.0,
+      "seed": 7204,
+      "offered_qps": 1300,
+      "read_qps": 1040.0,
+      "write_rows_per_second": 8320.0,
+      "read_p99_us": 311.295,
+      "write_p99_us": 12582.911,
+      "write_queue_p99_us": 63.487,
+      "write_refused": 0,
+      "read_refused": 0
+    },
+    {
+      "shards": 4,
+      "seconds": 60.0,
+      "seed": 7204,
+      "offered_qps": 2600,
+      "read_qps": 2080.0,
+      "write_rows_per_second": 16640.0,
+      "read_p99_us": 90.111,
+      "write_p99_us": 9437.183,
+      "write_queue_p99_us": 3145.727,
+      "write_refused": 0,
+      "read_refused": 0
+    },
+    {
+      "shards": 4,
+      "seconds": 300.0,
+      "seed": 7204,
+      "offered_qps": 1300,
+      "read_qps": 1040.0,
+      "write_rows_per_second": 8320.0,
+      "read_p99_us": 311.295,
+      "write_p99_us": 14680.063,
+      "write_queue_p99_us": 2490.367,
+      "write_refused": 0,
+      "read_refused": 0
+    }
+  ],
+  "concurrency": [
+    {
+      "rep": 1,
+      "shards": 1,
+      "clients": 4,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 9747.991526115253,
+      "write_rows_per_second": 78685.04916003632,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 17.5,
+        "p95_us": 45.291,
+        "p99_us": 60.458,
+        "samples": 29253
+      },
+      "write": {
+        "p50_us": 1409.375,
+        "p95_us": 1696.958,
+        "p99_us": 5135.583,
+        "samples": 7379
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 1,
+      "clients": 4,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 9825.582919585375,
+      "write_rows_per_second": 79313.10140143726,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 17.5,
+        "p95_us": 44.75,
+        "p99_us": 60.083,
+        "samples": 29514
+      },
+      "write": {
+        "p50_us": 1395.083,
+        "p95_us": 1684.916,
+        "p99_us": 5138.833,
+        "samples": 7445
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 1,
+      "clients": 8,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 10760.538069565906,
+      "write_rows_per_second": 85921.75564527672,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 32.583,
+        "p95_us": 73.125,
+        "p99_us": 112.125,
+        "samples": 32305
+      },
+      "write": {
+        "p50_us": 2576.292,
+        "p95_us": 6174.208,
+        "p99_us": 6702.292,
+        "samples": 8061
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 1,
+      "clients": 8,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 10735.829356186328,
+      "write_rows_per_second": 85665.4080645076,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 32.333,
+        "p95_us": 70.584,
+        "p99_us": 96.125,
+        "samples": 32223
+      },
+      "write": {
+        "p50_us": 2596.875,
+        "p95_us": 6132.25,
+        "p99_us": 6747.0,
+        "samples": 8035
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 2,
+      "clients": 8,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 13384.356799609024,
+      "write_rows_per_second": 106589.6289723358,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 24.75,
+        "p95_us": 85.25,
+        "p99_us": 127.5,
+        "samples": 40162
+      },
+      "write": {
+        "p50_us": 2091.75,
+        "p95_us": 4870.875,
+        "p99_us": 7097.333,
+        "samples": 9995
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 2,
+      "clients": 8,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 13763.157213938466,
+      "write_rows_per_second": 109361.71742586061,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 22.792,
+        "p95_us": 74.458,
+        "p99_us": 109.0,
+        "samples": 41315
+      },
+      "write": {
+        "p50_us": 2094.209,
+        "p95_us": 4694.25,
+        "p99_us": 6784.416,
+        "samples": 10259
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 2,
+      "clients": 16,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 14121.9750358763,
+      "write_rows_per_second": 113583.59836311796,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 35.458,
+        "p95_us": 116.208,
+        "p99_us": 171.25,
+        "samples": 42380
+      },
+      "write": {
+        "p50_us": 4114.333,
+        "p95_us": 7988.583,
+        "p99_us": 10535.5,
+        "samples": 10652
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 2,
+      "clients": 16,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 14346.264683261508,
+      "write_rows_per_second": 115439.3542992664,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 34.208,
+        "p95_us": 112.333,
+        "p99_us": 159.917,
+        "samples": 43045
+      },
+      "write": {
+        "p50_us": 4027.334,
+        "p95_us": 8087.792,
+        "p99_us": 10707.666,
+        "samples": 10824
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 4,
+      "clients": 16,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 12294.92131319511,
+      "write_rows_per_second": 99327.15440748044,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 31.209,
+        "p95_us": 100.291,
+        "p99_us": 145.375,
+        "samples": 36893
+      },
+      "write": {
+        "p50_us": 4650.416,
+        "p95_us": 10118.917,
+        "p99_us": 12287.958,
+        "samples": 9314
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 4,
+      "clients": 16,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 12177.092587958266,
+      "write_rows_per_second": 98203.02592371542,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 31.75,
+        "p95_us": 101.083,
+        "p99_us": 145.333,
+        "samples": 36549
+      },
+      "write": {
+        "p50_us": 4723.875,
+        "p95_us": 10167.5,
+        "p99_us": 12872.75,
+        "samples": 9211
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 4,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 12192.603180170969,
+      "write_rows_per_second": 97175.64376494146,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 41.625,
+        "p95_us": 140.292,
+        "p99_us": 222.916,
+        "samples": 36593
+      },
+      "write": {
+        "p50_us": 9549.375,
+        "p95_us": 20792.167,
+        "p99_us": 25598.916,
+        "samples": 9114
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 4,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 12166.700797309217,
+      "write_rows_per_second": 96968.32205923389,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 41.375,
+        "p95_us": 140.833,
+        "p99_us": 219.583,
+        "samples": 36505
+      },
+      "write": {
+        "p50_us": 9490.375,
+        "p95_us": 21558.542,
+        "p99_us": 26418.584,
+        "samples": 9092
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 1,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 11395.935478546933,
+      "write_rows_per_second": 90770.44308098624,
+      "read_refused": 0,
+      "write_refused": 70,
+      "errors": {},
+      "read": {
+        "p50_us": 64.458,
+        "p95_us": 210.042,
+        "p99_us": 277.75,
+        "samples": 34213
+      },
+      "write": {
+        "p50_us": 10376.375,
+        "p95_us": 14635.958,
+        "p99_us": 15035.209,
+        "samples": 8516
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 1,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 11356.107001014652,
+      "write_rows_per_second": 90406.52275014375,
+      "read_refused": 0,
+      "write_refused": 74,
+      "errors": {},
+      "read": {
+        "p50_us": 64.75,
+        "p95_us": 209.625,
+        "p99_us": 279.125,
+        "samples": 34094
+      },
+      "write": {
+        "p50_us": 10417.667,
+        "p95_us": 14598.208,
+        "p99_us": 14991.583,
+        "samples": 8482
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 2,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 14906.3153473516,
+      "write_rows_per_second": 116641.02632604323,
+      "read_refused": 0,
+      "write_refused": 218,
+      "errors": {},
+      "read": {
+        "p50_us": 49.958,
+        "p95_us": 161.291,
+        "p99_us": 237.916,
+        "samples": 44739
+      },
+      "write": {
+        "p50_us": 8066.75,
+        "p95_us": 15322.458,
+        "p99_us": 17930.292,
+        "samples": 10940
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 2,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 14839.62658319075,
+      "write_rows_per_second": 116440.6569958426,
+      "read_refused": 0,
+      "write_refused": 167,
+      "errors": {},
+      "read": {
+        "p50_us": 51.125,
+        "p95_us": 164.583,
+        "p99_us": 250.542,
+        "samples": 44538
+      },
+      "write": {
+        "p50_us": 8025.792,
+        "p95_us": 15406.208,
+        "p99_us": 18360.542,
+        "samples": 10921
+      }
+    },
+    {
+      "rep": 1,
+      "shards": 4,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 12070.130569743324,
+      "write_rows_per_second": 96411.81675975569,
+      "read_refused": 0,
+      "write_refused": 1,
+      "errors": {},
+      "read": {
+        "p50_us": 40.083,
+        "p95_us": 133.25,
+        "p99_us": 206.958,
+        "samples": 36236
+      },
+      "write": {
+        "p50_us": 9521.416,
+        "p95_us": 21365.0,
+        "p99_us": 26483.0,
+        "samples": 9045
+      }
+    },
+    {
+      "rep": 2,
+      "shards": 4,
+      "clients": 32,
+      "readers_per_shard": 2,
+      "queue_capacity": 16,
+      "read_qps": 11661.95231003475,
+      "write_rows_per_second": 92850.50325340584,
+      "read_refused": 0,
+      "write_refused": 0,
+      "errors": {},
+      "read": {
+        "p50_us": 42.75,
+        "p95_us": 135.458,
+        "p99_us": 209.625,
+        "samples": 35003
+      },
+      "write": {
+        "p50_us": 9926.625,
+        "p95_us": 22054.167,
+        "p99_us": 27083.375,
+        "samples": 8709
+      }
+    }
+  ],
+  "isolation": [
+    {
+      "bulk_clients": 8,
+      "engine": "sqlite",
+      "errors": {},
+      "realtime_clients": 8,
+      "seconds": 3.011164666,
+      "shards": 1,
+      "type": "phase72_isolation",
+      "voice_advance": {
+        "p50_us": 337.625,
+        "p95_us": 664.458,
+        "p99_us": 1148.667,
+        "samples": 15784
+      },
+      "voice_clients": 4,
+      "voice_commit": {
+        "p50_us": 346.375,
+        "p95_us": 669.167,
+        "p99_us": 1141.208,
+        "samples": 15784
+      },
+      "voice_turns_per_second": 6540.990674602981,
+      "rep": 1
+    },
+    {
+      "bulk_clients": 8,
+      "engine": "sqlite",
+      "errors": {},
+      "realtime_clients": 8,
+      "seconds": 3.011266584,
+      "shards": 1,
+      "type": "phase72_isolation",
+      "voice_advance": {
+        "p50_us": 336.084,
+        "p95_us": 644.084,
+        "p99_us": 1106.625,
+        "samples": 11674
+      },
+      "voice_clients": 4,
+      "voice_commit": {
+        "p50_us": 344.792,
+        "p95_us": 656.542,
+        "p99_us": 1136.291,
+        "samples": 11674
+      },
+      "voice_turns_per_second": 5189.8427336315835,
+      "rep": 2
+    },
+    {
+      "bulk_clients": 8,
+      "engine": "sqlite",
+      "errors": {},
+      "realtime_clients": 8,
+      "seconds": 3.008310125,
+      "shards": 4,
+      "type": "phase72_isolation",
+      "voice_advance": {
+        "p50_us": 2506.541,
+        "p95_us": 3123.209,
+        "p99_us": 4178.167,
+        "samples": 1891
+      },
+      "voice_clients": 4,
+      "voice_commit": {
+        "p50_us": 2513.334,
+        "p95_us": 3137.667,
+        "p99_us": 3981.041,
+        "samples": 1891
+      },
+      "voice_turns_per_second": 836.0175299413321,
+      "rep": 1
+    },
+    {
+      "bulk_clients": 8,
+      "engine": "sqlite",
+      "errors": {},
+      "realtime_clients": 8,
+      "seconds": 3.001321125,
+      "shards": 4,
+      "type": "phase72_isolation",
+      "voice_advance": {
+        "p50_us": 2487.833,
+        "p95_us": 3073.875,
+        "p99_us": 3950.583,
+        "samples": 2475
+      },
+      "voice_clients": 4,
+      "voice_commit": {
+        "p50_us": 2484.125,
+        "p95_us": 3112.833,
+        "p99_us": 4046.083,
+        "samples": 2475
+      },
+      "voice_turns_per_second": 1024.8820009221772,
+      "rep": 2
+    }
+  ]
+}

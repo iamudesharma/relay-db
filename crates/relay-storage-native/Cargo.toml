@@ -1,0 +1,19 @@
+[package]
+name = "relay-storage-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/iamudesharma/relay-db"
+description = "Experimental native Rust storage kernel for RelayDB"
+
+[features]
+shared-wal-research = []
+secondary-index-research = []
+
+[dependencies]
+crc = "3.4"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"

@@ -125,7 +125,7 @@ async fn physical_shards_can_write_at_the_same_time() {
         .unwrap();
     open_write
         .execute(
-            "INSERT INTO documents VALUES (?1, ?2, ?3, ?4)",
+            "INSERT INTO documents VALUES (?1, 'default', ?2, ?3, ?4, 1)",
             params!["first", "messages", "held", r#"{"value":1}"#],
         )
         .unwrap();
@@ -281,6 +281,12 @@ fn wal_recovers_after_unclean_process_exit() {
             tenant.list("messages".into(), None, 20).await.unwrap(),
             vec![document("committed", 10)]
         );
+        let outbox = tenant
+            .read_events(None, Default::default(), 10)
+            .await
+            .unwrap();
+        assert_eq!(outbox.events.len(), 1);
+        assert_eq!(outbox.events[0].record_id, "committed");
         db.close().await.unwrap();
     });
 }
@@ -306,7 +312,7 @@ fn unclean_exit_child() {
             .unwrap();
         transaction
             .execute(
-                "INSERT INTO documents VALUES ('tenant', 'messages', 'uncommitted', '{}')",
+                "INSERT INTO documents VALUES ('tenant', 'default', 'messages', 'uncommitted', '{}', 1)",
                 [],
             )
             .unwrap();
@@ -352,7 +358,7 @@ async fn unpublished_shard_can_be_recovered_only_when_empty() {
     let shard = Connection::open(dir.path().join("shards/shard-000001/data.db")).unwrap();
     shard
         .execute(
-            "INSERT INTO documents VALUES ('tenant', 'messages', 'orphaned', '{}')",
+            "INSERT INTO documents VALUES ('tenant', 'default', 'messages', 'orphaned', '{}', 1)",
             [],
         )
         .unwrap();
@@ -360,4 +366,75 @@ async fn unpublished_shard_can_be_recovered_only_when_empty() {
         Database::open(options).await,
         Err(Error::Layout(_))
     ));
+}
+
+#[tokio::test]
+async fn cached_authentication_routes_honor_revocation() {
+    let dir = tempdir().unwrap();
+    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let (_, key) = db.provision_tenant("acme".into()).await.unwrap();
+    let id = {
+        let tenant = db.authenticate(&key).await.unwrap();
+        tenant.transact(vec![insert("cached", 1)]).await.unwrap();
+        tenant.credential_id().to_string()
+    };
+    // A second authentication is served from the route cache.
+    let cached = db.authenticate(&key).await.unwrap();
+    assert_eq!(cached.id(), "acme");
+    assert_eq!(
+        cached.list("messages".into(), None, 10).await.unwrap(),
+        vec![document("cached", 1)]
+    );
+    drop(cached);
+    db.revoke_credential(id).await.unwrap();
+    assert!(matches!(
+        db.authenticate(&key).await,
+        Err(Error::Unauthorized)
+    ));
+}
+
+#[tokio::test]
+async fn coalesced_commits_isolate_a_failing_request() {
+    let dir = tempdir().unwrap();
+    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let (_, key) = db.provision_tenant("acme".into()).await.unwrap();
+    let tenant = db.authenticate(&key).await.unwrap();
+    tenant.transact(vec![insert("taken", 0)]).await.unwrap();
+
+    // Submitting these together lets the writer coalesce their commits. The
+    // conflicting insert must roll back alone while the others remain durable.
+    let (a, b, c, d, e, f) = tokio::join!(
+        tenant.transact(vec![insert("a", 1)]),
+        tenant.transact(vec![insert("b", 2)]),
+        tenant.transact(vec![insert("taken", 3)]),
+        tenant.transact(vec![insert("d", 4), insert("d2", 5)]),
+        tenant.transact(vec![insert("e", 6)]),
+        tenant.transact(vec![insert("f", 7)]),
+    );
+    assert!(matches!(c, Err(Error::Conflict)));
+    for result in [a, b, d, e, f] {
+        result.unwrap();
+    }
+    assert_eq!(
+        tenant.get("messages".into(), "taken".into()).await.unwrap(),
+        Some(document("taken", 0))
+    );
+    for (id, value) in [("a", 1), ("b", 2), ("d", 4), ("e", 6), ("f", 7)] {
+        assert_eq!(
+            tenant.get("messages".into(), id.into()).await.unwrap(),
+            Some(document(id, value))
+        );
+    }
+    assert_eq!(
+        tenant.get("messages".into(), "d2".into()).await.unwrap(),
+        Some(document("d2", 5))
+    );
+    let ids = tenant
+        .list("messages".into(), None, 100)
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|document| document.id)
+        .collect::<Vec<_>>();
+    assert_eq!(ids, ["a", "b", "d", "d2", "e", "f", "taken"]);
 }

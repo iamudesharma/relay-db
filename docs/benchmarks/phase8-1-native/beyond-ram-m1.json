@@ -1,0 +1,29 @@
+{
+  "data_file_bytes": 9752813568,
+  "logical_payload_bytes": 9175040000,
+  "pager_budget_bytes": 8388608,
+  "rows": 140000,
+  "scan_positioned_read_bytes": 9770586112,
+  "scan_seconds": 78.653270625,
+  "seed_data_bytes_written": 9810538496,
+  "seed_seconds": 70.786603834,
+  "seed_total_syncs": 6564,
+  "seed_wal_bytes_written": 9890234880,
+  "type": "phase81_beyond_ram",
+  "value_bytes": 65536,
+  "verified_rows": 140000,
+  "command": [
+    "beyond81",
+    140000
+  ],
+  "binary_sha256": "dfa89725341b14da54c6a5f2bb418acef32e142f4377d0d0bbf1dd05d766ab69",
+  "host_ram_bytes": 8589934592,
+  "filesystem": "APFS",
+  "device": "SM2322XT USB",
+  "free_before_bytes": 20790337536,
+  "process_peak_rss_bytes": 22446080,
+  "cpu_user_seconds": 17.596369,
+  "cpu_system_seconds": 24.353233,
+  "major_page_faults": 10,
+  "minor_faults": 2738
+}

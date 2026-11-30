@@ -1,10 +1,17 @@
-use std::thread::{self, JoinHandle};
+use std::{
+    thread::{self, JoinHandle},
+    time::Duration,
+};
 
 use tokio::sync::{mpsc, oneshot};
 
 use crate::{Error, Result};
 
 type Job<T> = Box<dyn FnOnce(&mut T) + Send>;
+
+/// How long an operation may wait for a worker slot before the queue reports
+/// overload. This absorbs short bursts while keeping admission bounded.
+const QUEUE_WAIT: Duration = Duration::from_millis(10);
 
 pub(crate) struct Worker<T> {
     sender: Option<mpsc::Sender<Job<T>>>,
@@ -38,14 +45,12 @@ impl<T: Send + 'static> Worker<T> {
         let job: Job<T> = Box::new(move |resource| {
             let _ = send.send(work(resource));
         });
-        self.sender
-            .as_ref()
-            .expect("worker is alive")
-            .try_send(job)
-            .map_err(|error| match error {
-                mpsc::error::TrySendError::Full(_) => Error::Overloaded,
-                mpsc::error::TrySendError::Closed(_) => Error::WorkerStopped,
-            })?;
+        let sender = self.sender.as_ref().expect("worker is alive");
+        let permit = tokio::time::timeout(QUEUE_WAIT, sender.reserve())
+            .await
+            .map_err(|_| Error::Overloaded)?
+            .map_err(|_| Error::WorkerStopped)?;
+        permit.send(job);
         receive.await.map_err(|_| Error::WorkerStopped)?
     }
 }

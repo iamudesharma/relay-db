@@ -1,0 +1,64 @@
+{
+  "type": "verification_summary",
+  "environment": "MacBookAir10,1 Apple M1, macOS 27.0.1 arm64",
+  "source_manifest": "kernel-final-m1.jsonl environment row for native implementation",
+  "checks": {
+    "cargo fmt --all -- --check": true,
+    "cargo clippy --workspace --all-targets -- -D warnings": true,
+    "cargo test --workspace": {
+      "passed": 94
+    },
+    "cargo build --release": true,
+    "cargo test -p relay-storage-native": {
+      "passed": 33
+    },
+    "cargo test -p relay-core --features native-storage": {
+      "passed": 55
+    },
+    "cargo clippy -p relay-core --all-targets --features native-storage -- -D warnings": true,
+    "native_lab strict clippy": true
+  },
+  "faults": [
+    {
+      "test": "acknowledged_data_survives_when_unsynchronized_bytes_are_lost",
+      "cases": 2
+    },
+    {
+      "test": "crash_at_each_checkpoint_barrier_preserves_acknowledged_state",
+      "cases": 8
+    },
+    {
+      "test": "complete_corrupt_wal_frame_is_preserved_on_failed_open",
+      "cases": 1
+    },
+    {
+      "test": "rejected_write_does_not_reclaim_pages_pinned_by_a_snapshot",
+      "cases": 1
+    },
+    {
+      "test": "failed_sync_poisons_the_engine",
+      "cases": 1
+    },
+    {
+      "test": "disk_full_write_failure_does_not_corrupt",
+      "cases": 1
+    },
+    {
+      "test": "torn_wal_tail_is_truncated",
+      "cases": 1
+    },
+    {
+      "test": "torn_page_is_repaired_from_wal",
+      "cases": 1
+    },
+    {
+      "test": "process_termination_keeps_acknowledged_commits",
+      "cases": 1
+    }
+  ],
+  "limitations": [
+    "macOS ARM64 only",
+    "deterministic injected failures and process termination, without physical power interruption",
+    "coverage-guided fuzz, long soak, and beyond-RAM cases unexecuted"
+  ]
+}

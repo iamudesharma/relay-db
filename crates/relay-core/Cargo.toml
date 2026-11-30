@@ -6,11 +6,15 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+native-storage = ["dep:relay-storage-native"]
+
 [dependencies]
+relay-storage-native = { path = "../relay-storage-native", optional = true }
 fs2 = "0.4.3"
 getrandom = "0.3"
 hex = "0.4"
-rusqlite = { version = "0.40.1", default-features = false, features = ["bundled", "hooks", "limits"] }
+rusqlite = { version = "=0.42.0", default-features = false, features = ["bundled", "hooks", "limits", "backup", "cache"] }
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.10"

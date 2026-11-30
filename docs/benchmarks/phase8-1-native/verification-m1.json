@@ -1,0 +1,38 @@
+{
+  "platform": "MacBookAir10,1, Apple M1, macOS 27.0.1 ARM64",
+  "tests": {
+    "workspace_default": {
+      "passed": 99,
+      "failed": 0,
+      "ignored": 2
+    },
+    "workspace_all_features": {
+      "passed": 110,
+      "failed": 0,
+      "ignored": 2
+    },
+    "native_phase81_shared_wal": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "checks": {
+    "final-default-clippy": true,
+    "verified-clippy": true,
+    "final-default-release": true,
+    "verified-release": true,
+    "verified-lab-clippy": true
+  },
+  "format_ok": true,
+  "feature_evidence": [
+    "v1_inline_pages_reopen_and_checkpoint_as_v2",
+    "missing_deletes_do_not_write_or_retire_tree_pages",
+    "shared_cache_reservation_follows_snapshot_lifetime_and_denies_overcommit",
+    "overflow_values_survive_replace_range_and_reopen",
+    "backup_restores_overflow_and_detects_truncated_archives",
+    "shared_barrier_covers_tagged_frames_and_ambiguous_reopen",
+    "embedded_native_uses_catalog_routes_and_persists_large_documents_and_events",
+    "repeated_mutations_follow_request_order_and_roll_back_together"
+  ]
+}

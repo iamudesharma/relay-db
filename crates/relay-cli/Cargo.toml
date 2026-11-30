@@ -10,8 +10,14 @@ repository.workspace = true
 name = "relaydb"
 path = "src/main.rs"
 
+[features]
+default = []
+webrtc = ["relay-server/webrtc"]
+
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
 relay-core = { path = "../relay-core" }
+relay-server = { path = "../relay-server" }
+serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true

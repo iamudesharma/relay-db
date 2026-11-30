@@ -1,0 +1,141 @@
+{
+  "closed_data_bytes": 15100696,
+  "duration_seconds": 90.211481667,
+  "environment": {
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "host_ram_bytes": 8589934592,
+    "os": "macOS 27.0.1",
+    "process_max_rss_bytes": 15450112,
+    "requested_seconds": 90,
+    "rss_source": "/usr/bin/time -l",
+    "rust": "1.88.0",
+    "shards": 2,
+    "sqlite_durability": "WAL/FULL",
+    "sqlite_version": "3.53.2"
+  },
+  "errors": 0,
+  "operations": {
+    "bulk_write": {
+      "attempts": 1124,
+      "errors": {},
+      "p50_us": 2257,
+      "p95_us": 6829,
+      "p99_us": 17015,
+      "records": 8992,
+      "successes": 1124,
+      "successes_per_second": 12.459611340262104
+    },
+    "fanout_documents": {
+      "attempts": 720,
+      "errors": {},
+      "p50_us": 756,
+      "p95_us": 5072,
+      "p99_us": 16305,
+      "records": 1440,
+      "successes": 720,
+      "successes_per_second": 7.981245698388536
+    },
+    "hybrid_search": {
+      "attempts": 1996,
+      "errors": {},
+      "p50_us": 4734,
+      "p95_us": 11992,
+      "p99_us": 25429,
+      "records": 19960,
+      "successes": 1996,
+      "successes_per_second": 22.12578668608822
+    },
+    "passive_checkpoint": {
+      "attempts": 90,
+      "errors": {},
+      "p50_us": 5047,
+      "p95_us": 13057,
+      "p99_us": 17466,
+      "records": 270,
+      "successes": 90,
+      "successes_per_second": 0.997655712298567
+    },
+    "realtime_write": {
+      "attempts": 2247,
+      "errors": {},
+      "p50_us": 1462,
+      "p95_us": 5002,
+      "p99_us": 10966,
+      "records": 2247,
+      "successes": 2247,
+      "successes_per_second": 24.908137617054223
+    },
+    "reconnect_replay": {
+      "attempts": 360,
+      "errors": {},
+      "p50_us": 1427,
+      "p95_us": 9058,
+      "p99_us": 24680,
+      "records": 2241,
+      "successes": 360,
+      "successes_per_second": 3.990622849194268
+    }
+  },
+  "sampled_peak_data_bytes": 15285936,
+  "write_queues": [
+    [
+      1,
+      {
+        "admitted": 2312,
+        "bulk_depth": 0,
+        "realtime_depth": 0,
+        "rejected": 0,
+        "wait": {
+          "counts": [
+            280,
+            1403,
+            331,
+            72,
+            83,
+            43,
+            33,
+            34,
+            27,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_us": 7502,
+          "samples": 2312
+        }
+      }
+    ],
+    [
+      2,
+      {
+        "admitted": 1125,
+        "bulk_depth": 0,
+        "realtime_depth": 0,
+        "rejected": 0,
+        "wait": {
+          "counts": [
+            52,
+            768,
+            127,
+            46,
+            41,
+            20,
+            24,
+            25,
+            15,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_us": 8829,
+          "samples": 1125
+        }
+      }
+    ]
+  ]
+}

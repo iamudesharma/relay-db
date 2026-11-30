@@ -1,0 +1,166 @@
+{
+  "batch_size": 8,
+  "environment": {
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "host_ram_bytes": 8589934592,
+    "os": "macOS 27.0.1",
+    "redb": "5.0.0",
+    "redb_durability": "Immediate with two-phase commit",
+    "rust": "1.95.0",
+    "sqlite": "3.54.1",
+    "sqlite_durability": "RelayDB default WAL/FULL"
+  },
+  "rounds": [
+    {
+      "redb": {
+        "batch_commit": {
+          "operations": 160,
+          "operations_per_second": 118.33982170605903,
+          "p50_us": 8179,
+          "p95_us": 9089,
+          "p99_us": 13063
+        },
+        "closed_shard_bytes": 2232320,
+        "point_read": {
+          "operations": 1200,
+          "operations_per_second": 185095.9221054661,
+          "p50_us": 4,
+          "p95_us": 5,
+          "p99_us": 15
+        },
+        "single_commit": {
+          "operations": 1200,
+          "operations_per_second": 122.02229843107924,
+          "p50_us": 8019,
+          "p95_us": 9062,
+          "p99_us": 12183
+        }
+      },
+      "sqlite": {
+        "batch_commit": {
+          "operations": 160,
+          "operations_per_second": 1938.2192610539068,
+          "p50_us": 494,
+          "p95_us": 567,
+          "p99_us": 1921
+        },
+        "closed_shard_bytes": 1884160,
+        "point_read": {
+          "operations": 1200,
+          "operations_per_second": 51912.562632506815,
+          "p50_us": 18,
+          "p95_us": 23,
+          "p99_us": 30
+        },
+        "single_commit": {
+          "operations": 1200,
+          "operations_per_second": 4290.622313254767,
+          "p50_us": 221,
+          "p95_us": 292,
+          "p99_us": 422
+        }
+      }
+    },
+    {
+      "redb": {
+        "batch_commit": {
+          "operations": 160,
+          "operations_per_second": 118.09266325341966,
+          "p50_us": 8740,
+          "p95_us": 9919,
+          "p99_us": 12954
+        },
+        "closed_shard_bytes": 2232320,
+        "point_read": {
+          "operations": 1200,
+          "operations_per_second": 358927.66769997956,
+          "p50_us": 2,
+          "p95_us": 2,
+          "p99_us": 3
+        },
+        "single_commit": {
+          "operations": 1200,
+          "operations_per_second": 122.5902742648357,
+          "p50_us": 8002,
+          "p95_us": 9113,
+          "p99_us": 12066
+        }
+      },
+      "sqlite": {
+        "batch_commit": {
+          "operations": 160,
+          "operations_per_second": 1945.23949016586,
+          "p50_us": 490,
+          "p95_us": 560,
+          "p99_us": 1915
+        },
+        "closed_shard_bytes": 1884160,
+        "point_read": {
+          "operations": 1200,
+          "operations_per_second": 53535.17999665137,
+          "p50_us": 18,
+          "p95_us": 21,
+          "p99_us": 25
+        },
+        "single_commit": {
+          "operations": 1200,
+          "operations_per_second": 4175.9610800427345,
+          "p50_us": 228,
+          "p95_us": 305,
+          "p99_us": 421
+        }
+      }
+    },
+    {
+      "redb": {
+        "batch_commit": {
+          "operations": 160,
+          "operations_per_second": 118.17607777212585,
+          "p50_us": 8728,
+          "p95_us": 9447,
+          "p99_us": 13023
+        },
+        "closed_shard_bytes": 2232320,
+        "point_read": {
+          "operations": 1200,
+          "operations_per_second": 174793.34328684316,
+          "p50_us": 4,
+          "p95_us": 6,
+          "p99_us": 7
+        },
+        "single_commit": {
+          "operations": 1200,
+          "operations_per_second": 120.21018399658064,
+          "p50_us": 8041,
+          "p95_us": 9316,
+          "p99_us": 11964
+        }
+      },
+      "sqlite": {
+        "batch_commit": {
+          "operations": 160,
+          "operations_per_second": 1940.7053857606809,
+          "p50_us": 489,
+          "p95_us": 561,
+          "p99_us": 1882
+        },
+        "closed_shard_bytes": 1884160,
+        "point_read": {
+          "operations": 1200,
+          "operations_per_second": 54380.45928829574,
+          "p50_us": 17,
+          "p95_us": 21,
+          "p99_us": 24
+        },
+        "single_commit": {
+          "operations": 1200,
+          "operations_per_second": 4304.02110129556,
+          "p50_us": 221,
+          "p95_us": 294,
+          "p99_us": 440
+        }
+      }
+    }
+  ]
+}
