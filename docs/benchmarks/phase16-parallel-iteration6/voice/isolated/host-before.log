@@ -1,0 +1,32 @@
+Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000
+21:04  up 2 days, 10:29, 1 user, load averages: 3.16 3.95 5.42
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     5365.
+Pages active:                                 217539.
+Pages inactive:                               216333.
+Pages speculative:                               234.
+Pages throttled:                                   0.
+Pages wired down:                             180245.
+Pages purgeable:                                   2.
+"Translation faults":                     8443536577.
+Pages copy-on-write:                       136224600.
+Pages zero filled:                        1497166440.
+Pages reactivated:                        3410235397.
+Pages purged:                               60716406.
+File-backed pages:                            156029.
+Anonymous pages:                              278077.
+Pages stored in compressor:                   842837.
+Pages occupied by compressor:                 376665.
+Decompressions:                           3628307688.
+Compressions:                             3844558803.
+Pageins:                                   131144378.
+Pageouts:                                    7620780.
+Swapins:                                    65574125.
+Swapouts:                                   70808066.
+vm.swapusage: total = 14336.00M  used = 13121.44M  free = 1214.56M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   877Gi    12Gi    99%    8.4M  124M    6%   /System/Volumes/Data
+cargo processes
+       0
+rustc processes
+       0

@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+error[E0609]: no field `credential_id` on type `IssuedCredential`
+   --> crates/relay-server/tests/network.rs:559:37
+    |
+559 |         db.revoke_credential(reader.credential_id).await.unwrap();
+    |                                     ^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `api_key`, `expires_at`
+
+For more information about this error, try `rustc --explain E0609`.
+error: could not compile `relay-server` (test "network") due to 1 previous error

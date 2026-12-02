@@ -1,0 +1,11 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase15-1-query-source/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase15-1-query-source/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.01s
+     Running tests/native_indexes.rs (target/phase15-foundation-qa/debug/deps/native_indexes-cc8d106f6aca6919)
+
+running 2 tests
+test index_paging_rechecks_credential ... ok
+test online_index_build_unique_rollback_pinned_pages_and_sqlite_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+

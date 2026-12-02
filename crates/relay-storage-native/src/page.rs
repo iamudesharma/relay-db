@@ -66,6 +66,10 @@ impl std::fmt::Debug for Page {
 }
 
 impl Page {
+    pub(crate) fn encoded_type(bytes: &[u8]) -> Option<PageType> {
+        bytes.get(4).copied().and_then(PageType::from_byte)
+    }
+
     pub fn new(page_type: PageType, level: u8) -> Self {
         let mut page = Self {
             bytes: Box::new([0; PAGE_SIZE]),
@@ -88,6 +92,10 @@ impl Page {
 
     pub fn as_bytes(&self) -> &[u8; PAGE_SIZE] {
         &self.bytes
+    }
+
+    pub(crate) fn copy_image(&mut self, source: &Self) {
+        self.bytes.copy_from_slice(source.as_bytes());
     }
 
     pub fn into_bytes(self) -> [u8; PAGE_SIZE] {

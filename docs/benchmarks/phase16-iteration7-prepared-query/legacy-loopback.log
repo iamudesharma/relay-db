@@ -1,0 +1,9 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.97s
+     Running tests/network.rs (target/phase16-iteration3-tests/debug/deps/network-76caca99f0c28a6b)
+
+running 1 test
+test authenticated_relayql_binds_values_and_keeps_query_limits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.20s
+

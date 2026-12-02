@@ -1,0 +1,133 @@
+{
+  "generator": {
+    "offered": 96000,
+    "in_window": 96000,
+    "drain_ok": 0,
+    "outcomes": {
+      "OK": 96000
+    },
+    "acknowledged_writes": null,
+    "server_app_peak_sampled_rss_bytes": null,
+    "timings": {
+      "generator_lateness_us": {
+        "p50": 289,
+        "p95": 2013,
+        "p99": 2711
+      },
+      "client_queue_us": {
+        "p50": 19,
+        "p95": 177,
+        "p99": 272
+      },
+      "write_us": {
+        "p50": 466,
+        "p95": 2200,
+        "p99": 2932
+      },
+      "write_transport_us": {
+        "p50": 97,
+        "p95": 149,
+        "p99": 244
+      },
+      "read_us": {
+        "p50": 396,
+        "p95": 2086,
+        "p99": 2794
+      },
+      "read_transport_us": {
+        "p50": 5,
+        "p95": 19,
+        "p99": 36
+      }
+    }
+  },
+  "postgres": {
+    "offered": 96000,
+    "in_window": 87740,
+    "drain_ok": 155,
+    "outcomes": {
+      "OK": 87895,
+      "DRIVER_QUEUE_DROP": 7596,
+      "SCHEDULING_MISS": 509
+    },
+    "acknowledged_writes": 17558,
+    "server_app_peak_sampled_rss_bytes": 39231488,
+    "timings": {
+      "generator_lateness_us": {
+        "p50": 414,
+        "p95": 3207,
+        "p99": 10055
+      },
+      "client_queue_us": {
+        "p50": 23667,
+        "p95": 81303,
+        "p99": 143279
+      },
+      "write_us": {
+        "p50": 46571,
+        "p95": 130488,
+        "p99": 184557
+      },
+      "write_transport_us": {
+        "p50": 16133,
+        "p95": 75178,
+        "p99": 122658
+      },
+      "read_us": {
+        "p50": 35540,
+        "p95": 102769,
+        "p99": 161040
+      },
+      "read_transport_us": {
+        "p50": 9061,
+        "p95": 19934,
+        "p99": 55818
+      }
+    }
+  },
+  "sqlite": {
+    "offered": 96000,
+    "in_window": 93387,
+    "drain_ok": 22,
+    "outcomes": {
+      "OK": 93409,
+      "SCHEDULING_MISS": 1857,
+      "DRIVER_QUEUE_DROP": 661,
+      "OVERLOADED": 73
+    },
+    "acknowledged_writes": 18679,
+    "server_app_peak_sampled_rss_bytes": 27918336,
+    "timings": {
+      "generator_lateness_us": {
+        "p50": -555,
+        "p95": 3917,
+        "p99": 48848
+      },
+      "client_queue_us": {
+        "p50": 15,
+        "p95": 34197,
+        "p99": 74365
+      },
+      "write_us": {
+        "p50": 8960,
+        "p95": 101486,
+        "p99": 168707
+      },
+      "write_transport_us": {
+        "p50": 9390,
+        "p95": 68272,
+        "p99": 109472
+      },
+      "read_us": {
+        "p50": 84,
+        "p95": 39052,
+        "p99": 86128
+      },
+      "read_transport_us": {
+        "p50": 477,
+        "p95": 4089,
+        "p99": 9360
+      }
+    }
+  }
+}

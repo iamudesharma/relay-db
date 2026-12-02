@@ -1,0 +1,10 @@
+test_empty_case_contributes_to_macro_and_not_micro_denominators (test_summarize_memory.MemoryQualityReconciliationTest.test_empty_case_contributes_to_macro_and_not_micro_denominators) ... ok
+test_graph_guard_checks_revision_and_two_response_sizes (test_summarize_memory.MemoryQualityReconciliationTest.test_graph_guard_checks_revision_and_two_response_sizes) ... ok
+test_obsolete_gold_id_is_neither_a_hit_nor_verified_evidence (test_summarize_memory.MemoryQualityReconciliationTest.test_obsolete_gold_id_is_neither_a_hit_nor_verified_evidence) ... ok
+test_postfilter_does_not_hide_ineligible_upstream_history (test_summarize_memory.MemoryQualityReconciliationTest.test_postfilter_does_not_hide_ineligible_upstream_history) ... ok
+test_ranking_counts_only_first_current_relevant_occurrence (test_summarize_memory.MemoryQualityReconciliationTest.test_ranking_counts_only_first_current_relevant_occurrence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

@@ -1,0 +1,9 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.89s
+     Running tests/phase9_query.rs (target/phase10-runtime-qa/debug/deps/phase9_query-b9d482c6ec206f58)
+
+running 1 test
+test high_degree_neighbors_observe_atomic_edge_replacements_and_deletion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.65s
+

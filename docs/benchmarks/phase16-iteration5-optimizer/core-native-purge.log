@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.70s
+     Running tests/optimizer_statistics.rs (target/phase16-iteration3-tests/debug/deps/optimizer_statistics-eb5f76be98c2a6e2)
+
+running 1 test
+test optimizer_statistics_are_durable_scoped_and_advisory ... {"baseline_hydrated":112,"baseline_postings":121,"hint_hydrated":12,"hint_postings":21,"native":true,"rows":128,"source_generation":130}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+

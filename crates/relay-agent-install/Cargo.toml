@@ -1,0 +1,22 @@
+[package]
+name = "relay-agent-install"
+description = "Install and inspect RelayDB agent integrations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+fs2 = "0.4"
+jsonc-parser = { version = "0.34", features = ["cst", "serde"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tempfile = "3"
+toml_edit = { version = "0.25", features = ["serde"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+getrandom = "0.4"

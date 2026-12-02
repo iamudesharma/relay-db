@@ -1,0 +1,3 @@
+native memory 1
+native graph 1
+sqlite memory 1

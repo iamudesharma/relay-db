@@ -1,0 +1,46 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 25s
+     Running tests/declarative_query.rs (target/phase16-iteration3-tests/debug/deps/declarative_query-7567a98641814873)
+
+running 2 tests
+test covering_requires_exact_postings_and_preserves_projection_on_fallback ... ok
+test join_uses_one_scoped_snapshot_and_bounds_its_left_scan ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/document_query.rs (target/phase16-iteration3-tests/debug/deps/document_query-c0d7d4860f35d0e9)
+
+running 10 tests
+test advanced_pair_grouping_and_snapshot_statistics_are_bounded ... ok
+test competing_declared_indexes_select_a_proven_smaller_interval ... ok
+test native_field_index_and_full_aggregate ... ok
+test native_full_aggregate_uses_one_snapshot ... ok
+test native_shared_wal_structured_numeric_ranges ... ok
+test native_structured_document_query ... ok
+test sqlite_field_index_and_full_aggregate ... ok
+test sqlite_full_aggregate_uses_one_snapshot ... ok
+test sqlite_structured_document_query ... ok
+test sqlite_structured_numeric_ranges ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.97s
+
+     Running tests/phase10_1_disk.rs (target/phase16-iteration3-tests/debug/deps/phase10_1_disk-d47729b10985d448)
+
+running 9 tests
+test authoritative_backup_recovers_with_a_fresh_derived_generation ... ok
+test autonomous_application_recovers_and_replays_document_and_workflow ... {"concurrent_ms":144.619208,"document_events":1,"handled_after_restart":2,"native":false,"post_restart_ms":37.573041,"query_ms":0.42866699999999996,"workflow_events":3}
+{"concurrent_ms":75.24475,"document_events":1,"handled_after_restart":2,"native":true,"post_restart_ms":100.246084,"query_ms":0.34029200000000004,"workflow_events":3}
+ok
+test changed_watermark_and_failed_build_never_publish_old_results ... ok
+test disk_modes_reopen_rerank_authority_and_fall_back_on_corruption ... ok
+test gated_runtime_composes_with_foreground_and_index_work ... ok
+test ivf_prunes_postings_reranks_and_validates_after_reopen ... ok
+test ivf_publishes_bounded_mutations_and_recovers_delta_corruption ... ok
+test mixed_workflow_reopens_and_resumes_with_coherent_document_replay ... {"after_reopen_ms":25.573291,"completed_steps":3,"mixed_join_ms":105.796083,"native":false,"replayed_document_events":1}
+{"after_reopen_ms":42.632208,"completed_steps":3,"mixed_join_ms":84.589083,"native":true,"replayed_document_events":1}
+ok
+test true_dimension_geometry_reopens_with_exact_authority ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.45s
+

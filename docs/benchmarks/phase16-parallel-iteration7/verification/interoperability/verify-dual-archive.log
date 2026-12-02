@@ -1,0 +1,15 @@
+[
+  {
+    "executable": "relaydb",
+    "executable_sha256": "42ac90434752d948681be4b312bb1672d5c91df57fd97002fa1dcf8fe535d988",
+    "release_version": "0.1.0",
+    "schema_version": 1,
+    "target": "aarch64-apple-darwin",
+    "archive": "relaydb-0.1.0-aarch64-apple-darwin.zip",
+    "archive_sha256": "fee04113090c7e97420babbb981abfd09fba508efde3af9dfb97d716744a46ab",
+    "smoke_reports": {
+      "stdio_sha256": "0112b1da99e4a2b7161f7ef5e621ff58bdb7006d0a5a3d53d8d09cc1eb0504d9",
+      "https_sha256": "07500b3732a73044ea8a1518247b3ebb5e6b212ee8ff15d4414f161abf05f898"
+    }
+  }
+]

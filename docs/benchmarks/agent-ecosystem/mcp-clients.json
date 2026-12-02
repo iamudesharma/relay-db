@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "platform": "macOS 27.2.1 arm64",
+  "binary": {
+    "profile": "debug",
+    "features": ["graph", "studio"],
+    "sha256": "166b6b57a4855d1454b28d56629d3146737f1dc37c589ebf256084d2acc52f40"
+  },
+  "backend": "disposable single-shard SQLite",
+  "credential_scopes": ["operations:read"],
+  "client_probes": {
+    "codex": {
+      "version": "0.145.0",
+      "result": "pass",
+      "tools_discovered": 2,
+      "resource_read": "relaydb://v1/capabilities",
+      "scope_verified": true
+    },
+    "claude-code": {
+      "version": "2.1.197",
+      "result": "pass",
+      "check": "claude mcp list reported connected"
+    },
+    "opencode": {
+      "version": "1.18.33",
+      "result": "pass",
+      "check": "opencode mcp list --pure reported connected"
+    }
+  },
+  "workload": "One warmup and 30 paired sequential relaydb_v1_info calls using persistent loopback HTTP connections. Compared every structured result for equality.",
+  "timings_microseconds": {
+    "direct_authenticated_http": {"samples": 30, "p50": 573.8, "p95": 801.8},
+    "oauth_streamable_http": {"samples": 30, "p50": 2249.1, "p95": 2674.3}
+  },
+  "method": "scripts/verify_mcp_clients.py",
+  "limitations": [
+    "Debug binary, shared development host, single project and identity",
+    "Includes per-request RSA token verification, request/response JSON and the gateway-to-database HTTP hop",
+    "Public TLS proxy, authorization-code flow, WAN latency, and sustained saturation excluded",
+    "Client probes used stdio with isolated user-scope configurations. No model inference."
+  ]
+}

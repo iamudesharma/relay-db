@@ -1,0 +1,49 @@
+{
+  "experiment": "Independent native reopen checks during Phase 8.2 resource audit",
+  "environment": "macOS Apple Silicon, local temporary files",
+  "snapshot_freelist": {
+    "observed_before": {
+      "checkpoint_sequence": 21,
+      "pinned_retirements": 20,
+      "reusable_after_release": 20,
+      "reusable_after_clean_reopen": 0,
+      "wal_bytes_at_reopen": 0
+    },
+    "observed_after": {
+      "checkpoint_sequence": 21,
+      "pinned_retirements": 20,
+      "reusable_after_release": 20,
+      "reusable_after_clean_reopen": 20,
+      "wal_bytes_at_reopen": 0
+    },
+    "regression_command": "cargo test -p relay-storage-native --test checkpoint_pins",
+    "scope": "Explicit checkpoint while the original reader remained pinned, clean reopened process. Engine retained latest value."
+  },
+  "same_budget_wal_recovery": {
+    "budget_bytes": 6291456,
+    "cache_pages": 32,
+    "dirty_cache_pages": 16,
+    "updated_key_count": 1,
+    "update_bytes": 65536,
+    "acknowledged_updates": 64,
+    "wal_bytes_at_process_exit": 4767672,
+    "observed_before": "Overloaded on reopen with original configuration",
+    "observed_after": {
+      "reopened_sequence": 64,
+      "wal_bytes_after_recovery": 0,
+      "reusable_pages": 17
+    },
+    "regression_command": "cargo test -p relay-storage-native --test power_model recovery_under_original_budget_streams_a_log_larger_than_that_budget",
+    "scope": "Reopened the same file left by the original process-exit fixture after applying the streaming recovery fix."
+  },
+  "wal_without_commit": {
+    "write_bytes": 65536,
+    "interruption": "All complete page frames copied, stopped before the commit frame. Data file copied from the preceding durable checkpoint.",
+    "expected_next_page": 3,
+    "observed_before": 21,
+    "observed_after": 3,
+    "original_document_recovered": true,
+    "uncommitted_document_visible": false,
+    "regression_command": "cargo test -p relay-storage-native --test recovery complete_images_without_a_commit_do_not_consume_new_page_ids"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-12-02T09:54:16.931171+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpu": null,
+  "logical_cpus": 10,
+  "workspace_free_bytes": 112640000000,
+  "matching_environment_keys": 0,
+  "ssh_configuration_files": 1,
+  "matching_ssh_aliases": 0,
+  "authorized_target_identified": false,
+  "scope": "Read-only configuration inventory. No dedicated access supplied or remote host contacted."
+}

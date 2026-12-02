@@ -1,0 +1,15 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 10.33s
+     Running tests/phase11_graphrag.rs (target/phase10-runtime-qa/debug/deps/phase11_graphrag-a478ac55523af68d)
+
+running 7 tests
+test acknowledged_knowledge_recovers_after_writer_process_kill ... ok
+test knowledge_writer_child ... ignored, subprocess entry point for acknowledged staged knowledge recovery
+test optional_reranking_only_reorders_authorized_citations ... ok
+test provider_is_optional_and_never_changes_source_bytes ... ok
+test restore_preserves_published_source_and_pending_job_without_replaying_events ... ok
+test staged_jobs_resume_and_only_current_published_sources_supply_evidence ... ok
+test voice_context_requires_a_live_fence_and_constraint_membership ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.08s
+

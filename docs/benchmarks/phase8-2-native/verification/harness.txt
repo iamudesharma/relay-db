@@ -1,0 +1,47 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.57s
+     Running unittests src/lib.rs (experiments/native-storage/target/debug/deps/relay_native_storage_research-5865160becc4a4b2)
+
+running 4 tests
+test tests::writer_child ... ignored, spawned and killed by the recovery test
+test tests::concurrent_compare_and_swap_has_one_winner ... ok
+test tests::killed_writer_recovers_last_commit_and_discards_uncommitted_state ... ok
+test tests::reader_snapshot_stays_stable_and_separate_shards_write_independently ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/parity.rs (experiments/native-storage/target/debug/deps/parity-e8f8864e916f66d4)
+
+running 1 test
+test scoped_transactions_and_replay_match_sqlite_after_reopen_and_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+     Running unittests examples/compare.rs (experiments/native-storage/target/debug/examples/compare-73cea172a31ddc54)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/native_lab.rs (experiments/native-storage/target/debug/examples/native_lab-fe3fe2296a8aa760)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/scale.rs (experiments/native-storage/target/debug/examples/scale-06670f53dd265f36)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/storage_lab/main.rs (experiments/native-storage/target/debug/examples/storage_lab-494b6a0e6c9fcd79)
+
+running 2 tests
+test runtime::tests::ready_bulk_never_waits_to_fill ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+

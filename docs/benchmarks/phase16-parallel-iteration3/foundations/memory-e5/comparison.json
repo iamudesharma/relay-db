@@ -1,0 +1,226 @@
+{
+  "sqlite": {
+    "first_after_reopen-default": {
+      "offered": 2,
+      "returned": 2,
+      "complete": 0,
+      "recall_on_return": 1.0,
+      "recall_per_offer": 1.0,
+      "query_ms": {
+        "p50": 55.957271,
+        "p95": 56.463,
+        "p99": 56.463
+      },
+      "disk_status": {
+        "ready": 2
+      }
+    },
+    "first_after_reopen-long": {
+      "offered": 2,
+      "returned": 2,
+      "complete": 0,
+      "recall_on_return": 1.0,
+      "recall_per_offer": 1.0,
+      "query_ms": {
+        "p50": 232.3166045,
+        "p95": 405.954875,
+        "p99": 405.954875
+      },
+      "disk_status": {
+        "ready": 2
+      }
+    },
+    "first_after_reopen-short": {
+      "offered": 2,
+      "returned": 2,
+      "complete": 0,
+      "recall_on_return": 1.0,
+      "recall_per_offer": 1.0,
+      "query_ms": {
+        "p50": 75.559417,
+        "p95": 96.970625,
+        "p99": 96.970625
+      },
+      "disk_status": {
+        "ready": 2
+      }
+    },
+    "warm-default": {
+      "offered": 48,
+      "returned": 47,
+      "complete": 0,
+      "recall_on_return": 0.9893617021276596,
+      "recall_per_offer": 0.96875,
+      "query_ms": {
+        "p50": 54.503666,
+        "p95": 77.17666700000001,
+        "p99": 80.971041
+      },
+      "disk_status": {
+        "ready": 47
+      },
+      "p95_stages_ms": {
+        "disk_candidate_work_ms": 22.646366,
+        "disk_integrity_ms": 21.563717,
+        "disk_read_ms": 8.760836,
+        "hydrate_ms": 24.289833
+      }
+    },
+    "warm-long": {
+      "offered": 48,
+      "returned": 48,
+      "complete": 0,
+      "recall_on_return": 0.96875,
+      "recall_per_offer": 0.96875,
+      "query_ms": {
+        "p50": 55.4587705,
+        "p95": 83.112583,
+        "p99": 488.773167
+      },
+      "disk_status": {
+        "ready": 47,
+        "not_attempted": 1
+      }
+    },
+    "warm-short": {
+      "offered": 48,
+      "returned": 48,
+      "complete": 0,
+      "recall_on_return": 0.9895833333333334,
+      "recall_per_offer": 0.9895833333333334,
+      "query_ms": {
+        "p50": 55.5084795,
+        "p95": 81.122417,
+        "p99": 412.874458
+      },
+      "disk_status": {
+        "ready": 48
+      }
+    },
+    "failures": [
+      {
+        "rows": 100000,
+        "case": "113640",
+        "phase": "warm",
+        "mode": "default",
+        "round": 0,
+        "error": "GraphOverload(Deadline)"
+      }
+    ],
+    "recovery": [
+      {
+        "authorization": true,
+        "event": "recovery",
+        "forgotten": true,
+        "prior_and_current": true
+      }
+    ]
+  },
+  "native": {
+    "first_after_reopen-default": {
+      "offered": 2,
+      "returned": 2,
+      "complete": 0,
+      "recall_on_return": 1.0,
+      "recall_per_offer": 1.0,
+      "query_ms": {
+        "p50": 53.467146,
+        "p95": 54.652667,
+        "p99": 54.652667
+      },
+      "disk_status": {
+        "ready": 2
+      }
+    },
+    "first_after_reopen-long": {
+      "offered": 2,
+      "returned": 2,
+      "complete": 0,
+      "recall_on_return": 1.0,
+      "recall_per_offer": 1.0,
+      "query_ms": {
+        "p50": 60.743604000000005,
+        "p95": 65.481125,
+        "p99": 65.481125
+      },
+      "disk_status": {
+        "ready": 2
+      }
+    },
+    "first_after_reopen-short": {
+      "offered": 2,
+      "returned": 2,
+      "complete": 0,
+      "recall_on_return": 1.0,
+      "recall_per_offer": 1.0,
+      "query_ms": {
+        "p50": 106.1949995,
+        "p95": 159.097958,
+        "p99": 159.097958
+      },
+      "disk_status": {
+        "ready": 2
+      }
+    },
+    "warm-default": {
+      "offered": 48,
+      "returned": 48,
+      "complete": 0,
+      "recall_on_return": 0.9895833333333334,
+      "recall_per_offer": 0.9895833333333334,
+      "query_ms": {
+        "p50": 51.891625000000005,
+        "p95": 73.610166,
+        "p99": 224.904875
+      },
+      "disk_status": {
+        "ready": 48
+      },
+      "p95_stages_ms": {
+        "disk_candidate_work_ms": 22.755897,
+        "disk_integrity_ms": 21.552439,
+        "disk_read_ms": 7.281085,
+        "hydrate_ms": 17.527625999999998
+      }
+    },
+    "warm-long": {
+      "offered": 48,
+      "returned": 48,
+      "complete": 0,
+      "recall_on_return": 0.9895833333333334,
+      "recall_per_offer": 0.9895833333333334,
+      "query_ms": {
+        "p50": 51.6732285,
+        "p95": 64.9785,
+        "p99": 170.020083
+      },
+      "disk_status": {
+        "ready": 48
+      }
+    },
+    "warm-short": {
+      "offered": 48,
+      "returned": 48,
+      "complete": 0,
+      "recall_on_return": 0.9895833333333334,
+      "recall_per_offer": 0.9895833333333334,
+      "query_ms": {
+        "p50": 51.870687000000004,
+        "p95": 64.65275,
+        "p99": 211.507125
+      },
+      "disk_status": {
+        "ready": 48
+      }
+    },
+    "failures": [],
+    "recovery": [
+      {
+        "authorization": true,
+        "event": "recovery",
+        "forgotten": true,
+        "prior_and_current": true
+      }
+    ]
+  }
+}

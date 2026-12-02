@@ -1,0 +1,23 @@
+    Checking voice-duplex v0.1.0 (/Users/udesh/Documents/Code/voice-duplex)
+error: match expression looks like `matches!` macro
+   --> tests/local_models_smoke.rs:147:13
+    |
+147 | /             match connect_async(url).await {
+148 | |                 Err(WsError::Http(response)) if response.status().as_u16() == 503 => true,
+149 | |                 _ => false,
+150 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#match_like_matches_macro
+    = note: `-D clippy::match-like-matches-macro` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::match_like_matches_macro)]`
+help: use `matches!` directly
+    |
+147 -             match connect_async(url).await {
+148 -                 Err(WsError::Http(response)) if response.status().as_u16() == 503 => true,
+149 -                 _ => false,
+150 -             }
+147 +             matches!(connect_async(url).await, Err(WsError::Http(response)) if response.status().as_u16() == 503)
+    |
+
+error: could not compile `voice-duplex` (test "local_models_smoke") due to 1 previous error

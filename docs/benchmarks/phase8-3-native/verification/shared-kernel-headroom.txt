@@ -1,0 +1,10 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.45s
+     Running unittests src/lib.rs (target/debug/deps/relay_storage_native-69e526ced06e7260)
+
+running 1 test
+test shared_wal::domain::tests::retention_headroom_can_rotate_a_checkpointed_active_segment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.12s
+

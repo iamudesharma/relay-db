@@ -1,0 +1,867 @@
+{
+  "esci-100k-native": {
+    "archive_comparison": {
+      "archived_queries": 168,
+      "exact_ordered_result_matches": 168,
+      "same_exact_ground_truth": true
+    },
+    "artifact_bytes": {
+      "disk_int8": 42327496,
+      "disk_ivf_int8": 43012844
+    },
+    "lifecycle": [
+      {
+        "codec": "disk_int8",
+        "event": "unbuilt_exact",
+        "ms": 2000.0760830000002
+      },
+      {
+        "codec": "disk_int8",
+        "event": "build",
+        "ms": 3188.3260830000004
+      },
+      {
+        "codec": "disk_int8",
+        "event": "verify",
+        "ms": 131.30708299999998
+      },
+      {
+        "codec": "disk_int8",
+        "event": "reopen_ready",
+        "ms": 36.60275
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "unbuilt_exact",
+        "ms": 2000.054917
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "build",
+        "ms": 4282.314292
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "verify",
+        "ms": 136.80225
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "reopen_ready",
+        "ms": 51.685167
+      }
+    ],
+    "maintenance": [
+      {
+        "codec": "disk_int8",
+        "fresh_artifact": false,
+        "median_ms": 145.955625,
+        "samples_ms": [
+          140.565,
+          148.137375,
+          145.955625
+        ]
+      },
+      {
+        "codec": "disk_int8",
+        "fresh_artifact": true,
+        "median_ms": 3122.573708,
+        "samples_ms": [
+          3097.5893330000004,
+          3122.573708,
+          3179.201333
+        ]
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "fresh_artifact": false,
+        "median_ms": 141.93025,
+        "samples_ms": [
+          141.93025,
+          148.141041,
+          140.920042
+        ]
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "fresh_artifact": true,
+        "median_ms": 4285.527625000001,
+        "samples_ms": [
+          4285.527625000001,
+          4402.711916,
+          4243.432959
+        ]
+      }
+    ],
+    "native_reservations": [
+      {
+        "codec": "disk_int8",
+        "event": "native_reservations",
+        "index_work_current_bytes": 0,
+        "index_work_peak_bytes": 524288,
+        "peak_bytes": 36963448
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "native_reservations",
+        "index_work_current_bytes": 0,
+        "index_work_peak_bytes": 29460992,
+        "peak_bytes": 65893488
+      }
+    ],
+    "process": {
+      "binary_sha256": "b175200d842529830f30b13e4494b87017d15928e4c39c40c5158d7bf5076c7a",
+      "block_inputs": 0,
+      "block_outputs": 0,
+      "case": "esci-100k-native",
+      "command": [
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-dual/release/examples/phase10_1_disk_vectors",
+        "native",
+        "100000",
+        "/Users/udesh/Documents/Code/relay-db/target/phase10-vector-data/esci-products.f32",
+        "/Users/udesh/Documents/Code/relay-db/target/phase10-2-disk-fixtures/esci-holdout.f32",
+        "24",
+        "384",
+        "esci-multilingual-e5-small",
+        "ivf-compare",
+        "measure-maintenance"
+      ],
+      "exit": 0,
+      "finished": "2026-12-02T04:36:06.079639+00:00",
+      "max_rss_bytes": 43237376,
+      "started": "2026-12-02T04:34:35.959795+00:00",
+      "system_cpu_seconds": 7.059,
+      "user_cpu_seconds": 47.916565
+    },
+    "query_summary": [
+      {
+        "codec": "disk_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": null,
+        "logical_bytes_p95": 42327496,
+        "offered": 24,
+        "p50_ms": 169.5233955,
+        "p95_ms": 173.469292,
+        "p99_ms": 177.15716600000002,
+        "per_family_recall_at_10": {},
+        "probes": null,
+        "recall_at_10": 1.0,
+        "rows_scanned_p95": null,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 1156760,
+        "offered": 24,
+        "p50_ms": 6.9648955,
+        "p95_ms": 8.918959000000001,
+        "p99_ms": 9.882083,
+        "per_family_recall_at_10": {},
+        "probes": 1,
+        "recall_at_10": 0.5166666666666667,
+        "rows_scanned_p95": 1288,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 1735523,
+        "offered": 24,
+        "p50_ms": 9.229417000000002,
+        "p95_ms": 13.792499999999999,
+        "p99_ms": 14.514583,
+        "per_family_recall_at_10": {},
+        "probes": 4,
+        "recall_at_10": 0.7875,
+        "rows_scanned_p95": 2653,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 2742101,
+        "offered": 24,
+        "p50_ms": 11.874521000000001,
+        "p95_ms": 14.00625,
+        "p99_ms": 15.807833,
+        "per_family_recall_at_10": {},
+        "probes": 8,
+        "recall_at_10": 0.8583333333333334,
+        "rows_scanned_p95": 5027,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 4470668,
+        "offered": 24,
+        "p50_ms": 17.657354,
+        "p95_ms": 21.583499999999997,
+        "p99_ms": 24.483917,
+        "per_family_recall_at_10": {},
+        "probes": 16,
+        "recall_at_10": 0.9125,
+        "rows_scanned_p95": 9104,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 7775972,
+        "offered": 24,
+        "p50_ms": 27.404041499999998,
+        "p95_ms": 34.806125,
+        "p99_ms": 36.112208,
+        "per_family_recall_at_10": {},
+        "probes": 32,
+        "recall_at_10": 0.95,
+        "rows_scanned_p95": 16900,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 14525126,
+        "offered": 24,
+        "p50_ms": 52.345229,
+        "p95_ms": 65.85479099999999,
+        "p99_ms": 66.52025,
+        "per_family_recall_at_10": {},
+        "probes": 64,
+        "recall_at_10": 0.9666666666666667,
+        "rows_scanned_p95": 32818,
+        "served": 24
+      }
+    ],
+    "raw_sha256": "a4c1a8b91acbcb2d68aa0df09924857aee03a6770790a1a12a1c51b03c76e72a",
+    "shape": {
+      "dimensions": 384,
+      "queries": 24,
+      "rows": 100000
+    }
+  },
+  "esci-100k-sqlite": {
+    "archive_comparison": {
+      "archived_queries": 168,
+      "exact_ordered_result_matches": 168,
+      "same_exact_ground_truth": true
+    },
+    "artifact_bytes": {
+      "disk_int8": 42327496,
+      "disk_ivf_int8": 43012844
+    },
+    "lifecycle": [
+      {
+        "codec": "disk_int8",
+        "event": "unbuilt_exact",
+        "ms": 2000.0905000000002
+      },
+      {
+        "codec": "disk_int8",
+        "event": "build",
+        "ms": 4277.833459
+      },
+      {
+        "codec": "disk_int8",
+        "event": "verify",
+        "ms": 131.37475
+      },
+      {
+        "codec": "disk_int8",
+        "event": "reopen_ready",
+        "ms": 25.68225
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "unbuilt_exact",
+        "ms": 2000.07775
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "build",
+        "ms": 5558.737708
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "verify",
+        "ms": 133.88329199999998
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "reopen_ready",
+        "ms": 7.178999999999999
+      }
+    ],
+    "maintenance": [
+      {
+        "codec": "disk_int8",
+        "fresh_artifact": false,
+        "median_ms": 138.368,
+        "samples_ms": [
+          150.248834,
+          135.32554199999998,
+          138.368
+        ]
+      },
+      {
+        "codec": "disk_int8",
+        "fresh_artifact": true,
+        "median_ms": 4213.037958,
+        "samples_ms": [
+          4213.037958,
+          4055.399875,
+          4285.581999999999
+        ]
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "fresh_artifact": false,
+        "median_ms": 147.70054199999998,
+        "samples_ms": [
+          147.78245900000002,
+          147.70054199999998,
+          139.87949999999998
+        ]
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "fresh_artifact": true,
+        "median_ms": 5407.614500000001,
+        "samples_ms": [
+          5407.614500000001,
+          5275.558667,
+          5507.977167
+        ]
+      }
+    ],
+    "native_reservations": [],
+    "process": {
+      "binary_sha256": "b175200d842529830f30b13e4494b87017d15928e4c39c40c5158d7bf5076c7a",
+      "block_inputs": 0,
+      "block_outputs": 0,
+      "case": "esci-100k-sqlite",
+      "command": [
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-dual/release/examples/phase10_1_disk_vectors",
+        "sqlite",
+        "100000",
+        "/Users/udesh/Documents/Code/relay-db/target/phase10-vector-data/esci-products.f32",
+        "/Users/udesh/Documents/Code/relay-db/target/phase10-2-disk-fixtures/esci-holdout.f32",
+        "24",
+        "384",
+        "esci-multilingual-e5-small",
+        "ivf-compare",
+        "measure-maintenance"
+      ],
+      "exit": 0,
+      "finished": "2026-12-02T04:37:10.063268+00:00",
+      "max_rss_bytes": 32325632,
+      "started": "2026-12-02T04:36:06.160624+00:00",
+      "system_cpu_seconds": 16.93199,
+      "user_cpu_seconds": 42.369277
+    },
+    "query_summary": [
+      {
+        "codec": "disk_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": null,
+        "logical_bytes_p95": 42327496,
+        "offered": 24,
+        "p50_ms": 172.94429200000002,
+        "p95_ms": 183.51483299999998,
+        "p99_ms": 195.57216599999998,
+        "per_family_recall_at_10": {},
+        "probes": null,
+        "recall_at_10": 1.0,
+        "rows_scanned_p95": null,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 1156760,
+        "offered": 24,
+        "p50_ms": 8.6021455,
+        "p95_ms": 10.167959000000002,
+        "p99_ms": 10.754041,
+        "per_family_recall_at_10": {},
+        "probes": 1,
+        "recall_at_10": 0.5166666666666667,
+        "rows_scanned_p95": 1288,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 1735523,
+        "offered": 24,
+        "p50_ms": 10.974708499999998,
+        "p95_ms": 13.064458,
+        "p99_ms": 13.138334,
+        "per_family_recall_at_10": {},
+        "probes": 4,
+        "recall_at_10": 0.7875,
+        "rows_scanned_p95": 2653,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 2742101,
+        "offered": 24,
+        "p50_ms": 13.985583,
+        "p95_ms": 17.466667,
+        "p99_ms": 23.049500000000002,
+        "per_family_recall_at_10": {},
+        "probes": 8,
+        "recall_at_10": 0.8583333333333334,
+        "rows_scanned_p95": 5027,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 4470668,
+        "offered": 24,
+        "p50_ms": 19.857062,
+        "p95_ms": 23.379,
+        "p99_ms": 24.381583,
+        "per_family_recall_at_10": {},
+        "probes": 16,
+        "recall_at_10": 0.9125,
+        "rows_scanned_p95": 9104,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 7775972,
+        "offered": 24,
+        "p50_ms": 31.385166499999997,
+        "p95_ms": 37.668541,
+        "p99_ms": 50.545709,
+        "per_family_recall_at_10": {},
+        "probes": 32,
+        "recall_at_10": 0.95,
+        "rows_scanned_p95": 16900,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 382,
+        "logical_bytes_p95": 14525126,
+        "offered": 24,
+        "p50_ms": 54.723020500000004,
+        "p95_ms": 67.809541,
+        "p99_ms": 70.31075,
+        "per_family_recall_at_10": {},
+        "probes": 64,
+        "recall_at_10": 0.9666666666666667,
+        "rows_scanned_p95": 32818,
+        "served": 24
+      }
+    ],
+    "raw_sha256": "b5584fab68b9dd81739e594dad843197a08ce68ec59bf7f9d5266dcf8366bfd5",
+    "shape": {
+      "dimensions": 384,
+      "queries": 24,
+      "rows": 100000
+    }
+  },
+  "mixed-10k-1536-native": {
+    "archive_comparison": null,
+    "artifact_bytes": {
+      "disk_ivf_int8": 16895828
+    },
+    "lifecycle": [
+      {
+        "codec": "disk_ivf_int8",
+        "event": "unbuilt_exact",
+        "ms": 1142.1450829999999
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "build",
+        "ms": 1594.318208
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "verify",
+        "ms": 54.009208
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "reopen_ready",
+        "ms": 85.33487500000001
+      }
+    ],
+    "maintenance": [],
+    "native_reservations": [
+      {
+        "codec": "disk_ivf_int8",
+        "event": "native_reservations",
+        "index_work_current_bytes": 0,
+        "index_work_peak_bytes": 28629424,
+        "peak_bytes": 59559936
+      }
+    ],
+    "process": {
+      "binary_sha256": "b175200d842529830f30b13e4494b87017d15928e4c39c40c5158d7bf5076c7a",
+      "block_inputs": 0,
+      "block_outputs": 0,
+      "case": "mixed-10k-1536-native",
+      "command": [
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-dual/release/examples/phase10_1_disk_vectors",
+        "native",
+        "10000",
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-vector-fixtures/mixed-1536/corpus.f32",
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-vector-fixtures/mixed-1536/heldout.f32",
+        "24",
+        "1536",
+        "mixed-10k-1536",
+        "ivf-only"
+      ],
+      "exit": 0,
+      "finished": "2026-12-02T04:37:44.214874+00:00",
+      "max_rss_bytes": 52166656,
+      "started": "2026-12-02T04:37:20.291438+00:00",
+      "system_cpu_seconds": 1.577505,
+      "user_cpu_seconds": 9.535981
+    },
+    "query_summary": [
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 1296416,
+        "offered": 24,
+        "p50_ms": 12.923292,
+        "p95_ms": 16.07925,
+        "p99_ms": 16.329333000000002,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.4125
+        },
+        "probes": 1,
+        "recall_at_10": 0.8041666666666667,
+        "rows_scanned_p95": 120,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 1770068,
+        "offered": 24,
+        "p50_ms": 17.337021,
+        "p95_ms": 20.306708999999998,
+        "p99_ms": 20.3505,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.5
+        },
+        "probes": 4,
+        "recall_at_10": 0.8333333333333334,
+        "rows_scanned_p95": 420,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 2068463,
+        "offered": 24,
+        "p50_ms": 18.6554585,
+        "p95_ms": 19.869083,
+        "p99_ms": 21.258167,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.5125
+        },
+        "probes": 8,
+        "recall_at_10": 0.8375,
+        "rows_scanned_p95": 609,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 2842049,
+        "offered": 24,
+        "p50_ms": 21.7408125,
+        "p95_ms": 24.872959,
+        "p99_ms": 25.871292,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.55
+        },
+        "probes": 16,
+        "recall_at_10": 0.85,
+        "rows_scanned_p95": 1099,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 4357829,
+        "offered": 24,
+        "p50_ms": 26.714604,
+        "p95_ms": 30.680041000000003,
+        "p99_ms": 32.382291,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.6
+        },
+        "probes": 32,
+        "recall_at_10": 0.8666666666666667,
+        "rows_scanned_p95": 2059,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 7324490,
+        "offered": 24,
+        "p50_ms": 38.9072505,
+        "p95_ms": 44.0615,
+        "p99_ms": 44.6425,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.7
+        },
+        "probes": 64,
+        "recall_at_10": 0.9,
+        "rows_scanned_p95": 3938,
+        "served": 24
+      }
+    ],
+    "raw_sha256": "738fa39c50d50ce645b58b071bab1bafa4330ee20c620978b9b86279509d5f29",
+    "shape": {
+      "dimensions": 1536,
+      "queries": 24,
+      "rows": 10000
+    }
+  },
+  "mixed-10k-1536-sqlite": {
+    "archive_comparison": null,
+    "artifact_bytes": {
+      "disk_ivf_int8": 16895828
+    },
+    "lifecycle": [
+      {
+        "codec": "disk_ivf_int8",
+        "event": "unbuilt_exact",
+        "ms": 1334.893458
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "build",
+        "ms": 1869.248708
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "verify",
+        "ms": 53.397791
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "reopen_ready",
+        "ms": 15.862958
+      }
+    ],
+    "maintenance": [],
+    "native_reservations": [],
+    "process": {
+      "binary_sha256": "b175200d842529830f30b13e4494b87017d15928e4c39c40c5158d7bf5076c7a",
+      "block_inputs": 0,
+      "block_outputs": 0,
+      "case": "mixed-10k-1536-sqlite",
+      "command": [
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-dual/release/examples/phase10_1_disk_vectors",
+        "sqlite",
+        "10000",
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-vector-fixtures/mixed-1536/corpus.f32",
+        "/Users/udesh/Documents/Code/relay-db/target/phase15-3-vector-fixtures/mixed-1536/heldout.f32",
+        "24",
+        "1536",
+        "mixed-10k-1536",
+        "ivf-only"
+      ],
+      "exit": 0,
+      "finished": "2026-12-02T04:37:20.240441+00:00",
+      "max_rss_bytes": 36782080,
+      "started": "2026-12-02T04:37:10.128498+00:00",
+      "system_cpu_seconds": 2.547224,
+      "user_cpu_seconds": 7.192987
+    },
+    "query_summary": [
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 1296416,
+        "offered": 24,
+        "p50_ms": 15.2982295,
+        "p95_ms": 18.112083000000002,
+        "p99_ms": 19.410583,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.4125
+        },
+        "probes": 1,
+        "recall_at_10": 0.8041666666666667,
+        "rows_scanned_p95": 120,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 1770068,
+        "offered": 24,
+        "p50_ms": 20.3709585,
+        "p95_ms": 22.172459,
+        "p99_ms": 24.433041999999997,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.5
+        },
+        "probes": 4,
+        "recall_at_10": 0.8333333333333334,
+        "rows_scanned_p95": 420,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 2068463,
+        "offered": 24,
+        "p50_ms": 21.787646,
+        "p95_ms": 24.060292,
+        "p99_ms": 26.0805,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.5125
+        },
+        "probes": 8,
+        "recall_at_10": 0.8375,
+        "rows_scanned_p95": 609,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 2842049,
+        "offered": 24,
+        "p50_ms": 24.9424165,
+        "p95_ms": 27.1475,
+        "p99_ms": 28.994042,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.55
+        },
+        "probes": 16,
+        "recall_at_10": 0.85,
+        "rows_scanned_p95": 1099,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 4357829,
+        "offered": 24,
+        "p50_ms": 29.9050835,
+        "p95_ms": 32.334165999999996,
+        "p99_ms": 33.436542,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.6
+        },
+        "probes": 32,
+        "recall_at_10": 0.8666666666666667,
+        "rows_scanned_p95": 2059,
+        "served": 24
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "errors": {},
+        "fallback_responses": 0,
+        "lists_total": 178,
+        "logical_bytes_p95": 7324490,
+        "offered": 24,
+        "p50_ms": 41.740729,
+        "p95_ms": 45.034875,
+        "p99_ms": 45.350916999999995,
+        "per_family_recall_at_10": {
+          "clustered": 1.0,
+          "near_duplicate": 1.0,
+          "uniform": 0.7
+        },
+        "probes": 64,
+        "recall_at_10": 0.9,
+        "rows_scanned_p95": 3938,
+        "served": 24
+      }
+    ],
+    "raw_sha256": "066063c7a5cf63164cdce23929b6c3ed3012648cdd8d6fdba8ddcbecbaf8af1a",
+    "shape": {
+      "dimensions": 1536,
+      "queries": 24,
+      "rows": 10000
+    }
+  }
+}

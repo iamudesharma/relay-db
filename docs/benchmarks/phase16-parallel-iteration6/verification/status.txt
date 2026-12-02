@@ -1,0 +1,12 @@
+voice_format=0
+voice_clippy=101
+voice_suite=0
+voice_format_final=0
+voice_clippy_baseline_lints=101
+voice_suite_final=0
+release_dual=0
+workspace=0
+voice_clippy_identity=101
+voice_clippy_existing_allowances=0
+native_only=0
+release_native=0

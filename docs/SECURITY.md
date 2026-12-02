@@ -43,3 +43,17 @@ For network deployments, terminate TLS at Caddy on the same host. The
 certificate validation fixture.
 
 [jsonwebtoken 12 API](https://docs.rs/jsonwebtoken/12.0.0/jsonwebtoken/).
+
+## Agent application API
+
+Agent endpoints derive tenant and project from an authenticated partition grant. The request cannot supply another tenant, partition or agent ID. The service intersects declared tool scopes with the current underlying key's role and collection grant. The original partition key can mint a scoped, expiring, agent-audience token through `relaydb credential-scope`. A token inherits the parent key's expiration and revocation and cannot delegate credentials. Local owners can bind consecutive keys to one durable agent identity so they share a private namespace. Separate identities preserve memory isolation within the same partition. Disabling an identity revokes its bound keys and their tokens. [Identity lifecycle](AGENT_MEMORY.md#stable-identities)
+
+The agent credential audience is specific to `/v1/agent`. Conventional commands, WebSocket tickets and access token exchange enforce their own audiences. `administration` is local OS-owner authority and is outside the agent catalogue. Write tools use closed argument schemas and require explicit confirmation for deletion. Mutations and durable events reuse existing transactional semantics. Tool requests share the existing per-tenant rate limiter, and arguments, execution and response sizes are bounded.
+
+The remote MCP adapter authenticates access tokens for its own resource and maps validated subjects to operator-provisioned RelayDB credentials. Keep mapping files and private launcher environments restricted. [MCP transport configuration](MCP.md).
+
+Records, text and references returned by the tool API remain untrusted. Studio renders data as text and keeps the credential in page memory. Existing backup copies can retain earlier versions or retained records even after live deletion. [Agent memory](AGENT_MEMORY.md).
+
+The optional Studio operator console requires a separate key on its own numeric loopback listener. It checks the exact Host and any Origin, rejects forwarding headers and keeps backup paths inside an operator-selected private directory. The agent API continues to use tenant credentials and has no operator route. [Studio operations](STUDIO.md)
+
+Model scopes are granted through explicit delegation by an unrestricted writer when the operator configures a local model. Each request also confirms sharing of the supplied text. RelayDB sends no credential or retrieved record to the provider and validates the returned vector or source excerpt. Externally visible tools do not persist proposals. [Local model tools](AGENT_MEMORY.md#optional-local-model-tools)

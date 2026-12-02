@@ -1,0 +1,28 @@
+{
+  "scripts/phase11/prepare_hotpot.py": {
+    "benchmark_sha256": "55df124464b90f5e54fe95ca7b84c8fa4ebc9a4818ece3175da73f80cae24efd",
+    "matches_v2_archive": true
+  },
+  "scripts/phase11/hotpot_bench.py": {
+    "benchmark_sha256": "3b7fa29e83638a254ca173c9c83a14b12e248567b25fbaf0200c5c7208befb59",
+    "matches_v2_archive": true
+  },
+  "scripts/phase11/runtime.py": {
+    "benchmark_sha256": "f522f1bfa5c57e8e2bda1e6a49c51b5602145980153448c2efd8400b8eefe967",
+    "matches_v2_archive": true
+  },
+  "scripts/phase11/mixed.py": {
+    "benchmark_sha256": "1d5e1e31c68dc49531cba48edca519af719b8dfefd1bdf05888c3bff22774b2d",
+    "matches_v2_archive": false,
+    "corrected_benchmark_sha256": "0b0116a08c10fe76d01a94a3fbd38a2d47e5b543800771d453180308e252c4c9",
+    "candidate_v2_overlay": "serial-seed-driver.patch"
+  },
+  "scripts/benchmark_phase83.py": {
+    "benchmark_sha256": "4f28b734a19125a60062a549c6d9c5243100b82a3bdd4b3592ea5149eefc82d4",
+    "matches_v2_archive": true
+  },
+  "sdks/python/relaydb/__init__.py": {
+    "benchmark_sha256": "fcfe5506e5819968805cabb5c04daa7f804904d2b9bb10f619bd32f1161e8104",
+    "matches_v2_archive": true
+  }
+}

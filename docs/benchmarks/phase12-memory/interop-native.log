@@ -1,0 +1,29 @@
+JavaScript verified the active correction and its source.
+Rust WebSocket verified both immutable memory revisions.
+sdks/dart/test/persistent_memory.dart:5:70: Error: The argument type 'String' can't be assigned to the parameter type 'Uri'.
+ - 'Uri' is from 'dart:core'.
+  final client = RelayClient(Platform.environment['RELAYDB_ENDPOINT']!, Platform.environment['RELAYDB_API_KEY']!);
+                                                                     ^
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/verify_memory.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/verify_memory.py", line 137, in main
+    asyncio.run(run(p.parse_args()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/verify_memory.py", line 123, in run
+    sp.run(command,cwd=ROOT,env=env,check=True,timeout=25)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/udesh/Documents/Code/relay-db/target/phase9-sdk-tools/dart-sdk/bin/dart', 'run', 'sdks/dart/test/persistent_memory.dart']' returned non-zero exit status 254.

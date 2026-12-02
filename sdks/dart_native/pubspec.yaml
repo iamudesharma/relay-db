@@ -1,0 +1,10 @@
+name: relaydb_native
+description: Optional Rust transport for the scoped RelayDB API on macOS arm64.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  code_assets: 2.2.0
+  ffi: 2.2.0
+  hooks: 2.2.0

@@ -9,7 +9,9 @@ existing roots and prevents reopening native roots as SQLite.
 The document path shares authentication, admission, priority scheduling,
 shard lifecycle and event notification with the SQLite runtime. It supports
 scoped document operations, atomic versions, idempotency and event replay.
-Voice, memory, SQL and SQLite-specific maintenance return explicit errors.
+Voice and memory use native shard records through the existing coordinator.
+See [voice and memory parity](VOICE_PARITY.md). SQL and SQLite-specific
+maintenance require the SQLite backend.
 Phase 8.2 sends each approved scheduler group to the native committer.
 Independent requests can share a WAL synchronization barrier. Single-submitter
 workloads still send one request at a time. See [runtime group commit](RUNTIME_GROUP_COMMIT.md).

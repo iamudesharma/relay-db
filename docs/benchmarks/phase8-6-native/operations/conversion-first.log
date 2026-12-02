@@ -1,0 +1,21 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0277]: the trait bound `Box<(dyn storage::ShardReader + 'static)>: storage::ShardReader` is not satisfied
+   --> crates/relay-core/src/native_tenant.rs:65:22
+    |
+ 65 |                 work(reader,&scope)
+    |                      ^^^^^^ the trait `storage::ShardReader` is not implemented for `Box<(dyn storage::ShardReader + 'static)>`
+    |
+help: the following other types implement trait `storage::ShardReader`
+   --> crates/relay-core/src/native_adapter.rs:986:1
+    |
+986 | impl ShardReader for NativeShard {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `native_adapter::NativeShard`
+    |
+   ::: crates/relay-core/src/sqlite.rs:351:1
+    |
+351 | impl ShardReader for SqliteReader {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SqliteReader`
+    = note: required for the cast from `&mut Box<(dyn storage::ShardReader + 'static)>` to `&dyn storage::ShardReader`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `relay-core` (lib) due to 1 previous error

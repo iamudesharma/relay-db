@@ -1,0 +1,87 @@
+{
+  "source_archive": "docs/benchmarks/phase11-graphrag/candidate-v3/source.tar.gz",
+  "source_archive_sha256": "87cce8333ddffe153f0404804c2ce6f874738a52e7795b3faec1eb0bf5fd22a0",
+  "source_driver": "target/phase11-final-src-v3/crates/relay-core/examples/phase10_1_disk_vectors.rs",
+  "source_driver_sha256": "8fba5aaab1f4c84726c2be0530ddc3d87cdc6948cc515fc3a8464bebb6713528",
+  "executable": "target/phase11-release-v3/release/examples/phase10_1_disk_vectors",
+  "executable_sha256": "12fec54ef704514522832e7fd0f894b07193ec3cebd47e3ba840c3f90fc13b6d",
+  "ambient_load": "six serial benchmark processes shared the macOS developer host with release verification capped at one Cargo job",
+  "processes_exited_zero": 6,
+  "approximate_requests_offered": 192,
+  "approximate_requests_completed": 192,
+  "exact_reference_order_matches": 192,
+  "unbuilt_exact_attempts": {
+    "clustered-10k-1536-native.jsonl": [
+      {
+        "success": true,
+        "error": null,
+        "ms": 1146.026292
+      },
+      {
+        "success": true,
+        "error": null,
+        "ms": 1145.721
+      }
+    ],
+    "clustered-10k-1536-sqlite.jsonl": [
+      {
+        "success": true,
+        "error": null,
+        "ms": 1395.9855
+      },
+      {
+        "success": true,
+        "error": null,
+        "ms": 1366.154458
+      }
+    ],
+    "clustered-10k-3072-native.jsonl": [
+      {
+        "success": false,
+        "error": "GraphOverload(Deadline)",
+        "ms": 2000.1410420000002
+      },
+      {
+        "success": false,
+        "error": "GraphOverload(Deadline)",
+        "ms": 2000.1919169999999
+      }
+    ],
+    "clustered-10k-3072-sqlite.jsonl": [
+      {
+        "success": false,
+        "error": "GraphOverload(Deadline)",
+        "ms": 2000.110542
+      },
+      {
+        "success": false,
+        "error": "GraphOverload(Deadline)",
+        "ms": 2000.0932919999998
+      }
+    ],
+    "clustered-10k-768-native.jsonl": [
+      {
+        "success": true,
+        "error": null,
+        "ms": 602.676708
+      },
+      {
+        "success": true,
+        "error": null,
+        "ms": 596.4033330000001
+      }
+    ],
+    "clustered-10k-768-sqlite.jsonl": [
+      {
+        "success": true,
+        "error": null,
+        "ms": 819.450291
+      },
+      {
+        "success": true,
+        "error": null,
+        "ms": 827.079958
+      }
+    ]
+  }
+}

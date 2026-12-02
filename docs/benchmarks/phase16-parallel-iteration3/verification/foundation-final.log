@@ -1,0 +1,26 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 14s
+     Running unittests src/lib.rs (target/phase16-foundation-tests/debug/deps/relay_core-ce03e59629585568)
+
+running 89 tests
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+test backup::tests::abrupt_shared_restore_preserves_the_archive_and_can_be_retried ... ok
+test backup::tests::interrupted_conversion_can_be_quarantined_then_retried_in_either_direction ... ok
+test backup::tests::legacy_native_archive_converts_to_a_fresh_native_catalog ... ok
+test backup::tests::native_catalog_archive_rejects_catalog_and_manifest_corruption ... ok
+test catalog::native::tests::catalog_wal_barrier_failure_fences_cached_routes_and_forces_recovery ... ok
+test catalog::native::tests::durable_routes_validate_full_keys_and_sort_paginated_results ... ok
+test catalog::native::tests::empty_engine_resumes_bootstrap_only_without_existing_shards ... ok
+test catalog::native::tests::expired_and_disabled_agent_credentials_cannot_reappear ... ok
+test catalog::native::tests::purge_recovers_fence_and_removes_catalog_rows_without_crossing_tenants ... ok
+test database::document_query::plan::tests::selects_empty_keys_or_documents_with_one_bounded_lookahead ... ok
+test database::document_query::plan::tests::typed_predicates_preserve_null_and_exact_integer_real_boundaries ... ok
+test database::graph_memory::tests::concurrent_graph_deletion_requires_resynchronization ... ok
+test database::graph_memory::tests::intelligent_context_requires_resync_when_the_selected_graph_changes ... ok
+test database::graph_memory::tests::intelligent_sources_share_bounded_authority_and_preserve_graph_results ... 
+thread 'database::graph_memory::tests::intelligent_sources_share_bounded_authority_and_preserve_graph_results' (5986872) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+error: test failed, to rerun pass `-p relay-core --lib`
+
+Caused by:
+  process didn't exit successfully: `/Users/udesh/Documents/Code/relay-db/target/phase16-foundation-tests/debug/deps/relay_core-ce03e59629585568 --test-threads=1` (signal: 6, SIGABRT: process abort signal)

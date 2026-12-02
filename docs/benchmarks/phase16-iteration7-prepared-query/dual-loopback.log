@@ -1,0 +1,9 @@
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.11s
+     Running tests/network.rs (target/phase16-iteration3-tests/debug/deps/network-76caca99f0c28a6b)
+
+running 1 test
+test prepared_relayql_is_scoped_bounded_and_revalidated_after_index_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.34s
+

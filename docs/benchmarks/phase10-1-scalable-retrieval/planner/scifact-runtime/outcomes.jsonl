@@ -1,0 +1,2 @@
+{"backend": "sqlite", "exit": 0, "rss": 66027520, "argv": ["target/phase10-runtime-qa/release/examples/phase10_1_lexical_runtime", "sqlite", "target/phase10-text/datasets/scifact"], "started": "2026-12-01T12:35:15.251368+00:00", "ended": "2026-12-01T12:35:26.972957+00:00"}
+{"backend": "native", "exit": 0, "rss": 79839232, "argv": ["target/phase10-runtime-qa/release/examples/phase10_1_lexical_runtime", "native", "target/phase10-text/datasets/scifact"], "started": "2026-12-01T12:35:26.973180+00:00", "ended": "2026-12-01T12:35:35.687982+00:00"}

@@ -1,0 +1,337 @@
+{
+  "path": "docs/benchmarks/phase15-stabilization/sqlite-frozen-phase12/sqlite.jsonl",
+  "sha256": "d29b958d0f802497c4885cb3fb4f4c215dc08d1c9bb34f047f2034f2c64c29cb",
+  "windows": [
+    {
+      "window": "screen-60",
+      "missed": 0,
+      "driver_refused": 0,
+      "admission_delta": {
+        "graph_refused": 0,
+        "knowledge_context_refused": 0,
+        "maintenance_refused": 0,
+        "memory_refused": 0,
+        "retrieval_refused": 0
+      },
+      "intervals": [
+        {
+          "start_s": 0,
+          "end_s": 20,
+          "offered": 1200,
+          "attempted": 1200,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 7.824625,
+          "dispatch_p95_ms": 1.39725,
+          "host_load1_median": 5.40185546875,
+          "sample_rss_peak_bytes": 27639808
+        }
+      ]
+    },
+    {
+      "window": "sustained-60",
+      "missed": 118,
+      "driver_refused": 0,
+      "admission_delta": {
+        "graph_refused": 15,
+        "knowledge_context_refused": 45,
+        "maintenance_refused": 0,
+        "memory_refused": 25,
+        "retrieval_refused": 39
+      },
+      "intervals": [
+        {
+          "start_s": 0,
+          "end_s": 60,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 8.041292,
+          "dispatch_p95_ms": 1.677209,
+          "host_load1_median": 4.384765625,
+          "sample_rss_peak_bytes": 27852800
+        },
+        {
+          "start_s": 60,
+          "end_s": 120,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED/context_slots": 1,
+            "OVERLOADED": 1
+          },
+          "context_p95_ms": 7.56575,
+          "dispatch_p95_ms": 1.580959,
+          "host_load1_median": 4.28955078125,
+          "sample_rss_peak_bytes": 27279360
+        },
+        {
+          "start_s": 120,
+          "end_s": 180,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 7.548376,
+          "dispatch_p95_ms": 1.777501,
+          "host_load1_median": 3.83837890625,
+          "sample_rss_peak_bytes": 28016640
+        },
+        {
+          "start_s": 180,
+          "end_s": 240,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 7.524167,
+          "dispatch_p95_ms": 1.477333,
+          "host_load1_median": 3.052734375,
+          "sample_rss_peak_bytes": 27623424
+        },
+        {
+          "start_s": 240,
+          "end_s": 300,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 7.676875,
+          "dispatch_p95_ms": 1.564375,
+          "host_load1_median": 2.67138671875,
+          "sample_rss_peak_bytes": 28393472
+        },
+        {
+          "start_s": 300,
+          "end_s": 360,
+          "offered": 3600,
+          "attempted": 3597,
+          "unstarted": 3,
+          "errors": {
+            "OVERLOADED": 5,
+            "OVERLOADED/search_slots": 2,
+            "OVERLOADED/context_slots": 2
+          },
+          "context_p95_ms": 22.159376,
+          "dispatch_p95_ms": 3.338208,
+          "host_load1_median": 6.47900390625,
+          "sample_rss_peak_bytes": 27983872
+        },
+        {
+          "start_s": 360,
+          "end_s": 420,
+          "offered": 3600,
+          "attempted": 3598,
+          "unstarted": 2,
+          "errors": {
+            "OVERLOADED": 6,
+            "OVERLOADED/context_slots": 4,
+            "RESYNC_REQUIRED": 1
+          },
+          "context_p95_ms": 24.824834,
+          "dispatch_p95_ms": 3.356709,
+          "host_load1_median": 20.5166015625,
+          "sample_rss_peak_bytes": 25935872
+        },
+        {
+          "start_s": 420,
+          "end_s": 480,
+          "offered": 3600,
+          "attempted": 3598,
+          "unstarted": 2,
+          "errors": {
+            "OVERLOADED": 3
+          },
+          "context_p95_ms": 11.925501,
+          "dispatch_p95_ms": 1.499459,
+          "host_load1_median": 18.916015625,
+          "sample_rss_peak_bytes": 26198016
+        },
+        {
+          "start_s": 480,
+          "end_s": 540,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED/context_slots": 2
+          },
+          "context_p95_ms": 7.351709,
+          "dispatch_p95_ms": 1.27925,
+          "host_load1_median": 15.0576171875,
+          "sample_rss_peak_bytes": 26050560
+        },
+        {
+          "start_s": 540,
+          "end_s": 600,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED/context_slots": 3,
+            "OVERLOADED/search_slots": 1,
+            "OVERLOADED": 1
+          },
+          "context_p95_ms": 21.416834,
+          "dispatch_p95_ms": 2.775209,
+          "host_load1_median": 7.618408203125,
+          "sample_rss_peak_bytes": 26984448
+        },
+        {
+          "start_s": 600,
+          "end_s": 660,
+          "offered": 3600,
+          "attempted": 3579,
+          "unstarted": 21,
+          "errors": {
+            "OVERLOADED/context_slots": 14,
+            "OVERLOADED/search_slots": 4,
+            "OVERLOADED": 13
+          },
+          "context_p95_ms": 51.431167,
+          "dispatch_p95_ms": 8.902209,
+          "host_load1_median": 24.6875,
+          "sample_rss_peak_bytes": 25362432
+        },
+        {
+          "start_s": 660,
+          "end_s": 720,
+          "offered": 3600,
+          "attempted": 3595,
+          "unstarted": 5,
+          "errors": {
+            "OVERLOADED/context_slots": 13,
+            "OVERLOADED": 13,
+            "OVERLOADED/search_slots": 3
+          },
+          "context_p95_ms": 26.527292,
+          "dispatch_p95_ms": 6.649833,
+          "host_load1_median": 46.73779296875,
+          "sample_rss_peak_bytes": 25985024
+        },
+        {
+          "start_s": 720,
+          "end_s": 780,
+          "offered": 3600,
+          "attempted": 3597,
+          "unstarted": 3,
+          "errors": {
+            "OVERLOADED": 1,
+            "OVERLOADED/search_slots": 2
+          },
+          "context_p95_ms": 12.5825,
+          "dispatch_p95_ms": 2.397708,
+          "host_load1_median": 44.426025390625,
+          "sample_rss_peak_bytes": 26755072
+        },
+        {
+          "start_s": 780,
+          "end_s": 840,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED": 2
+          },
+          "context_p95_ms": 8.207834,
+          "dispatch_p95_ms": 1.318459,
+          "host_load1_median": 22.51318359375,
+          "sample_rss_peak_bytes": 26722304
+        },
+        {
+          "start_s": 840,
+          "end_s": 900,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED": 2,
+            "OVERLOADED/context_slots": 1
+          },
+          "context_p95_ms": 14.306459,
+          "dispatch_p95_ms": 1.854167,
+          "host_load1_median": 14.02001953125,
+          "sample_rss_peak_bytes": 27541504
+        },
+        {
+          "start_s": 900,
+          "end_s": 960,
+          "offered": 3600,
+          "attempted": 3599,
+          "unstarted": 1,
+          "errors": {
+            "OVERLOADED": 4,
+            "OVERLOADED/context_slots": 1
+          },
+          "context_p95_ms": 12.87075,
+          "dispatch_p95_ms": 2.589125,
+          "host_load1_median": 11.80126953125,
+          "sample_rss_peak_bytes": 29278208
+        },
+        {
+          "start_s": 960,
+          "end_s": 1020,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED": 1
+          },
+          "context_p95_ms": 9.663334,
+          "dispatch_p95_ms": 1.609334,
+          "host_load1_median": 10.970703125,
+          "sample_rss_peak_bytes": 29425664
+        },
+        {
+          "start_s": 1020,
+          "end_s": 1080,
+          "offered": 3600,
+          "attempted": 3595,
+          "unstarted": 5,
+          "errors": {
+            "OVERLOADED": 4,
+            "OVERLOADED/search_slots": 1,
+            "OVERLOADED/context_slots": 1
+          },
+          "context_p95_ms": 11.122584,
+          "dispatch_p95_ms": 1.26175,
+          "host_load1_median": 7.41357421875,
+          "sample_rss_peak_bytes": 27492352
+        },
+        {
+          "start_s": 1080,
+          "end_s": 1140,
+          "offered": 3600,
+          "attempted": 3565,
+          "unstarted": 35,
+          "errors": {
+            "OVERLOADED": 3,
+            "OVERLOADED/search_slots": 1
+          },
+          "context_p95_ms": 10.726834,
+          "dispatch_p95_ms": 1.341542,
+          "host_load1_median": 8.27734375,
+          "sample_rss_peak_bytes": 26755072
+        },
+        {
+          "start_s": 1140,
+          "end_s": 1200,
+          "offered": 3600,
+          "attempted": 3559,
+          "unstarted": 41,
+          "errors": {
+            "OVERLOADED": 5,
+            "OVERLOADED/search_slots": 1,
+            "OVERLOADED/context_slots": 3
+          },
+          "context_p95_ms": 15.251375,
+          "dispatch_p95_ms": 2.697042,
+          "host_load1_median": 10.5927734375,
+          "sample_rss_peak_bytes": 27918336
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.43s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-7149e4b561586044)
+
+running 1 test
+{"built_records":7189,"catalog_retained_bytes":75186799,"configured_records":7189,"metadata_bytes":8123392,"nonvector_budget_bytes":100311056,"status":"ready","text":{"documents_bytes":2912098,"identifiers_bytes":1853010,"peak_analysis_allowance_bytes":1037832,"positions_bytes":7956550,"posting_lists_bytes":34173700,"reverse_bytes":12288994,"term_dictionary_bytes":7879055},"text_bytes":67063407,"vector_retained_bytes":0}
+{"built_records":16672,"catalog_retained_bytes":99754733,"configured_records":17189,"metadata_bytes":20704148,"nonvector_budget_bytes":99831056,"status":"Overloaded","text":{"documents_bytes":6861194,"identifiers_bytes":4347557,"peak_analysis_allowance_bytes":1037832,"positions_bytes":7956550,"posting_lists_bytes":37574084,"reverse_bytes":14432368,"term_dictionary_bytes":7878832},"text_bytes":79050585,"vector_retained_bytes":0}
+test retrieval::catalog::lexical_capacity_tests::lexical_capacity_profile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 70 filtered out; finished in 7.53s
+

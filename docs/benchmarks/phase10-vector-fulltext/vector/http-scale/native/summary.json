@@ -1,0 +1,253 @@
+{
+  "completed": true,
+  "contracts_passed": true,
+  "groups": [
+    {
+      "method": "cold",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 410.581208,
+      "p95_ms": 535.045291,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "stream_exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "cold",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 5.258084,
+      "p95_ms": 10.383542,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "stream_exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "exact",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 7.673834,
+      "p95_ms": 13.702375,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "exact",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 2.580625,
+      "p95_ms": 5.363541,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann32",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 2.965333,
+      "p95_ms": 4.924333,
+      "mean_recall10": 0.9625,
+      "meets_ann_fixture_objectives": true,
+      "exact_order_matches": 24,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann32",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 2.801292,
+      "p95_ms": 6.28975,
+      "mean_recall10": 0.284375,
+      "meets_ann_fixture_objectives": false,
+      "exact_order_matches": 0,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann96",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 3.350292,
+      "p95_ms": 6.85625,
+      "mean_recall10": 0.98125,
+      "meets_ann_fixture_objectives": true,
+      "exact_order_matches": 27,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann96",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 4.409875,
+      "p95_ms": 7.470792,
+      "mean_recall10": 0.471875,
+      "meets_ann_fixture_objectives": false,
+      "exact_order_matches": 0,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    }
+  ],
+  "indexes": [
+    {
+      "stage": "index",
+      "label": "cold",
+      "op": "status",
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 96468992,
+          "max_records": 10016,
+          "metric": "cosine",
+          "model": "multilingual-e5-small",
+          "model_version": "esci-5bbbfa8b",
+          "source": "vectors"
+        },
+        "indexed_watermark": null,
+        "ready": false,
+        "records": 0,
+        "retained_bytes": 0,
+        "source_watermark": "346fdbde7afccb6455afa978d9a80e21-10000",
+        "vectors": 0
+      },
+      "ns": 696166
+    },
+    {
+      "stage": "index",
+      "label": "current_transport",
+      "op": "rebuild",
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 96468992,
+          "max_records": 10016,
+          "metric": "cosine",
+          "model": "multilingual-e5-small",
+          "model_version": "esci-5bbbfa8b",
+          "source": "vectors"
+        },
+        "indexed_watermark": "346fdbde7afccb6455afa978d9a80e21-10000",
+        "ready": true,
+        "records": 10000,
+        "retained_bytes": 51805164,
+        "source_watermark": "346fdbde7afccb6455afa978d9a80e21-10000",
+        "vectors": 10000
+      },
+      "ns": 4863974917
+    },
+    {
+      "stage": "index",
+      "label": "current_transport",
+      "op": "verify",
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 96468992,
+          "max_records": 10016,
+          "metric": "cosine",
+          "model": "multilingual-e5-small",
+          "model_version": "esci-5bbbfa8b",
+          "source": "vectors"
+        },
+        "indexed_watermark": "346fdbde7afccb6455afa978d9a80e21-10000",
+        "ready": true,
+        "records": 10000,
+        "retained_bytes": 51805164,
+        "source_watermark": "346fdbde7afccb6455afa978d9a80e21-10000",
+        "vectors": 10000
+      },
+      "ns": 401605833
+    }
+  ],
+  "ingest": {
+    "stage": "ingest",
+    "rows": 10000,
+    "batches": 625,
+    "ns": 15179576541,
+    "event_delta": 10000,
+    "vector_input_bytes": 15360000
+  },
+  "samples": [
+    {
+      "stage": "sample",
+      "phase": "after_ingest",
+      "rss_kib": 24368,
+      "file_bytes": 50088000
+    },
+    {
+      "stage": "sample",
+      "phase": "after_verify",
+      "rss_kib": 45024,
+      "file_bytes": 51214400
+    },
+    {
+      "stage": "sample",
+      "phase": "after_warm",
+      "rss_kib": 43664,
+      "file_bytes": 51214400
+    }
+  ]
+}

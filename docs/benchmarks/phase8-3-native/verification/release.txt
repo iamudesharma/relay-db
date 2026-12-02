@@ -1,0 +1,7 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Finished `release` profile [optimized] target(s) in 18.51s

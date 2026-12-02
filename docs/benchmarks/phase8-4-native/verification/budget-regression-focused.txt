@@ -1,0 +1,9 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.47s
+     Running tests/power_model.rs (target/debug/deps/power_model-9ed6709c2d5bce4d)
+
+running 1 test
+test commit_without_page_images_reserves_wal_staging_through_the_append ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+

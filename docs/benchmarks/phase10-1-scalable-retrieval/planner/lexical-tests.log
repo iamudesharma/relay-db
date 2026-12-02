@@ -1,0 +1,25 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: type alias `Identifiers` is never used
+  --> crates/relay-core/src/retrieval_text.rs:17:6
+   |
+17 | type Identifiers = SortedList<()>;
+   |      ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `relay-core` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 3.91s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-13dfc7e66120e88d)
+
+running 8 tests
+test retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings ... ok
+test retrieval_text::tests::missing_required_token_revalidates_authority_before_an_empty_reply ... ok
+test retrieval_text::tests::replace_delete_and_refused_replacement_preserve_consistent_indexes ... ok
+test retrieval_text::tests::visit_budget_bounds_lexical_and_exact_identifier_postings ... ok
+test retrieval_text::tests::scratch_and_cancelled_build_fail_before_publication ... ok
+test retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 ... ok
+test retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings ... ok
+test retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.16s
+

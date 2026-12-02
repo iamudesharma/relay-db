@@ -1,0 +1,3 @@
+Bounded persisted graph, exact rerank, corruption, source binding and reopen verified.
+Faiss 1.12.0 resident HNSW artifact reopened and reported exact distance-evaluation counters.
+Complete tiny orchestration emitted exact, fixed IVF, persisted graph and resident HNSW observations.

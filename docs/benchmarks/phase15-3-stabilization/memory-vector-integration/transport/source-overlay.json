@@ -1,0 +1,15 @@
+{
+  "reference": "docs/benchmarks/phase15-3-stabilization/memory-vector-integration/source-final/source.json",
+  "candidate": "docs/benchmarks/phase15-3-stabilization/memory-vector-integration/transport/source/source.json",
+  "changed_source_paths": [
+    "crates/relay-core/src/persistent_memory/linear.rs",
+    "crates/relay-core/src/persistent_memory/mod.rs",
+    "crates/relay-server/src/lib.rs",
+    "sdks/dart/lib/relaydb_client.dart",
+    "sdks/dart/test/memory_embedding_reindex.dart",
+    "sdks/javascript/index.js",
+    "sdks/python/relaydb/__init__.py"
+  ],
+  "protected_count": 41,
+  "changed_protected_paths": []
+}

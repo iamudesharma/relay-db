@@ -1,0 +1,186 @@
+[
+  {
+    "arm": "sqlite-manual",
+    "started_utc": "2026-12-02T13:00:14.787789+00:00",
+    "completed_utc": "2026-12-02T13:00:14.987977+00:00",
+    "command": [
+      "target/phase16-iteration4-dual/release/examples/phase16_workflows",
+      "sqlite",
+      "manual",
+      "64"
+    ],
+    "status": 0,
+    "peak_process_rss_bytes": 10780672,
+    "user_seconds": 0.086503,
+    "system_seconds": 0.091761,
+    "jobs_completed": 256,
+    "jobs_per_second": 1663.9246034164075,
+    "latency_ms": {
+      "claim": {
+        "count": 192,
+        "p50": 0.29654200000000003,
+        "p95": 0.49200000000000005,
+        "p99": 1.218708
+      },
+      "complete": {
+        "count": 192,
+        "p50": 0.204708,
+        "p95": 0.333625,
+        "p99": 0.6637919999999999
+      },
+      "cycle": {
+        "count": 64,
+        "p50": 2.223709,
+        "p95": 3.77575,
+        "p99": 6.415833999999999
+      },
+      "enqueue": {
+        "count": 192,
+        "p50": 0.211917,
+        "p95": 0.36125,
+        "p99": 1.827375
+      }
+    }
+  },
+  {
+    "arm": "sqlite-workflow",
+    "started_utc": "2026-12-02T13:00:15.044326+00:00",
+    "completed_utc": "2026-12-02T13:00:15.251299+00:00",
+    "command": [
+      "target/phase16-iteration4-dual/release/examples/phase16_workflows",
+      "sqlite",
+      "workflow",
+      "64"
+    ],
+    "status": 0,
+    "peak_process_rss_bytes": 11042816,
+    "user_seconds": 0.100939,
+    "system_seconds": 0.085741,
+    "jobs_completed": 256,
+    "jobs_per_second": 1569.109384852425,
+    "latency_ms": {
+      "advance": {
+        "count": 192,
+        "p50": 0.2155,
+        "p95": 0.31074999999999997,
+        "p99": 0.5647500000000001
+      },
+      "claim": {
+        "count": 192,
+        "p50": 0.26699999999999996,
+        "p95": 0.37866700000000003,
+        "p99": 0.926416
+      },
+      "complete": {
+        "count": 192,
+        "p50": 0.177417,
+        "p95": 0.293583,
+        "p99": 1.261792
+      },
+      "cycle": {
+        "count": 64,
+        "p50": 2.3241669999999996,
+        "p95": 3.691625,
+        "p99": 4.128958
+      },
+      "enqueue": {
+        "count": 64,
+        "p50": 0.289458,
+        "p95": 0.395834,
+        "p99": 1.194542
+      }
+    }
+  },
+  {
+    "arm": "native-workflow",
+    "started_utc": "2026-12-02T13:00:15.306010+00:00",
+    "completed_utc": "2026-12-02T13:00:19.361956+00:00",
+    "command": [
+      "target/phase16-iteration4-dual/release/examples/phase16_workflows",
+      "native",
+      "workflow",
+      "64"
+    ],
+    "status": 0,
+    "peak_process_rss_bytes": 9814016,
+    "user_seconds": 0.385494,
+    "system_seconds": 0.32453699999999996,
+    "jobs_completed": 256,
+    "jobs_per_second": 72.29539164130102,
+    "latency_ms": {
+      "advance": {
+        "count": 192,
+        "p50": 5.165625,
+        "p95": 6.911958,
+        "p99": 11.871833
+      },
+      "claim": {
+        "count": 192,
+        "p50": 5.244208,
+        "p95": 6.949833,
+        "p99": 14.690750000000001
+      },
+      "complete": {
+        "count": 192,
+        "p50": 5.1687080000000005,
+        "p95": 7.074458,
+        "p99": 22.492125
+      },
+      "cycle": {
+        "count": 64,
+        "p50": 54.141333,
+        "p95": 64.936541,
+        "p99": 93.824583
+      },
+      "enqueue": {
+        "count": 64,
+        "p50": 5.485333,
+        "p95": 7.923583,
+        "p99": 10.40875
+      }
+    }
+  },
+  {
+    "arm": "native-manual",
+    "started_utc": "2026-12-02T13:00:19.425173+00:00",
+    "completed_utc": "2026-12-02T13:00:23.095667+00:00",
+    "command": [
+      "target/phase16-iteration4-dual/release/examples/phase16_workflows",
+      "native",
+      "manual",
+      "64"
+    ],
+    "status": 0,
+    "peak_process_rss_bytes": 9256960,
+    "user_seconds": 0.298427,
+    "system_seconds": 0.285618,
+    "jobs_completed": 256,
+    "jobs_per_second": 82.15962236397655,
+    "latency_ms": {
+      "claim": {
+        "count": 192,
+        "p50": 5.142333,
+        "p95": 7.9555419999999994,
+        "p99": 10.958125
+      },
+      "complete": {
+        "count": 192,
+        "p50": 5.150208,
+        "p95": 7.858125,
+        "p99": 13.340958
+      },
+      "cycle": {
+        "count": 64,
+        "p50": 47.186875,
+        "p95": 60.696709,
+        "p99": 76.224125
+      },
+      "enqueue": {
+        "count": 192,
+        "p50": 5.085209,
+        "p95": 7.213875,
+        "p99": 10.021708
+      }
+    }
+  }
+]

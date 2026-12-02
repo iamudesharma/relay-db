@@ -1,0 +1,20 @@
+Timed out waiting for Memory.
+Native overview verified separate agent and operator access.
+Native document first and next pages and record lookup verified.
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/verify_studio_macos.py", line 156, in <module>
+    verify(args.relaydb.resolve(), studio, args.memory, args.backend)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/verify_studio_macos.py", line 131, in verify
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        [driver, str(app.pid)], input=json.dumps(fixture), text=True, timeout=100,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        env=env, check=True,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '[PosixPath('/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-studio-qa-urzqyt62/studio-accessibility'), '6834']' returned non-zero exit status 1.

@@ -1,0 +1,30 @@
+{
+  "durable_jobs": true,
+  "durable_workflows": true,
+  "limits": {
+    "experimental": true,
+    "job_types": [
+      "verify",
+      "purge_expired_memory"
+    ],
+    "max_active": 1024,
+    "max_active_task_bytes": 4194304,
+    "max_batch_request_bytes": 40960,
+    "max_batch_size": 8,
+    "max_page": 16,
+    "max_payload_bytes": 4096,
+    "max_retained": 4096,
+    "max_retained_task_bytes": 16777216,
+    "request_slots": 4,
+    "worker_slots": 1,
+    "workflows": {
+      "autonomous_runtime": true,
+      "definition_version": 1,
+      "experimental": true,
+      "max_dependencies_per_step": 4,
+      "max_request_bytes": 40960,
+      "max_steps": 8
+    }
+  },
+  "workflow_runtime": true
+}

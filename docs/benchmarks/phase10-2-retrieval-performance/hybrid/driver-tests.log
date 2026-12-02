@@ -1,0 +1,7 @@
+test_normalization_bounds_are_per_window (test_hybrid.FusionReplayTest.test_normalization_bounds_are_per_window) ... ok
+test_rrf_adds_only_ranks_in_the_window (test_hybrid.FusionReplayTest.test_rrf_adds_only_ranks_in_the_window) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

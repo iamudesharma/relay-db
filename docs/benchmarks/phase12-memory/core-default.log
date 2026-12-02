@@ -1,0 +1,13 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 7.36s
+     Running tests/phase12_persistent_memory.rs (target/phase10-runtime-qa/debug/deps/phase12_persistent_memory-91de415fbea3498b)
+
+running 5 tests
+test finalized_conversation_is_verified_and_voice_join_is_fenced ... ok
+test list_cursors_cover_large_scopes_and_recall_reports_bounded_results ... ok
+test private_memory_follows_identity_and_shared_memory_stays_inside_partition ... ok
+test recall_preserves_explicit_conflicts_and_retention_purges_history ... ok
+test versioned_memory_replays_recovers_and_forgets ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+

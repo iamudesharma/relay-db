@@ -1,0 +1,29 @@
+[
+  {
+    "utc": "2026-12-01T07:21:11.694689+00:00",
+    "base_case": "release-scale-10k-100k",
+    "observed_final_bytes": {
+      "native": 259155197,
+      "sqlite": 99825888
+    },
+    "free_filesystem_bytes": 66355200000,
+    "projected_upper_bytes": {
+      "native": 2591551970,
+      "sqlite": 998258880
+    },
+    "method": "10x prior final file lengths, single case at a time.",
+    "next_case": "release-scale-100k-1m"
+  },
+  {
+    "utc": "2026-12-01T07:25:37.777846+00:00",
+    "next_case": "release-scale-1m-1m",
+    "observed_native_small_bytes": 259155197,
+    "observed_sqlite_medium_bytes": 943434024,
+    "free_filesystem_bytes": 66355200000,
+    "projected_upper_bytes": {
+      "native": 25915519700,
+      "sqlite": 9434340240
+    },
+    "method": "Native 100x the 10K/100K footprint; the medium native case refused an edge batch. SQLite 10x the 100K/1M footprint. Cases run serially."
+  }
+]

@@ -1,0 +1,25 @@
+# Native WAL amplification
+
+Native redo retains checksummed 4 KiB images. Each page frame carries a 32-byte header, including its four-byte CRC, and a four-byte page identifier. A commit frame carries a 16-byte fixed body and four bytes for each retired page identifier. Intermediate images remain available for independently recoverable transactions. The active data file can coalesce repeated dirty pages between checkpoints.
+
+Phase 8.3 serializes the release and retirement fields directly into the WAL staging allocation and calculates CRC-32C over the contiguous frame. This removes the separate per-commit retirement buffer. A shared domain moves the staged allocation into its queue, then appends the shard-tagged envelopes together. The per-shard buffer no longer needs to be copied just to enter the coordinator. The local frame format and replay validation remain in use.
+
+The instrumented document path counts encoded primary records, declared index entries, outbox records and retention mutations, idempotency receipts and revision keys after successful commits. Deletes count their encoded keys. These logical counters describe the document adapter. Voices, model-specific adjacency operations and the catalog have different record types. Physical WAL image counts include every native transaction.
+
+| Counter | Boundary |
+| --- | --- |
+| Logical document bytes | Caller JSON payload plus separate byte counts for encoded keys and values by document path. |
+| Shard WAL bytes | Leaf, internal and overflow page images, record headers, CRC bytes, page IDs, commit bodies and retirement arrays. |
+| Physical shared WAL bytes | Actual logged shard data and envelope overhead, with measured write calls, rotation and segment retention. |
+| Data VFS bytes | Native positioned write bytes and calls across normal writeback and checkpoints. Out-of-window explicit checkpoints have separate observations. |
+| Filesystem and device | The OS can split successful positioned operations and combine them with other writes. VFS accounting measures bytes at its own boundary. |
+
+In the two matched 60-second document trials, full page images accounted for 99.02% of serialized native WAL bytes in each architecture. Native data-file writes plus physical WAL envelope bytes ranged from 16.84 to 17.39 times successful caller JSON bytes. In the first global run, 208.12 MB of caller JSON produced 232.59 MB of encoded primary mutations, 195.23 MB of outbox and retention records, and 1.37 MB of idempotency records. The matched document fixture uses no declared secondary index. The separate voice/model benchmark exercises live declared-index maintenance. [Matched runtime capture](../benchmarks/phase8-3-native/headline.jsonl) · [Voice and model fixture](../benchmarks/phase8-3-native/VOICE_MODEL_INTERFERENCE.md)
+
+With 16 KiB values and four mutations per write, the overflow stress screen wrote 638.98 MB of overflow images. It wrote 3.47 times caller JSON bytes across the native data and WAL interfaces. That workload has a different record size and request shape. [Overflow screen](../benchmarks/phase8-3-native/checkpoint.jsonl)
+
+The 300-second four-shard run issued 55,960 native independent WAL appends and 48,519 global segment appends. It logged approximately 10.94 and 10.97 GB respectively. The independent mean positioned append was 3.50 ms per group and its file sync was 10.96 ms. The global coordinator reported mean framing, positioned append and physical sync of 0.13, 0.15 and 5.24 ms. These are cumulative stage measurements divided by completed physical groups. Host load and staggering differed between arms. The recorded mechanism is fewer writes and syncs to the shared file under this fixture, with page-image bytes still dominating. [Five-minute raw groups](../benchmarks/phase8-3-native/qualification.jsonl)
+
+Vectored writes could avoid assembling one contiguous coordinator buffer, but a partial transfer would have to resume at the exact intervening envelope offset with checksums unchanged. Visible-length preallocation would also require a format boundary that identifies the committed append position before the file's logical end. The current architecture uses bounded contiguous writes, normal file growth, and whole-page redo. These are evaluation boundaries for the measured file path. [Segment format](WAL_SEGMENTS.md)
+
+The format-preserving path groups sequential appends and uses bounded writeback. It retains the existing snapshot and torn-page recovery. Phase 8.3 evaluates a standalone physical changed-run prototype. It carries the first full image of each physical page per segment and can reconstruct subsequent images using verified segment-local bases. The experiment reconstructs the current WAL byte for byte and verifies all values through the native recovery path after deliberately tearing data pages. [Recovery](RECOVERY.md) · [Changed-run experiment](../benchmarks/phase8-3-native/wal-delta/README.md) · [Raw benchmark captures](../benchmarks/phase8-3-native/)

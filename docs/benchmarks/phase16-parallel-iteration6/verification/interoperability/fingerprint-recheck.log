@@ -1,0 +1,6 @@
+target/phase16-iteration6-release/release/relaydb: OK
+target/phase16-iteration6-native/release/relaydb: OK
+target/phase15-1-frozen/relaydb: OK
+target/phase16-iteration4-dual/release/relaydb-studio: OK
+target/phase15-frozen/phase12_memory: OK
+docs/benchmarks/phase16-parallel-iteration6/source/relaydb.tar.gz: OK

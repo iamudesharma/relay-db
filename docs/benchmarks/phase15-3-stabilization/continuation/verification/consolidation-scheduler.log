@@ -1,0 +1,13 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.99s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_server-55d574a1626392b9)
+
+running 2 tests
+test persistent_expiry::tests::expiry_schedule_limits_deletion_to_configured_scope_and_stops ... ok
+test persistent_expiry::tests::explicit_consolidation_scope_completes_one_durable_review ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.56s
+

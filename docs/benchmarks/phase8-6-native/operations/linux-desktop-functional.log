@@ -1,0 +1,137 @@
+Linux 6.10.14-linuxkit aarch64
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: aarch64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+cargo 1.96.0 (30a34c682 2026-05-25)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling typenum v1.20.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling cc v1.12.0
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling libsqlite3-sys v0.40.0
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling getrandom v0.3.4
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+   Compiling crc-catalog v2.5.0
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling crc v3.4.0
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling cpufeatures v0.2.17
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling smallvec v1.16.6
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.18
+   Compiling linux-raw-sys v0.12.1
+   Compiling fallible-iterator v0.3.0
+   Compiling memchr v2.8.3
+   Compiling rusqlite v0.42.0
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling relay-storage-native v0.1.0 (/src/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling hex v0.4.3
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/src/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 1m 31s
+     Running tests/backup.rs (/build/debug/deps/backup-a1c9d68336ccff95)
+
+running 5 tests
+test corrupt_backups_are_rejected_and_partial_restores_cannot_open ... ok
+test interrupted_native_restore_can_be_quarantined_and_retried ... ok
+test native_catalog_restores_routes_overflow_receipts_events_and_rotates_generation ... ok
+test restores_routes_data_versions_and_idempotency_from_multiple_shards ... ok
+test valid_native_archives_cannot_be_swapped_between_catalog_shards ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/layout_conversion.rs (/build/debug/deps/layout_conversion-b1a4f695fd2d70af)
+
+running 6 tests
+test cross_backend_roundtrip_preserves_graph_history_lookup_adjacency_alias_vectors_and_receipts ... ok
+test cross_backend_roundtrip_preserves_identity_receipts_events_memory_voice_and_new_writes ... ok
+test pruned_stream_and_partition_retention_survive_interleaved_shard_sequences ... ok
+test sqlite_custom_constraint_and_corrupt_backup_fail_before_cutover ... ok
+test stock_sqlite_shard_v9_catalog_v4_backup_converts_without_modifying_its_old_formats ... ok
+test unmapped_native_index_is_rejected_without_publishing_a_partial_sqlite_root ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/native_shared_wal.rs (/build/debug/deps/native_shared_wal-a7621ee28fdf097b)
+
+running 7 tests
+test compact_shared_wal_recovers_acknowledged_records_with_torn_or_missing_data_pages ... ok
+test explicit_groups_share_the_live_log_and_refuse_layout_changes ... ok
+test global_backup_restores_voice_models_and_index_in_the_original_scope ... ok
+test grouped_backup_restores_overflow_receipts_routing_and_event_generations ... ok
+test invalid_group_membership_does_not_publish_a_layout ... ok
+test shared_acknowledgements_survive_process_exit ... ok
+test shared_writer_process_fixture ... ignored, subprocess fixture invoked by shared_acknowledgements_survive_process_exit
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling zmij v1.0.23
+   Compiling getrandom v0.4.3
+   Compiling cpufeatures v0.2.17
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling serde_json v1.0.154
+   Compiling tokio v1.54.1
+   Compiling tempfile v3.27.0
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling sha2 v0.10.9
+   Compiling getrandom v0.3.4
+   Compiling fs2 v0.4.3
+   Compiling relay-core v0.1.0 (/src/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 42.30s
+     Running unittests src/lib.rs (/build/debug/deps/relay_core-15c3906212923aec)
+
+running 1 test
+test backup::tests::interrupted_conversion_can_be_quarantined_then_retried_in_either_direction ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.27s
+
+f1c3a60ada6704291daf7191732ab65f71ed4817ba3cfaf7576dbd90dc818e62  /build/debug/deps/relay_core-15c3906212923aec.d
+835cee894026d6d80e745ee8a148b4aabaca2a526888d1d98c29d151a5f7bbd7  /build/debug/deps/native_shared_wal-a7621ee28fdf097b
+f5452d79cb4b55916266549f6b506c02f00415987342f676deefbe77660388cd  /build/debug/deps/layout_conversion-b1a4f695fd2d70af
+e6d2bc09a238d3994dd73b4ffa381552e00ac13efa26bc526d93e98397ada8f2  /build/debug/deps/relay_core-59839353c17ac835.d
+57297719ba7978be68d066a782841dacd88d52e79ca4bcc6b28454109d929819  /build/debug/deps/relay_core-15c3906212923aec
+a9a99c67676fc910a4fa4de4b312cdbe0bf5adbb2d892b7c11bbf933b87f3965  /build/debug/deps/native_shared_wal-a7621ee28fdf097b.d
+eec636acdce3d43daad6fe264edd7cc93ac393a756e9cdaa3738fdbe37631461  /build/debug/deps/backup-a1c9d68336ccff95.d
+23b9f6e8b71cbe94a6913448798ed26b10e00d46cb9ce39cb419a8e6ec30d098  /build/debug/deps/backup-a1c9d68336ccff95
+b1667c42e9e3659dcb293f1859002bbe1f17800f62de687666702df444398ebe  /build/debug/deps/layout_conversion-b1a4f695fd2d70af.d

@@ -1,0 +1,17 @@
+{
+  "source_manifest": "docs/benchmarks/phase10-vector-fulltext/runtime/candidate/source.json",
+  "source_archive_sha256": "d24ba21562119ce48170dc84c56fc7186102cd6f1e68f69e619fb072ecad6a21",
+  "source_files_verified": 310,
+  "driver_sha256": "c2bcc4a89f688d4db0fafaa984d1b9fe6a3074406d7bba52e6c0f20c3d98f5d6",
+  "executable_sha256": "ce10cdc094decf0292e9fe11c690929c6156bf697ce33ca171805d0b2ef39675",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "features": "native-shared-wal,native-multimodel",
+  "engine": "authenticated embedded tenant API",
+  "network": false,
+  "rows": 10000,
+  "dimension": 384,
+  "release": "cargo build --manifest-path experiments/native-storage/Cargo.toml --example phase10_durable_vectors --release --locked --offline",
+  "corpus_sha256": "ecc4d566974c503e093cb3750aac2aa882f33d8f7f10bfe7bd195b1fbc3b4afe",
+  "holdout_sha256": "ca0df8a571a0bd29504a58545ed9567058985298b24cdf332c05491ebef07c6f",
+  "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+}

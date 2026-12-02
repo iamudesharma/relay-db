@@ -1,0 +1,36 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling getrandom v0.3.4
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling digest v0.10.7
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling cpufeatures v0.2.17
+   Compiling smallvec v1.16.6
+   Compiling memchr v2.8.3
+   Compiling once_cell v1.21.4
+   Compiling rusqlite v0.42.0
+   Compiling tokio v1.54.1
+   Compiling tempfile v3.27.0
+   Compiling sha2 v0.10.9
+   Compiling fs2 v0.4.3
+   Compiling relay-core v0.1.0 (/relay/crates/relay-core)
+    Finished `release` profile [optimized] target(s) in 48.64s
+     Running unittests src/lib.rs (/out/release/deps/relay_core-30146ed9dfcf9c8a)
+
+running 1 test
+test disk_headroom::tests::isolated_linux_mounts_report_and_recover_from_real_enospc ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.01s
+

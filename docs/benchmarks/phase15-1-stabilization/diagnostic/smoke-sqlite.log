@@ -1,0 +1,2 @@
+{"completed_in_window": 120, "decisions": {"submitted": 120}, "drain": 0, "finished_ns": 113437676444166, "kind": "window_end", "offered": 120, "outcomes": {"ok": 120}, "rate": 60, "window": "warmup"}
+{"completed_in_window": 180, "decisions": {"submitted": 180}, "drain": 0, "finished_ns": 113440692335791, "kind": "window_end", "offered": 180, "outcomes": {"ok": 180}, "rate": 60, "window": "measured"}

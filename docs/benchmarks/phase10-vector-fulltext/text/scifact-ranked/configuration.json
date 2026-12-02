@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-01T10:17:33.558346+00:00",
+  "git_head": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "machine": {
+    "system": "Darwin",
+    "node": "Udesh-truetech.local",
+    "release": "27.2.0",
+    "version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "binary": "target/phase10-text/build/release/examples/phase10_fulltext",
+  "binary_sha256": "b8f6839aa6164a62499eab8b9e226d48be5188ed40c62746069c3c7600ecaccd",
+  "source_sha256": {
+    "Cargo.lock": "e061637c3b5b81d5ef92f226ff72efbd9e97e93b45467aca1de44de81bfa5884",
+    "crates/relay-core/examples/phase10_fulltext.rs": "869b3172a383654576a5f7a50ed189c36eaa19140ad7328e8007e3d635a92637",
+    "crates/relay-core/src/retrieval_text.rs": "520388cb25f9adfd8601e1a43a46cdae1f9beb72a269900966018bf6dfead015",
+    "crates/relay-core/src/retrieval_text/search.rs": "0dbecd891caceffe86310b46048310e416ea5eb59ca402d32a431e0e4293a10f",
+    "crates/relay-core/src/retrieval_text/tests.rs": "991bdb04387b4c9650d3daa3113a21406975e0ebd27815dfbebefe5bc9754d05",
+    "crates/relay-core/src/retrieval_text/tokenizer.rs": "44a1fa714e16dee4fefaad66b50fe6ef6f960c73c81fc430192bd8082fe6e146",
+    "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase10-vector-fulltext/text/bench.py": "dea99b7bc7d4b85ca6687f9c37117f1836e6d8aea96412578815663e880312d0",
+    "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase10-vector-fulltext/text/tantivy_beir.py": "d1e82874ec9636d1844b16f1c8bd2edb8a5d137bb746632623e63652d3790ebc"
+  },
+  "corpus_sha256": {
+    "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+    "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+    "test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+  },
+  "order": [
+    "relay",
+    "fts5",
+    "fts5-rank",
+    "tantivy",
+    "tantivy",
+    "fts5-rank",
+    "fts5",
+    "relay"
+  ],
+  "k": 10
+}

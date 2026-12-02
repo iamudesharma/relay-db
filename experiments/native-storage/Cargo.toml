@@ -8,7 +8,11 @@ publish = false
 
 [workspace]
 
+[features]
+http-qualification = ["dep:relay-server"]
+
 [dependencies]
+relay-server = { path = "../../crates/relay-server", optional = true }
 anyhow = "1"
 redb = "=5.0.0"
 serde = { version = "1", features = ["derive"] }
@@ -19,8 +23,12 @@ sha2 = "0.10"
 thiserror = "2"
 
 [dev-dependencies]
+miniz_oxide = "0.8.9"
 rusqlite = { version = "=0.42.0", default-features = false, features = ["bundled"] }
-relay-core = { path = "../../crates/relay-core", features = ["native-storage"] }
+relay-core = { path = "../../crates/relay-core", features = ["native-shared-wal", "native-multimodel"] }
 relay-storage-native = { path = "../../crates/relay-storage-native", features = ["shared-wal-research"] }
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[target.'cfg(any(target_vendor = "apple", target_os = "linux"))'.dev-dependencies]
+rustix = { version = "1.1.6", features = ["time"] }

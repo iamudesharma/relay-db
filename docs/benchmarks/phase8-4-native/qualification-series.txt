@@ -1,0 +1,29 @@
+2026-11-30T14:02:35Z cooldown begin
+2026-11-30T14:04:05Z qualification begin
+2026-11-30T14:25:00Z first window archived before reservation fix
+2026-11-30T14:30:07Z corrected-build cooldown begin
+2026-11-30T14:32:07Z grouping begin
+2026-11-30T14:36:10Z grouping exit 0
+2026-11-30T14:36:24Z selected native-compact-events with fixed group formation
+2026-11-30T14:36:24Z qualification begin
+2026-11-30T15:36:26Z qualification exit 0
+2026-11-30T15:36:27Z soak begin
+2026-11-30T15:36:28Z soak exit 0
+2026-11-30T15:36:29Z controls begin
+2026-11-30T15:44:32Z controls exit 0
+2026-11-30T15:44:32Z rates begin
+2026-11-30T15:56:52Z rates exit 0
+2026-11-30T15:56:52Z shards begin
+2026-11-30T16:03:11Z shards exit 0
+2026-11-30T16:03:12Z payloads begin
+2026-11-30T16:07:14Z payloads exit 0
+2026-11-30T16:07:15Z mixed candidate begin
+2026-11-30T16:08:19Z mixed candidate exit 0
+2026-11-30T16:08:19Z pinned snapshot probe begin
+2026-11-30T16:10:21Z pinned snapshot probe exit 0
+2026-11-30T16:10:21Z changed-run reference begin
+2026-11-30T16:10:22Z changed-run reference exit 0
+2026-11-30T16:10:22Z series complete
+2026-11-30T16:10:35Z corrected duration harness build begin
+2026-11-30T16:13:00Z duration-corrected soak begin
+2026-11-30T18:13:05Z duration-corrected soak evidence saved

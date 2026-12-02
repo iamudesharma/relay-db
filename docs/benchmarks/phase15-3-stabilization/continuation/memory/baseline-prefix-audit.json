@@ -1,0 +1,722 @@
+[
+  {
+    "source": "docs/benchmarks/phase15-3-stabilization/memory/native-10000/capture.jsonl",
+    "sha256": "d459d7000f7cb830f3ef147506783403b59b317d522cae95c9043fd9eef175f4",
+    "rows": 10041,
+    "diagnostic_prefix": 64,
+    "queries": [
+      {
+        "topic": "harbor",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "harbor-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "harbor-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "harbor-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "harbor",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "harbor-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "harbor-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "copper",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "copper-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "copper-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "copper-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "copper",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "copper-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "copper-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "cedar",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "cedar-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "cedar-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "cedar-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "cedar",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "cedar-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "cedar-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "onyx",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "onyx-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "onyx-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "onyx-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "onyx",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "onyx-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "onyx-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "basil",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "basil-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "basil-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "basil-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "basil",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "basil-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "basil-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "linen",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "linen-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "linen-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "linen-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "linen",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "linen-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "linen-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "nacre",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "nacre-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "nacre-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "nacre-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "nacre",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "nacre-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "nacre-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "ember",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "ember-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "ember-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "ember-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "ember",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "ember-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "ember-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "source": "docs/benchmarks/phase15-3-stabilization/memory/sqlite-10000/capture.jsonl",
+    "sha256": "9a1aa63bc58cfd56a2e1b048c836803d1500adbc215cf87eb52c9e43d73be439",
+    "rows": 10041,
+    "diagnostic_prefix": 64,
+    "queries": [
+      {
+        "topic": "harbor",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "harbor-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "harbor-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "harbor-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "harbor",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "harbor-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "harbor-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "copper",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "copper-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "copper-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "copper-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "copper",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "copper-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "copper-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "cedar",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "cedar-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "cedar-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "cedar-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "cedar",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "cedar-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "cedar-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "onyx",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "onyx-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "onyx-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "onyx-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "onyx",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "onyx-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "onyx-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "basil",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "basil-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "basil-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "basil-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "basil",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "basil-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "basil-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "linen",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "linen-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "linen-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "linen-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "linen",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "linen-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "linen-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "nacre",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "nacre-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "nacre-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "nacre-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "nacre",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "nacre-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "nacre-expired",
+            "version": 1,
+            "in_legacy_prefix": true,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "ember",
+        "profile": "broad_semantic",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "ember-current",
+            "version": 2,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "ember-confirmation",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "ember-exclusion",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      },
+      {
+        "topic": "ember",
+        "profile": "broad_temporal",
+        "returned": 8,
+        "labels": [
+          {
+            "id": "ember-current",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          },
+          {
+            "id": "ember-expired",
+            "version": 1,
+            "in_legacy_prefix": false,
+            "returned": false
+          }
+        ]
+      }
+    ]
+  }
+]

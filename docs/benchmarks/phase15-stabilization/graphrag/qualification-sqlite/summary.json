@@ -1,0 +1,79 @@
+{
+  "profiles": {
+    "bm25": {
+      "cases": 64,
+      "successes": 64,
+      "failures": {},
+      "incomplete": 64,
+      "p95_ms": 2.335375,
+      "verified_quotations": 192,
+      "recall": 0.59375,
+      "isolated_recall": 0.6484375,
+      "precision": 0.3958333333333333,
+      "isolated_precision": 0.43229166666666663,
+      "mrr": 0.7734375,
+      "isolated_mrr": 0.8255208333333334,
+      "ndcg": 0.6155377466088086,
+      "isolated_ndcg": 0.6621855083740504,
+      "supporting_sentence_recall": 0.6015625,
+      "isolated_supporting_sentence_recall": 0.6598958333333333,
+      "evidence_precision": 0.3958333333333333,
+      "isolated_evidence_precision": 0.43229166666666663
+    },
+    "vector": {
+      "cases": 64,
+      "successes": 64,
+      "failures": {},
+      "incomplete": 64,
+      "p95_ms": 2.437459,
+      "verified_quotations": 192,
+      "recall": 0.8046875,
+      "isolated_recall": 0.8203125,
+      "precision": 0.5364583333333333,
+      "isolated_precision": 0.546875,
+      "mrr": 0.9270833333333334,
+      "isolated_mrr": 0.9270833333333334,
+      "ndcg": 0.8055464719479277,
+      "isolated_ndcg": 0.8163812595044476,
+      "supporting_sentence_recall": 0.8151041666666666,
+      "isolated_supporting_sentence_recall": 0.8333333333333334,
+      "evidence_precision": 0.5364583333333333,
+      "isolated_evidence_precision": 0.546875
+    },
+    "hybrid": {
+      "cases": 64,
+      "successes": 64,
+      "failures": {},
+      "incomplete": 64,
+      "p95_ms": 6.246833,
+      "verified_quotations": 192,
+      "recall": 0.71875,
+      "isolated_recall": 0.7734375,
+      "precision": 0.47916666666666663,
+      "isolated_precision": 0.515625,
+      "mrr": 0.8489583333333334,
+      "isolated_mrr": 0.9036458333333334,
+      "ndcg": 0.7178410470609675,
+      "isolated_ndcg": 0.7768051972870469,
+      "supporting_sentence_recall": 0.71875,
+      "isolated_supporting_sentence_recall": 0.7864583333333334,
+      "evidence_precision": 0.47916666666666663,
+      "isolated_evidence_precision": 0.515625
+    }
+  },
+  "revision_checks": 24,
+  "revision_refusals": [
+    {
+      "kind": "revision_check",
+      "stage": "deleted_cold_reopen",
+      "profile": "identifier",
+      "source_id": "041cf6525d8e8ef17de8a4cb",
+      "error": "OVERLOADED",
+      "reason": null
+    }
+  ],
+  "overlap_checks": 2,
+  "overlap_refusals": [],
+  "phase11_isolated_capture_sha256": "a2944ecf5372940144acdbb3f8700df36ceb4289723d2361593ff9e47957e5b0",
+  "request_capture_sha256": "b8c79807988ab40d3c591185d829dbcc70a0de6915de8edd8974d26a6cee95ce"
+}

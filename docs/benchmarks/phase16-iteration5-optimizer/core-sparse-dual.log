@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 14s
+     Running tests/optimizer_statistics.rs (target/phase16-iteration3-tests/debug/deps/optimizer_statistics-61b72b214c0adcf4)
+
+running 2 tests
+test optimizer_statistics_are_durable_scoped_and_advisory ... {"baseline_hydrated":112,"baseline_postings":121,"hint_hydrated":12,"hint_postings":21,"native":false,"rows":128,"source_generation":130}
+{"baseline_hydrated":112,"baseline_postings":121,"hint_hydrated":12,"hint_postings":21,"native":true,"rows":128,"source_generation":130}
+ok
+test optimizer_statistics_restore_and_drop_only_derived_state_during_conversion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.62s
+

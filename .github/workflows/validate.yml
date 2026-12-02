@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      attest:
+        description: Approve signing and recording provenance for the staged archives
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,11 +30,25 @@ jobs:
             target: x86_64-pc-windows-msvc
             binary: relaydb.exe
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
       - name: Install minimum supported Rust
         run: rustup toolchain install 1.89.0 --profile minimal --component rustfmt,clippy
+      - name: Install matrix target
+        run: rustup target add --toolchain 1.89.0 ${{ matrix.target }}
+      - name: Check build and smoke-test environment
+        run: |
+          rustc +1.89.0 -vV
+          python --version
+          openssl version
+      - name: Test archive verification fixtures
+        run: python -m unittest discover -s scripts -p test_verify_release_archive.py
       - name: Format
         run: cargo +1.89.0 fmt --all -- --check
       - name: Lint
@@ -39,11 +58,91 @@ jobs:
       - name: Test all features
         run: cargo +1.89.0 test --locked --workspace --all-features
       - name: Build all-features release
-        run: cargo +1.89.0 build --locked --release -p relay-cli --all-features
+        run: cargo +1.89.0 build --locked --release --target ${{ matrix.target }} -p relay-cli --all-features
       - name: Package and exercise the archive
-        run: python scripts/package_release.py target/release/${{ matrix.binary }} ${{ matrix.target }} --output dist
+        run: python scripts/package_release.py target/${{ matrix.target }}/release/${{ matrix.binary }} ${{ matrix.target }} --output dist
+      - name: Verify portable skills and scoped stdio MCP
+        run: python scripts/verify_portable_agent.py target/${{ matrix.target }}/release/${{ matrix.binary }} > dist/mcp-stdio-smoke.json
+      - name: Verify authenticated MCP over HTTPS
+        run: python scripts/verify_remote_mcp.py target/${{ matrix.target }}/release/${{ matrix.binary }} > dist/mcp-https-smoke.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: relaydb-${{ matrix.target }}
           path: dist
+          if-no-files-found: error
+      - name: Package native macOS Studio
+        if: runner.os == 'macOS'
+        env:
+          RUSTUP_TOOLCHAIN: '1.89.0'
+        run: |
+          python scripts/package_studio_macos.py --output-dir studio-staged
+          ditto -c -k --sequesterRsrc --keepParent 'studio-staged/RelayDB Studio.app' studio-staged/relaydb-studio-macos-arm64.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: runner.os == 'macOS'
+        with:
+          name: studio-${{ matrix.target }}
+          path: studio-staged/relaydb-studio-macos-arm64.zip
+          if-no-files-found: error
+  verify-release-set:
+    needs: release-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: relaydb-*
+          path: staged
+      - name: Verify all downloaded archives
+        run: python scripts/verify_release_archive.py staged --require-smoke-reports
+  attest:
+    needs: verify-release-set
+    if: github.event_name == 'workflow_dispatch' && inputs.attest && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: relaydb-*
+          path: staged
+      - name: Verify archives before signing
+        run: |
+          mkdir provenance
+          python scripts/verify_release_archive.py staged --require-smoke-reports --checksums-output provenance/SHA256SUMS > provenance/release-set.json
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        id: provenance
+        with:
+          subject-checksums: provenance/SHA256SUMS
+          push-to-registry: false
+          create-storage-record: false
+      - name: Verify signed provenance for each archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTESTATION_BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cp "$ATTESTATION_BUNDLE" provenance/relaydb.intoto.jsonl
+          shopt -s globstar dotglob
+          for archive in staged/**/relaydb-*.zip; do
+            gh attestation verify "$archive" --bundle provenance/relaydb.intoto.jsonl \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/validate.yml" \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" \
+              --predicate-type https://slsa.dev/provenance/v1 \
+              --deny-self-hosted-runners --format json \
+              > "provenance/$(basename "$archive").verified.json"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: relaydb-provenance
+          path: provenance
           if-no-files-found: error

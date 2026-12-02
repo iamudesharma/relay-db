@@ -1,0 +1,2 @@
+default test exit 0
+all-feature test exit 0

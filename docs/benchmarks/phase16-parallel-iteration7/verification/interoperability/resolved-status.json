@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "verified_checks": 14,
+  "checks": {
+    "package-dual": 0,
+    "package-native": 0,
+    "native-independence": 0,
+    "legacy": 0,
+    "graph-sqlite": 0,
+    "memory-sqlite": 0,
+    "studio-sqlite": 0,
+    "graph-native": 0,
+    "memory-native": 0,
+    "studio-native": 0,
+    "mcp-stdio-smoke": 0,
+    "mcp-https-smoke": 0,
+    "verify-dual-archive": 0,
+    "verify-native-archive": 0
+  },
+  "initial_wrapper_exit": 1,
+  "retry": {
+    "step": "native-independence",
+    "reason": "Cargo dependency binary temporarily absent during relinking",
+    "first_exit": 1,
+    "successful_exit": 0,
+    "packages_unchanged": true
+  }
+}

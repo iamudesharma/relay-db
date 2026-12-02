@@ -1,9 +1,15 @@
 //! Rust WebSocket client for RelayDB's loopback protocol.
 #![forbid(unsafe_code)]
 
-use std::{net::SocketAddr, time::Duration};
+pub mod agent;
+
+use std::{collections::BTreeMap, net::SocketAddr, time::Duration};
 
 use futures_util::{SinkExt, StreamExt};
+#[cfg(feature = "graph")]
+pub use relay_core::{
+    GraphData, GraphLimits, GraphOperation, GraphQuery, GraphResult, ModelMutation,
+};
 pub use relay_protocol::{Command, Message};
 use relay_protocol::{MAX_MESSAGE_BYTES, Request, VERSION};
 use tokio::net::TcpStream;
@@ -41,11 +47,190 @@ impl From<tungstenite::Error> for Error {
     }
 }
 
+pub use relay_core::document_query;
+#[cfg(feature = "graph")]
+pub use relay_core::graph_memory::{
+    GraphMemoryAnchor, GraphMemoryContext, GraphMemoryLink, GraphMemoryQuery, IntelligentContext,
+    IntelligentContextExecution, IntelligentContextPlan, IntelligentContextQuery,
+    IntelligentContextTokenBudget, IntelligentGraphSource, IntelligentSources,
+};
+#[cfg(feature = "graph")]
+pub use relay_core::graphrag::{GraphRagRequest, GraphRagResult};
+pub use relay_core::persistent_memory::{
+    self, MemoryScope, PersistentMemoryRequest, PersistentMemoryResult,
+};
+#[cfg(feature = "graph")]
+pub use relay_core::retrieval::{SearchDefinition, SearchQuery, SearchRequest, SearchResult};
+
 pub struct Client {
     socket: WebSocketStream<MaybeTlsStream<TcpStream>>,
 }
 
 impl Client {
+    /// Send a bounded same-partition graph-to-memory request.
+    #[cfg(feature = "graph")]
+    pub async fn send_graph_memory_context(
+        &mut self,
+        request_id: impl Into<String>,
+        query: GraphMemoryQuery,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::GraphMemoryContext {
+                query: Box::new(query),
+            },
+        )
+        .await
+    }
+
+    /// Send an explicit bounded union of authorized context sources.
+    #[cfg(feature = "graph")]
+    pub async fn send_intelligent_context(
+        &mut self,
+        request_id: impl Into<String>,
+        query: IntelligentContextQuery,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::IntelligentContext {
+                query: Box::new(query),
+            },
+        )
+        .await
+    }
+
+    /// Request a bounded structured document query over the authenticated connection.
+    pub async fn send_document_query(
+        &mut self,
+        request_id: impl Into<String>,
+        collection: impl Into<String>,
+        query: document_query::DocumentQuery,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::QueryDocuments {
+                collection: collection.into(),
+                query: Box::new(query),
+            },
+        )
+        .await
+    }
+
+    /// Send an experimental read-only RelayQL command with named scalar bindings.
+    pub async fn send_relayql(
+        &mut self,
+        request_id: impl Into<String>,
+        statement: impl Into<String>,
+        parameters: BTreeMap<String, serde_json::Value>,
+        scan_limit: u32,
+        timeout_ms: Option<u16>,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::RelayQl {
+                statement: statement.into(),
+                parameters,
+                scan_limit,
+                timeout_ms,
+            },
+        )
+        .await
+    }
+
+    /// Send a scoped persistent-memory lifecycle or recall request.
+    pub async fn send_persistent_memory(
+        &mut self,
+        request_id: impl Into<String>,
+        collection: impl Into<String>,
+        scope: MemoryScope,
+        request: PersistentMemoryRequest,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::PersistentMemory {
+                collection: collection.into(),
+                scope,
+                request: Box::new(request),
+            },
+        )
+        .await
+    }
+
+    /// Send an authenticated vector, text or fused search or index command.
+    #[cfg(feature = "graph")]
+    pub async fn send_search(
+        &mut self,
+        id: impl Into<String>,
+        collection: impl Into<String>,
+        request: relay_core::retrieval::SearchRequest,
+    ) -> Result<(), Error> {
+        self.send(
+            id,
+            Command::Search {
+                collection: collection.into(),
+                request: Box::new(request),
+            },
+        )
+        .await
+    }
+
+    /// Send a scoped knowledge ingest or evidence-context operation.
+    #[cfg(feature = "graph")]
+    pub async fn send_graphrag(
+        &mut self,
+        request_id: impl Into<String>,
+        collection: impl Into<String>,
+        request: GraphRagRequest,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::GraphRag {
+                collection: collection.into(),
+                request: Box::new(request),
+            },
+        )
+        .await
+    }
+
+    #[cfg(feature = "graph")]
+    pub async fn send_graph_query(
+        &mut self,
+        request_id: impl Into<String>,
+        collection: impl Into<String>,
+        query: GraphQuery,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::GraphQuery {
+                collection: collection.into(),
+                query: Box::new(query),
+            },
+        )
+        .await
+    }
+
+    /// Send one shard-local graph and document transaction and retain the caller's retry key.
+    #[cfg(feature = "graph")]
+    pub async fn send_graph_transact(
+        &mut self,
+        request_id: impl Into<String>,
+        collection: impl Into<String>,
+        mutations: Vec<ModelMutation>,
+        idempotency_key: Option<String>,
+        priority: relay_core::WritePriority,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::GraphTransact {
+                collection: collection.into(),
+                mutations,
+                idempotency_key,
+                priority,
+            },
+        )
+        .await
+    }
+
     pub async fn connect(address: SocketAddr, token: &str) -> Result<Self, Error> {
         if !address.ip().is_loopback() {
             return Err(Error::InvalidAddress);

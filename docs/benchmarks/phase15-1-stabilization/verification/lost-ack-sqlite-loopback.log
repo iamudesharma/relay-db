@@ -1,0 +1,1 @@
+{"backend": "sqlite", "executable_sha256": "8d886c4492de4b238b65ad254a5797be497b346c49c9390f85deff02ef1e18c7", "commit_visible_without_reading_response": true, "process_exit": "SIGKILL", "original_mutation_retry": "committed", "different_mutation_retry": "IDEMPOTENCY_CONFLICT", "recovered_documents": 2, "recovered_events_after_retry": 2}

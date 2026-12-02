@@ -1,0 +1,2 @@
+{"event": "config", "engine": "qdrant", "count": 10000, "queries": 32, "dim": 384, "m": 12, "ef_construction": 64}
+{"event": "engine", "version": {"title": "qdrant - vector search engine", "version": "1.16.3", "commit": "bd49f45a8a2d4e4774cac50fa29507c4e8375af2"}, "transport": "loopback authenticated HTTP JSON", "binary_sha256": "80c6a9e3d607c0a009541ecac30178eabbb59fd21b9521b928320ee6ab34c75b"}

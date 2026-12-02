@@ -1,0 +1,293 @@
+
+running 1 test
+{"audio_bytes":1215360,"first_audio_ms":249,"response_done_ms":782,"turn":1}
+# HELP voice_duplex_sessions_total Total accepted voice sessions.
+# TYPE voice_duplex_sessions_total counter
+voice_duplex_sessions_total 1
+# HELP voice_duplex_sessions_completed_total Total closed voice sessions.
+# TYPE voice_duplex_sessions_completed_total counter
+voice_duplex_sessions_completed_total 0
+# HELP voice_duplex_session_errors_total Sessions closed because of an error.
+# TYPE voice_duplex_session_errors_total counter
+voice_duplex_session_errors_total 0
+# HELP voice_duplex_auth_failures_total Rejected API authentication attempts.
+# TYPE voice_duplex_auth_failures_total counter
+voice_duplex_auth_failures_total 0
+# HELP voice_duplex_input_audio_frames_total Accepted input audio frames.
+# TYPE voice_duplex_input_audio_frames_total counter
+voice_duplex_input_audio_frames_total 317
+# HELP voice_duplex_input_audio_bytes_total Accepted input PCM bytes.
+# TYPE voice_duplex_input_audio_bytes_total counter
+voice_duplex_input_audio_bytes_total 202880
+# HELP voice_duplex_output_audio_frames_total Sent output audio frames.
+# TYPE voice_duplex_output_audio_frames_total counter
+voice_duplex_output_audio_frames_total 1266
+# HELP voice_duplex_output_audio_bytes_total Sent output PCM bytes.
+# TYPE voice_duplex_output_audio_bytes_total counter
+voice_duplex_output_audio_bytes_total 1215360
+# HELP voice_duplex_dropped_input_frames_total Rejected duplicate or stale input frames.
+# TYPE voice_duplex_dropped_input_frames_total counter
+voice_duplex_dropped_input_frames_total 0
+# HELP voice_duplex_coalesced_input_frames_total Input frames dropped to relieve provider backpressure.
+# TYPE voice_duplex_coalesced_input_frames_total counter
+voice_duplex_coalesced_input_frames_total 0
+# HELP voice_duplex_dropped_output_frames_total Output frames dropped because the client stalled.
+# TYPE voice_duplex_dropped_output_frames_total counter
+voice_duplex_dropped_output_frames_total 0
+# HELP voice_duplex_interruptions_total Assistant responses interrupted by user speech.
+# TYPE voice_duplex_interruptions_total counter
+voice_duplex_interruptions_total 0
+# HELP voice_duplex_provider_errors_total Voice provider failures.
+# TYPE voice_duplex_provider_errors_total counter
+voice_duplex_provider_errors_total 0
+# HELP voice_duplex_tool_calls_total Executed tool calls.
+# TYPE voice_duplex_tool_calls_total counter
+voice_duplex_tool_calls_total 0
+# HELP voice_duplex_tool_failures_total Failed tool calls.
+# TYPE voice_duplex_tool_failures_total counter
+voice_duplex_tool_failures_total 0
+# HELP voice_duplex_tool_rejections_total Tool calls rejected by policy or approval.
+# TYPE voice_duplex_tool_rejections_total counter
+voice_duplex_tool_rejections_total 0
+# HELP voice_duplex_tickets_issued_total Issued session tickets.
+# TYPE voice_duplex_tickets_issued_total counter
+voice_duplex_tickets_issued_total 1
+# HELP voice_duplex_tickets_consumed_total Consumed session tickets.
+# TYPE voice_duplex_tickets_consumed_total counter
+voice_duplex_tickets_consumed_total 1
+# HELP voice_duplex_ticket_replay_rejected_total Ticket replay attempts rejected.
+# TYPE voice_duplex_ticket_replay_rejected_total counter
+voice_duplex_ticket_replay_rejected_total 0
+# HELP voice_duplex_ticket_invalid_total Malformed or invalid tickets rejected.
+# TYPE voice_duplex_ticket_invalid_total counter
+voice_duplex_ticket_invalid_total 0
+# HELP voice_duplex_rate_limit_rejections_total Requests rejected by a limiter.
+# TYPE voice_duplex_rate_limit_rejections_total counter
+voice_duplex_rate_limit_rejections_total 0
+# HELP voice_duplex_quota_rejections_total Requests rejected by a quota.
+# TYPE voice_duplex_quota_rejections_total counter
+voice_duplex_quota_rejections_total 0
+# HELP voice_duplex_transcript_events_total Durable transcript events written.
+# TYPE voice_duplex_transcript_events_total counter
+voice_duplex_transcript_events_total 60
+# HELP voice_duplex_transcript_bytes_total Durable transcript bytes written.
+# TYPE voice_duplex_transcript_bytes_total counter
+voice_duplex_transcript_bytes_total 366
+# HELP voice_duplex_active_sessions Current active voice sessions.
+# TYPE voice_duplex_active_sessions gauge
+voice_duplex_active_sessions 1
+# HELP voice_duplex_active_provider_tasks Current provider tasks.
+# TYPE voice_duplex_active_provider_tasks gauge
+voice_duplex_active_provider_tasks 1
+# HELP voice_duplex_draining Whether the process is draining.
+# TYPE voice_duplex_draining gauge
+voice_duplex_draining 0
+# HELP voice_duplex_first_audio_latency_microseconds_total Sum of response-start to first-audio latency.
+# TYPE voice_duplex_first_audio_latency_microseconds_total counter
+voice_duplex_first_audio_latency_microseconds_total 31949
+# HELP voice_duplex_first_audio_responses_total Responses that emitted audio.
+# TYPE voice_duplex_first_audio_responses_total counter
+voice_duplex_first_audio_responses_total 1
+# HELP voice_duplex_sessions_by_provider_total Sessions by provider.
+# TYPE voice_duplex_sessions_by_provider_total counter
+voice_duplex_sessions_by_provider_total{provider="local_models"} 1
+# HELP voice_duplex_provider_errors_by_model_total Provider failures by provider/model.
+# TYPE voice_duplex_provider_errors_by_model_total counter
+# HELP voice_duplex_queue_depth Provider queue depth.
+# TYPE voice_duplex_queue_depth gauge
+voice_duplex_queue_depth{provider="local_models",direction="audio_input"} 0
+# HELP voice_duplex_first_audio_seconds Response start to first audio.
+# TYPE voice_duplex_first_audio_seconds histogram
+voice_duplex_first_audio_seconds_bucket{le="0.001000"} 0
+voice_duplex_first_audio_seconds_bucket{le="0.002500"} 0
+voice_duplex_first_audio_seconds_bucket{le="0.005000"} 0
+voice_duplex_first_audio_seconds_bucket{le="0.010000"} 0
+voice_duplex_first_audio_seconds_bucket{le="0.020000"} 0
+voice_duplex_first_audio_seconds_bucket{le="0.040000"} 1
+voice_duplex_first_audio_seconds_bucket{le="0.080000"} 1
+voice_duplex_first_audio_seconds_bucket{le="0.160000"} 1
+voice_duplex_first_audio_seconds_bucket{le="0.320000"} 1
+voice_duplex_first_audio_seconds_bucket{le="0.640000"} 1
+voice_duplex_first_audio_seconds_bucket{le="1.000000"} 1
+voice_duplex_first_audio_seconds_bucket{le="2.000000"} 1
+voice_duplex_first_audio_seconds_bucket{le="4.000000"} 1
+voice_duplex_first_audio_seconds_bucket{le="8.000000"} 1
+voice_duplex_first_audio_seconds_bucket{le="16.000000"} 1
+voice_duplex_first_audio_seconds_bucket{le="32.000000"} 1
+voice_duplex_first_audio_seconds_bucket{le="+Inf"} 1
+voice_duplex_first_audio_seconds_sum{} 0.031949
+voice_duplex_first_audio_seconds_count{} 1
+# HELP voice_duplex_response_seconds Response start to completion.
+# TYPE voice_duplex_response_seconds histogram
+voice_duplex_response_seconds_bucket{le="0.001000"} 0
+voice_duplex_response_seconds_bucket{le="0.002500"} 0
+voice_duplex_response_seconds_bucket{le="0.005000"} 0
+voice_duplex_response_seconds_bucket{le="0.010000"} 0
+voice_duplex_response_seconds_bucket{le="0.020000"} 0
+voice_duplex_response_seconds_bucket{le="0.040000"} 0
+voice_duplex_response_seconds_bucket{le="0.080000"} 0
+voice_duplex_response_seconds_bucket{le="0.160000"} 0
+voice_duplex_response_seconds_bucket{le="0.320000"} 0
+voice_duplex_response_seconds_bucket{le="0.640000"} 0
+voice_duplex_response_seconds_bucket{le="1.000000"} 0
+voice_duplex_response_seconds_bucket{le="2.000000"} 0
+voice_duplex_response_seconds_bucket{le="4.000000"} 0
+voice_duplex_response_seconds_bucket{le="8.000000"} 0
+voice_duplex_response_seconds_bucket{le="16.000000"} 0
+voice_duplex_response_seconds_bucket{le="32.000000"} 0
+voice_duplex_response_seconds_bucket{le="+Inf"} 0
+voice_duplex_response_seconds_sum{} 0.000000
+voice_duplex_response_seconds_count{} 0
+# HELP voice_duplex_provider_connect_seconds Provider connection time.
+# TYPE voice_duplex_provider_connect_seconds histogram
+voice_duplex_provider_connect_seconds_bucket{le="0.001000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.002500"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.005000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.010000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.020000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.040000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.080000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.160000"} 0
+voice_duplex_provider_connect_seconds_bucket{le="0.320000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="0.640000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="1.000000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="2.000000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="4.000000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="8.000000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="16.000000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="32.000000"} 1
+voice_duplex_provider_connect_seconds_bucket{le="+Inf"} 1
+voice_duplex_provider_connect_seconds_sum{} 0.218528
+voice_duplex_provider_connect_seconds_count{} 1
+voice_duplex_contexts_attached_total 1
+# HELP voice_duplex_context_seconds Scoped memory retrieval latency.
+# TYPE voice_duplex_context_seconds histogram
+voice_duplex_context_seconds_bucket{le="0.001000"} 0
+voice_duplex_context_seconds_bucket{le="0.002500"} 0
+voice_duplex_context_seconds_bucket{le="0.005000"} 0
+voice_duplex_context_seconds_bucket{le="0.010000"} 0
+voice_duplex_context_seconds_bucket{le="0.020000"} 0
+voice_duplex_context_seconds_bucket{le="0.040000"} 0
+voice_duplex_context_seconds_bucket{le="0.080000"} 1
+voice_duplex_context_seconds_bucket{le="0.160000"} 1
+voice_duplex_context_seconds_bucket{le="0.320000"} 1
+voice_duplex_context_seconds_bucket{le="0.640000"} 1
+voice_duplex_context_seconds_bucket{le="1.000000"} 1
+voice_duplex_context_seconds_bucket{le="2.000000"} 1
+voice_duplex_context_seconds_bucket{le="4.000000"} 1
+voice_duplex_context_seconds_bucket{le="8.000000"} 1
+voice_duplex_context_seconds_bucket{le="16.000000"} 1
+voice_duplex_context_seconds_bucket{le="32.000000"} 1
+voice_duplex_context_seconds_bucket{le="+Inf"} 1
+voice_duplex_context_seconds_sum{} 0.047980
+voice_duplex_context_seconds_count{} 1
+# HELP voice_duplex_stt_seconds Speech-to-text latency.
+# TYPE voice_duplex_stt_seconds histogram
+voice_duplex_stt_seconds_bucket{le="0.001000"} 0
+voice_duplex_stt_seconds_bucket{le="0.002500"} 0
+voice_duplex_stt_seconds_bucket{le="0.005000"} 0
+voice_duplex_stt_seconds_bucket{le="0.010000"} 0
+voice_duplex_stt_seconds_bucket{le="0.020000"} 0
+voice_duplex_stt_seconds_bucket{le="0.040000"} 0
+voice_duplex_stt_seconds_bucket{le="0.080000"} 0
+voice_duplex_stt_seconds_bucket{le="0.160000"} 0
+voice_duplex_stt_seconds_bucket{le="0.320000"} 0
+voice_duplex_stt_seconds_bucket{le="0.640000"} 0
+voice_duplex_stt_seconds_bucket{le="1.000000"} 0
+voice_duplex_stt_seconds_bucket{le="2.000000"} 0
+voice_duplex_stt_seconds_bucket{le="4.000000"} 0
+voice_duplex_stt_seconds_bucket{le="8.000000"} 1
+voice_duplex_stt_seconds_bucket{le="16.000000"} 1
+voice_duplex_stt_seconds_bucket{le="32.000000"} 1
+voice_duplex_stt_seconds_bucket{le="+Inf"} 1
+voice_duplex_stt_seconds_sum{} 6.422234
+voice_duplex_stt_seconds_count{} 1
+# HELP voice_duplex_llm_seconds LLM latency.
+# TYPE voice_duplex_llm_seconds histogram
+voice_duplex_llm_seconds_bucket{le="0.001000"} 0
+voice_duplex_llm_seconds_bucket{le="0.002500"} 0
+voice_duplex_llm_seconds_bucket{le="0.005000"} 0
+voice_duplex_llm_seconds_bucket{le="0.010000"} 0
+voice_duplex_llm_seconds_bucket{le="0.020000"} 0
+voice_duplex_llm_seconds_bucket{le="0.040000"} 0
+voice_duplex_llm_seconds_bucket{le="0.080000"} 0
+voice_duplex_llm_seconds_bucket{le="0.160000"} 0
+voice_duplex_llm_seconds_bucket{le="0.320000"} 1
+voice_duplex_llm_seconds_bucket{le="0.640000"} 1
+voice_duplex_llm_seconds_bucket{le="1.000000"} 1
+voice_duplex_llm_seconds_bucket{le="2.000000"} 1
+voice_duplex_llm_seconds_bucket{le="4.000000"} 1
+voice_duplex_llm_seconds_bucket{le="8.000000"} 1
+voice_duplex_llm_seconds_bucket{le="16.000000"} 1
+voice_duplex_llm_seconds_bucket{le="32.000000"} 1
+voice_duplex_llm_seconds_bucket{le="+Inf"} 1
+voice_duplex_llm_seconds_sum{} 0.168596
+voice_duplex_llm_seconds_count{} 1
+# HELP voice_duplex_tts_seconds Text-to-speech latency.
+# TYPE voice_duplex_tts_seconds histogram
+voice_duplex_tts_seconds_bucket{le="0.001000"} 0
+voice_duplex_tts_seconds_bucket{le="0.002500"} 0
+voice_duplex_tts_seconds_bucket{le="0.005000"} 0
+voice_duplex_tts_seconds_bucket{le="0.010000"} 0
+voice_duplex_tts_seconds_bucket{le="0.020000"} 0
+voice_duplex_tts_seconds_bucket{le="0.040000"} 7
+voice_duplex_tts_seconds_bucket{le="0.080000"} 13
+voice_duplex_tts_seconds_bucket{le="0.160000"} 13
+voice_duplex_tts_seconds_bucket{le="0.320000"} 13
+voice_duplex_tts_seconds_bucket{le="0.640000"} 13
+voice_duplex_tts_seconds_bucket{le="1.000000"} 13
+voice_duplex_tts_seconds_bucket{le="2.000000"} 13
+voice_duplex_tts_seconds_bucket{le="4.000000"} 13
+voice_duplex_tts_seconds_bucket{le="8.000000"} 13
+voice_duplex_tts_seconds_bucket{le="16.000000"} 13
+voice_duplex_tts_seconds_bucket{le="32.000000"} 13
+voice_duplex_tts_seconds_bucket{le="+Inf"} 13
+voice_duplex_tts_seconds_sum{} 0.532179
+voice_duplex_tts_seconds_count{} 13
+# HELP voice_duplex_haru_frame_seconds In-process Haru dialogue frame processing time.
+# TYPE voice_duplex_haru_frame_seconds histogram
+voice_duplex_haru_frame_seconds_bucket{le="0.001000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.002500"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.005000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.010000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.020000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.040000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.080000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.160000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.320000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="0.640000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="1.000000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="2.000000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="4.000000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="8.000000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="16.000000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="32.000000"} 0
+voice_duplex_haru_frame_seconds_bucket{le="+Inf"} 0
+voice_duplex_haru_frame_seconds_sum{} 0.000000
+voice_duplex_haru_frame_seconds_count{} 0
+# HELP voice_duplex_turn_seconds End-to-end turn latency.
+# TYPE voice_duplex_turn_seconds histogram
+voice_duplex_turn_seconds_bucket{le="0.001000"} 0
+voice_duplex_turn_seconds_bucket{le="0.002500"} 0
+voice_duplex_turn_seconds_bucket{le="0.005000"} 0
+voice_duplex_turn_seconds_bucket{le="0.010000"} 0
+voice_duplex_turn_seconds_bucket{le="0.020000"} 0
+voice_duplex_turn_seconds_bucket{le="0.040000"} 0
+voice_duplex_turn_seconds_bucket{le="0.080000"} 0
+voice_duplex_turn_seconds_bucket{le="0.160000"} 0
+voice_duplex_turn_seconds_bucket{le="0.320000"} 0
+voice_duplex_turn_seconds_bucket{le="0.640000"} 0
+voice_duplex_turn_seconds_bucket{le="1.000000"} 0
+voice_duplex_turn_seconds_bucket{le="2.000000"} 0
+voice_duplex_turn_seconds_bucket{le="4.000000"} 0
+voice_duplex_turn_seconds_bucket{le="8.000000"} 0
+voice_duplex_turn_seconds_bucket{le="16.000000"} 0
+voice_duplex_turn_seconds_bucket{le="32.000000"} 0
+voice_duplex_turn_seconds_bucket{le="+Inf"} 0
+voice_duplex_turn_seconds_sum{} 0.000000
+voice_duplex_turn_seconds_count{} 0
+
+test local_pipeline_latency_benchmark ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.89s
+

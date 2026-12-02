@@ -146,6 +146,7 @@ async fn upgrading_a_v3_shard_keeps_old_cursors_and_unlabeled_history() {
         .execute_batch(
             "
         DROP TABLE online_migrations;
+        DROP TABLE IF EXISTS graph_keys;
         DROP TABLE partition_retention;
         DROP TABLE partition_streams;
         DROP TABLE memory_terms;

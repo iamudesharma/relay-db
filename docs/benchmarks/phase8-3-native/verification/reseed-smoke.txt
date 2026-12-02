@@ -1,0 +1,7 @@
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.10s
+     Running `experiments/native-storage/target/debug/examples/storage_lab mixed runtime83-global native 2 1 0 400 80 uniform 32 7204`
+measurement_start
+measurement_end
+SHA-256 52ceac727ce7d8331a8386b69641aa19022664bb8979fc06622ee826bde41e92
+Fresh fixture cache. Read: 320 completed. Write: 80 completed. No refusals, expiries or worker errors.

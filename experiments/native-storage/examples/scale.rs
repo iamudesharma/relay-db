@@ -17,7 +17,7 @@ const DEFAULT_ROWS: usize = 1_000_000;
 const DEFAULT_READS: usize = 100_000;
 
 enum Engine {
-    Sqlite { db: Database, key: String },
+    Sqlite { db: Box<Database>, key: String },
     Redb(Store),
 }
 
@@ -40,7 +40,10 @@ impl Engine {
             options.readers_per_shard = READERS;
             let db = Database::open(options).await?;
             let (_, key) = db.provision_tenant(SCOPE.0.into()).await?;
-            Ok(Self::Sqlite { db, key })
+            Ok(Self::Sqlite {
+                db: Box::new(db),
+                key,
+            })
         } else {
             Ok(Self::Redb(Store::create(path)?))
         }

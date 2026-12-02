@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-01T09:17:24.733297+00:00",
+  "status": "completed",
+  "driver_exit_code": 0,
+  "timed_children_exited": 3,
+  "all_capture_integrity_verified": true,
+  "all_replay_and_recovered_state_verified": true,
+  "any_acceptance_and_latency_pass": false,
+  "v2_binary_sha256": "2fc981c4af4997a420a145b5117ebc2ed565149b15d4fa157292435bdfd9c849",
+  "qualification_source_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "benchmark_input_archive_sha256": "fe66bade4260d35a8770fccbaaac0ccd1ce4d44ad8cc7b8bf9708623738ff3cc",
+  "verified_benchmark_input_files": 90,
+  "reconciler_sha256": "9e72558817dbc21ec4305b65240428932a1669262a620d9e0f67e8a9141564f0",
+  "v2_windows": [
+    {
+      "profile": "sqlite-production",
+      "started": "2026-12-01T08:17:01.891078+00:00",
+      "ended": "2026-12-01T08:37:03.433794+00:00",
+      "exit_code": 0,
+      "acceptance_and_latency_pass": false,
+      "raw": "semantic-sustained-v2/trial-1-sqlite-production.jsonl"
+    },
+    {
+      "profile": "native-compact",
+      "started": "2026-12-01T08:37:03.484597+00:00",
+      "ended": "2026-12-01T08:57:07.614080+00:00",
+      "exit_code": 0,
+      "acceptance_and_latency_pass": false,
+      "raw": "semantic-sustained-v2/trial-1-native-compact.jsonl"
+    },
+    {
+      "profile": "sqlite-device",
+      "started": "2026-12-01T08:57:07.669682+00:00",
+      "ended": "2026-12-01T09:17:09.120800+00:00",
+      "exit_code": 0,
+      "acceptance_and_latency_pass": false,
+      "raw": "semantic-sustained-v2/trial-1-sqlite-device.jsonl"
+    }
+  ],
+  "reconciliation": "semantic-sustained-v2/reconciled.jsonl"
+}

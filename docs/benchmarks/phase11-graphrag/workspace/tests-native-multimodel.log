@@ -1,0 +1,19 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 10.71s
+     Running tests/phase9_query.rs (target/phase10-runtime-qa/debug/deps/phase9_query-ac4a1536181205df)
+
+running 11 tests
+test audit_retention_is_bounded_for_either_subject_and_reports_prior_eviction ... ok
+test bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends ... ok
+test corrections_hard_constraints_and_vector_ranking_preserve_evidence_on_both_backends ... ok
+test decode_budget_checks_large_nested_documents_before_returning_any_result ... ok
+test duplicate_suggestions_never_merge_or_cross_scope_and_external_ids_are_exact ... ok
+test identity_review_evidence_survives_undo_and_subject_erasure_reaches_both_indexes ... ok
+test pagination_exact_work_limits_and_late_exclusions_on_both_backends ... ok
+test per_id_timelines_page_clamp_knowledge_and_report_validity_on_both_backends ... ok
+test retained_node_timeline_marks_eviction_and_never_fills_missing_time_with_current_data ... ok
+test simultaneous_updates_and_reads_never_mix_revisions_or_timestamps ... ok
+test temporal_wildcard_adjacency_and_filtered_patterns_respect_one_snapshot ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
+

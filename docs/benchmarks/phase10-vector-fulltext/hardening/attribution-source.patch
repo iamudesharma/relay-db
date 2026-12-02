@@ -1,0 +1,808 @@
+--- a/crates/relay-core/src/graph_tenant.rs
++++ b/crates/relay-core/src/graph_tenant.rs
+@@ -12,6 +12,21 @@
+     /// Execute a typed plan on one scoped, read-only graph snapshot. Dropping the
+     /// caller signals queued and running graph work to release its search slot.
+     pub async fn graph_query(&self, collection: String, query: GraphQuery) -> Result<GraphResult> {
++        self.graph_query_detailed(collection, query)
++            .await
++            .map_err(|error| match error {
++                Error::GraphOverload(_) => Error::Overloaded,
++                other => other,
++            })
++    }
++
++    /// Same authenticated operation with a precise reason for resource rejections.
++    pub async fn graph_query_detailed(
++        &self,
++        collection: String,
++        query: GraphQuery,
++    ) -> Result<GraphResult> {
++        use crate::GraphOverloadReason;
+         let began = tokio::time::Instant::now();
+         self.authorize(false, Some(&collection))?;
+         validate_name(&collection)?;
+@@ -22,7 +37,7 @@
+         }
+         let timeout = Duration::from_millis(query.limits.timeout_ms);
+         let deadline = began + timeout;
+-        tokio::time::timeout_at(deadline, async {
++        let result = tokio::time::timeout_at(deadline, async {
+             let fence = match &query.operation {
+                 GraphOperation::ProductContext {
+                     voice_fence: Some(fence),
+@@ -44,11 +59,12 @@
+             } else {
+                 work.await?
+             };
+-            self.check_live()?;
+             Ok(result)
+         })
+         .await
+-        .map_err(|_| Error::Overloaded)?
++        .map_err(|_| Error::GraphOverload(GraphOverloadReason::Deadline))?;
++        self.check_live()?;
++        result
+     }
+ 
+     async fn execute_graph(
+@@ -58,15 +74,21 @@
+         bytes: usize,
+         deadline: std::time::Instant,
+     ) -> Result<GraphResult> {
+-        let charge = self.reserve_native_request(bytes.saturating_mul(4).saturating_add(2048))?;
++        use crate::GraphOverloadReason as Reason;
++        let charge = self
++            .reserve_native_request(bytes.saturating_mul(4).saturating_add(2048))
++            .map_err(|e| Reason::RequestReservation.classify(e))?;
+         let permit = self
+             .db
+             .memory_searches
+             .clone()
+             .try_acquire_owned()
+-            .map_err(|_| Error::Overloaded)?;
++            .map_err(|_| Error::GraphOverload(Reason::SearchSlots))?;
+         let scope = self.scope.clone();
+-        let lease = self.lease().await?;
++        let lease = self
++            .lease()
++            .await
++            .map_err(|e| Reason::ShardLoad.classify(e))?;
+         let cancelled = Arc::new(AtomicBool::new(false));
+         let guard = CancelGraph(cancelled.clone());
+         let control = GraphControl {
+@@ -87,6 +109,7 @@
+                     reader.graph_query(&scope, &collection, &query, &control)
+                 })
+                 .await
++                .map_err(|e| Reason::ReaderQueue.classify(e))
+         });
+         let output = worker.await.map_err(|_| Error::WorkerStopped)??;
+         drop(guard);
+--- a/crates/relay-core/src/graph_query/execute.rs
++++ b/crates/relay-core/src/graph_query/execute.rs
+@@ -1,4 +1,5 @@
+ use super::*;
++use crate::GraphOverloadReason as Reason;
+ use crate::graph_store::{GraphSnapshot, HistoryKind, RecordingInterval};
+ use crate::native_resources::retained_json;
+ use std::collections::{BTreeMap, BTreeSet, VecDeque};
+@@ -104,7 +105,7 @@
+     pub(super) fn charge(&mut self, n: usize) -> Result<()> {
+         self.work.charged_bytes = self.work.charged_bytes.saturating_add(n);
+         if self.work.charged_bytes > self.query.limits.max_memory_bytes {
+-            return Err(Error::Overloaded);
++            return Err(Error::GraphOverload(Reason::QueryMemory));
+         }
+         Ok(())
+     }
+@@ -112,7 +113,7 @@
+         self.check()?;
+         self.work.intermediate_items += 1;
+         if self.work.intermediate_items > self.query.limits.max_intermediate {
+-            return Err(Error::Overloaded);
++            return Err(Error::GraphOverload(Reason::IntermediateItems));
+         }
+         Ok(())
+     }
+@@ -122,7 +123,7 @@
+             return Ok(v.clone());
+         }
+         if self.nodes.len() >= self.query.limits.max_nodes {
+-            return Err(Error::Overloaded);
++            return Err(Error::GraphOverload(Reason::VisitedNodes));
+         }
+         self.charge(128 + id.len())?;
+         let n = self.recorded_node(id, self.query.recorded_at)?;
+@@ -159,7 +160,7 @@
+         self.check()?;
+         self.work.examined_edges += 1;
+         if self.work.examined_edges > self.query.limits.max_edges {
+-            return Err(Error::Overloaded);
++            return Err(Error::GraphOverload(Reason::TraversedEdges));
+         }
+         let e = self.snapshot.edge(id, at)?;
+         if let Some(edge) = &e {
+@@ -469,7 +470,7 @@
+     ) -> Result<GraphNodeRecord> {
+         if !visited.contains(id) {
+             if self.work.visited_nodes >= self.query.limits.max_nodes {
+-                return Err(Error::Overloaded);
++                return Err(Error::GraphOverload(Reason::VisitedNodes));
+             }
+             self.charge(96 + id.len())?;
+             visited.insert(id.into());
+@@ -772,7 +773,7 @@
+     s.check()?;
+     let result = GraphResult { data, work: s.work };
+     if crate::database::encoded_size(&result)? > query.limits.max_result_bytes {
+-        return Err(Error::Overloaded);
++        return Err(Error::GraphOverload(Reason::ResultBytes));
+     }
+     control.check()?;
+     Ok(result)
+@@ -843,7 +844,10 @@
+                 assert!(matches!(result, Err(Error::Unauthorized)));
+             } else {
+                 assert!(control.cancelled.load(Ordering::Acquire));
+-                assert!(matches!(result, Err(Error::Overloaded)));
++                assert!(matches!(
++                    result,
++                    Err(Error::GraphOverload(Reason::Cancelled))
++                ));
+             }
+         }
+     }
+@@ -885,7 +889,7 @@
+             let error = execute(&view, &query, &control).unwrap_err();
+             assert!(matches!(
+                 (expired_grant, error),
+-                (true, Error::Unauthorized) | (false, Error::Overloaded)
++                (true, Error::Unauthorized) | (false, Error::GraphOverload(Reason::Deadline))
+             ));
+             assert!(!seen.load(Ordering::Acquire));
+         }
+--- a/crates/relay-core/src/graph_query/control.rs
++++ b/crates/relay-core/src/graph_query/control.rs
+@@ -1,4 +1,4 @@
+-use crate::{Error, Result};
++use crate::{Error, GraphOverloadReason as Reason, Result};
+ use std::cell::Cell;
+ use std::sync::{
+     Arc,
+@@ -18,8 +18,11 @@
+ impl GraphControl {
+     pub fn check(&self) -> Result<()> {
+         crate::credentials::check_live(&self.authorized, self.expires_at)?;
+-        if self.cancelled.load(Ordering::Acquire) || Instant::now() >= self.deadline {
+-            return Err(Error::Overloaded);
++        if Instant::now() >= self.deadline {
++            return Err(Error::GraphOverload(Reason::Deadline));
++        }
++        if self.cancelled.load(Ordering::Acquire) {
++            return Err(Error::GraphOverload(Reason::Cancelled));
+         }
+         Ok(())
+     }
+@@ -52,7 +55,7 @@
+     pub fn ensure(&self, bytes: usize) -> Result<()> {
+         self.control.check()?;
+         if bytes > self.remaining.get() {
+-            Err(Error::Overloaded)
++            Err(Error::GraphOverload(Reason::DecodeScratch))
+         } else {
+             Ok(())
+         }
+--- a/crates/relay-core/src/native_durability.rs
++++ b/crates/relay-core/src/native_durability.rs
+@@ -9,7 +9,7 @@
+ 
+ use relay_storage_native::{
+     Config,
+-    shared_wal::{DomainConfig, DomainStats, LogPosition, SharedDomain},
++    shared_wal::{DomainConfig, DomainStats, LogPosition, RetentionReason, SharedDomain},
+ };
+ use serde::{Deserialize, Serialize};
+ 
+@@ -40,6 +40,28 @@
+     pub positions: BTreeMap<ShardId, LogPosition>,
+     /// Checkpointed envelope sequence by physical catalog shard ID.
+     pub checkpoint_frontiers: BTreeMap<ShardId, u64>,
++}
++
++/// Bounded operator-only view. Member IDs refer to physical catalog shards.
++#[derive(Debug, Serialize)]
++pub struct NativeWalRetention {
++    pub group: u32,
++    pub first_segment: u64,
++    pub active_segment: u64,
++    pub retained_bytes: u64,
++    pub limit_bytes: u64,
++    pub checkpoint_frontiers: BTreeMap<ShardId, u64>,
++    pub segments: Vec<NativeSegmentRetention>,
++    pub has_more: bool,
++}
++
++#[derive(Debug, Serialize)]
++pub struct NativeSegmentRetention {
++    pub segment: u64,
++    pub bytes: u64,
++    pub reason: &'static str,
++    pub required_frontiers: BTreeMap<ShardId, u64>,
++    pub lagging_shards: Vec<ShardId>,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+@@ -284,6 +306,72 @@
+         Ok(())
+     }
+ 
++    pub(crate) async fn retention(
++        &self,
++        group: u32,
++        after: Option<u64>,
++        limit: usize,
++    ) -> Result<NativeWalRetention> {
++        if !(1..=16).contains(&limit) {
++            return Err(Error::Invalid("retention page limit must be 1 to 16"));
++        }
++        let g = self
++            .groups
++            .iter()
++            .find(|g| g.id == group)
++            .ok_or(Error::NotFound)?;
++        let domain = Arc::clone(&g.domain);
++        let page = tokio::task::spawn_blocking(move || domain.retention(after, limit))
++            .await
++            .map_err(|_| Error::WorkerStopped)?
++            .map_err(crate::native_adapter::map_native)?;
++        let physical = |member: u32| g.shards[(member - 1) as usize];
++        let segments = page
++            .segments
++            .into_iter()
++            .map(|row| {
++                let lagging_shards = row
++                    .required
++                    .iter()
++                    .filter_map(|(member, end)| {
++                        (page.checkpoint_frontiers[member] < *end).then(|| physical(*member))
++                    })
++                    .collect();
++                NativeSegmentRetention {
++                    segment: row.segment,
++                    bytes: row.bytes,
++                    reason: match row.reason {
++                        RetentionReason::Active => "active",
++                        RetentionReason::AwaitingMemberCheckpoint => "awaiting_member_checkpoint",
++                        RetentionReason::CoveredAwaitingReclamation => {
++                            "covered_awaiting_reclamation"
++                        }
++                    },
++                    required_frontiers: row
++                        .required
++                        .into_iter()
++                        .map(|(id, seq)| (physical(id), seq))
++                        .collect(),
++                    lagging_shards,
++                }
++            })
++            .collect();
++        Ok(NativeWalRetention {
++            group,
++            first_segment: page.first,
++            active_segment: page.active,
++            retained_bytes: page.retained_bytes,
++            limit_bytes: page.limit_bytes,
++            checkpoint_frontiers: page
++                .checkpoint_frontiers
++                .into_iter()
++                .map(|(id, seq)| (physical(id), seq))
++                .collect(),
++            segments,
++            has_more: page.has_more,
++        })
++    }
++
+     pub(crate) fn stats(&self) -> Vec<NativeDurabilityStats> {
+         self.groups
+             .iter()
+--- a/crates/relay-core/tests/phase9_query.rs
++++ b/crates/relay-core/tests/phase9_query.rs
+@@ -206,26 +206,34 @@
+         });
+         q.limits.max_edges = 1;
+         assert!(matches!(
+-            tenant.graph_query(GRAPH.into(), q.clone()).await,
+-            Err(Error::Overloaded)
++            tenant.graph_query_detailed(GRAPH.into(), q.clone()).await,
++            Err(Error::GraphOverload(
++                relay_core::GraphOverloadReason::TraversedEdges
++            ))
+         ));
+         q.limits.max_edges = 200;
+         q.limits.max_nodes = 1;
+         assert!(matches!(
+-            tenant.graph_query(GRAPH.into(), q.clone()).await,
+-            Err(Error::Overloaded)
++            tenant.graph_query_detailed(GRAPH.into(), q.clone()).await,
++            Err(Error::GraphOverload(
++                relay_core::GraphOverloadReason::VisitedNodes
++            ))
+         ));
+         q.limits.max_nodes = 100;
+         q.limits.max_intermediate = 1;
+         assert!(matches!(
+-            tenant.graph_query(GRAPH.into(), q.clone()).await,
+-            Err(Error::Overloaded)
++            tenant.graph_query_detailed(GRAPH.into(), q.clone()).await,
++            Err(Error::GraphOverload(
++                relay_core::GraphOverloadReason::IntermediateItems
++            ))
+         ));
+         q.limits.max_intermediate = 2048;
+         q.limits.max_result_bytes = 256;
+         assert!(matches!(
+-            tenant.graph_query(GRAPH.into(), q.clone()).await,
+-            Err(Error::Overloaded)
++            tenant.graph_query_detailed(GRAPH.into(), q.clone()).await,
++            Err(Error::GraphOverload(
++                relay_core::GraphOverloadReason::ResultBytes
++            ))
+         ));
+         q.limits.max_memory_bytes = 4096;
+         assert!(matches!(
+--- a/crates/relay-storage-native/src/shared_wal/domain.rs
++++ b/crates/relay-storage-native/src/shared_wal/domain.rs
+@@ -53,6 +53,8 @@
+     pub compact_wal: bool,
+     /// Allow an extra bounded wait for a second shard under high sync occupancy.
+     pub adaptive_groups: bool,
++    /// Notify lagging members before the domain exhausts a multi-segment budget.
++    pub proactive_retention: bool,
+ }
+ 
+ impl Default for DomainConfig {
+@@ -65,6 +67,7 @@
+             prepare_wal_envelopes: false,
+             compact_wal: false,
+             adaptive_groups: false,
++            proactive_retention: true,
+         }
+     }
+ }
+@@ -74,6 +77,35 @@
+     pub segment: u64,
+     pub offset: u64,
+     pub shard_frame: u64,
++}
++
++/// Why the current manifest retains a particular WAL segment.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum RetentionReason {
++    Active,
++    AwaitingMemberCheckpoint,
++    CoveredAwaitingReclamation,
++}
++
++#[derive(Debug)]
++pub struct SegmentRetention {
++    pub segment: u64,
++    pub bytes: u64,
++    pub reason: RetentionReason,
++    /// Last envelope per member at this segment boundary.
++    pub required: BTreeMap<u32, u64>,
++}
++
++/// One coherent coordinator observation. A new page may have advanced since the previous one.
++#[derive(Debug)]
++pub struct RetentionPage {
++    pub first: u64,
++    pub active: u64,
++    pub retained_bytes: u64,
++    pub limit_bytes: u64,
++    pub checkpoint_frontiers: BTreeMap<u32, u64>,
++    pub segments: Vec<SegmentRetention>,
++    pub has_more: bool,
+ }
+ 
+ #[derive(Clone, Copy, Debug)]
+@@ -140,6 +172,7 @@
+     pub segment_rotations: u64,
+     pub segment_rotation_ns: u64,
+     pub reclaimed_segments: u64,
++    pub proactive_checkpoint_notifications: u64,
+     pub recovery_required: bool,
+ }
+ 
+@@ -191,6 +224,7 @@
+     rotations: AtomicU64,
+     rotation_ns: AtomicU64,
+     reclaimed: AtomicU64,
++    proactive_notifications: AtomicU64,
+     failed: AtomicBool,
+     positions: Mutex<BTreeMap<u32, LogPosition>>,
+     frontiers: Mutex<BTreeMap<u32, u64>>,
+@@ -770,16 +804,78 @@
+         );
+         self.add_retained(bytes);
+         drop(positions);
++        // A cold member can pin the first sealed segment while hot members keep
++        // committing. Wake only lagging members while at least one full segment
++        // of headroom remains for typical commits. The wakeup is rate limited.
++        if self.config.proactive_retention
++            && !self.sealed.is_empty()
++            && self.config.retained_bytes / self.config.segment_bytes >= 4
++            && self.counters.bytes.load(Ordering::Relaxed)
++                >= self.config.retained_bytes - self.config.retained_bytes / 4
++        {
++            let requested = self.request_checkpoints();
++            self.counters
++                .proactive_notifications
++                .fetch_add(requested, Ordering::Relaxed);
++        }
+         self.prepare_successor();
+         Ok(())
+     }
+ 
+-    fn request_checkpoints(&mut self) {
++    fn retention(&self, after: Option<u64>, limit: usize) -> RetentionPage {
++        let mut page = RetentionPage {
++            first: self.meta.first,
++            active: self.meta.active,
++            retained_bytes: self.counters.bytes.load(Ordering::Relaxed),
++            limit_bytes: self.config.retained_bytes,
++            checkpoint_frontiers: self.checkpointed.clone(),
++            segments: Vec::with_capacity(limit),
++            has_more: false,
++        };
++        let skip = after
++            .map_or(0, |n| n.saturating_add(1).saturating_sub(self.meta.first))
++            .min(self.sealed.len() as u64) as usize;
++        for (segment, bytes, end) in self
++            .sealed
++            .iter()
++            .skip(skip)
++            .map(|s| (s.number, s.bytes, &s.end))
++            .chain(std::iter::once((
++                self.meta.active,
++                self.active.offset,
++                &self.active.last,
++            )))
++        {
++            if after.is_some_and(|n| segment <= n) {
++                continue;
++            }
++            if page.segments.len() == limit {
++                page.has_more = true;
++                break;
++            }
++            let reason = if segment == self.meta.active {
++                RetentionReason::Active
++            } else if end.iter().any(|(k, v)| self.checkpointed[k] < *v) {
++                RetentionReason::AwaitingMemberCheckpoint
++            } else {
++                RetentionReason::CoveredAwaitingReclamation
++            };
++            page.segments.push(SegmentRetention {
++                segment,
++                bytes,
++                reason,
++                required: end.clone(),
++            });
++        }
++        page
++    }
++
++    fn request_checkpoints(&mut self) -> u64 {
+         if self
+             .pressure_requested
+             .is_some_and(|last| last.elapsed() < Duration::from_millis(100))
+         {
+-            return;
++            return 0;
+         }
+         self.pressure_requested = Some(Instant::now());
+         let pinned = self
+@@ -791,13 +887,16 @@
+             .checkpoint_notifiers
+             .lock()
+             .expect("checkpoint notifiers");
++        let mut requested = 0;
+         for (shard, end) in pinned {
+             if self.checkpointed[shard] < *end
+                 && let Some(request) = notifiers.get(*shard as usize - 1)
+             {
+                 request();
+-            }
+-        }
++                requested += 1;
++            }
++        }
++        requested
+     }
+ 
+     fn execute(&mut self, requests: &mut [Request]) {
+@@ -883,8 +982,17 @@
+                 let _idle = Measure::new(&self.counters.coordinator_idle_ns);
+                 rx.recv().ok()
+             });
+-            let Some(Message::Request(first)) = msg else {
+-                break;
++            let first = match msg {
++                Some(Message::Request(first)) => first,
++                Some(Message::Inspect {
++                    after,
++                    limit,
++                    reply,
++                }) => {
++                    let _ = reply.send(self.retention(after, limit));
++                    continue;
++                }
++                Some(Message::Stop) | None => break,
+             };
+             let bytes = first.payload.len() + HEADER as usize;
+             let checkpoint = first.payload.is_empty();
+@@ -1143,6 +1251,11 @@
+ }
+ enum Message {
+     Request(Request),
++    Inspect {
++        after: Option<u64>,
++        limit: usize,
++        reply: mpsc::Sender<RetentionPage>,
++    },
+     Stop,
+ }
+ 
+@@ -1652,6 +1765,30 @@
+     pub fn positions(&self) -> BTreeMap<u32, LogPosition> {
+         self.counters.positions.lock().expect("positions").clone()
+     }
++    /// Inspect at most 16 segments and 32 members via the bounded coordinator
++    /// queue. A saturated or unresponsive coordinator reports overload.
++    pub fn retention(&self, after: Option<u64>, limit: usize) -> Result<RetentionPage> {
++        if !(1..=16).contains(&limit) {
++            return Err(Error::Unsupported("retention page limit must be 1 to 16"));
++        }
++        let (reply, result) = mpsc::channel();
++        self.tx
++            .try_send(Message::Inspect {
++                after,
++                limit,
++                reply,
++            })
++            .map_err(|e| match e {
++                mpsc::TrySendError::Full(_) => Error::Overloaded,
++                mpsc::TrySendError::Disconnected(_) => Error::Poisoned,
++            })?;
++        result
++            .recv_timeout(Duration::from_millis(100))
++            .map_err(|e| match e {
++                mpsc::RecvTimeoutError::Timeout => Error::Overloaded,
++                mpsc::RecvTimeoutError::Disconnected => Error::Poisoned,
++            })
++    }
+     pub fn checkpoint_frontiers(&self) -> BTreeMap<u32, u64> {
+         self.counters.frontiers.lock().expect("frontiers").clone()
+     }
+@@ -1710,6 +1847,7 @@
+             segment_rotations: count(&self.counters.rotations),
+             segment_rotation_ns: count(&self.counters.rotation_ns),
+             reclaimed_segments: count(&self.counters.reclaimed),
++            proactive_checkpoint_notifications: count(&self.counters.proactive_notifications),
+             recovery_required: self.counters.failed.load(Ordering::Acquire),
+         }
+     }
+--- a/crates/relay-storage-native/src/shared_wal.rs
++++ b/crates/relay-storage-native/src/shared_wal.rs
+@@ -2,8 +2,8 @@
+ mod compact;
+ mod domain;
+ pub use domain::{
+-    COMMIT_SYNC_BUCKETS_US, DomainConfig, DomainStats, LogPosition, SINGLETON_ARRIVAL_BUCKETS_US,
+-    SharedDomain,
++    COMMIT_SYNC_BUCKETS_US, DomainConfig, DomainStats, LogPosition, RetentionPage, RetentionReason,
++    SINGLETON_ARRIVAL_BUCKETS_US, SegmentRetention, SharedDomain,
+ };
+ use std::{
+     collections::BTreeMap,
+--- a/experiments/native-storage/examples/phase9_semantic_runtime.rs
++++ b/experiments/native-storage/examples/phase9_semantic_runtime.rs
+@@ -177,6 +177,8 @@
+     retries: AtomicU64,
+     ops: [AtomicU64; 4],
+     overload_results: [AtomicU64; 2],
++    graph_rejections: Mutex<std::collections::BTreeMap<relay_core::GraphOverloadReason, [u64; 4]>>,
++    rejection_samples: Mutex<Vec<Value>>,
+ }
+ 
+ async fn seed(db: &Database, native: bool) -> Result<Vec<Vec<Arc<Scope>>>> {
+@@ -251,6 +253,8 @@
+                 retries: AtomicU64::new(0),
+                 ops: Default::default(),
+                 overload_results: Default::default(),
++                graph_rejections: Default::default(),
++                rejection_samples: Default::default(),
+             }));
+         }
+         if native {
+@@ -355,7 +359,7 @@
+ async fn product_by_sku(tenant: &Tenant<'_>, i: u64) -> Result<Node> {
+     let id = format!("product-{i}");
+     let result = tenant
+-        .graph_query(
++        .graph_query_detailed(
+             COLLECTION.into(),
+             query(GraphOperation::FindNodes {
+                 candidates: GraphCandidates::Property {
+@@ -383,7 +387,7 @@
+ 
+ async fn outgoing_choice(tenant: &Tenant<'_>, i: u64) -> Result<Edge> {
+     let result = tenant
+-        .graph_query(
++        .graph_query_detailed(
+             COLLECTION.into(),
+             query(GraphOperation::Neighbors {
+                 start: format!("account-{i}"),
+@@ -517,13 +521,17 @@
+                 let began = Instant::now();
+                 let s = &readers[scope as usize];
+                 let result = rt.block_on(read(&db_read, s, id));
+-                if matches!(
+-                    result
+-                        .as_ref()
+-                        .err()
+-                        .and_then(|e| e.downcast_ref::<relay_core::Error>()),
+-                    Some(relay_core::Error::Overloaded)
+-                ) {
++                let error = result.as_ref().err().and_then(|e| e.downcast_ref::<relay_core::Error>());
++                if let Some(relay_core::Error::GraphOverload(reason)) = error {
++                    let family = (id % 4) as usize;
++                    s.graph_rejections.lock().expect("rejection counters").entry(*reason).or_default()[family] += 1;
++                    let mut samples = s.rejection_samples.lock().expect("rejection samples");
++                    if samples.len() < 32 {
++                        samples.push(json!({"unix_ms":std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_millis(),
++                            "class":READ_CLASSES[family],"reason":reason,"service_us":began.elapsed().as_micros()}));
++                    }
++                }
++                if matches!(error, Some(relay_core::Error::Overloaded | relay_core::Error::GraphOverload(_))) {
+                     s.overload_results[0].fetch_add(1, Relaxed);
+                 }
+                 result?;
+@@ -705,6 +713,8 @@
+         checks.push(json!({"tenant":scope.name,"partition":scope.partition,"commits":commits,"retries":scope.retries.load(Relaxed),
+             "completed_reads_document_outgoing_property_replay":scope.ops.each_ref().map(|n|n.load(Relaxed)),
+             "runtime_overload_read_write":scope.overload_results.each_ref().map(|n|n.load(Relaxed)),
++            "graph_rejections_document_outgoing_property_replay":*scope.graph_rejections.lock().expect("rejection counters"),
++            "first_32_rejections":*scope.rejection_samples.lock().expect("rejection samples"),
+             "live_replayed_events":live,"replayed_after_reopen":events-live,"replay_error":recovery.err().map(|e|e.to_string())}));
+     }
+     rt.block_on(db.close())?;
+--- a/experiments/native-storage/examples/phase85_compression.rs
++++ b/experiments/native-storage/examples/phase85_compression.rs
+@@ -254,6 +254,7 @@
+         prepare_wal_envelopes: true,
+         compact_wal: compact,
+         adaptive_groups: false,
++        ..DomainConfig::default()
+     }
+ }
+ 
+--- a/crates/relay-core/src/lib.rs
++++ b/crates/relay-core/src/lib.rs
+@@ -70,7 +78,7 @@
+ #[cfg(feature = "native-storage")]
+ pub use native_adapter::{NativeDocumentBytes, NativeShard};
+ #[cfg(feature = "native-shared-wal")]
+-pub use native_durability::{NativeDurability, NativeDurabilityStats};
++pub use native_durability::{NativeDurability, NativeDurabilityStats, NativeSegmentRetention, NativeWalRetention};
+ pub use voice::{
+     SessionFence, VoiceCancellation, VoiceFrame, VoiceFrameData, VoiceFrameReceiver, VoiceSession,
+     VoiceTurn,
+@@ -86,6 +94,41 @@
+ use serde_json::Value;
+ 
+ pub type Result<T> = std::result::Result<T, Error>;
++
++/// Bounded graph rejection sites. Values carry no identifiers, contents or
++/// system-wide occupancy, so callers can inspect their own failed request.
++#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
++#[serde(rename_all = "snake_case")]
++#[non_exhaustive]
++pub enum GraphOverloadReason {
++    SearchSlots,
++    ReaderQueue,
++    ShardLoad,
++    RequestReservation,
++    GraphReservation,
++    StorageReadReservation,
++    Allocation,
++    QueryMemory,
++    DecodeScratch,
++    ResultBytes,
++    VisitedNodes,
++    TraversedEdges,
++    IntermediateItems,
++    Deadline,
++    Cancelled,
++    #[serde(other)]
++    Unknown,
++}
++
++#[cfg(feature = "native-multimodel")]
++impl GraphOverloadReason {
++    pub(crate) fn classify(self, error: Error) -> Error {
++        match error {
++            Error::Overloaded => Error::GraphOverload(self),
++            other => other,
++        }
++    }
++}
+ 
+ #[derive(Debug, thiserror::Error)]
+ pub enum Error {
+@@ -107,6 +150,8 @@
+     NotFound,
+     #[error("worker queue is full; retry after backoff")]
+     Overloaded,
++    #[error("graph query exceeded its resource limit ({0:?})")]
++    GraphOverload(GraphOverloadReason),
+     #[error("storage worker stopped before returning its result")]
+     WorkerStopped,
+     #[error("shard is draining or the database is in maintenance")]
+--- a/crates/relay-core/src/database.rs
++++ b/crates/relay-core/src/database.rs
+@@ -564,6 +581,14 @@
+         self.native_domains
+             .as_ref()
+             .map_or_else(Vec::new, |domains| domains.stats())
++    }
++
++    /// Inspect shared WAL retention as a trusted local database operator.
++    #[cfg(feature = "native-shared-wal")]
++    pub async fn native_wal_retention(&self, group: u32, after: Option<u64>, limit: usize) -> Result<crate::NativeWalRetention> {
++        let _admission = self.admit()?;
++        self.native_domains.as_ref().ok_or(Error::Invalid("no shared native WAL"))?
++            .retention(group, after, limit).await
+     }
+ 
+     /// Checkpoint the requested native shard while retaining its active lease.
+--- a/crates/relay-core/src/graph_store.rs
++++ b/crates/relay-core/src/graph_store.rs
+@@ -608,7 +608,7 @@
+             return Ok(Vec::new());
+         }
+         if count >= limit as u64 {
+-            return Err(Error::Overloaded);
++            return Err(Error::GraphOverload(crate::GraphOverloadReason::VisitedNodes));
+         }
+         let ids = self.node_ids(
+             self.space.key(REDIRECTS_IN, &[target, "members"]),
+--- a/crates/relay-core/src/native_adapter.rs
++++ b/crates/relay-core/src/native_adapter.rs
+@@ -1017,11 +1028,12 @@
+         let charge = self
+             .engine
+             .reserve_memory_class(MemoryClass::GraphWork, query.limits.max_memory_bytes)
+-            .map_err(map_native)?;
++            .map_err(|err| crate::GraphOverloadReason::GraphReservation.classify(map_native(err)))?;
+         let snapshot = self.engine.snapshot();
+         let mut view = graph::view(scope, collection, &snapshot);
+         view.store.scratch = Some(crate::graph_query::ReadScratch::new(control));
+-        let value = crate::graph_query::execute(&view, query, control)?;
++        let value = crate::graph_query::execute(&view, query, control)
++            .map_err(|err| crate::GraphOverloadReason::StorageReadReservation.classify(err))?;
+         Ok(ReadReply { value, charge })
+     }
+     fn native(&self) -> Result<&NativeShard> {
+--- a/crates/relay-core/src/native_adapter/graph.rs
++++ b/crates/relay-core/src/native_adapter/graph.rs
+@@ -106,7 +106,7 @@
+             return Err(std::io::Error::other("graph read stopped"));
+         }
+         if self.data.try_reserve_exact(chunk.len()).is_err() {
+-            self.error = Some(Error::Overloaded);
++            self.error = Some(Error::GraphOverload(crate::GraphOverloadReason::Allocation));
+             return Err(std::io::Error::other("graph value allocation refused"));
+         }
+         self.data.extend_from_slice(chunk);

@@ -1,0 +1,225 @@
+--- a/experiments/native-storage/Cargo.toml
++++ b/experiments/native-storage/Cargo.toml
+@@ -24,3 +24,7 @@
+ relay-storage-native = { path = "../../crates/relay-storage-native", features = ["shared-wal-research"] }
+ tempfile = "3"
+ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
++
++[[example]]
++name = "phase83_fixture_seed"
++path = "examples/storage_lab/main.rs"
+--- a/experiments/native-storage/examples/storage_lab/runtime.rs
++++ b/experiments/native-storage/examples/storage_lab/runtime.rs
+@@ -82,7 +82,12 @@
+     }
+ }
+ 
+-async fn seed(db: &Database, shards: usize, adaptive: bool) -> Result<Vec<Vec<String>>> {
++async fn seed(
++    db: &Database,
++    shards: usize,
++    adaptive: bool,
++    checkpoint_each: bool,
++) -> Result<Vec<Vec<String>>> {
+     let ids = db.shard_ids().collect::<Vec<_>>();
+     let mut grants = vec![Vec::new(); shards];
+     for namespaced in [false, true] {
+@@ -100,7 +105,7 @@
+             }
+         }
+     }
+-    for keys in &mut grants {
++    for (&shard_id, keys) in ids.iter().zip(&mut grants) {
+         let mut pairs = Vec::with_capacity(native::PARTITIONS);
+         for index in 0..native::PARTITIONS / 2 {
+             pairs.push(std::mem::take(&mut keys[index]));
+@@ -119,27 +124,113 @@
+                     remaining.min(32)
+                 } as u64;
+                 let began = Instant::now();
+-                tenant
+-                    .transact_with_priority(
+-                        mutations(
+-                            native::Write {
+-                                scope: 0,
+-                                key: 0,
+-                                first,
+-                                count,
+-                            },
+-                            384,
+-                        ),
+-                        None,
+-                        WritePriority::Bulk,
+-                    )
+-                    .await?;
++                let mut attempts = 0;
++                loop {
++                    let result = tenant
++                        .transact_with_priority(
++                            mutations(
++                                native::Write {
++                                    scope: 0,
++                                    key: 0,
++                                    first,
++                                    count,
++                                },
++                                384,
++                            ),
++                            None,
++                            WritePriority::Bulk,
++                        )
++                        .await;
++                    match result {
++                        Err(relay_core::Error::Overloaded) if checkpoint_each && attempts < 8 => {
++                            attempts += 1;
++                            let retained = db
++                                .native_durability_stats()
++                                .iter()
++                                .map(|domain| {
++                                    (
++                                        domain.group,
++                                        domain.stats.retained_bytes,
++                                        domain.stats.rejected_groups,
++                                    )
++                                })
++                                .collect::<Vec<_>>();
++                            eprintln!(
++                                "retry {attempts} at physical shard {shard_id}, row {first}, native budget {:?}, domains (group, retained bytes, rejected groups) {retained:?}",
++                                db.native_memory_usage()
++                            );
++                            match db.checkpoint_native_shard(shard_id).await {
++                                Ok(()) | Err(relay_core::Error::Overloaded) => (),
++                                Err(error) => return Err(error.into()),
++                            }
++                            tokio::time::sleep(Duration::from_millis(10 * attempts)).await;
++                        }
++                        _ => {
++                            result?;
++                            break;
++                        }
++                    }
++                }
+                 batch.observe(began.elapsed());
+                 first += count;
+             }
+         }
++        if checkpoint_each {
++            db.checkpoint_native_shard(shard_id).await?;
++            eprintln!("seeded and checkpointed physical shard {shard_id}");
++        }
+     }
+     Ok(grants)
++}
++
++async fn verify_seed(db: &Database, grants: &[Vec<String>]) -> Result<u64> {
++    let mut documents = 0;
++    let text = "p".repeat(384);
++    for tokens in grants {
++        ensure!(
++            tokens.len() == native::PARTITIONS,
++            "invalid fixture partition count"
++        );
++        for token in tokens {
++            let tenant = db.authenticate(token).await?;
++            let mut after = None;
++            let mut index = 0;
++            loop {
++                let page = tenant
++                    .list_versioned("notes".into(), after.take(), 100)
++                    .await?;
++                if page.is_empty() {
++                    break;
++                }
++                for item in page {
++                    ensure!(
++                        index < native::ROWS
++                            && item.version == index as i64 + 2
++                            && item.document.id == record(index)
++                            && item.document.body
++                                == json!({"index": index, "label": index % 4, "text": text}),
++                        "fixture differs from fixed seed at record {index}, actual ID {}, revision {}",
++                        item.document.id,
++                        item.version
++                    );
++                    after = Some(item.document.id);
++                    index += 1;
++                }
++            }
++            ensure!(index == native::ROWS, "fixture partition is incomplete");
++            documents += index;
++        }
++    }
++    for id in db.shard_ids() {
++        let diagnostic = db.native_shard_diagnostics(id).await?;
++        let working = diagnostic.working_set;
++        ensure!(
++            working.local_wal_bytes == 0
++                && working.published_sequence == working.checkpoint_frontier,
++            "fixture shard {id} must reopen at its durable data frontier"
++        );
++    }
++    Ok(documents)
+ }
+ 
+ fn copy_tree(source: &Path, target: &Path) -> Result<()> {
+@@ -181,6 +272,15 @@
+     let cache = std::env::var_os("RELAY_BENCH_FIXTURES").map(std::path::PathBuf::from);
+     // Exact replay always preserves the original adaptive seed and warm adapter.
+     let reusable = cache.as_ref().filter(|_| scenario != "runtime");
++    let fixture_only = std::env::var_os("RELAY_BENCH_SEED_FIXTURE_ONLY").is_some();
++    if fixture_only {
++        ensure!(
++            reusable.is_some()
++                && engine == "native"
++                && matches!(scenario, "runtime83-grouped" | "runtime83-global"),
++            "fixture-only helper requires a shared native layout and fixture directory"
++        );
++    }
+     let (db, grants) = if let Some(cache) = reusable {
+         let label = if profile {
+             phase83::fixture_label(engine, shards, scenario)?
+@@ -188,16 +288,34 @@
+             format!("{engine}-{shards}")
+         };
+         let fixture = cache.join(label);
++        ensure!(
++            !fixture_only || !fixture.exists(),
++            "fixture path already exists"
++        );
+         if !fixture.exists() {
+             let staging = tempfile::tempdir_in(cache)?;
+             let dir = staging.path().join("data");
+             let db = open_live(&dir)?;
+-            let tokens = executor.block_on(seed(&db, shards, false))?;
++            let tokens = executor.block_on(seed(&db, shards, false, fixture_only))?;
+             executor.block_on(db.close())?;
+             std::fs::write(
+                 staging.path().join("tokens.json"),
+                 serde_json::to_vec(&tokens)?,
+             )?;
++            if fixture_only {
++                let verified = open_live(&dir)?;
++                let documents = executor.block_on(verify_seed(&verified, &tokens))?;
++                executor.block_on(verified.close())?;
++                std::fs::rename(staging.path(), &fixture)?;
++                return Ok(json!({
++                    "fixture": fixture.file_name(),
++                    "shards": shards,
++                    "versions_checked": documents,
++                    "documents_per_partition": native::ROWS,
++                    "partitions_per_shard": native::PARTITIONS,
++                    "all_shards_reopened_at_data_frontier": true
++                }));
++            }
+             std::fs::rename(staging.path(), &fixture)?;
+         }
+         let tokens = serde_json::from_slice(&std::fs::read(fixture.join("tokens.json"))?)?;
+@@ -205,7 +323,7 @@
+         (open_live(root.path())?, tokens)
+     } else {
+         let db = open_live(root.path())?;
+-        let tokens = executor.block_on(seed(&db, shards, !profile))?;
++        let tokens = executor.block_on(seed(&db, shards, !profile, false))?;
+         (db, tokens)
+     };
+     let db = Arc::new(db);

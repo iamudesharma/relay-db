@@ -1,0 +1,12 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase10-2-disk-source/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 12.84s
+     Running tests/phase10_1_disk.rs (/Users/udesh/Documents/Code/relay-db/target/phase10-1-disk/debug/deps/phase10_1_disk-05b57b629bb4b15d)
+
+running 4 tests
+test changed_watermark_and_failed_build_never_publish_old_results ... ok
+test authoritative_backup_recovers_with_a_fresh_derived_generation ... ok
+test disk_modes_reopen_rerank_authority_and_fall_back_on_corruption ... ok
+test ivf_prunes_postings_reranks_and_validates_after_reopen ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.17s
+

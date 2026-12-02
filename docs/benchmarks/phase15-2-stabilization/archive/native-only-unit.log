@@ -1,0 +1,12 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.87s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-2647f8ec59894f9d)
+
+running 3 tests
+test backup::tests::native_catalog_archive_rejects_catalog_and_manifest_corruption ... ok
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+test backup::tests::abrupt_shared_restore_preserves_the_archive_and_can_be_retried ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.45s
+

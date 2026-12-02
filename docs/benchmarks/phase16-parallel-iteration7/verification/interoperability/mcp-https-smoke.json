@@ -1,0 +1,20 @@
+{
+  "run": {
+    "utc": "2026-12-02T16:13:39.515888+00:00",
+    "machine": "arm64",
+    "system": "Darwin",
+    "binary_sha256": "42ac90434752d948681be4b312bb1672d5c91df57fd97002fa1dcf8fe535d988",
+    "backend": "SQLite, one disposable shard",
+    "issuer": "disposable loopback HTTPS authorization server with fixture identity",
+    "resource": "separate loopback HTTPS reverse proxy to RelayDB MCP gateway",
+    "scope": "operations:read"
+  },
+  "reference": {
+    "status": "pass",
+    "protocol": "2025-11-25",
+    "authorized_tool_count": 2,
+    "one_use_code": true,
+    "incorrect_pkce_verifier_rejected": true,
+    "active_tls_validation": true
+  }
+}

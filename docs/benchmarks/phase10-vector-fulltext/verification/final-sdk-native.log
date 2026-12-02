@@ -1,0 +1,7 @@
+Python verified a durable graph node
+JavaScript verified the Python record and committed a preference
+Dart verified preference retrieval and atomic deletion
+Python committed the definition, evidence and embedding and verified exact streaming recall.
+JavaScript rebuilt the shared index and verified both ranking contributions and evidence.
+Rust verified the shared index and typed vector over an authenticated WebSocket.
+Dart verified exact SKU lookup, atomic deletion and a new visibility watermark.

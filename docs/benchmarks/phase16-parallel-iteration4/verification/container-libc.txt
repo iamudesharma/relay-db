@@ -1,0 +1,2 @@
+ldd (Debian GLIBC 2.36-9+deb12u14) 2.36
+ldd (Debian GLIBC 2.36-9+deb12u14) 2.36

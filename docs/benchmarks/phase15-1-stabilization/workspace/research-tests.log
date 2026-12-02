@@ -1,0 +1,137 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.43s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_native_storage_research-d6e0fe0a5764aca2)
+
+running 4 tests
+test tests::concurrent_compare_and_swap_has_one_winner ... ok
+test tests::killed_writer_recovers_last_commit_and_discards_uncommitted_state ... ok
+test tests::reader_snapshot_stays_stable_and_separate_shards_write_independently ... ok
+test tests::writer_child ... ignored, spawned and killed by the recovery test
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests/parity.rs (target/phase10-runtime-qa/debug/deps/parity-aa64856a83fcd26d)
+
+running 1 test
+test scoped_transactions_and_replay_match_sqlite_after_reopen_and_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running unittests examples/compare.rs (target/phase10-runtime-qa/debug/examples/compare-934f3dcb92dbdc62)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/native_lab.rs (target/phase10-runtime-qa/debug/examples/native_lab-91808cbf496b61c4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase10_1_lexical_runtime.rs (target/phase10-runtime-qa/debug/examples/phase10_1_lexical_runtime-2f09f3f623e27c11)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase10_1_planner.rs (target/phase10-runtime-qa/debug/examples/phase10_1_planner-190b539217f1f62c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase10_distance.rs (target/phase10-runtime-qa/debug/examples/phase10_distance-dd2f9b7379b9847c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase10_durable_vectors.rs (target/phase10-runtime-qa/debug/examples/phase10_durable_vectors-37ed06e51d67a3fa)
+
+running 1 test
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests examples/phase10_vector.rs (target/phase10-runtime-qa/debug/examples/phase10_vector-b3d159fafb3c2fc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase83_mixed_models.rs (target/phase10-runtime-qa/debug/examples/phase83_mixed_models-3bfcefafe264597b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase83_wal_delta.rs (target/phase10-runtime-qa/debug/examples/phase83_wal_delta-e380a9588a1a76fa)
+
+running 2 tests
+test tests::corrupted_delta_is_rejected_at_segment_record_and_base_boundaries ... ok
+test tests::run_rejects_out_of_bounds_and_record_requires_same_segment_anchor ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests examples/phase84_snapshot_retention.rs (target/phase10-runtime-qa/debug/examples/phase84_snapshot_retention-8380aee7459d8e5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase85_compression.rs (target/phase10-runtime-qa/debug/examples/phase85_compression-a7042f6d090fd6b7)
+
+running 2 tests
+test tests::compressed_fixture_contains_independent_zlib_streams ... ok
+test tests::embedding_fixtures_are_dense_finite_float32_at_requested_dimensions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests examples/phase9_graph/main.rs (target/phase10-runtime-qa/debug/examples/phase9_graph-604fb74fcbc78d37)
+
+running 1 test
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests examples/phase9_semantic_runtime.rs (target/phase10-runtime-qa/debug/examples/phase9_semantic_runtime-ab9e2dbe33fdb045)
+
+running 6 tests
+test queue::tests::diagnostic_log_keeps_a_bounded_number_of_samples ... ok
+test queue::tests::full_read_queue_trace_records_the_attempt_and_reader_activity ... ok
+test queue::tests::read_diagnostics_preserve_typed_worker_outcomes_and_slow_stage_timestamps ... ok
+test queue::tests::read_queue_depth_is_explicitly_bounded ... ok
+test queue::tests::write_diagnostics_count_the_same_late_completions_as_the_existing_threshold ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests examples/scale.rs (target/phase10-runtime-qa/debug/examples/scale-9202b1bb89e70bc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/storage_lab/main.rs (target/phase10-runtime-qa/debug/examples/storage_lab-21581f44f0300649)
+
+running 7 tests
+test queue::tests::diagnostic_log_keeps_a_bounded_number_of_samples ... ok
+test queue::tests::full_read_queue_trace_records_the_attempt_and_reader_activity ... ok
+test queue::tests::read_diagnostics_preserve_typed_worker_outcomes_and_slow_stage_timestamps ... ok
+test queue::tests::read_queue_depth_is_explicitly_bounded ... ok
+test queue::tests::write_diagnostics_count_the_same_late_completions_as_the_existing_threshold ... ok
+test runtime::tests::ready_bulk_never_waits_to_fill ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests examples/sync_contract.rs (target/phase10-runtime-qa/debug/examples/sync_contract-1c946b7144c13968)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

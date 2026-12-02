@@ -1,0 +1,21 @@
+{"kind":"configuration","backend":"sqlite","platform":"macOS-27.2.1-arm64-arm-64bit-Mach-O","host":"shared development host","executable_sha256":"54d614a778dc1fc52bdc9d6d27b9fa503cfe5526aa2a42194a5bed18e7fbda0b","driver_sha256":"b01561f3baac689aaa685518d4ff1a4c6d97b8565b377796c9a610a2b0044ffc","corpus_sha256":"a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac","case_ids":["5a7c5a87554299683c1c62eb","5a7293655542991f9a20c4ff"],"sources":20,"labeled_support_sources":4,"source_assignments":20,"k":3,"shards":4,"readers_per_shard":1}
+{"kind":"publication","source_id":"0434d6a447ba9d1e138c6278","version":1}
+{"kind":"publication","source_id":"0be129ca3a83e55268278450","version":1}
+{"kind":"publication","source_id":"0dc502beef3336c60b1d783e","version":1}
+{"kind":"publication","source_id":"17b5bb384ea816a81347d9a0","version":1}
+{"kind":"publication","source_id":"1961e6448e869bac328f132c","version":1}
+{"kind":"publication","source_id":"1d041aa578030f005a8d8f93","version":1}
+{"kind":"publication","source_id":"1ecf718a709d90552352e3ff","version":1}
+{"kind":"publication","source_id":"22deeb5a92317c6104e1c8bc","version":1}
+{"kind":"publication","source_id":"3ff92349b77056e2aa9c04c0","version":1}
+{"kind":"publication","source_id":"4229561387bc3de576ab90dd","version":1}
+{"kind":"publication","source_id":"555902e726956fa045d5abbf","version":1}
+{"kind":"publication","source_id":"6553536144587826ef0beae0","version":1}
+{"kind":"publication","source_id":"66b487d561c42170c0c97d9a","version":1}
+{"kind":"publication","source_id":"8a61dc3704dda5c285ea88c5","version":1}
+{"kind":"publication","source_id":"adb18f5cc19f0d7bc2313c44","version":1}
+{"kind":"publication","source_id":"bfa7a1d2116dbf2d2197735f","version":1}
+{"kind":"publication","source_id":"c758749dd173dde401049252","version":1}
+{"kind":"publication","source_id":"efcaec62e6cc9bd24d4d42c9","version":1}
+{"kind":"publication","source_id":"f807ff9f3d607b14ed133e7f","version":1}
+{"kind":"publication","source_id":"f964bd1b267ce1ecde3ee40a","version":1}

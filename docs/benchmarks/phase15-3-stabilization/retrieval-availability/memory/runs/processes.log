@@ -1,0 +1,12 @@
+2026-12-02T06:37:49Z hnsw-development started command= target/phase15-3-retrieval-dual/release/examples/phase15_memory_scale --qualification-hnsw target/phase15-3-avail-memory/synthetic-development/fixture.json
+2026-12-02T06:37:53Z hnsw-development exited=0
+2026-12-02T06:37:54Z hnsw-esci started command= target/phase15-3-retrieval-dual/release/examples/phase15_memory_scale --qualification-hnsw target/phase15-3-avail-memory/esci-holdout/fixture.json
+2026-12-02T06:37:58Z hnsw-esci exited=0
+2026-12-02T06:37:59Z esci-sqlite started command= target/phase15-3-retrieval-dual/release/examples/phase15_memory_scale --qualification sqlite target/phase15-3-avail-memory/esci-holdout/fixture.json 100000 1
+2026-12-02T06:42:17Z esci-sqlite exited=0
+2026-12-02T06:42:18Z esci-native started command= target/phase15-3-retrieval-dual/release/examples/phase15_memory_scale --qualification native target/phase15-3-avail-memory/esci-holdout/fixture.json 100000 1
+2026-12-02T06:51:17Z esci-native exited=0
+2026-12-02T06:51:18Z synthetic-native started command= target/phase15-3-retrieval-dual/release/examples/phase15_memory_scale --qualification native target/phase15-3-avail-memory/synthetic-holdout/fixture.json 100000 1
+2026-12-02T06:58:15Z synthetic-native exited=0
+2026-12-02T06:58:16Z synthetic-sqlite started command= target/phase15-3-retrieval-dual/release/examples/phase15_memory_scale --qualification sqlite target/phase15-3-avail-memory/synthetic-holdout/fixture.json 100000 1
+2026-12-02T07:00:02Z synthetic-sqlite exited=0

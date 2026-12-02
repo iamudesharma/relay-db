@@ -1,0 +1,27 @@
+{
+  "cpu": "Apple M1 Pro",
+  "model": "MacBookPro18,3",
+  "architecture": "arm64",
+  "logical_cpus": 10,
+  "physical_ram_bytes": "17179869184",
+  "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+  "os_version": "27.2.1",
+  "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1631811800 250935520    87%    /System/Volumes/Data",
+  "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+  "host_load_1_5_15": [
+    2.99755859375,
+    4.0224609375,
+    4.203125
+  ],
+  "power": "Now drawing from 'AC Power'",
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "storage": {
+    "FileSystemPersonality": null,
+    "FilesystemType": "apfs",
+    "BusProtocol": "Apple Fabric",
+    "MediaName": "",
+    "SolidState": true,
+    "Internal": true,
+    "TotalSize": 994662584320
+  }
+}

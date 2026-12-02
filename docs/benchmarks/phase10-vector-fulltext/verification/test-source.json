@@ -1,0 +1,17 @@
+{
+  "base_archive_sha256": "31007feb2b41f133820162ec25461e67eb864130978a4a1f6edd4e43e1e48ce5",
+  "overlay_files": {
+    "crates/relay-core/tests/phase10_search.rs": {
+      "archive_sha256": "570533df263985146a1f1159efbfa70649b4a6baaf331f07b3fa42764a27dd37",
+      "tested_sha256": "6b9f35b93dec47ae6d441301d05c9586273e1834aa6c68e5732bec2c0a272fbd"
+    },
+    "crates/relay-core/tests/phase10_vector_properties.rs": {
+      "archive_sha256": "3ca67de09105e19703b46405a3c0653f8107763dd63216536b14125458b959f1",
+      "tested_sha256": "6afb977020bf10c2c92ec82c0e69d8dcb5811f7748115c747adce3ddec9d1095"
+    },
+    "experiments/native-storage/examples/phase10_durable_vectors.rs": {
+      "archive_sha256": "c2bcc4a89f688d4db0fafaa984d1b9fe6a3074406d7bba52e6c0f20c3d98f5d6",
+      "tested_sha256": "9590531daf3b10cc5da0e30b71fff85b16ff3e1690b30d4baa483ccd05aab8d4"
+    }
+  }
+}

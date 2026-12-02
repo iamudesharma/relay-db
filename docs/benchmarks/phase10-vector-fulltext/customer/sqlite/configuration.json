@@ -1,0 +1,36 @@
+{
+  "args": [
+    "scripts/phase10_quality.py",
+    "--relaydb",
+    "target/phase10-qualified/relaydb",
+    "--backend",
+    "sqlite",
+    "docs/benchmarks/phase10-vector-fulltext/customer/sqlite"
+  ],
+  "source_sha256": "f2462deed9f6aa5f433025c5ceecf9d23b0d43d323738705498f74fb843a59ad",
+  "fixture_sha256": "2c40d7929cfdb7fbacf3b7bd22cd41e1f3f8c4a201683a9c6828c7353561de51",
+  "binary_sha256": "f993b563243d2c8c06af37bfe0b543dba58816505a3b4b8244b2fabee0466834",
+  "sdk_sha256": "229cf93966309769bd49da06811c95ed6ece5823c1dc0e00c9b018b71fbe7908",
+  "backend": "sqlite",
+  "repeats": 3,
+  "methods": [
+    "vector",
+    "bm25",
+    "structured",
+    "graph",
+    "eligible_vector",
+    "eligible_bm25",
+    "rrf",
+    "normalized",
+    "ann_rrf"
+  ],
+  "machine": {
+    "system": "Darwin",
+    "node": "Udesh-truetech.local",
+    "release": "27.2.0",
+    "version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "start": "2026-12-01T10:33:25.057163+00:00"
+}

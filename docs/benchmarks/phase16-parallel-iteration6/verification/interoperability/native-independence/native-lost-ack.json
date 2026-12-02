@@ -1,0 +1,10 @@
+{
+  "backend": "native",
+  "commit_visible_without_reading_response": true,
+  "different_mutation_retry": "IDEMPOTENCY_CONFLICT",
+  "executable_sha256": "c37eb856e3f962ddc0885e7401c02e40935db9a94c6ff8612250298bc6198fc3",
+  "original_mutation_retry": "committed",
+  "process_exit": "SIGKILL",
+  "recovered_documents": 2,
+  "recovered_events_after_retry": 2
+}

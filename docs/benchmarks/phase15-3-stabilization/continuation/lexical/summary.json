@@ -1,0 +1,828 @@
+{
+  "cases": {
+    "native-2000": {
+      "completed": true,
+      "build": {
+        "stage": "build",
+        "ns": 786389833,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 7189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "0f3d51c3b17741b3d55f7d65732c1e3d-7189",
+          "ready": true,
+          "records": 7189,
+          "retained_bytes": 74575181,
+          "source_watermark": "0f3d51c3b17741b3d55f7d65732c1e3d-7189",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500600209408,
+          "resident_bytes": 84705280,
+          "total_user": 26057551,
+          "total_system": 4923029,
+          "threads_user": 26056035,
+          "threads_system": 4897440,
+          "policy": 1,
+          "faults": 6408,
+          "pageins": 0,
+          "cow_faults": 111,
+          "messages_sent": 59,
+          "messages_received": 29,
+          "mach_syscalls": 2099,
+          "unix_syscalls": 18424,
+          "context_switches": 9067,
+          "threads": 27,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 77611536
+        },
+        "io": {
+          "read_bytes": 454656,
+          "written_bytes": 71405568
+        },
+        "durable_bytes": 64058628
+      },
+      "reopen_rebuild": {
+        "stage": "reopen_rebuild",
+        "ns": 701491292,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 7189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "0f3d51c3b17741b3d55f7d65732c1e3d-7191",
+          "ready": true,
+          "records": 7188,
+          "retained_bytes": 74572874,
+          "source_watermark": "0f3d51c3b17741b3d55f7d65732c1e3d-7191",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500590657536,
+          "resident_bytes": 70565888,
+          "total_user": 16501406,
+          "total_system": 779854,
+          "threads_user": 16501406,
+          "threads_system": 779854,
+          "policy": 1,
+          "faults": 4588,
+          "pageins": 2,
+          "cow_faults": 117,
+          "messages_sent": 51,
+          "messages_received": 25,
+          "mach_syscalls": 235,
+          "unix_syscalls": 18710,
+          "context_switches": 581,
+          "threads": 23,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 63193592
+        },
+        "io": {
+          "read_bytes": 0,
+          "written_bytes": 32768
+        },
+        "durable_bytes": 31570916
+      },
+      "judged": {
+        "stage": "holdout_summary",
+        "counts": {
+          "ok": 300
+        },
+        "recall_at_10_successful": 0.7807777777777777
+      },
+      "judged_latency": {
+        "p50_ms": 3.484125,
+        "p95_ms": 5.616916,
+        "p99_ms": 6.409875
+      },
+      "large_posting": {
+        "stage": "large_posting",
+        "mode": "terms",
+        "ns": 1353542,
+        "status": "ok",
+        "hits": [
+          "needle-de",
+          "needle-el",
+          "needle-en",
+          "needle-es",
+          "needle-fr",
+          "needle-ru",
+          "append-de-1005",
+          "append-de-1011",
+          "append-de-1017",
+          "append-de-1023"
+        ],
+        "plan": "bm25",
+        "occurrences": 2006
+      },
+      "controls": {
+        "phrase": 6,
+        "identifier": 6,
+        "tenant_isolation": 6,
+        "during_update": 1,
+        "after_update": 1,
+        "replacement": 1,
+        "during_delete": 1,
+        "after_delete": 1,
+        "reopen_deleted": 1,
+        "reopen_live": 1
+      },
+      "configuration": {
+        "stage": "configuration",
+        "backend": "native",
+        "source_sha256": "09394dcdd602aa2726dd842979407773a0eb8f7634c21f2f4b402d79043d99e5",
+        "binary_sha256": "1308fa94c7d4bd1e9bd651dc8900c7c6553be9ad4fd82a2aad35df40ae24e26c",
+        "dataset": {
+          "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+          "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+          "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+        },
+        "deployment": "private authenticated loopback, shared developer host",
+        "multilingual_distractors": 2000,
+        "languages": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "ru",
+          "el"
+        ],
+        "host": {
+          "cpu": "Apple M1 Pro",
+          "model": "MacBookPro18,3",
+          "architecture": "arm64",
+          "logical_cpus": 10,
+          "physical_ram_bytes": "17179869184",
+          "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+          "os_version": "27.2.1",
+          "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1826085208  29405936    99%    /System/Volumes/Data",
+          "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+          "host_load_1_5_15": [
+            4.70849609375,
+            5.51513671875,
+            6.560546875
+          ],
+          "power": "Now drawing from 'AC Power'",
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+          "storage": {
+            "FileSystemPersonality": null,
+            "FilesystemType": "apfs",
+            "BusProtocol": "Apple Fabric",
+            "MediaName": "",
+            "SolidState": true,
+            "Internal": true,
+            "TotalSize": 994662584320
+          }
+        }
+      }
+    },
+    "sqlite-2000": {
+      "completed": true,
+      "build": {
+        "stage": "build",
+        "ns": 793601292,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 7189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "c295caf4b98e47f6480149e77a09116f-7189",
+          "ready": true,
+          "records": 7189,
+          "retained_bytes": 74575181,
+          "source_watermark": "c295caf4b98e47f6480149e77a09116f-7189",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500589903872,
+          "resident_bytes": 71516160,
+          "total_user": 26577058,
+          "total_system": 7575841,
+          "threads_user": 26577058,
+          "threads_system": 7575841,
+          "policy": 1,
+          "faults": 4829,
+          "pageins": 0,
+          "cow_faults": 114,
+          "messages_sent": 48,
+          "messages_received": 23,
+          "mach_syscalls": 231,
+          "unix_syscalls": 118801,
+          "context_switches": 7420,
+          "threads": 21,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 64537080
+        },
+        "io": {
+          "read_bytes": 114688,
+          "written_bytes": 96153600
+        },
+        "durable_bytes": 28095272
+      },
+      "reopen_rebuild": {
+        "stage": "reopen_rebuild",
+        "ns": 766288791,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 7189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "c295caf4b98e47f6480149e77a09116f-7191",
+          "ready": true,
+          "records": 7188,
+          "retained_bytes": 74572874,
+          "source_watermark": "c295caf4b98e47f6480149e77a09116f-7191",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500580417536,
+          "resident_bytes": 70434816,
+          "total_user": 17031613,
+          "total_system": 1326912,
+          "threads_user": 17031613,
+          "threads_system": 1326912,
+          "policy": 1,
+          "faults": 4595,
+          "pageins": 11,
+          "cow_faults": 124,
+          "messages_sent": 47,
+          "messages_received": 23,
+          "mach_syscalls": 214,
+          "unix_syscalls": 64177,
+          "context_switches": 788,
+          "threads": 17,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 61882848
+        },
+        "io": {
+          "read_bytes": 40960,
+          "written_bytes": 950272
+        },
+        "durable_bytes": 23748608
+      },
+      "judged": {
+        "stage": "holdout_summary",
+        "counts": {
+          "ok": 300
+        },
+        "recall_at_10_successful": 0.7807777777777777
+      },
+      "judged_latency": {
+        "p50_ms": 3.04625,
+        "p95_ms": 5.644291,
+        "p99_ms": 6.521292
+      },
+      "large_posting": {
+        "stage": "large_posting",
+        "mode": "terms",
+        "ns": 1186583,
+        "status": "ok",
+        "hits": [
+          "needle-de",
+          "needle-el",
+          "needle-en",
+          "needle-es",
+          "needle-fr",
+          "needle-ru",
+          "append-de-1005",
+          "append-de-1011",
+          "append-de-1017",
+          "append-de-1023"
+        ],
+        "plan": "bm25",
+        "occurrences": 2006
+      },
+      "controls": {
+        "phrase": 6,
+        "identifier": 6,
+        "tenant_isolation": 6,
+        "during_update": 1,
+        "after_update": 1,
+        "replacement": 1,
+        "during_delete": 1,
+        "after_delete": 1,
+        "reopen_deleted": 1,
+        "reopen_live": 1
+      },
+      "configuration": {
+        "stage": "configuration",
+        "backend": "sqlite",
+        "source_sha256": "09394dcdd602aa2726dd842979407773a0eb8f7634c21f2f4b402d79043d99e5",
+        "binary_sha256": "fff7afae33b5364db3bf9bc0bf9239da4a691b48555ab536a5b41d5abb0692ef",
+        "dataset": {
+          "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+          "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+          "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+        },
+        "deployment": "private authenticated loopback, shared developer host",
+        "multilingual_distractors": 2000,
+        "languages": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "ru",
+          "el"
+        ],
+        "host": {
+          "cpu": "Apple M1 Pro",
+          "model": "MacBookPro18,3",
+          "architecture": "arm64",
+          "logical_cpus": 10,
+          "physical_ram_bytes": "17179869184",
+          "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+          "os_version": "27.2.1",
+          "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1826064608  29426536    99%    /System/Volumes/Data",
+          "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+          "host_load_1_5_15": [
+            4.8583984375,
+            5.515625,
+            6.5478515625
+          ],
+          "power": "Now drawing from 'AC Power'",
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+          "storage": {
+            "FileSystemPersonality": null,
+            "FilesystemType": "apfs",
+            "BusProtocol": "Apple Fabric",
+            "MediaName": "",
+            "SolidState": true,
+            "Internal": true,
+            "TotalSize": 994662584320
+          }
+        }
+      }
+    },
+    "sqlite-12000": {
+      "completed": true,
+      "build": {
+        "stage": "build",
+        "ns": 1209463292,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 17189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "84d6c13f3116c94ad365751cac7db1ed-17189",
+          "ready": true,
+          "records": 17189,
+          "retained_bytes": 99382791,
+          "source_watermark": "84d6c13f3116c94ad365751cac7db1ed-17189",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500587020288,
+          "resident_bytes": 83771392,
+          "total_user": 45244937,
+          "total_system": 16841213,
+          "threads_user": 45175231,
+          "threads_system": 16743142,
+          "policy": 1,
+          "faults": 5824,
+          "pageins": 0,
+          "cow_faults": 114,
+          "messages_sent": 48,
+          "messages_received": 23,
+          "mach_syscalls": 241,
+          "unix_syscalls": 200232,
+          "context_switches": 19714,
+          "threads": 20,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 80544248
+        },
+        "io": {
+          "read_bytes": 851968,
+          "written_bytes": 192557056
+        },
+        "durable_bytes": 29831976
+      },
+      "reopen_rebuild": {
+        "stage": "reopen_rebuild",
+        "ns": 881923916,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 17189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "84d6c13f3116c94ad365751cac7db1ed-17191",
+          "ready": true,
+          "records": 17188,
+          "retained_bytes": 99380484,
+          "source_watermark": "84d6c13f3116c94ad365751cac7db1ed-17191",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500579844096,
+          "resident_bytes": 86786048,
+          "total_user": 19446302,
+          "total_system": 1820115,
+          "threads_user": 19446302,
+          "threads_system": 1820115,
+          "policy": 1,
+          "faults": 5589,
+          "pageins": 20,
+          "cow_faults": 121,
+          "messages_sent": 47,
+          "messages_received": 23,
+          "mach_syscalls": 218,
+          "unix_syscalls": 92286,
+          "context_switches": 765,
+          "threads": 17,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 78234080
+        },
+        "io": {
+          "read_bytes": 3018752,
+          "written_bytes": 1212416
+        },
+        "durable_bytes": 25505792
+      },
+      "judged": {
+        "stage": "holdout_summary",
+        "counts": {
+          "ok": 300
+        },
+        "recall_at_10_successful": 0.763
+      },
+      "judged_latency": {
+        "p50_ms": 2.930542,
+        "p95_ms": 5.810333,
+        "p99_ms": 7.382417
+      },
+      "large_posting": {
+        "stage": "large_posting",
+        "mode": "terms",
+        "ns": 4417917,
+        "status": "ok",
+        "hits": [
+          "needle-de",
+          "needle-el",
+          "needle-en",
+          "needle-es",
+          "needle-fr",
+          "needle-ru",
+          "append-de-10005",
+          "append-de-10011",
+          "append-de-10017",
+          "append-de-10023"
+        ],
+        "plan": "bm25",
+        "occurrences": 12006
+      },
+      "controls": {
+        "phrase": 6,
+        "identifier": 6,
+        "tenant_isolation": 6,
+        "during_update": 1,
+        "after_update": 1,
+        "replacement": 1,
+        "during_delete": 1,
+        "after_delete": 1,
+        "reopen_deleted": 1,
+        "reopen_live": 1
+      },
+      "configuration": {
+        "stage": "configuration",
+        "backend": "sqlite",
+        "source_sha256": "09394dcdd602aa2726dd842979407773a0eb8f7634c21f2f4b402d79043d99e5",
+        "binary_sha256": "fff7afae33b5364db3bf9bc0bf9239da4a691b48555ab536a5b41d5abb0692ef",
+        "dataset": {
+          "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+          "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+          "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+        },
+        "deployment": "private authenticated loopback, shared developer host",
+        "multilingual_distractors": 12000,
+        "languages": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "ru",
+          "el"
+        ],
+        "host": {
+          "cpu": "Apple M1 Pro",
+          "model": "MacBookPro18,3",
+          "architecture": "arm64",
+          "logical_cpus": 10,
+          "physical_ram_bytes": "17179869184",
+          "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+          "os_version": "27.2.1",
+          "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1826047928  29443216    99%    /System/Volumes/Data",
+          "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+          "host_load_1_5_15": [
+            4.65869140625,
+            5.44921875,
+            6.51171875
+          ],
+          "power": "Now drawing from 'AC Power'",
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+          "storage": {
+            "FileSystemPersonality": null,
+            "FilesystemType": "apfs",
+            "BusProtocol": "Apple Fabric",
+            "MediaName": "",
+            "SolidState": true,
+            "Internal": true,
+            "TotalSize": 994662584320
+          }
+        }
+      }
+    },
+    "native-12000": {
+      "completed": true,
+      "build": {
+        "stage": "build",
+        "ns": 807076208,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 17189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "1d01cde3de3f47371cd3f9aa25759ead-17189",
+          "ready": true,
+          "records": 17189,
+          "retained_bytes": 99382791,
+          "source_watermark": "1d01cde3de3f47371cd3f9aa25759ead-17189",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500597833728,
+          "resident_bytes": 107053056,
+          "total_user": 41093370,
+          "total_system": 11082508,
+          "threads_user": 41077247,
+          "threads_system": 10932985,
+          "policy": 1,
+          "faults": 6813,
+          "pageins": 0,
+          "cow_faults": 113,
+          "messages_sent": 60,
+          "messages_received": 29,
+          "mach_syscalls": 4634,
+          "unix_syscalls": 35863,
+          "context_switches": 19114,
+          "threads": 26,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 92226088
+        },
+        "io": {
+          "read_bytes": 561152,
+          "written_bytes": 147492864
+        },
+        "durable_bytes": 116677424
+      },
+      "reopen_rebuild": {
+        "stage": "reopen_rebuild",
+        "ns": 798507875,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 100663296,
+            "max_records": 17189,
+            "metric": "cosine",
+            "model": "lexical",
+            "model_version": "1",
+            "source": "documents"
+          },
+          "indexed_watermark": "1d01cde3de3f47371cd3f9aa25759ead-17191",
+          "ready": true,
+          "records": 17188,
+          "retained_bytes": 99380484,
+          "source_watermark": "1d01cde3de3f47371cd3f9aa25759ead-17191",
+          "vectors": 0
+        },
+        "process": {
+          "virtual_bytes": 500591214592,
+          "resident_bytes": 90357760,
+          "total_user": 18486098,
+          "total_system": 1003053,
+          "threads_user": 18486098,
+          "threads_system": 1003053,
+          "policy": 1,
+          "faults": 5797,
+          "pageins": 18,
+          "cow_faults": 113,
+          "messages_sent": 51,
+          "messages_received": 25,
+          "mach_syscalls": 240,
+          "unix_syscalls": 18616,
+          "context_switches": 666,
+          "threads": 23,
+          "running_threads": 0,
+          "priority": 31,
+          "physical_footprint_bytes": 83001872
+        },
+        "io": {
+          "read_bytes": 40960,
+          "written_bytes": 32768
+        },
+        "durable_bytes": 33647584
+      },
+      "judged": {
+        "stage": "holdout_summary",
+        "counts": {
+          "ok": 300
+        },
+        "recall_at_10_successful": 0.763
+      },
+      "judged_latency": {
+        "p50_ms": 3.4145,
+        "p95_ms": 5.568167,
+        "p99_ms": 6.422416
+      },
+      "large_posting": {
+        "stage": "large_posting",
+        "mode": "terms",
+        "ns": 3390375,
+        "status": "ok",
+        "hits": [
+          "needle-de",
+          "needle-el",
+          "needle-en",
+          "needle-es",
+          "needle-fr",
+          "needle-ru",
+          "append-de-10005",
+          "append-de-10011",
+          "append-de-10017",
+          "append-de-10023"
+        ],
+        "plan": "bm25",
+        "occurrences": 12006
+      },
+      "controls": {
+        "phrase": 6,
+        "identifier": 6,
+        "tenant_isolation": 6,
+        "during_update": 1,
+        "after_update": 1,
+        "replacement": 1,
+        "during_delete": 1,
+        "after_delete": 1,
+        "reopen_deleted": 1,
+        "reopen_live": 1
+      },
+      "configuration": {
+        "stage": "configuration",
+        "backend": "native",
+        "source_sha256": "09394dcdd602aa2726dd842979407773a0eb8f7634c21f2f4b402d79043d99e5",
+        "binary_sha256": "1308fa94c7d4bd1e9bd651dc8900c7c6553be9ad4fd82a2aad35df40ae24e26c",
+        "dataset": {
+          "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+          "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+          "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+        },
+        "deployment": "private authenticated loopback, shared developer host",
+        "multilingual_distractors": 12000,
+        "languages": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "ru",
+          "el"
+        ],
+        "host": {
+          "cpu": "Apple M1 Pro",
+          "model": "MacBookPro18,3",
+          "architecture": "arm64",
+          "logical_cpus": 10,
+          "physical_ram_bytes": "17179869184",
+          "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+          "os_version": "27.2.1",
+          "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1826033912  29457512    99%    /System/Volumes/Data",
+          "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+          "host_load_1_5_15": [
+            4.48486328125,
+            5.36767578125,
+            6.45751953125
+          ],
+          "power": "Now drawing from 'AC Power'",
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+          "storage": {
+            "FileSystemPersonality": null,
+            "FilesystemType": "apfs",
+            "BusProtocol": "Apple Fabric",
+            "MediaName": "",
+            "SolidState": true,
+            "Internal": true,
+            "TotalSize": 994662584320
+          }
+        }
+      }
+    }
+  },
+  "parity": {
+    "same_fixture_both_backends_2000": {
+      "judged_a": 300,
+      "judged_b": 300,
+      "compared": 300,
+      "same_order": 300
+    },
+    "same_fixture_both_backends_12000": {
+      "judged_a": 300,
+      "judged_b": 300,
+      "compared": 300,
+      "same_order": 300
+    },
+    "native-2000_vs_archived": {
+      "judged_a": 300,
+      "judged_b": 300,
+      "compared": 300,
+      "same_order": 300
+    },
+    "sqlite-2000_vs_archived": {
+      "judged_a": 300,
+      "judged_b": 300,
+      "compared": 300,
+      "same_order": 300
+    }
+  },
+  "host": {
+    "sample_count": 10,
+    "sampled_max_1min_load": 4.8583984375,
+    "max_compiler_processes": 0,
+    "vm_counter_deltas": {
+      "Pageouts": 335,
+      "Swapins": 791,
+      "Swapouts": 0
+    }
+  }
+}

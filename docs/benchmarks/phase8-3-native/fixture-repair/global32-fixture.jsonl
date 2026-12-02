@@ -1,0 +1,1 @@
+{"engine":"native","path":"runtime83-global","result":{"all_shards_reopened_at_data_frontier":true,"documents_per_partition":1024,"fixture":{"Unix":[112,104,97,115,101,56,51,45,110,97,116,105,118,101,45,51,50,45,114,117,110,116,105,109,101,56,51,45,103,108,111,98,97,108,45,50,45,52,48,57,54]},"partitions_per_shard":8,"shards":32,"versions_checked":262144},"type":"mixed"}

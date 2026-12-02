@@ -1,0 +1,32 @@
+{
+  "source_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "binary_sha256": "2ec9bac0076acf0cc1668e3b57d8af25cc0c552d739a72b452bba080866e9114",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked",
+    "-j1",
+    "--manifest-path",
+    "experiments/native-storage/Cargo.toml",
+    "--example",
+    "storage_lab"
+  ],
+  "run": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "docs/benchmarks/phase8-5-native/read_refusals.py",
+    "capture",
+    "/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-binaries/regression-storage-lab",
+    "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase9-graph/native-crud-1200s.jsonl",
+    "--fixtures",
+    "/Users/udesh/Documents/Code/relay-db/target/phase9-regression-fixtures",
+    "--seconds",
+    "1200",
+    "--depths",
+    "64",
+    "--repeats",
+    "1"
+  ],
+  "utc": "2026-12-01T07:54:18.218374+00:00"
+}

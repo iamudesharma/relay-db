@@ -8,12 +8,22 @@ repository = "https://github.com/iamudesharma/relay-db"
 description = "Experimental native Rust storage kernel for RelayDB"
 
 [features]
-shared-wal-research = []
+shared-wal-research = ["dep:miniz_oxide"]
 secondary-index-research = []
 
 [dependencies]
 crc = "3.4"
+miniz_oxide = { version = "=0.8.9", optional = true }
 
 [dev-dependencies]
+serde_json.workspace = true
 proptest = "1"
 tempfile = "3"
+
+[[example]]
+name = "shared_domain"
+required-features = ["shared-wal-research"]
+
+[[example]]
+name = "retention_pressure"
+required-features = ["shared-wal-research"]

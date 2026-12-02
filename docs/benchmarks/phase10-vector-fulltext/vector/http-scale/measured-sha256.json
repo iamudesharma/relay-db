@@ -1,0 +1,18 @@
+{
+  "README.md": "87a2a864e6f3bf843a8e4031a40e7656a3ac135a4a85ff69b203922a1e583345",
+  "native/configuration.json": "da584019883cacc08f9c681d99c77edb9845e59e5b83dacd711d9a2e82d3f879",
+  "native/report.md": "7ff66f5fa2b81b3a21d4be1d8e606ecd156698089aca6b7709d26a9e2c45112a",
+  "native/requests.jsonl": "326cb7f2a0011d9b30b33225292e118ae3affe28462b104f940b55d96f614fc4",
+  "native/summary.json": "d11ad0f295cb32e6acd787711177cb51a4764903a03e7ee968e98c85c85b1237",
+  "native.console": "d5b93f9687868aa2f231faeff4246b89e8378cc79993d13f5c535fd2dc822d10",
+  "sqlite/configuration.json": "ea2d0fbefb8ba4c6b99f09b3f2d7d8519491f5842515b8350a98046a02cb2e50",
+  "sqlite/report.md": "7b5bb51ee65456c994d409650296f3d6b9f0197dbfd07cfdc046ab08611b04b6",
+  "sqlite/requests.jsonl": "571b0c06c2e9e5e4e1bfc3cbb9f9fa388233c9f498fff14e12cfcf2702272f5a",
+  "sqlite/summary.json": "adfa6ccec15d72c800d590e80913bcb3c0da4ca6ed692c39133f82fe24a0a22d",
+  "sqlite-sandbox-preflight/configuration.json": "4794cd5ac313baed7b7feb5052d81cc87a0819aac558e0b5148e252bb70abb77",
+  "sqlite-sandbox-preflight/console.log": "ddb3140a7201b16eb121b0dc70bae58dcef063bb7ae0946e4b62dd53552c4ba5",
+  "sqlite-sandbox-preflight/report.md": "3b84df5224bc9c29fdd75069dd6358dd7b9935d7a01011ab2f6eb4169e89ad23",
+  "sqlite-sandbox-preflight/requests.jsonl": "b36fd53dfc72bb836763bd5a71bea6d73fcfdef3970014266c0488910e823708",
+  "sqlite-sandbox-preflight/summary.json": "b4e8cd37d2333763cff7ed696deaa2822fd66f53b9efc920a5eeecfd98334116",
+  "sqlite.console": "fd08cbc399a3b75b1091e5c1772a239dbc61477edbe219312316a73a981a3536"
+}

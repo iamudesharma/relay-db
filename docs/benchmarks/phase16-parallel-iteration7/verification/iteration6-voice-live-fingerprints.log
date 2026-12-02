@@ -1,0 +1,15 @@
+target/phase16-iteration6-release/release/relaydb: OK
+target/phase16-iteration6-native/release/relaydb: OK
+/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/store_contract-34c7d2f8658e04ae: FAILED
+/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/duplex_e2e-9001432ebb1645c8: FAILED
+/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/local_models_benchmark-09937110d54e0b0e: FAILED
+/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/local_models_smoke-1b00468251d74496: FAILED
+/Users/udesh/Documents/Code/voice_agents/models/llm/LFM2.5-350M-Q5_K_M.gguf: OK
+/Users/udesh/Documents/Code/voice_agents/models/embeddings/all-MiniLM-L6-v2-Q8_0.gguf: OK
+/Users/udesh/Documents/Code/voice_agents/models/tts/pocket/pocket-tts: OK
+/Users/udesh/Documents/Code/voice_agents/models/stt/zipformer-streaming-en-20m/test_wavs/0.wav: OK
+/Users/udesh/Documents/Code/voice_agents/models/stt/zipformer-streaming-en-20m/decoder-epoch-99-avg-1.onnx: OK
+/Users/udesh/Documents/Code/voice_agents/models/stt/zipformer-streaming-en-20m/encoder-epoch-99-avg-1.int8.onnx: OK
+/Users/udesh/Documents/Code/voice_agents/models/stt/zipformer-streaming-en-20m/joiner-epoch-99-avg-1.int8.onnx: OK
+/Users/udesh/Documents/Code/voice_agents/models/stt/zipformer-streaming-en-20m/tokens.txt: OK
+shasum: WARNING: 4 computed checksums did NOT match

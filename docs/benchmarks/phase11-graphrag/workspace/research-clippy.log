@@ -1,0 +1,25 @@
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Checking relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+error: large size difference between variants
+  --> examples/scale.rs:19:1
+   |
+19 | / enum Engine {
+20 | |     Sqlite { db: Database, key: String },
+   | |     ------------------------------------ the largest variant contains at least 336 bytes
+21 | |     Redb(Store),
+   | |     ----------- the second-largest variant contains at least 24 bytes
+22 | | }
+   | |_^ the entire enum is at least 336 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+   = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+20 -     Sqlite { db: Database, key: String },
+20 +     Sqlite { db: Box<Database>, key: String },
+   |
+
+error: could not compile `relay-native-storage-research` (example "scale") due to 1 previous error

@@ -1,0 +1,13 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.72s
+     Running unittests src/lib.rs (target/iter3-context-check/debug/deps/relay_core-7149e4b561586044)
+
+running 5 tests
+test database::graph_memory::tests::concurrent_graph_deletion_requires_resynchronization ... ok
+test database::graph_memory::tests::intelligent_context_requires_resync_when_the_selected_graph_changes ... ok
+test database::graph_memory::tests::intelligent_sources_share_bounded_authority_and_preserve_graph_results ... ok
+test database::graph_memory::tests::revision_alias_conflict_budgets_and_authority ... ok
+test database::graph_memory::tests::unavailable_knowledge_source_removes_link_evidence ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 1.47s
+

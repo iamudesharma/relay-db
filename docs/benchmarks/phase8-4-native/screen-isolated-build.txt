@@ -1,0 +1,5 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase84-screen.igydfh/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase84-screen.igydfh/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase84-screen.igydfh/experiments/native-storage)
+    Finished `release` profile [optimized] target(s) in 18.76s

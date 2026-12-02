@@ -1,0 +1,12 @@
+{
+  "README.md": "77e8cd311f96fcfe04b68dc6fde543a338e9ed1a27d02cc62ce4ac4e746e797f",
+  "corpus.json": "5dfa5f8e52c49339e6ca42241d69297c96f80267bf5d5c1dde9bcf8c092d63d3",
+  "encode.log": "2ddec34635049f70e22d09aecc288c679448c15e9da464f01978ea95accb2b06",
+  "native/configuration.json": "a7b16b8fd2d349368807352aeb438bd6e6f93fedc33fe35af42bceaadcab0002",
+  "native/requests.jsonl": "3bb5b033d627c2120888b6b8f6bc41c2f5cd116a33fe63d2b229cb3c120ebe58",
+  "native/summary.json": "1a9d8a4b1e4682e60654d139b904cd65e414c4a330c96df2290a976acad19030",
+  "protocol.json": "9cb3ad46c47d97bbf9acf252f61dddd3218d442d26f81707cbf37502aab09c9c",
+  "sqlite/configuration.json": "aebcb6edce848e5d078a7a860a0935f8c33d69a1c2141420e57fc614dd2ba6fd",
+  "sqlite/requests.jsonl": "73aaa48c5f74211df37ef06848c19336c01a7bfe81269419943ad342e0e9eaf8",
+  "sqlite/summary.json": "f33775b0fa8b38295b33dc9eb959211f0050c8a2b30dbd4a5720f1eb2072e4f8"
+}

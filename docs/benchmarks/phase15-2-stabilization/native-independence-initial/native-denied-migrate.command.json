@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/Users/udesh/Documents/Code/relay-db/target/phase15-2-native-only/release/relaydb",
+    "--config",
+    "/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase11-04n7v3ot/config.json",
+    "--data-dir",
+    "/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase11-04n7v3ot/db",
+    "--native-storage",
+    "--global-wal",
+    "migrate"
+  ],
+  "exit_code": 1
+}

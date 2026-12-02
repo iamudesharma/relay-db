@@ -27,6 +27,7 @@ struct State {
     in_use: usize,
     last_used: Instant,
     failure: Option<String>,
+    overloaded_loads: u64,
     previous_metrics: WriteQueueMetrics,
 }
 
@@ -36,6 +37,8 @@ pub(crate) struct Slot {
     write_bytes: Arc<Semaphore>,
     bulk_bytes: Arc<Semaphore>,
     voice_bytes: Arc<Semaphore>,
+    #[cfg(feature = "native-shared-wal")]
+    shared: Option<crate::NativeShard>,
     file_lock: Arc<File>,
     state: Mutex<State>,
     wake: watch::Sender<()>,
@@ -50,6 +53,7 @@ impl Slot {
         bulk_bytes: Arc<Semaphore>,
         voice_bytes: Arc<Semaphore>,
         file_lock: Arc<File>,
+        #[cfg(feature = "native-shared-wal")] shared: Option<crate::NativeShard>,
     ) -> Arc<Self> {
         Arc::new(Self {
             id,
@@ -57,6 +61,8 @@ impl Slot {
             write_bytes,
             bulk_bytes,
             voice_bytes,
+            #[cfg(feature = "native-shared-wal")]
+            shared,
             file_lock,
             state: Mutex::new(State {
                 status: ShardState::Unloaded,
@@ -64,6 +70,7 @@ impl Slot {
                 in_use: 0,
                 last_used: Instant::now(),
                 failure: None,
+                overloaded_loads: 0,
                 previous_metrics: WriteQueueMetrics::default(),
             }),
             wake: watch::channel(()).0,
@@ -86,11 +93,34 @@ impl Slot {
         metrics
     }
 
+    /// Uses the quiesced shard's exact layout and configured memory budget.
+    #[cfg(feature = "native-storage")]
+    pub(crate) fn native_for_maintenance(&self) -> Result<crate::NativeShard> {
+        #[cfg(feature = "native-shared-wal")]
+        if let Some(shared) = &self.shared {
+            return Ok(shared.clone());
+        }
+        crate::NativeShard::open_with_config(
+            &crate::database::native_shard_path(&self.options.data_dir, self.id),
+            self.id,
+            self.options.native_config_for_shard(self.id),
+        )
+    }
+
     pub async fn lease(self: &Arc<Self>, admission: OwnedRwLockReadGuard<()>) -> Result<Lease> {
         let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
+        let mut changes = self.wake.subscribe();
+        let initial_overloads = self
+            .state
+            .lock()
+            .expect("shard lifecycle mutex poisoned")
+            .overloaded_loads;
         loop {
             let start_loading = {
                 let mut state = self.state.lock().expect("shard lifecycle mutex poisoned");
+                if state.overloaded_loads != initial_overloads {
+                    return Err(Error::Overloaded);
+                }
                 match state.status {
                     ShardState::Active => {
                         let runtime = state
@@ -129,6 +159,8 @@ impl Slot {
                         slot.bulk_bytes.clone(),
                         slot.voice_bytes.clone(),
                         slot.file_lock.clone(),
+                        #[cfg(feature = "native-shared-wal")]
+                        slot.shared.as_ref(),
                     );
                     let mut state = slot.state.lock().expect("shard lifecycle mutex poisoned");
                     match result {
@@ -137,6 +169,10 @@ impl Slot {
                             state.status = ShardState::Active;
                             state.last_used = Instant::now();
                         }
+                        Err(Error::Overloaded) => {
+                            state.overloaded_loads = state.overloaded_loads.wrapping_add(1);
+                            state.status = ShardState::Unloaded;
+                        }
                         Err(error) => {
                             state.status = ShardState::Failed;
                             state.failure = Some(error.to_string());
@@ -144,26 +180,6 @@ impl Slot {
                     }
                     slot.wake.send_replace(());
                 });
-            }
-            let mut changes = self.wake.subscribe();
-            // Close the window between publishing the load request and
-            // subscribing to the wake channel.
-            {
-                let mut state = self.state.lock().expect("shard lifecycle mutex poisoned");
-                if state.status == ShardState::Active {
-                    let runtime = state
-                        .workers
-                        .as_ref()
-                        .expect("active shard has workers")
-                        .clone();
-                    state.in_use += 1;
-                    state.last_used = Instant::now();
-                    return Ok(Lease {
-                        runtime: Some(runtime),
-                        slot: self.clone(),
-                        _admission: admission,
-                    });
-                }
             }
             tokio::time::timeout_at(deadline, changes.changed())
                 .await

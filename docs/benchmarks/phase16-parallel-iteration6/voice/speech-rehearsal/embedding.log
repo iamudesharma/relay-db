@@ -1,0 +1,20 @@
+0.00.204.667 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.204.686 W srv  llama_server: embeddings enabled with n_batch (2048) > n_ubatch (512)
+0.00.204.686 W srv  llama_server: setting n_batch = n_ubatch = 512 to avoid assertion failure
+0.00.204.759 I srv          init: The UI is disabled
+0.00.204.759 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.204.828 W srv  llama_server: -----------------
+0.00.204.830 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.204.830 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.204.830 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.204.830 W srv  llama_server: -----------------
+0.00.206.229 I srv    load_model: loading model '/Users/udesh/Documents/Code/voice_agents/models/embeddings/all-MiniLM-L6-v2-Q8_0.gguf'
+0.00.269.016 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.882.569 W srv    load_model: speculative decoding not supported by this context
+0.00.882.572 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'false'
+0.00.885.017 I srv  llama_server: model loaded
+0.00.885.022 I srv  llama_server: listening on http://127.0.0.1:49975
+0.01.963.303 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.01.963.310 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.01.992.929 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4, truncated = 0
+0.02.913.672 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,20 @@
+[
+  {
+    "backend": "sqlite",
+    "docs": 5183,
+    "retained_bytes": 84315036,
+    "budget_bytes": 100663296,
+    "build_ns": 5956785542,
+    "query_p95_ms": 3.73275,
+    "identical_top_ten": 300
+  },
+  {
+    "backend": "native",
+    "docs": 5183,
+    "retained_bytes": 84315036,
+    "budget_bytes": 100663296,
+    "build_ns": 4910423083,
+    "query_p95_ms": 7.296042,
+    "identical_top_ten": 300
+  }
+]

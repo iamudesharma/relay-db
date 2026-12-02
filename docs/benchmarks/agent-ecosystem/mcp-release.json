@@ -1,0 +1,41 @@
+{
+  "run": {
+    "utc": "2026-12-01T02:39:39.804150+00:00",
+    "machine": "arm64",
+    "system": "Darwin",
+    "binary_sha256": "49f4d6f4b9b607789dcf67a50048637dec89677ff143689fbf134137647d0f83",
+    "backend": "SQLite, one disposable shard",
+    "scope": "operations:read",
+    "profile": "release",
+    "http_workload": "30 paired warm info calls, loopback, no TLS or external IdP"
+  },
+  "codex": {
+    "status": "pass",
+    "version": "codex-cli 0.145.0",
+    "tools": 2,
+    "server_version": "0.1.0",
+    "authenticated_resource_read": true
+  },
+  "claude-code": {
+    "status": "pass",
+    "version": "2.1.197 (Claude Code)",
+    "client_reported_connected": true
+  },
+  "opencode": {
+    "status": "pass",
+    "version": "1.18.33",
+    "client_reported_connected": true
+  },
+  "streamable_http": {
+    "direct_http_us": {
+      "samples": 30,
+      "p50": 353.8,
+      "p95": 722.8
+    },
+    "mcp_oauth_http_us": {
+      "samples": 30,
+      "p50": 859.8,
+      "p95": 1253
+    }
+  }
+}

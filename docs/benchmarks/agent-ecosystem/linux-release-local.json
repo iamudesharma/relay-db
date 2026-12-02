@@ -1,0 +1,53 @@
+{
+  "status": "pass",
+  "rust_toolchain": "1.89.0",
+  "build": "cargo +1.89.0 build --locked --release -p relay-cli --all-features",
+  "container": "rust:1.89.0-bookworm@sha256:948f9b08a66e7fe01b03a98ef1c7568292e07ec2e4fe90d88c07bb14563c84ff",
+  "platform": "Linux amd64 container on macOS arm64 Docker host",
+  "workspace_source_snapshot_sha256": "deb065728afcb2a4518666f04f903d3f2201a3d56592f360ced58ae34c3f8d19",
+  "source_snapshot_includes": [
+    "durable agent identity",
+    "SQLite memory retention",
+    "model providers and context policy",
+    "Studio operator"
+  ],
+  "archive": {
+    "executable": "relaydb",
+    "executable_sha256": "a2a73ea798b12a9b1c4553d2bbea12c8d48cde910699803c8efd7d886a1ce24d",
+    "release_version": "0.1.0",
+    "schema_version": 1,
+    "target": "x86_64-unknown-linux-gnu",
+    "archive": "relaydb-0.1.0-x86_64-unknown-linux-gnu.zip",
+    "archive_sha256": "2fe32e89a0d35abcf4142d4cafa6691f2599cff75186cd0dfcee67a7f28e6083"
+  },
+  "archive_extracted_sqlite_smoke": "pass",
+  "https_pkce_reference": {
+    "run": {
+      "utc": "2026-12-01T03:15:40.746929+00:00",
+      "machine": "x86_64",
+      "system": "Linux",
+      "binary_sha256": "a2a73ea798b12a9b1c4553d2bbea12c8d48cde910699803c8efd7d886a1ce24d",
+      "backend": "SQLite, one disposable shard",
+      "issuer": "disposable loopback HTTPS authorization server with fixture identity",
+      "resource": "separate loopback HTTPS reverse proxy to RelayDB MCP gateway",
+      "scope": "operations:read"
+    },
+    "reference": {
+      "status": "pass",
+      "protocol": "2025-11-25",
+      "authorized_tool_count": 2,
+      "one_use_code": true,
+      "incorrect_pkce_verifier_rejected": true,
+      "active_tls_validation": true
+    }
+  },
+  "feature_smoke": {
+    "status": "pass",
+    "agent_identity_create_and_list": true,
+    "sqlite_retention_sweep": true,
+    "configured_embedding_provider_call": true,
+    "studio_operator_options_and_auth_boundary": true
+  },
+  "model_fixture": "loopback Ollama-compatible HTTP fixture with one deterministic embedding",
+  "qualification_boundary": "Local artifact only. Hosted CI, Windows native execution and attestation remain pending."
+}

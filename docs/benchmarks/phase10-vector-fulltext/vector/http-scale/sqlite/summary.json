@@ -1,0 +1,261 @@
+{
+  "completed": true,
+  "contracts_passed": true,
+  "groups": [
+    {
+      "method": "cold",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 546.367041,
+      "p95_ms": 730.286459,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "stream_exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "cold",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 6.367291,
+      "p95_ms": 14.0595,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "stream_exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "exact",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 6.805959,
+      "p95_ms": 10.100208,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "exact",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 2.288458,
+      "p95_ms": 8.483375,
+      "mean_recall10": 1.0,
+      "meets_ann_fixture_objectives": null,
+      "exact_order_matches": 32,
+      "incomplete": 0,
+      "plans": [
+        "exact"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann32",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 1.861375,
+      "p95_ms": 5.264667,
+      "mean_recall10": 0.9625,
+      "meets_ann_fixture_objectives": true,
+      "exact_order_matches": 24,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann32",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 2.559542,
+      "p95_ms": 8.415,
+      "mean_recall10": 0.284375,
+      "meets_ann_fixture_objectives": false,
+      "exact_order_matches": 0,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann96",
+      "filter": "all",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 3.061583,
+      "p95_ms": 5.169417,
+      "mean_recall10": 0.98125,
+      "meets_ann_fixture_objectives": true,
+      "exact_order_matches": 27,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    },
+    {
+      "method": "ann96",
+      "filter": "bucket7",
+      "queries": 32,
+      "successes": 32,
+      "errors": {},
+      "p50_ms": 3.236541,
+      "p95_ms": 7.529333,
+      "mean_recall10": 0.471875,
+      "meets_ann_fixture_objectives": false,
+      "exact_order_matches": 0,
+      "incomplete": 32,
+      "plans": [
+        "hnsw"
+      ],
+      "contract_passed": true
+    }
+  ],
+  "indexes": [
+    {
+      "stage": "index",
+      "label": "prior_transport",
+      "op": "rebuild",
+      "error": "DEADLINE_EXCEEDED",
+      "reason": null,
+      "ns": 3022033250
+    },
+    {
+      "stage": "index",
+      "label": "cold",
+      "op": "status",
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 96468992,
+          "max_records": 10016,
+          "metric": "cosine",
+          "model": "multilingual-e5-small",
+          "model_version": "esci-5bbbfa8b",
+          "source": "vectors"
+        },
+        "indexed_watermark": null,
+        "ready": false,
+        "records": 0,
+        "retained_bytes": 0,
+        "source_watermark": "fb387b18f32ef9e3ef740fcf85fb1c24-10000",
+        "vectors": 0
+      },
+      "ns": 885917
+    },
+    {
+      "stage": "index",
+      "label": "current_transport",
+      "op": "rebuild",
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 96468992,
+          "max_records": 10016,
+          "metric": "cosine",
+          "model": "multilingual-e5-small",
+          "model_version": "esci-5bbbfa8b",
+          "source": "vectors"
+        },
+        "indexed_watermark": "fb387b18f32ef9e3ef740fcf85fb1c24-10000",
+        "ready": true,
+        "records": 10000,
+        "retained_bytes": 51805164,
+        "source_watermark": "fb387b18f32ef9e3ef740fcf85fb1c24-10000",
+        "vectors": 10000
+      },
+      "ns": 5321917500
+    },
+    {
+      "stage": "index",
+      "label": "current_transport",
+      "op": "verify",
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 96468992,
+          "max_records": 10016,
+          "metric": "cosine",
+          "model": "multilingual-e5-small",
+          "model_version": "esci-5bbbfa8b",
+          "source": "vectors"
+        },
+        "indexed_watermark": "fb387b18f32ef9e3ef740fcf85fb1c24-10000",
+        "ready": true,
+        "records": 10000,
+        "retained_bytes": 51805164,
+        "source_watermark": "fb387b18f32ef9e3ef740fcf85fb1c24-10000",
+        "vectors": 10000
+      },
+      "ns": 565105917
+    }
+  ],
+  "ingest": {
+    "stage": "ingest",
+    "rows": 10000,
+    "batches": 625,
+    "ns": 12400214667,
+    "event_delta": 10000,
+    "vector_input_bytes": 15360000
+  },
+  "samples": [
+    {
+      "stage": "sample",
+      "phase": "after_ingest",
+      "rss_kib": 12592,
+      "file_bytes": 53568096
+    },
+    {
+      "stage": "sample",
+      "phase": "after_verify",
+      "rss_kib": 42032,
+      "file_bytes": 49569792
+    },
+    {
+      "stage": "sample",
+      "phase": "after_warm",
+      "rss_kib": 42816,
+      "file_bytes": 49569792
+    }
+  ]
+}

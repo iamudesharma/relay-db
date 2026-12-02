@@ -1,0 +1,140 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.35s
+     Running unittests src/lib.rs (target/phase15-2-native-tests/debug/deps/relay_core-58e5fa1c922653d4)
+
+running 57 tests
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+test backup::tests::abrupt_shared_restore_preserves_the_archive_and_can_be_retried ... ok
+test backup::tests::native_catalog_archive_rejects_catalog_and_manifest_corruption ... ok
+test catalog::native::tests::catalog_wal_barrier_failure_fences_cached_routes_and_forces_recovery ... ok
+test catalog::native::tests::durable_routes_validate_full_keys_and_sort_paginated_results ... ok
+test catalog::native::tests::empty_engine_resumes_bootstrap_only_without_existing_shards ... ok
+test catalog::native::tests::expired_and_disabled_agent_credentials_cannot_reappear ... ok
+test catalog::native::tests::purge_recovers_fence_and_removes_catalog_rows_without_crossing_tenants ... ok
+test database::graph_queued_tests::phase9_graph_rejects_a_revoked_waiting_write_and_commits_its_live_neighbor ... ok
+test database::graph_queued_tests::phase9_graph_replay_rechecks_the_grant_after_waiting_for_a_reader ... ok
+test database::graph_tenant::tests::shared_foreground_graph_and_retrieval_refusals_are_counted_separately ... ok
+test database::graph_tenant::tests::spawned_graph_and_retrieval_readers_keep_request_and_permit_timing ... ok
+test database::graphrag::context::trace_tests::final_context_watermark_fences_concurrent_publication_and_deletion ... ok
+test database::persistent_memory::index::tests::backfill_resumes_after_reopen_and_indexes_an_old_scope ... ok
+test database::request_deadline_tests::byte_budget_is_shared_by_shards_and_reserves_voice_capacity ... ok
+test database::request_deadline_tests::dropping_scoped_request_cancels_its_queued_write ... ok
+test database::request_deadline_tests::entered_write_reports_unknown_on_timeout_and_remains_atomic_after_reopen ... ok
+test database::request_deadline_tests::expired_queued_write_leaves_no_document_event_or_receipt ... ok
+test database::request_deadline_tests::native_catalog_recovery_fences_cached_and_active_credentials ... ok
+test database::shared_backup_tests::backup_waits_for_an_admitted_shared_commit_before_taking_its_snapshot ... ok
+test graph_query::execute::tests::cancellation_and_revocation_mid_query_never_release_partial_results ... ok
+test graph_query::execute::tests::expired_grants_and_expired_worker_deadlines_stop_before_storage ... ok
+test graph_query::execute::tests::inconsistent_primary_or_materialized_index_returns_no_rows ... ok
+test graph_store::current::tests::current_metadata_preserves_unknown_creation_and_rejects_malformed_required_fields ... ok
+test native_adapter::event_codec::tests::compact_preserves_all_fields_and_rejects_invalid_encodings ... ok
+test native_adapter::graph::tests::phase9_graph_ambiguous_barrier_recovers_a_whole_mutation_with_both_indexes ... ok
+test native_adapter::graph::tests::phase9_graph_backfills_legacy_primary_and_resumes_after_partial_metadata ... ok
+test native_adapter::graph::tests::phase9_graph_protects_a_vector_that_arrives_after_legacy_node_upgrade ... ok
+test native_adapter::indexes::tests::interrupted_build_resumes_and_group_members_share_ordered_unique_state ... ok
+test native_adapter::purge::tests::native_purge_batches_resume_after_wal_barrier_failure ... ok
+test native_adapter::purge::tests::native_purge_removes_both_declared_index_generations ... ok
+test native_adapter::tests::full_document_batch_preserves_distinct_durable_event_ids ... ok
+test native_adapter::tests::mixed_outbox_retains_historical_delete_labels_and_idempotency_across_reopen ... ok
+test native_adapter::tests::page_image_reuse_preserves_pinned_outbox_across_rolling_retention ... ok
+test native_adapter::tests::scheduler_group_reads_preceding_same_partition_state_and_syncs_once ... ok
+test native_adapter::voice_store::tests::native_voice_reply_keeps_its_decode_budget_until_delivery ... ok
+test native_resources::tests::completed_and_cancelled_worker_replies_release_decoded_memory ... ok
+test permit_timing::tests::capacity_counts_untimed_holders_and_trace_buffers_are_bounded ... ok
+test permit_timing::tests::orders_acquisition_rejection_and_release_across_scopes ... ok
+test retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes ... ok
+test retrieval_text::tests::missing_required_token_revalidates_authority_before_an_empty_reply ... ok
+test retrieval_text::tests::phrases_and_required_terms_visit_the_shortest_posting_list ... ok
+test retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 ... ok
+test retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings ... ok
+test retrieval_text::tests::replace_delete_and_refused_replacement_preserve_consistent_indexes ... ok
+test retrieval_text::tests::scratch_and_cancelled_build_fail_before_publication ... ok
+test retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings ... ok
+test retrieval_text::tests::visit_budget_bounds_lexical_and_exact_identifier_postings ... ok
+test retrieval_vector::quantized::tests::binary16_boundary_rounding ... ok
+test retrieval_vector::quantized::tests::code_dynamic_range_and_metric ... ok
+test retrieval_vector::tests::exact_metric_order_matches_reference_and_selective_posting_list ... ok
+test retrieval_vector::tests::incompatible_inputs_and_capacity_fail_before_publication ... ok
+test retrieval_vector::tests::mutation_cancellation_deletion_and_compact_snapshot_integrity ... ok
+test voice::budget_tests::frame_admission_owns_bytes_through_fanout_and_preserves_retry_sequence ... ok
+test worker::tests::queued_cancelled_reads_release_work_while_catalog_mutations_still_run ... ok
+test write_worker::tests::scheduling_reserves_realtime_progress_and_services_bulk ... ok
+test write_worker::tests::voice_work_is_served_before_other_lanes ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.07s
+
+     Running tests/document_query.rs (target/phase15-2-native-tests/debug/deps/document_query-8fae3bd5f42be55d)
+
+running 2 tests
+test native_shared_wal_structured_numeric_ranges ... ok
+test native_structured_document_query ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+     Running tests/native_budget.rs (target/phase15-2-native-tests/debug/deps/native_budget-f5151d4478fe699d)
+
+running 3 tests
+test a_budget_refused_shard_reloads_after_the_other_shard_unloads ... ok
+test decoded_pages_backpressure_and_resume_the_pinned_index_cursor ... ok
+test request_spare_capacity_and_decoded_tree_are_charged_before_enqueue ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/native_indexes.rs (target/phase15-2-native-tests/debug/deps/native_indexes-19cf704f38ff98a4)
+
+running 2 tests
+test index_paging_rechecks_credential ... ok
+test online_index_build_unique_rollback_pinned_pages_and_sqlite_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/native_purge.rs (target/phase15-2-native-tests/debug/deps/native_purge-b278498f37b3ee8f)
+
+running 4 tests
+test failed_native_purge_stays_closed_and_restarts_from_intent ... ok
+test native_purge_removes_multi_partition_data_and_fences_only_deleted_tenant ... ok
+test pending_native_purge_child ... ignored, subprocess fixture invoked by pending_native_purge_survives_unclean_process_exit
+test pending_native_purge_survives_unclean_process_exit ... 
+running 1 test
+
+running 1 test
+ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.64s
+
+     Running tests/native_shared_wal.rs (target/phase15-2-native-tests/debug/deps/native_shared_wal-1e2598b4c5f0b029)
+
+running 7 tests
+test compact_shared_wal_recovers_acknowledged_records_with_torn_or_missing_data_pages ... ok
+test explicit_groups_share_the_live_log_and_refuse_layout_changes ... ok
+test global_backup_restores_voice_models_and_index_in_the_original_scope ... ok
+test grouped_backup_restores_overflow_receipts_routing_and_event_generations ... ok
+test invalid_group_membership_does_not_publish_a_layout ... ok
+test shared_acknowledgements_survive_process_exit ... ok
+test shared_writer_process_fixture ... ignored, subprocess fixture invoked by shared_acknowledgements_survive_process_exit
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.35s
+
+     Running tests/native_storage.rs (target/phase15-2-native-tests/debug/deps/native_storage-6853ef413938d211)
+
+running 7 tests
+test embedded_native_uses_catalog_routes_and_persists_large_documents_and_events ... ok
+test native_adapter_cas_has_one_winner_under_concurrency ... ok
+test native_adapter_crud_listing_and_reopen ... ok
+test native_adapter_events_and_cursors ... ok
+test native_adapter_isolation_and_idempotency ... ok
+test native_adapter_unsupported_surfaces_are_explicit ... ok
+test repeated_mutations_follow_request_order_and_roll_back_together ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/phase10_1_disk.rs (target/phase15-2-native-tests/debug/deps/phase10_1_disk-4e41b2de0cb5764c)
+
+running 4 tests
+test authoritative_backup_recovers_with_a_fresh_derived_generation ... ok
+test changed_watermark_and_failed_build_never_publish_old_results ... ok
+test disk_modes_reopen_rerank_authority_and_fall_back_on_corruption ... ok
+test ivf_prunes_postings_reranks_and_validates_after_reopen ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.66s
+

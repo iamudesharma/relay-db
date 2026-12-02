@@ -1,0 +1,16 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.78s
+     Running tests/native_storage.rs (target/phase10-runtime-qa/debug/deps/native_storage-1b8dfb61d70bd6cd)
+
+running 8 tests
+test embedded_native_uses_catalog_routes_and_persists_large_documents_and_events ... ok
+test native_adapter_cas_has_one_winner_under_concurrency ... ok
+test native_adapter_crud_listing_and_reopen ... ok
+test native_adapter_events_and_cursors ... ok
+test native_adapter_isolation_and_idempotency ... ok
+test native_adapter_unsupported_surfaces_are_explicit ... ok
+test native_and_sqlite_preserve_atomic_document_and_replay_semantics ... ok
+test repeated_mutations_follow_request_order_and_roll_back_together ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+

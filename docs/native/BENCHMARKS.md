@@ -159,7 +159,7 @@ refusals in both. The 20 ms p99 objective remains unmet under this fixture.
 The 60-second document comparison used the Phase 7.2-style 80/20
 fixture, four shards, 1,300 offered requests/s, 32 mutations per write,
 and a shared runtime entry point. Each engine uses its own existing cache
-configuration. The native adapter serializes members of a scheduler group.
+configuration. The Phase 8.1 adapter serialized members of a scheduler group.
 
 | Engine | Read QPS | Written rows/s | Write refusals | Write p99 |
 | --- | ---: | ---: | ---: | ---: |
@@ -311,3 +311,84 @@ python3 scripts/benchmark_phase82.py "$binary" /tmp/relay-read-only.jsonl --suit
 python3 scripts/benchmark_phase82.py "$binary" /tmp/relay-repeated.jsonl --suite followup --repeats 5
 python3 scripts/benchmark_phase82.py "$binary" /tmp/relay-shards.jsonl --suite shards
 ```
+
+## Phase 8.2 final evaluation
+
+The runtime report reconciles every offered read and write against its in-window completion, drain, refusal, expiry or worker error. For the 1,300 requests/s fixture, 8,320 rows/s is the offered ceiling. Each native read sample has a single arrival identifier linking generator lag, harness queue, runtime dispatch, pager lookup, file I/O and decode. Each captured scheduler span belongs to one group. [Runtime report and capacity curves](../benchmarks/phase8-2-native/REPORT.md) · [Runtime instrumentation](RUNTIME_LATENCY.md)
+
+The exact replay uses the original adaptive seed, warmed adapter and one write submitter per physical shard. The grouped runtime uses four write submitters per shard and a fresh copy of the same closed logical fixture for each process. File contents are copied, OS caches can remain warm, and each process starts new application caches. Both arms authenticate every request and persist documents, version changes, idempotency receipts and outbox events. The production SQLite comparison uses its standard WAL settings. A separate Apple device-barrier control requests and checks both SQLite full-sync pragmas. [Host metadata](../benchmarks/phase8-2-native/host.json) · [Comparison boundaries](RUNTIME_LATENCY.md)
+
+The audited 60-second run used four shards and 1,300 offered requests/s for each arm. SQLite's production settings completed 8,320 rows/s with zero write refusals and a 9.96 ms write p99. Native completed 8,317 rows/s with zero write refusals and a 184.55 ms write p99. SQLite with the device-barrier pragmas completed 8,240 rows/s with 147 write refusals and a 704.64 ms write p99. Its VFS recorded 11,929 `SQLITE_SYNC_FULL` calls, totaling 180.45 seconds across workers. The production SQLite arm recorded 16,627 `SQLITE_SYNC_NORMAL` calls, totaling 3.33 seconds. The native page and WAL files recorded 12,193 sync calls, including checkpoints, and the native catalog recorded zero SQLite syncs. SQLite and native use different data-storage and checkpoint contracts. [Audited 60-second capture](../benchmarks/phase8-2-native/final-audited-runtime.jsonl) · [Sync measurement boundaries](../benchmarks/phase8-2-native/sqlite-sync/README.md)
+
+A second one-minute pair used SQLite's device-barrier settings at lower host load. Both engines recorded zero refusals. SQLite reached 8,314 rows/s and 96.47 ms write p99. Native reached 8,317 rows/s and 167.77 ms write p99. Read p99 was 6.82 ms for SQLite and 2.23 ms for native. The two device-barrier comparisons gave different write latency rankings at this offered load. [Device-barrier repeat](../benchmarks/phase8-2-native/final-barrier-control.jsonl)
+
+The final 60-second curve covers 160 to 2,500 requests/s. At 1,600, native completed 10,232 rows/s with zero refusals and a 176 ms write p99. At 2,000, native delivered 12,268 rows/s with 894 write refusals and 436 ms write p99. At 2,500, it delivered 12,640 rows/s with 6,161 write refusals and 470 ms write p99. SQLite delivered 16,000 rows/s at 2,500 with zero write refusals, 57 read refusals and 6.55 ms write p99. Peak write throughput alone would place the visible saturation point above the latency-qualified range. The paired 800 requests/s soak showed stable native backlog and zero refusals, with 143 ms write p99. [Sixty-second rate sweep](../benchmarks/phase8-2-native/final-sustained-rates.jsonl) · [Refinement](../benchmarks/phase8-2-native/final-refine.jsonl) · [Ten-minute comparison](../benchmarks/phase8-2-native/final-soak.jsonl)
+
+### Reproducing the captures
+
+The archived input patches extend commit `0c347461b7bfc3ede6881c7b88ca47fcc4dfe088`. In a new checkout of that commit, apply the corresponding patch with `gzip -dc /path/to/PATCH.gz | git apply`. The baseline uses the original commit. The short exact screen uses `screen.patch.gz`, and the capacity screens use `capacity.patch.gz`. The initial 60/300-second `final-sustained` comparison uses `final.patch.gz`. Later qualification and audited runs use `audited.patch.gz`. Each runtime JSONL header records the build-input hashes, executable SHA-256, host load and compiler. Each completed case includes the exact binary arguments. [Capture fingerprints](../benchmarks/phase8-2-native/source/manifest.json)
+
+Build the example as above. From the repository root, these commands run the primary comparisons and their controls. The runner requires a fresh output path for every capture.
+
+```sh
+export RELAY_BENCH_FIXTURES="$(mktemp -d)"
+results="$(mktemp -d)"
+binary=experiments/native-storage/target/release/examples/storage_lab
+for suite in audited-runtime audited-sustained refine soak sustained-rates barrier-control best-shard exact; do
+    python3 scripts/benchmark_phase82.py "$binary" "$results/final-$suite.jsonl" --suite "$suite"
+done
+python3 scripts/benchmark_phase82.py "$binary" "$results/final-qualification.jsonl" --suite qualification --repeats 5
+for suite in rates read-only reader-phases shards fixed-total fixed-shard; do
+    python3 scripts/benchmark_phase82.py "$binary" "$results/capacity-$suite.jsonl" --suite "$suite"
+done
+```
+
+The fixed-total screen keeps 32 clients across the shard set. The fixed-shard screen uses two clients per physical shard. The fixed-offer screen keeps 1,300 scheduled requests/s across all shards. The separate shared-WAL experiment varies the number of physical durability domains. [Shared-WAL and large-value reproduction](../benchmarks/phase8-2-native/durability/README.md) · [Voice trials](VOICE_PARITY.md) · [Graph and vector trials](MULTIMODEL_READINESS.md)
+
+Eight shards ranked first in the three-second native fixed-load screen by write acceptance and the combined read/write latency targets. At 60 seconds, the eight-shard native run completed 8,314 rows/s with zero refusals, 12 writes during drain and 201 ms write p99. The four-shard run on the same executable completed 8,317 rows/s with zero refusals, five writes during drain and 185 ms write p99. The eight-shard run grouped 1.15 writes per durability barrier, compared with 1.32 on four shards. Peak process RSS was 233.5 MiB on eight shards and 108.1 MiB on four. At 600 seconds and 1,300 requests/s, eight native shards reached 8,319.6 rows/s with zero refusals, seven writes during drain, 1.70 ms read p99, 201 ms write p99 and 640.56 MiB peak RSS. The median number of outstanding writes stayed at six in the first and last quarters. The configuration still misses the write-latency objective. [Eight-shard comparison](../benchmarks/phase8-2-native/final-best-shard.jsonl) · [Four-shard capture](../benchmarks/phase8-2-native/final-audited-runtime.jsonl)
+
+## Phase 8.3 integrated shared durability
+
+The embedded runtime harness compares production SQLite, the stronger SQLite device-barrier profile, and native independent, explicitly grouped and global WALs. Document arms use the same tenant and partition distribution, authentication, 80/20 operation mix, 32-mutation writes, idempotency and durable events. The harness uses equal logical seed inventories and copies each closed fixture into a fresh root. The macOS allocator and child process samplers record their own timestamps. Metadata records load, source-file hashes, executable hash and exact parameters. Measurements taken under high unrelated host load are flagged. [Runtime results and curves](../benchmarks/phase8-3-native/report.md) · [Darwin probe](DURABILITY_CONTRACTS.md) · [Host metadata](../benchmarks/phase8-3-native/host.json)
+
+Apply the archived source patch to a new checkout of commit `0c347461b7bfc3ede6881c7b88ca47fcc4dfe088` for the fingerprinted runtime capture. The patch includes the Phase 8.2 prerequisite changes. After the dwell screen, apply the runner delta for subsequent suites. It selects the 1 ms dwell for the eight-shard long soak and leaves the executable unchanged. Use separate output paths for each suite. Use `--resume` with the same suite, repeat count and executable to resume a partial capture. [Archived source](../benchmarks/phase8-3-native/runtime-source.patch.gz) · [Runner delta](../benchmarks/phase8-3-native/runtime-runner-after-dwell.patch)
+
+```sh
+cargo build --offline --locked --release --manifest-path experiments/native-storage/Cargo.toml --example storage_lab
+results="$(mktemp -d)"
+binary=experiments/native-storage/target/release/examples/storage_lab
+python3 scripts/benchmark_phase83.py "$binary" "$results/headline.jsonl" --fixtures "$results/fixtures" --suite headline --repeats 2
+python3 scripts/benchmark_phase83.py "$binary" "$results/dwell.jsonl" --fixtures "$results/fixtures" --suite dwell
+# Apply the archived runner delta here.
+# Prepare the 32-shard global fixture in "$results/fixtures" with the separate helper before `shards`.
+for suite in checkpoint qualification long-soak shards fixed-total fixed-per-shard soak rates refine; do
+    python3 scripts/benchmark_phase83.py "$binary" "$results/$suite.jsonl" --fixtures "$results/fixtures" --suite "$suite"
+done
+python3 scripts/report_phase83.py --input "$results"
+```
+
+The same-host Phase 8.2 replay uses a separate checkout of the same base with the audited Phase 8.2 source patch applied. Build `storage_lab` with the release command above, then run `RELAY_BENCH_FIXTURES="$results/phase82-fixtures" python3 scripts/benchmark_phase82.py "$binary" "$results/phase82-qualification-replay.jsonl" --suite qualification --repeats 5`. Use the Phase 8.2 executable for this command. The executable digest matches the original Phase 8.2 audited capture. [Phase 8.2 source manifest](../benchmarks/phase8-2-native/source/manifest.json) · [Audited source patch](../benchmarks/phase8-2-native/source/audited.patch.gz)
+
+Shard sweeps measure fixed total offered rate, a fixed total cap on write submitters, and fixed per-shard submitters with offered rate proportional to the shard count. In all cases the load is open-loop. Each active shard has a bounded API writer queue with one writer, separate document and memory readers, and one native committer. The writer releases the queue lock before submitting a batch and waits for per-request replies. The committer orders preparation, publication and checkpoints and can block waiting for a domain barrier. Sending these blocking operations to a common executor could exhaust slots with one domain's barriers or checkpoints. A shared pool would need to suspend those waits without occupying a worker and preserve exclusive order within each shard through publication. Phase 8.3 keeps dedicated shard workers and shares synchronization by domain. [API writer](../../crates/relay-core/src/write_worker.rs) · [Kernel committer](../../crates/relay-storage-native/src/engine.rs) · [Domain coordinator](../../crates/relay-storage-native/src/shared_wal/domain.rs)
+
+In the five-second global-WAL screen at 1,300 requests/s and 32 total write submitters, raising the shard count from four to 32 increased maximum sampled process threads from 61 to 201 and total process context switches from 44,248 to 54,145. Process CPU time was 2.11 and 1.91 seconds, and write p99 was 192.94 and 37.75 ms, with zero queue refusals in both windows. Thread counts include the load generator and CPU and context switches include setup and drain. The screen measures the current topology with all shard-count effects combined. [Fixed-total capture](../benchmarks/phase8-3-native/fixed-total.jsonl)
+
+Preparing the original 32-shard global seed hit retryable overload before measurement. The diagnostic seed recorded 536.82 MB of retained WAL against its 512 MiB cap. A separate fixture helper checkpointed each completed shard and retried the refused work. It reopened the database and verified all 262,144 records and every shard frontier through the authenticated runtime before publishing the closed fixture. The measured runs used the original executable and preserve the setup failure and restart in the raw file. The current harness checkpoints each completed shared shard and retries typed setup overloads with bounded backoff. [Fixture preparation evidence and reproduction](../benchmarks/phase8-3-native/fixture-repair/README.md)
+
+The four component-profile cases use a separately fingerprinted executable with classified reservations. Apply the component-profile source patch to the same base in its own checkout and build the storage lab there. Run `--suite component-profile` with its own output. The component profile and long soak provide memory evidence at two cache sizes and on four and eight shards. [Component source patch](../benchmarks/phase8-3-native/component-profile-source.patch.gz) · [Memory results](RUNTIME_MEMORY_PROFILE.md)
+
+The mixed voice and model fixture captures database-service latency during declared-index updates, graph and exact-vector traffic and explicit checkpoints. Media transport and provider inference are outside those embedded measurements. [Mixed workload reproduction](../benchmarks/phase8-3-native/VOICE_MODEL_INTERFERENCE.md)
+
+The device readouts are host-wide. The two one-second samples after the first `iostat` cumulative row showed 159 and 129 MB/s on the internal disk during benchmark activity. Other processes contribute to these rates. The measured SQLite and native counters describe I/O issued at their VFS boundaries. [Ambient device counter sample](../benchmarks/phase8-3-native/ambient-io.txt)
+
+The latency and memory follow-up uses the same authenticated document workload. It records exact write counts at or above 50 ms, a physical shared commit-sync histogram, generator lag, and allocator and process-memory time series. Benchmarks use archived source inputs for the prior implementation, staging changes, background checkpoint screens and sustained reruns. [Follow-up commands and fingerprints](../benchmarks/phase8-3-native/followup/README.md) · [Follow-up report](../benchmarks/phase8-3-native/followup/report.md)
+
+## Phase 8.4 low-amplification persistence
+
+The four-shard reference replays the Phase 8.3 delivery, then tests production SQLite, SQLite with device barriers and the incremental native changes on the same authenticated document workload. The native comparisons start with full-page WAL and add dirty-page coalescing, bounded producer-side envelope preparation, compact envelopes and packed events. Varied payloads and overflow values screen the compression behavior independently of the repeated-string fixture. Rate and shard screens explore service limits. Three 20-minute repeats and the two-hour overwrite run qualify the selected profile. [Raw evidence and reproduction](../benchmarks/phase8-4-native/README.md) · [Performance and retention tables](../benchmarks/phase8-4-native/report.md)
+
+Application benchmarks measure durable voice turns, concurrent overflow and model ingestion, historical preferences, bounded product traversal, exact filtered search, durable replay and context assembly. The SQLite voice-only runs measure the supported common operations. [Multi-model captures](MULTIMODEL_BENCHMARKS.md)
+
+## Phase 8.5 final qualification
+
+Three 20-minute windows using the 64-slot bounded read harness sustained approximately 8,320 written rows/s with zero refusals, expiries or worker errors. The separate 32-slot two-hour run measured latency and stable late-window resident memory, with 355 total refusals. The final report includes the individual latency and memory results, source fingerprints, compression and retrieval controls, and regression checks. [Final qualification](../benchmarks/phase8-5-native/report.md) · [Reproduction](../benchmarks/phase8-5-native/README.md)

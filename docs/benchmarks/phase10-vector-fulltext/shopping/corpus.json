@@ -1,0 +1,119 @@
+{
+  "products": 1314,
+  "judged_groups": 64,
+  "judgments": 1315,
+  "query_ids": [
+    25934,
+    72232,
+    69451,
+    77037,
+    46506,
+    52100,
+    78061,
+    4818,
+    82738,
+    108714,
+    12,
+    108604,
+    102020,
+    96576,
+    18052,
+    114648,
+    95465,
+    517,
+    38818,
+    29450,
+    37392,
+    75925,
+    96518,
+    63190,
+    17554,
+    53531,
+    8772,
+    89306,
+    32462,
+    60092,
+    73496,
+    38432,
+    98526,
+    39020,
+    2215,
+    105740,
+    83464,
+    68181,
+    96536,
+    48539,
+    7132,
+    113564,
+    68714,
+    72003,
+    8419,
+    19735,
+    64390,
+    54490,
+    79143,
+    35560,
+    41809,
+    60090,
+    15154,
+    48798,
+    33374,
+    66903,
+    74909,
+    85619,
+    93952,
+    29456,
+    17865,
+    46089,
+    58645,
+    71264
+  ],
+  "only_products_within_subset": true,
+  "selection": "phase10-shopping-2026-v1/",
+  "official_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "encoder": {
+    "onnxruntime": "1.23.2",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "cpu_threads": 1,
+    "query_prefix": "query: ",
+    "runtime_plus_query_encoding_ns": 9748764375,
+    "output_384f32": true
+  },
+  "input_sha256": {
+    "target/phase10-vector-data/products.parquet": "ed264bd7e101428dfcd405f9e13739657402ee4be8957d23c661ffc41e927c83",
+    "target/phase10-vector-data/judgments.parquet": "d30c7a6be9a1f9414c6cf382b04e9bfc5b0497a69fa74fab391c6a010e73e42a",
+    "target/phase10-text/e5-model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    "target/phase10-text/e5-tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "docs/benchmarks/phase10-vector-fulltext/shopping/protocol.json": "9cb3ad46c47d97bbf9acf252f61dddd3218d442d26f81707cbf37502aab09c9c",
+    "/Users/udesh/Documents/Code/relay-db/scripts/phase10/esci_queries.py": "d26db701b678b76a9ec8fceabf662ae775f8f1e952d1e808422b64b800d9c9c8"
+  },
+  "prepared_sha256": {
+    "products.jsonl": "829f28a73dbd7eb8b108f45537dd372d7cb0a0217b7b5af00193c7d12828ad2a",
+    "queries.jsonl": "9d7b0d2ed9e42de0260ef267a582e7a0c53f5961318f81bef8354813b3423f0e"
+  },
+  "four_unjudged_source_vector_control": {
+    "ids": [
+      "B01MT0QDPO",
+      "1439806519",
+      "B00004SDBL",
+      "B01MT7IM7V"
+    ],
+    "cosine_recomputed_text": {
+      "": [
+        0.997551441192627,
+        0.986407995223999,
+        0.9862568378448486,
+        0.9968516230583191
+      ],
+      "passage: ": [
+        1.0,
+        1.0,
+        1.0,
+        0.9999999403953552
+      ]
+    }
+  },
+  "publisher_dataset_revision": "5bbbfa8bef61f9e3603205bb0ef2916e78ff1aa7"
+}

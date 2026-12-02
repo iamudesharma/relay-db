@@ -1,0 +1,13 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling voice-duplex v0.1.0 (/Users/udesh/Documents/Code/voice-duplex)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.57s
+     Running unittests src/lib.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/voice_duplex-103f3d06c4787d6d)
+
+running 2 tests
+test session::playback::tests::fractional_milliseconds_round_conservatively_and_mismatch_invalidates ... ok
+test session::playback::tests::confirms_only_complete_utf8_segments_at_and_between_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.00s
+

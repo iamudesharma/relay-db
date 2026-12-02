@@ -1,0 +1,4 @@
+Linux 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025
+0-3
+3221225472
+{"backend": "postgres", "rate": 128, "offered": 128, "in_window": 128, "outcomes": {"OK": 128}}

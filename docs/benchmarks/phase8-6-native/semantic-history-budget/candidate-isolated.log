@@ -1,0 +1,73 @@
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling cc v1.12.0
+   Compiling serde_core v1.0.229
+   Compiling vcpkg v0.2.15
+   Compiling cfg-if v1.0.5
+   Compiling pkg-config v0.3.34
+   Compiling libsqlite3-sys v0.40.0
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling crc-catalog v2.5.0
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling getrandom v0.3.4
+   Compiling crc v3.4.0
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling cpufeatures v0.2.17
+   Compiling errno v0.3.15
+   Compiling smallvec v1.16.6
+   Compiling fallible-iterator v0.3.0
+   Compiling pin-project-lite v0.2.18
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling rusqlite v0.42.0
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling hex v0.4.3
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-core)
+   Compiling tempfile v3.27.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 45.66s
+     Running tests/phase9_history_budget.rs (target/phase9-v2-build/debug/deps/phase9_history_budget-be737bdebf22c67d)
+
+running 1 test
+test current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens ... history_budget {"backend":"sqlite","elapsed_ns":660792,"max_memory_bytes":131072,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"sqlite","elapsed_ns":234458,"max_memory_bytes":2097152,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"sqlite","elapsed_ns":479916,"max_memory_bytes":131072,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"sqlite","elapsed_ns":341875,"max_memory_bytes":2097152,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"sqlite","elapsed_ns":2556084,"max_memory_bytes":131072,"outcome":"ok","phase":"reopened","result_bytes":472}
+history_budget {"backend":"sqlite","elapsed_ns":297667,"max_memory_bytes":2097152,"outcome":"ok","phase":"reopened","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":268292,"max_memory_bytes":131072,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"native","elapsed_ns":163625,"max_memory_bytes":2097152,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"native","elapsed_ns":403750,"max_memory_bytes":131072,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":268334,"max_memory_bytes":2097152,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":1019917,"max_memory_bytes":131072,"outcome":"ok","phase":"reopened","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":309208,"max_memory_bytes":2097152,"outcome":"ok","phase":"reopened","result_bytes":472}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+

@@ -1,0 +1,16 @@
+{
+  "source_base": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "matched_frozen_input_hashes": 70,
+  "frozen_benchmark_binary_sha256": "7f263e841f17d8f8b7833ed35551eead8f084267a8b7c3edba491bf1698d82ed",
+  "helper_binary_sha256": "e034ee3dc460ad6b26a28b64839a19bbf445dfa999bb68ced49ddb74b1b6e40e",
+  "helper_patch_sha256": "ace010f53304faa87b78af06a3f019c3e825a96e0701662be6242623a50f4d75",
+  "helper_changed_file_sha256": {
+    "experiments/native-storage/Cargo.toml": "1328fecb32f6f905cdcf0e350d83c5fd7215e3b7fae7e752446dcc0064f29b31",
+    "experiments/native-storage/examples/storage_lab/runtime.rs": "07d87a09df0647903138253e1ace69ab0aef98ab3fb7493aad09b48036e8e724"
+  },
+  "verification_sha256": "4560fd4f46196d47e6d8196203622c4294a1a81f6d25c088fc14863431f1a8b2",
+  "smoke_sha256": "10fdebf8debf49098e7afa5f6485ebbec956e5ce12477080d94df11712bf97f6",
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "fixture_label": "phase83-native-32-runtime83-global-2-4096",
+  "scope": "Separate fixture setup and verification for the frozen benchmark executable."
+}

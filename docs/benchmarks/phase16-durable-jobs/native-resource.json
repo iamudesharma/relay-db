@@ -1,0 +1,1 @@
+{"binary_sha256": "61da778180dc7bcd71550099cda1d7cf4904458048c95c20d8103a58302cc75f", "command": ["target/phase16-iteration2-dual/release/examples/phase16_jobs", "native", "256"], "exit": 0, "finished": "2026-12-02T10:06:52.507327+00:00", "peak_rss_bytes": 8863744, "started": "2026-12-02T10:06:48.150131+00:00", "system_cpu_seconds": 0.270039, "user_cpu_seconds": 0.229434}

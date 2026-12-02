@@ -1,0 +1,2 @@
+{"backend": "sqlite", "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88", "acknowledged_parts_before_kill": 1, "interrupted_process_status": -9, "resumed_and_published_parts": 2, "source_version": 1}
+{"backend": "native", "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88", "acknowledged_parts_before_kill": 1, "interrupted_process_status": -9, "resumed_and_published_parts": 2, "source_version": 1}

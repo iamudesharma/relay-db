@@ -1,0 +1,23 @@
+    Blocking waiting for file lock on build directory
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0277]: the trait bound `u64: rusqlite::ToSql` is not satisfied
+   --> crates/relay-core/src/catalog.rs:509:13
+    |
+509 |             params![tenant,credential,collection,unix_seconds()?],|row| row.get(0))?;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `rusqlite::ToSql` is not implemented for `u64`
+    |
+    = help: the following other types implement trait `rusqlite::ToSql`:
+              f32
+              f64
+              i16
+              i32
+              i64
+              i8
+              isize
+              u16
+            and 2 others
+    = note: required for the cast from `&u64` to `&dyn rusqlite::ToSql`
+    = note: this error originates in the macro `params` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `relay-core` (lib) due to 1 previous error

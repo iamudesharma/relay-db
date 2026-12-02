@@ -1,0 +1,12 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.96s
+     Running tests/reactive_documents.rs (target/phase16-iteration3-tests/debug/deps/reactive_documents-15dc7282cc1dc0a1)
+
+running 1 test
+test enabled::equivalent_predicates_reuse_one_exact_projection_across_authorized_sockets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.21s
+

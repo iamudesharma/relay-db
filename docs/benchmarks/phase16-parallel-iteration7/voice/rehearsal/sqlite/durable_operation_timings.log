@@ -1,0 +1,18 @@
+
+running 1 test
+{"final_transcript_persist_us":2632,"sample":0,"tool_claim_and_complete_us":1078}
+{"final_transcript_persist_us":309,"sample":1,"tool_claim_and_complete_us":674}
+{"final_transcript_persist_us":282,"sample":2,"tool_claim_and_complete_us":717}
+{"final_transcript_persist_us":386,"sample":3,"tool_claim_and_complete_us":691}
+{"final_transcript_persist_us":281,"sample":4,"tool_claim_and_complete_us":664}
+{"final_transcript_persist_us":293,"sample":5,"tool_claim_and_complete_us":688}
+{"final_transcript_persist_us":285,"sample":6,"tool_claim_and_complete_us":656}
+{"final_transcript_persist_us":288,"sample":7,"tool_claim_and_complete_us":613}
+{"final_transcript_persist_us":256,"sample":8,"tool_claim_and_complete_us":617}
+{"final_transcript_persist_us":1002731,"sample":9,"tool_claim_and_complete_us":1519}
+{"final_transcript_persist_us":436,"sample":10,"tool_claim_and_complete_us":1038}
+{"final_transcript_persist_us":533,"sample":11,"tool_claim_and_complete_us":1197}
+test durable_operation_timings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 1.03s
+

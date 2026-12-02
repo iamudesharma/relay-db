@@ -1,0 +1,20 @@
+{"stage":"configuration","backend":"native","source_sha256":"80c221e98ec8b8e4c89eddda7c1ac41673257a9738bf395b6c79ec2251ca4464","binary_sha256":"380560e85ecd64a43a5a20d4f601f14aeea9d9491ee397303a4792566588a075","dataset":{"corpus.jsonl":"efdd45d0419c65a9bfac9d5ca9067b2d1fa6f088c2498648d07217fe978c88b3","queries.jsonl":"56dbbcfb62edc471d1a960a04d436710653bfe28bce9c29a07865855227e5bae","qrels/test.tsv":"9b0b73e722f280c98213299f9a0c83f5f6396bc353f39003ca38fea0755bb9ad"},"deployment":"private authenticated loopback, shared developer host","multilingual_distractors":12,"languages":["en","es","fr","de","ru","el"],"host":{"cpu":"Apple M1 Pro","model":"MacBookPro18,3","architecture":"arm64","logical_cpus":10,"physical_ram_bytes":"17179869184","os":"Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000","os_version":"27.2.1","scratch_mount":"Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1841880824  13612368   100%    /System/Volumes/Data","page_cache":"OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.","host_load_1_5_15":[7.6845703125,7.74609375,5.7236328125],"power":"Now drawing from 'AC Power'","thermal":"Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded","storage":{"FileSystemPersonality":null,"FilesystemType":"apfs","BusProtocol":"Apple Fabric","MediaName":"","SolidState":true,"Internal":true,"TotalSize":994662584320}}}
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase15_3/lexical_scale.py", line 112, in run
+    assert (await Paced(db.clients[tenant]).call(db.clients[tenant].graph_transact,
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            COLLECTION, [{'op': 'define_search_index', 'value': definition}],
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            idempotency_key='lexical-schema'))['committed']
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Paced.call() got an unexpected keyword argument 'idempotency_key'

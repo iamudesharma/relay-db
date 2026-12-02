@@ -1,0 +1,11 @@
+{
+  "selected_utc": "2026-12-01T07:17:18.838489+00:00",
+  "candidate": "graph-reader-v2",
+  "checkout": "target/phase9-qualified-v2",
+  "manifest": "docs/benchmarks/phase9-graph/qualified-source-v2.json",
+  "archive": "docs/benchmarks/phase9-graph/qualified-source-v2.tar.gz",
+  "archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "verified_files": 196,
+  "graph_build_target": "target/phase9-final-graph-build-a7919ff98b8ccc26",
+  "reason": "Current one-hop reads exceeded 128 KiB after history filled on v1. The bounded live-metadata reader passed the isolated strict-budget regression on both stores. The release requires an independent same-executable probe before timing."
+}

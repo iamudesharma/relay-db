@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "target/phase16-iteration3-tests/debug/deps/phase10_1_disk-92f09c0a7aa3df4c",
+    "autonomous_application_recovers_and_replays_document_and_workflow",
+    "--exact",
+    "--nocapture"
+  ],
+  "maximum_rss_bytes": 22904832,
+  "peak_physical_footprint_bytes": 8389040,
+  "sample_period_ms": 5,
+  "per_engine_live_root": {
+    "sqlite": {
+      "max_logical_bytes": 1201576,
+      "samples": 27
+    },
+    "native": {
+      "max_logical_bytes": 1448756,
+      "samples": 46
+    }
+  },
+  "exit_status": 0
+}

@@ -1,0 +1,23 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0027]: pattern does not mention field `incomplete_reason`
+   --> crates/relay-core/tests/declarative_query.rs:163:39
+    |
+163 |                 matches!(grouped.data,DocumentQueryData::GroupedAggregate{groups:Some(groups)} if groups[0].values.sum==Some(5.0))
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing field `incomplete_reason`
+    |
+help: include the missing field in the pattern
+    |
+163 |                 matches!(grouped.data,DocumentQueryData::GroupedAggregate{groups:Some(groups), incomplete_reason } if groups[0].values.sum==Some(5.0))
+    |                                                                                              +++++++++++++++++++
+help: if you don't care about this missing field, you can explicitly ignore it
+    |
+163 |                 matches!(grouped.data,DocumentQueryData::GroupedAggregate{groups:Some(groups), incomplete_reason: _ } if groups[0].values.sum==Some(5.0))
+    |                                                                                              ++++++++++++++++++++++
+help: or always ignore missing fields here
+    |
+163 |                 matches!(grouped.data,DocumentQueryData::GroupedAggregate{groups:Some(groups), .. } if groups[0].values.sum==Some(5.0))
+    |                                                                                              ++++
+
+For more information about this error, try `rustc --explain E0027`.
+error: could not compile `relay-core` (test "declarative_query") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

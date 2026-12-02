@@ -1,0 +1,44 @@
+{
+  "source_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "source_files": 196,
+  "build": {
+    "name": "graph-release",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--jobs",
+      "1",
+      "-p",
+      "relay-cli",
+      "--features",
+      "graph,native-shared-wal"
+    ],
+    "cwd": "/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2",
+    "started": "2026-12-01T09:33:18.691208+00:00",
+    "ended": "2026-12-01T09:35:25.071382+00:00",
+    "status": 0,
+    "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification"
+  },
+  "cli_sha256": "6615a827ec5bd881633b1531140ff106d50a0f17f6d6aa0159fb7c010a7a5154",
+  "recorded_utc": "2026-12-01T09:35:36.287888+00:00",
+  "sdk_command": [
+    "python3",
+    "scripts/verify_phase9_sdks.py",
+    "--relaydb",
+    "/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-binaries/graph-relaydb-v2",
+    "--python",
+    "/Users/udesh/Documents/Code/relay-db/sdks/python/.venv/bin/python",
+    "--dart",
+    "/Users/udesh/Documents/Code/relay-db/target/phase9-sdk-tools/dart-sdk/bin/dart"
+  ],
+  "sdk_workdir": "/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2",
+  "versions": {
+    "/Users/udesh/Documents/Code/relay-db/target/phase9-sdk-tools/dart-sdk/bin/dart": "Dart SDK version: 3.13.0 (stable) (Wed Aug 5 00:28:05 2026 -0700) on \"macos_arm64\"",
+    "/Users/udesh/Documents/Code/relay-db/sdks/python/.venv/bin/python": "Python 3.13.2",
+    "node": "v23.11.0",
+    "tsc": "Version 5.8.2"
+  }
+}

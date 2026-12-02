@@ -1,0 +1,54 @@
+{
+  "direct_component_and_fusion_ordering_parity": true,
+  "settings": {
+    "fusion": "normalized",
+    "rank_window": 5,
+    "text_weight": 0.25
+  },
+  "arms": {
+    "native": {
+      "source_sha256": "9f7bceae5fd9fbdbb88ea1bfa7ddc5de62d9e45045d2fcae69c7a9164ba679f5",
+      "rank_metadata": {
+        "matched_reference": {
+          "p95_ms": 3.054458,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "selected": {
+          "p95_ms": 3.370042,
+          "incomplete": 64,
+          "cases": 64
+        },
+        "selected_hard_filter": {
+          "p95_ms": 2.692208,
+          "incomplete": 0,
+          "cases": 64
+        }
+      },
+      "expanded": 48,
+      "validated_paths": 127
+    },
+    "sqlite": {
+      "source_sha256": "4e539af5f333e25c43fff2d68d5e552ef94e550b06cfa05977e73a2080e9aa79",
+      "rank_metadata": {
+        "matched_reference": {
+          "p95_ms": 1.85175,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "selected": {
+          "p95_ms": 1.862291,
+          "incomplete": 64,
+          "cases": 64
+        },
+        "selected_hard_filter": {
+          "p95_ms": 1.74425,
+          "incomplete": 0,
+          "cases": 64
+        }
+      },
+      "expanded": 48,
+      "validated_paths": 127
+    }
+  }
+}

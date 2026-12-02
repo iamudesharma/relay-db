@@ -1,0 +1,23 @@
+    Checking crypto-bigint v0.7.11
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking elliptic-curve v0.14.3
+    Checking primefield v0.14.0
+    Checking wnaf v0.14.1
+    Checking rfc6979 v0.6.0
+    Checking ecdsa v0.17.0
+    Checking primeorder v0.14.0
+    Checking crypto-primes v0.7.2
+    Checking tokio-tungstenite v0.29.0
+    Checking tower-http v0.6.11
+    Checking rsa v0.10.0
+    Checking reqwest v0.12.28
+    Checking p384 v0.14.0
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking p256 v0.14.0
+    Checking axum v0.8.9
+    Checking jsonwebtoken v12.0.0
+    Checking stun v0.17.3
+    Checking turn v0.17.3
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.59s

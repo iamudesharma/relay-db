@@ -1,0 +1,18 @@
+{
+  "status": 0,
+  "head": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "input_files": 201,
+  "input_manifest_sha256": "0171baef0975c4046fbec3127f123e1b1958ef4dfe842a61c77e9a76f740c386",
+  "cli_sha256": "29fe419f117a0d13237ebe24b97bf1f8899e8f350512aca6511657293a91b3a1",
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--jobs",
+    "1",
+    "--workspace"
+  ],
+  "finished": "2026-12-01T09:38:46.370535+00:00"
+}

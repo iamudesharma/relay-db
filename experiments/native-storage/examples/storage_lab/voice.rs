@@ -164,11 +164,12 @@ fn latency(values: &mut [u64]) -> Value {
     json!({"samples":values.len(),"p50_us":percentile(50),"p95_us":percentile(95),"p99_us":percentile(99)})
 }
 
-pub fn run(clients: usize) -> Result<()> {
+pub fn run(clients: usize, native: bool) -> Result<()> {
     ensure!([100, 500, 1000, 5000, 10000].contains(&clients));
     let directory = tempfile::tempdir()?;
     super::runtime::executor()?.block_on(async {
         let mut options = Options::new(directory.path());
+        options.native_storage = native;
         options.initial_shards = SHARDS as u32;
         options.readers_per_shard = 2;
         options.queue_capacity = 64;
@@ -230,7 +231,7 @@ pub fn run(clients: usize) -> Result<()> {
         let seconds = began.elapsed().as_secs_f64();
         eprintln!("measurement_end");
         let result = json!({
-            "type":"voice","engine":"sqlite","clients":clients,"shards":SHARDS,
+            "type":"voice","engine":if native {"native"} else {"sqlite"},"clients":clients,"shards":SHARDS,
             "max_active_db_lifecycles":SHARDS*PER_SHARD,"readers_per_shard":2,"catalog_queue":64,"scopes_per_shard":scopes_per_shard,"completed":elapsed.len(),
             "seconds":seconds,"completed_per_second":elapsed.len() as f64 / seconds,
             "errors":errors,"client_admission":latency(&mut queued),"active_lifecycle":latency(&mut elapsed),

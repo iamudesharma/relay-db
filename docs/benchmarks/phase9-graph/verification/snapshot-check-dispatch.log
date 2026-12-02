@@ -1,0 +1,8 @@
+    Blocking waiting for file lock on build directory
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-protocol)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-server)
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-client)
+    Checking relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-cli)
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-storage-native)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 10s

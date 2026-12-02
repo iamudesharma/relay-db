@@ -1,0 +1,107 @@
+[
+  {
+    "bytes": 20480,
+    "path": "catalog.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "catalog.native-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "durability/domain-01/domain.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 76,
+    "path": "durability/domain-01/domain.meta",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 515112,
+    "path": "durability/domain-01/segment-0000000000000000",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "durability/domain-01/shard-1.projection",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "durability/domain-01/shard-2.projection",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "durability/domain-01/shard-3.projection",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "durability/domain-01/shard-4.projection",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 80,
+    "path": "native-layout",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "runtime.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 176128,
+    "path": "shards/shard-000001/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 20480,
+    "path": "shards/shard-000002/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 20480,
+    "path": "shards/shard-000003/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 20480,
+    "path": "shards/shard-000004/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  }
+]

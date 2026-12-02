@@ -1,0 +1,48 @@
+{
+  "base_commit": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "build": "cargo build --offline --locked --release --manifest-path experiments/native-storage/Cargo.toml --example storage_lab",
+  "captures": [
+    {
+      "role": "checkout baseline",
+      "example_capture": "checkout-baseline-exact.jsonl",
+      "binary_sha256": "351118fc94e00ad4bd4ac3d8841dbd7f2fb146db001e7b00cc896462fff5802d",
+      "source_files_sha256_in_capture": 57
+    },
+    {
+      "role": "exact screen",
+      "example_capture": "screen-exact.jsonl",
+      "binary_sha256": "3afe1e4f477e7742d956e7c4758e8641513640b4e414c939bbf08e051d1dd024",
+      "source_files_sha256_in_capture": 65,
+      "patch": "screen.patch.gz",
+      "compressed_sha256": "956a98b0e3ab9987baece1e28ee0d6712bfbe6e52bd3d72463db8ac3bc806d39",
+      "uncompressed_sha256": "21ce454ca72ca4ee52ddacae728844de71bec8ea9ce7d280d14d3669529f718c"
+    },
+    {
+      "role": "short capacity and shard screens",
+      "example_capture": "capacity-rates.jsonl",
+      "binary_sha256": "22737107824836cfce0008c04606267daac8a83942abdea182f172297d910787",
+      "source_files_sha256_in_capture": 66,
+      "patch": "capacity.patch.gz",
+      "compressed_sha256": "1a95dfcaa8a726bba1fbbd63b95468d8641f1e643991af0ebe0f5dfcb376e0bb",
+      "uncompressed_sha256": "fdc280f3e00f40e7fa3bf781e596543d1fc36530b7b1d838f3325d49d9b6a8b4"
+    },
+    {
+      "role": "initial 60s and 300s comparison",
+      "example_capture": "final-sustained.jsonl",
+      "binary_sha256": "0134c617eed6663029ac03a05498d573b629922b19a04e8a5ab55803649a9a55",
+      "source_files_sha256_in_capture": 66,
+      "patch": "final.patch.gz",
+      "compressed_sha256": "7f414fa4434fa3079151df7f62d8e452327678bf0ffb7cb849abee9dd56b5544",
+      "uncompressed_sha256": "6fe1ac8c68e62d2cd5e5e9beec47e9917738678ae11789a680972c8309a716fa"
+    },
+    {
+      "role": "audited source with ordered preparation, checkpoint update, recovery corrections and SQLite VFS counts",
+      "example_capture": "final-qualification.jsonl",
+      "binary_sha256": "93c948303c0c7042a5d909eef86ead979fb50eb7b3a0df7b7638368573e2a7d4",
+      "source_files_sha256_in_capture": 67,
+      "patch": "audited.patch.gz",
+      "compressed_sha256": "dd731b7f2ff177b2638f92ee5ce135bada816407a8b41f6c68260d1433540c04",
+      "uncompressed_sha256": "580d2adbf0045c8f9735d681e804c4d63c135a8e14df8cd00f516a5513c134fd"
+    }
+  ]
+}

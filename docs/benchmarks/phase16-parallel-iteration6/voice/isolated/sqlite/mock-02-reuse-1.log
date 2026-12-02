@@ -1,0 +1,7 @@
+
+running 1 test
+{"barge_to_clear_us":184,"session_create_us":7703,"session_ready_us":13326,"workload":"mock_barge_in"}
+test mock_provider_streams_audio_and_supports_barge_in ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.09s
+

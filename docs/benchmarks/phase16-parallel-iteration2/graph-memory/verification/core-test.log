@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.67s
+     Running unittests src/lib.rs (target/iteration2-context/debug/deps/relay_core-2942038f80a35632)
+
+running 2 tests
+test database::graph_memory::tests::concurrent_graph_deletion_requires_resynchronization ... ok
+test database::graph_memory::tests::revision_alias_conflict_budgets_and_authority ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.31s
+

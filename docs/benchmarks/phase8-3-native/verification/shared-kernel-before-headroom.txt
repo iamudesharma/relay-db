@@ -1,0 +1,19 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.64s
+     Running unittests src/lib.rs (target/debug/deps/relay_storage_native-69e526ced06e7260)
+
+running 9 tests
+
+running 1 test
+test shared_wal::domain::tests::independent_group_outcomes_survive_interrupted_second_publication ... ok
+test shared_wal::domain::tests::integrated_segments_recover_an_empty_successor_but_reject_its_wrong_binding ... ok
+test shared_wal::domain::tests::crash_after_ack_recovers_shared_wal_without_projection_files ... ok
+test shared_wal::domain::tests::damaged_sealed_segment_is_preserved_and_missing_shard_fails_closed ... ok
+test shared_wal::domain::tests::external_data_files_cannot_be_swapped_or_reopened_as_independent ... ok
+test shared_wal::domain::tests::lagging_shard_cannot_exceed_retained_log_budget ... ok
+test shared_wal::domain::tests::actual_shard_frames_share_sync_and_reclaim_only_covered_prefixes ... ok
+test shared_wal::domain::tests::failure_boundaries_poison_and_reopen_preserves_acked_commits ... ok
+test shared_wal::domain::tests::repeated_abrupt_shutdowns_match_shard_local_reference_model ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 12.03s
+

@@ -1,0 +1,194 @@
+{
+  "offered": 96000,
+  "dispatched": 95968,
+  "in_window": 95967,
+  "drain_ok": 1,
+  "outcomes": {
+    "OK": 95968,
+    "SCHEDULING_MISS": 32
+  },
+  "queue_peak": 8,
+  "workers": 64,
+  "queue_limit": 256,
+  "samples": [
+    {
+      "issued_us": 1883,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 1002290,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 2000029,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 3001533,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 4002156,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 5002309,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 6001294,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 7000016,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 8002032,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 9000094,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 10002063,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 11000295,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 12002571,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 13003435,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 14000024,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 15002514,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 16000055,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 17002624,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 18003062,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 19000306,
+      "queue": 0,
+      "server_process": null
+    }
+  ],
+  "lateness_limit_us": 20000,
+  "in_window_per_second": 4798.35,
+  "generator_cpu_seconds": 3.6343750000000004,
+  "generator_max_rss_native_units": 53460,
+  "timings": {
+    "generator_lateness_us": {
+      "p50": 313,
+      "p95": 2161,
+      "p99": 2994
+    },
+    "client_queue_us": {
+      "p50": 19,
+      "p95": 173,
+      "p99": 269
+    },
+    "write_us": {
+      "p50": 495,
+      "p95": 2334,
+      "p99": 3167
+    },
+    "write_transport_us": {
+      "p50": 96,
+      "p95": 149,
+      "p99": 240
+    },
+    "read_us": {
+      "p50": 417,
+      "p95": 2222,
+      "p99": 3049
+    },
+    "read_transport_us": {
+      "p50": 5,
+      "p95": 17,
+      "p99": 32
+    }
+  },
+  "backend": "generator",
+  "duration_s": 20,
+  "rate": 4800,
+  "tenant_policy": null,
+  "host_before": {
+    "cpu": null,
+    "model": null,
+    "architecture": "aarch64",
+    "logical_cpus": 10,
+    "physical_ram_bytes": 14639280128,
+    "os": "Linux 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025",
+    "os_version": null,
+    "scratch_mount": "Filesystem     1024-blocks      Used Available Capacity Mounted on\noverlay         1055761844 146387952 855670468      15% /",
+    "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+    "host_load_1_5_15": [
+      1.62841796875,
+      1.85791015625,
+      1.94921875
+    ],
+    "storage": "overlay overlay",
+    "vm_stat": null
+  },
+  "host_after": {
+    "cpu": null,
+    "model": null,
+    "architecture": "aarch64",
+    "logical_cpus": 10,
+    "physical_ram_bytes": 14639280128,
+    "os": "Linux 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025",
+    "os_version": null,
+    "scratch_mount": "Filesystem     1024-blocks      Used Available Capacity Mounted on\noverlay         1055761844 146387960 855670460      15% /",
+    "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+    "host_load_1_5_15": [
+      1.876953125,
+      1.90087890625,
+      1.9619140625
+    ],
+    "storage": "overlay overlay",
+    "vm_stat": null
+  },
+  "binary_sha256": null,
+  "native_before": null,
+  "writer_before": null
+}

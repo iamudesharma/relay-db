@@ -1,0 +1,25 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: unexpected `cfg` condition value: `relayql`
+  --> crates/relay-core/src/document_query.rs:19:7
+   |
+19 | #[cfg(feature = "relayql")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `advanced-document-query`, `default`, `derived-vector-hw-sha`, `durable-jobs`, `durable-workflows`, `native-multimodel`, `native-shared-wal`, `native-storage`, `optimizer-statistics`, `reactive-subscriptions`, `sqlite-backend`, and `workflow-runtime`
+   = help: consider adding `relayql` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+warning: `relay-core` (lib) generated 1 warning
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.03s
+     Running unittests src/lib.rs (target/phase16-iteration3-tests/debug/deps/relay_server-f67652aa4f4c99b2)
+
+running 2 tests
+test reactive_socket::shared::tests::a_failed_initializer_does_not_publish_its_error_to_other_waiters ... ok
+test reactive_socket::shared::tests::bounded_flights_reclaim_abandoned_and_completed_entries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+

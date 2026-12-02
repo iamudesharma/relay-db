@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-12-02T11:38:14.241519+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "logical_cpus": 10,
+  "workspace_free_bytes": 93798400000,
+  "ssh_files": 1,
+  "matching_ssh_aliases": 0,
+  "matching_environment_keys": 0,
+  "authorized_dedicated_host": false,
+  "scope": "Read-only local configuration inventory. No earlier capacity host or original 36-stage archive was supplied in the workspace. No remote host contacted."
+}

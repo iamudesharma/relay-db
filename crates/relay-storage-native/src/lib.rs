@@ -30,11 +30,10 @@
 //! Workflows that read a snapshot and later submit a batch must declare the
 //! expectations they need to validate.
 //!
-//! # Initial limits
+//! # Storage limits
 //!
-//! Keys and values must fit in a leaf cell of one page. Values above roughly
-//! 3.8 KiB, secondary indexes over very large keys, overflow pages and
-//! higher-level SQL are intentionally out of scope for this first kernel.
+//! Keys must fit in a leaf cell. Values up to 64 KiB may span validated overflow
+//! pages. Ordered secondary-key and shared-WAL research interfaces are optional.
 
 #![forbid(unsafe_code)]
 
@@ -54,12 +53,14 @@ mod vfs;
 mod wal;
 
 pub use backup::{BackupInfo, verify_backup};
-pub use budget::MemoryBudget;
+pub use btree::TreeWriteStats;
+pub use budget::{MemoryBreakdown, MemoryBudget, MemoryClass, MemoryClassUsage, MemoryReservation};
 pub use engine::{
-    CommitOptions, CommitOutcome, Config, Engine, GroupExecutionStats, PreparedTransaction,
-    Priority, ReadProfile, Snapshot, TransactionView, WriteBatch,
+    ChargedRows, CheckpointSchedule, CheckpointStats, CommitOptions, CommitOutcome, Config, Engine,
+    GroupExecutionStats, PreparedTransaction, Priority, ReadProfile, Snapshot, TransactionView,
+    WorkingSet, WriteBatch,
 };
 pub use error::{Error, Result};
 pub use page::{MAX_VALUE_BYTES, PAGE_SIZE, Page, PageId};
-pub use vfs::{FaultVfs, FileIoStats, FileVfs, Vfs};
-pub use wal::WalCommitStats;
+pub use vfs::{FaultVfs, FileIoStats, FileVfs, Vfs, WalIoTiming};
+pub use wal::{WalCommitStats, WalFrameStats};

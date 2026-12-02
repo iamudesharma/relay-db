@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 9.00s
+     Running tests/phase10_search.rs (target/phase10-runtime-qa/debug/deps/phase10_search-935e327899dd9299)
+
+running 3 tests
+test finalized_voice_recall_requires_the_live_fence_and_voice_collection_grant ... ok
+test scoped_search_indexes_replay_recover_and_preserve_hard_filters ... ok
+test vector_record_timestamps_and_document_derived_text_follow_commits ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+

@@ -1,0 +1,146 @@
+{
+  "native": {
+    "query": {
+      "group": {
+        "requests": 30,
+        "p50_ms": 0.063666,
+        "p95_ms": 0.093,
+        "p99_ms": 0.100125,
+        "hydrated": 16,
+        "decoded_bytes": 4064,
+        "path": "field_index"
+      },
+      "control": {
+        "requests": 30,
+        "p50_ms": 11.707583000000001,
+        "p95_ms": 16.19025,
+        "p99_ms": 20.500125,
+        "hydrated": 8192,
+        "decoded_bytes": 2079658,
+        "path": "documents"
+      }
+    },
+    "stages": {
+      "seed": {
+        "elapsed_ms": 19141.22775,
+        "rows": 100000,
+        "stage": "seed"
+      },
+      "index_build": {
+        "elapsed_ms": 40222.78725,
+        "rows": 100000,
+        "stage": "index_build"
+      },
+      "broad_statistics": {
+        "result": {
+          "complete": false,
+          "fields": [
+            {
+              "distinct_capped": false,
+              "distinct_scalars": 128,
+              "field": "group",
+              "missing_rows": 0,
+              "null_rows": 0,
+              "scalar_rows": 8192,
+              "unsupported_rows": 0
+            }
+          ],
+          "kind": "statistics",
+          "next_after": null,
+          "plan": {
+            "access": "documents",
+            "actual_candidates": 8192,
+            "candidate_budget": 8193,
+            "complete": false,
+            "decoded_bytes": 2079658,
+            "document_batches": 513,
+            "estimated_candidates": null,
+            "fallback_reason": null,
+            "index": null,
+            "index_candidate_budget": 0,
+            "index_candidates": 0,
+            "residual_predicates": []
+          },
+          "row_count": null,
+          "sampled_rows": 8192,
+          "scanned": 8192,
+          "version": 1
+        },
+        "stage": "broad_statistics"
+      }
+    },
+    "rss_mib": 32.328125
+  },
+  "sqlite": {
+    "query": {
+      "group": {
+        "requests": 30,
+        "p50_ms": 0.149291,
+        "p95_ms": 0.286833,
+        "p99_ms": 0.39295800000000003,
+        "hydrated": 16,
+        "decoded_bytes": 4064,
+        "path": "field_index"
+      },
+      "control": {
+        "requests": 30,
+        "p50_ms": 5.958541,
+        "p95_ms": 8.8075,
+        "p99_ms": 11.255667,
+        "hydrated": 8192,
+        "decoded_bytes": 2079658,
+        "path": "documents"
+      }
+    },
+    "stages": {
+      "seed": {
+        "elapsed_ms": 2159.154208,
+        "rows": 100000,
+        "stage": "seed"
+      },
+      "index_build": {
+        "elapsed_ms": 190.26120899999998,
+        "rows": 100000,
+        "stage": "index_build"
+      },
+      "broad_statistics": {
+        "result": {
+          "complete": false,
+          "fields": [
+            {
+              "distinct_capped": false,
+              "distinct_scalars": 128,
+              "field": "group",
+              "missing_rows": 0,
+              "null_rows": 0,
+              "scalar_rows": 8192,
+              "unsupported_rows": 0
+            }
+          ],
+          "kind": "statistics",
+          "next_after": null,
+          "plan": {
+            "access": "documents",
+            "actual_candidates": 8192,
+            "candidate_budget": 8193,
+            "complete": false,
+            "decoded_bytes": 2079658,
+            "document_batches": 1,
+            "estimated_candidates": null,
+            "fallback_reason": null,
+            "index": null,
+            "index_candidate_budget": 0,
+            "index_candidates": 0,
+            "residual_predicates": []
+          },
+          "row_count": null,
+          "sampled_rows": 8192,
+          "scanned": 8192,
+          "version": 1
+        },
+        "stage": "broad_statistics"
+      }
+    },
+    "rss_mib": 11.671875
+  }
+}

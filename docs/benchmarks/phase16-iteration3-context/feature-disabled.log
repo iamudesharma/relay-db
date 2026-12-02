@@ -1,0 +1,18 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+error[E0063]: missing field `tenant_request_limit` in initializer of `App`
+   --> crates/relay-server/src/agent/models.rs:346:19
+    |
+346 |         let app = crate::App {
+    |                   ^^^^^^^^^^ missing `tenant_request_limit`
+
+error[E0063]: missing field `tenant_request_limit` in initializer of `App`
+  --> crates/relay-server/src/permit_trace_tests.rs:27:19
+   |
+27 |         let app = App {
+   |                   ^^^ missing `tenant_request_limit`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `relay-server` (lib test) due to 2 previous errors

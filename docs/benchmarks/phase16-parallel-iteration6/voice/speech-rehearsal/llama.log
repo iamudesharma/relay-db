@@ -1,0 +1,20 @@
+0.00.169.572 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.172.501 I srv          init: The UI is disabled
+0.00.172.503 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.173.041 W srv  llama_server: -----------------
+0.00.173.045 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.173.045 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.173.045 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.173.045 W srv  llama_server: -----------------
+0.00.178.131 I srv    load_model: loading model '/Users/udesh/Documents/Code/voice_agents/models/llm/LFM2.5-350M-Q5_K_M.gguf'
+0.00.731.773 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.00.741.793 I srv  llama_server: model loaded
+0.00.741.799 I srv  llama_server: listening on http://127.0.0.1:49974
+0.01.880.304 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.01.880.336 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.01.940.689 I slot print_timing: id  0 | task 0 | prompt eval time =      60.34 ms /    11 tokens (    5.49 ms per token,   182.31 tokens per second)
+0.01.940.693 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.01.940.694 I slot print_timing: id  0 | task 0 |       total time =      60.34 ms /    12 tokens
+0.01.940.694 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.01.940.716 I slot      release: id  0 | task 0 | stop processing: n_tokens = 11, truncated = 0
+0.02.913.663 I srv    operator(): operator(): cleaning up before exit...

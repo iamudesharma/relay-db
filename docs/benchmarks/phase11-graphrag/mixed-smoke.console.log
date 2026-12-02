@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/mixed.py", line 307, in <module>
+    main()
+    ~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/mixed.py", line 303, in main
+    asyncio.run(run(p.parse_args()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/mixed.py", line 281, in run
+    await asyncio.gather(*(tenant.seed() for tenant in tenants))
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/mixed.py", line 83, in seed
+    await upload(self.pace, COLLECTION, source, [document(self.name, source, 1)], locator=f'{self.name}/{source}')
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/runtime.py", line 118, in upload
+    reply = await paced.graph(collection, 'publish', **common)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/runtime.py", line 106, in graph
+    return await self.call(self.client.graphrag, collection, dict(op=op, **fields))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/runtime.py", line 103, in call
+    return await fn(*args)
+           ^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/sdks/python/relaydb/__init__.py", line 117, in graphrag
+    return await self.command({"op": "graph_rag", "collection": collection, "request": request})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/sdks/python/relaydb/__init__.py", line 53, in command
+    response = await self._exchange(self._http, _request(command, "request").encode())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/sdks/python/relaydb/__init__.py", line 102, in _exchange
+    return await asyncio.to_thread(send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/udesh/Documents/Code/relay-db/sdks/python/relaydb/__init__.py", line 100, in send
+    raise ProtocolError(code, detail.get("reason") if isinstance(detail, dict) else None) from None
+relaydb.ProtocolError: OVERLOADED

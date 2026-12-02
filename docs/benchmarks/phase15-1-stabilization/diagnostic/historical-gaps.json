@@ -1,0 +1,118 @@
+{
+  "sqlite-frozen-20m": {
+    "path": "docs/benchmarks/phase15-stabilization/sqlite-frozen-phase12/sqlite.jsonl",
+    "sha256": "d29b958d0f802497c4885cb3fb4f4c215dc08d1c9bb34f047f2034f2c64c29cb",
+    "completed": 71757,
+    "offered": 72000,
+    "missed": 118,
+    "driver_refused": 0,
+    "peak_pending": 4,
+    "no_submission_gaps": [
+      {
+        "first_slot": 22434,
+        "slots": 3,
+        "first_due_seconds": 353.9
+      },
+      {
+        "first_slot": 24388,
+        "slots": 2,
+        "first_due_seconds": 386.46666666666664
+      },
+      {
+        "first_slot": 29883,
+        "slots": 2,
+        "first_due_seconds": 478.05
+      },
+      {
+        "first_slot": 38072,
+        "slots": 20,
+        "first_due_seconds": 614.5333333333333
+      },
+      {
+        "first_slot": 39289,
+        "slots": 1,
+        "first_due_seconds": 634.8166666666667
+      },
+      {
+        "first_slot": 41655,
+        "slots": 2,
+        "first_due_seconds": 674.25
+      },
+      {
+        "first_slot": 42824,
+        "slots": 3,
+        "first_due_seconds": 693.7333333333333
+      },
+      {
+        "first_slot": 46109,
+        "slots": 3,
+        "first_due_seconds": 748.4833333333333
+      },
+      {
+        "first_slot": 56619,
+        "slots": 1,
+        "first_due_seconds": 923.65
+      },
+      {
+        "first_slot": 63114,
+        "slots": 2,
+        "first_due_seconds": 1031.9
+      },
+      {
+        "first_slot": 63664,
+        "slots": 3,
+        "first_due_seconds": 1041.0666666666666
+      },
+      {
+        "first_slot": 68228,
+        "slots": 1,
+        "first_due_seconds": 1117.1333333333334
+      },
+      {
+        "first_slot": 68743,
+        "slots": 34,
+        "first_due_seconds": 1125.7166666666667
+      },
+      {
+        "first_slot": 71855,
+        "slots": 41,
+        "first_due_seconds": 1177.5833333333333
+      }
+    ],
+    "old_arrival_limit_ms": 66.66666666666667
+  },
+  "sqlite-low-overlap-3m": {
+    "path": "docs/benchmarks/phase15-stabilization/sqlite-repeat/sqlite.jsonl",
+    "sha256": "6839b853dc6bbfdfeb2d901a5c7b484f2b88a72d45edf24b8d8c35cd4e0e756e",
+    "completed": 10790,
+    "offered": 10800,
+    "missed": 3,
+    "driver_refused": 0,
+    "peak_pending": 1,
+    "no_submission_gaps": [
+      {
+        "first_slot": 2715,
+        "slots": 3,
+        "first_due_seconds": 25.25
+      }
+    ],
+    "old_arrival_limit_ms": 66.66666666666667
+  },
+  "native-candidate-3m": {
+    "path": "docs/benchmarks/phase15-stabilization/mixed-final/native.jsonl",
+    "sha256": "6455cf9c567c3f99d78edf271d20a01a292b919e01245a554e76bd3b8eab8fc2",
+    "completed": 10783,
+    "offered": 10800,
+    "missed": 15,
+    "driver_refused": 0,
+    "peak_pending": 2,
+    "no_submission_gaps": [
+      {
+        "first_slot": 4995,
+        "slots": 15,
+        "first_due_seconds": 63.25
+      }
+    ],
+    "old_arrival_limit_ms": 66.66666666666667
+  }
+}

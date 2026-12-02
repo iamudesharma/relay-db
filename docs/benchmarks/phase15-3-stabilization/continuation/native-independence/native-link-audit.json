@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "1308fa94c7d4bd1e9bd651dc8900c7c6553be9ad4fd82a2aad35df40ae24e26c",
+  "cargo_fingerprint": "release/.fingerprint/relay-cli-90bd236e390bc5dc/bin-relaydb.json",
+  "dependency_matches": [],
+  "dynamic_library_matches": [],
+  "features": [
+    "graph",
+    "native-shared-wal",
+    "native-storage",
+    "studio"
+  ],
+  "release_artifact_matches": [],
+  "requested_features": [
+    "graph",
+    "native-shared-wal",
+    "studio"
+  ],
+  "symbol_matches": [],
+  "target_directory": "/Users/udesh/Documents/Code/relay-db/target/phase15-3-cont-native"
+}

@@ -1,0 +1,64 @@
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling tokio v1.54.1
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling futures-util v0.3.34
+   Compiling crypto-bigint v0.7.11
+   Compiling signature v3.0.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling sec1 v0.8.1
+   Compiling serde v1.0.229
+   Compiling hmac v0.13.0
+   Compiling hyper v1.13.0
+   Compiling sha2 v0.11.2
+   Compiling elliptic-curve v0.14.3
+   Compiling rustls-webpki v0.103.17
+   Compiling primefield v0.14.0
+   Compiling wnaf v0.14.1
+   Compiling rustls v0.23.46
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling rfc6979 v0.6.0
+   Compiling thiserror-impl v1.0.69
+   Compiling thiserror v1.0.69
+   Compiling tokio-rustls v0.26.6
+   Compiling ecdsa v0.17.0
+   Compiling primeorder v0.14.0
+   Compiling webpki-roots v1.0.12
+   Compiling serde_urlencoded v0.7.1
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling webrtc-util v0.17.3
+   Compiling hyper-rustls v0.27.10
+   Compiling curve25519-dalek v5.1.0
+   Compiling precis-core v0.1.11
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower-http v0.6.11
+   Compiling crypto-primes v0.7.2
+   Compiling ed25519 v3.0.0
+   Compiling futures-executor v0.3.34
+   Compiling futures v0.3.34
+   Compiling stun v0.17.3
+   Compiling rsa v0.10.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling reqwest v0.12.28
+   Compiling precis-profiles v0.1.13
+   Compiling p256 v0.14.0
+   Compiling p384 v0.14.0
+   Compiling tokio-util v0.7.20
+   Compiling axum v0.8.9
+   Compiling jsonwebtoken v12.0.0
+   Compiling tempfile v3.27.0
+   Compiling turn v0.17.3
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 37.16s
+     Running unittests src/lib.rs (target/phase15-3-memory-vector-tests/debug/deps/relay_server-55d574a1626392b9)
+
+running 1 test
+test memory_embedding_reindex_uses_only_its_maintenance_deadline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+

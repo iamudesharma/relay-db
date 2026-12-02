@@ -1,0 +1,31 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0432]: unresolved import `relay_core::retrieval`
+ --> crates/relay-core/tests/phase10_search.rs:2:20
+  |
+2 | use relay_core::{*,retrieval::{SearchRequest,SearchResult}};
+  |                    ^^^^^^^^^ could not find `retrieval` in `relay_core`
+
+error[E0599]: no method named `search` found for reference `&relay_core::Tenant<'_>` in the current scope
+  --> crates/relay-core/tests/phase10_search.rs:15:31
+   |
+15 |     Ok(serde_json::to_value(t.search("catalog".into(),r).await?)?)
+   |                               ^^^^^^ method not found in `&relay_core::Tenant<'_>`
+
+error[E0599]: no method named `search` found for struct `relay_core::Tenant<'a>` in the current scope
+  --> crates/relay-core/tests/phase10_search.rs:77:21
+   |
+77 |         let state=t.search("catalog".into(),SearchRequest::Release).await.unwrap();
+   |                     ^^^^^^ method not found in `relay_core::Tenant<'_>`
+
+error[E0382]: use of moved value: `db`
+  --> crates/relay-core/tests/phase10_search.rs:51:61
+   |
+25 |         let db=Database::open(opts.clone()).await.unwrap();
+   |             -- move occurs because `db` has type `relay_core::Database`, which does not implement the `Copy` trait
+...
+51 |         db.backup(tmp.path().join("backup")).await.unwrap();db.close().await.unwrap();
+   |         -- value moved here                                 ^^ value used here after move
+
+Some errors have detailed explanations: E0382, E0432, E0599.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `relay-core` (test "phase10_search") due to 4 previous errors

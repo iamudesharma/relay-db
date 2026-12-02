@@ -1,0 +1,13 @@
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.22s
+     Running tests/agent_cli.rs (target/phase10-runtime-qa/debug/deps/agent_cli-ca5538008da1af6b)
+
+running 1 test
+test remote_cli_uses_structured_output_and_authorized_scope ... 
+thread 'remote_cli_uses_structured_output_and_authorized_scope' (5013995) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+error: test failed, to rerun pass `-p relay-cli --test agent_cli`
+
+Caused by:
+  process didn't exit successfully: `/Users/udesh/Documents/Code/relay-db/target/phase10-runtime-qa/debug/deps/agent_cli-ca5538008da1af6b remote_cli_uses_structured_output_and_authorized_scope --test-threads=1` (signal: 6, SIGABRT: process abort signal)

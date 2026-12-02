@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/memory_quality.py", line 168, in <module>
+    main()
+    ~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/memory_quality.py", line 164, in main
+    asyncio.run(run(parser.parse_args()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/memory_quality.py", line 154, in run
+    await trial(paced,f'case-{i:02}',FAMILIES[i % len(FAMILIES)],rng.choice(TOPICS),rng,out)
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase12/memory_quality.py", line 111, in trial
+    turns = [json.loads(t['transcript']) for t in response['turns']]
+                                                  ~~~~~~~~^^^^^^^^^
+KeyError: 'turns'

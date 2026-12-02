@@ -1,0 +1,19 @@
+--- a/scripts/phase16/verify_iteration6_release.sh
++++ b/scripts/phase16/verify_iteration6_release.sh
+@@ -40,6 +40,7 @@
+ done < <(compgen -A variable RELAYDB_)
+ unset PYTHONPATH PYTHONOPTIMIZE
+ export PYTHONDONTWRITEBYTECODE=1
++"$sdk_python" -c 'import websockets'
+ 
+ mkdir -p "$(dirname "$1")" "$(dirname "$2")"
+ mkdir "$1" "$2"
+@@ -117,7 +118,7 @@
+ native_archives=("$staging/native"/relaydb-*.zip)
+ 
+ if [[ -f "${dual_archives[0]}" && -f "${native_archives[0]}" ]]; then
+-    run_check native-independence python3 scripts/phase15_2/verify_native_only.py "$out/native-independence" \
++    run_check native-independence "$sdk_python" scripts/phase15_2/verify_native_only.py "$out/native-independence" \
+         --native-target-dir "$native_target" --sqlite-target-dir "$dual_target" \
+         --native-features "$features" --sqlite-features "$features" \
+         --native-archive "${native_archives[0]}" --sqlite-archive "${dual_archives[0]}" \

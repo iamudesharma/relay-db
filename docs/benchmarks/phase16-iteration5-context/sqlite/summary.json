@@ -1,0 +1,110 @@
+{
+  "arms": {
+    "subject": {
+      "fixed": {
+        "outcomes": {
+          "ok": 144
+        },
+        "latency_ms": {
+          "p50": 1.284709,
+          "p95": 4.18075,
+          "p99": 4.6785,
+          "p100": 8.5605
+        },
+        "stage_p99_ms": {
+          "auth": 0.017,
+          "decode": 0.094,
+          "dispatch": 3.856,
+          "serialize": 0.062,
+          "reader_queue": 0.165,
+          "reader_service": 3.418
+        },
+        "labeled": 432,
+        "correct": 432,
+        "returned": 432,
+        "incomplete": 0,
+        "storage_reads_p95": 18,
+        "hydration_keys_p95": 15
+      },
+      "adaptive": {
+        "outcomes": {
+          "ok": 144
+        },
+        "latency_ms": {
+          "p50": 0.98575,
+          "p95": 3.277666,
+          "p99": 5.783375,
+          "p100": 10.791834
+        },
+        "stage_p99_ms": {
+          "auth": 0.018,
+          "decode": 0.177,
+          "dispatch": 4.751,
+          "serialize": 0.118,
+          "reader_queue": 0.167,
+          "reader_service": 2.996
+        },
+        "labeled": 432,
+        "correct": 432,
+        "returned": 432,
+        "incomplete": 0,
+        "storage_reads_p95": 6,
+        "hydration_keys_p95": 5
+      }
+    },
+    "cohort": {
+      "fixed": {
+        "outcomes": {
+          "ok": 144
+        },
+        "latency_ms": {
+          "p50": 1.823167,
+          "p95": 5.490458,
+          "p99": 6.673959,
+          "p100": 6.840917
+        },
+        "stage_p99_ms": {
+          "auth": 0.019,
+          "decode": 0.141,
+          "dispatch": 5.512,
+          "serialize": 0.1,
+          "reader_queue": 0.227,
+          "reader_service": 4.01
+        },
+        "labeled": 1728,
+        "correct": 1728,
+        "returned": 1728,
+        "incomplete": 0,
+        "storage_reads_p95": 15,
+        "hydration_keys_p95": 48
+      },
+      "adaptive": {
+        "outcomes": {
+          "ok": 144
+        },
+        "latency_ms": {
+          "p50": 1.249708,
+          "p95": 4.43225,
+          "p99": 5.846542,
+          "p100": 12.934208
+        },
+        "stage_p99_ms": {
+          "auth": 0.02,
+          "decode": 0.12,
+          "dispatch": 4.136,
+          "serialize": 0.351,
+          "reader_queue": 0.093,
+          "reader_service": 2.062
+        },
+        "labeled": 1728,
+        "correct": 1728,
+        "returned": 1728,
+        "incomplete": 0,
+        "storage_reads_p95": 5,
+        "hydration_keys_p95": 16
+      }
+    }
+  },
+  "attempted_pairs": 288,
+  "ordered_matches": 288
+}

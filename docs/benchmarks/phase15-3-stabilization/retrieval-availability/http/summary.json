@@ -1,0 +1,234 @@
+{
+  "sqlite": {
+    "windows": {
+      "overlay": {
+        "in_window": 2099,
+        "offered": 2100,
+        "scheduling_misses": 0,
+        "error_reasons": {
+          "OVERLOADED/context_slots": 1
+        },
+        "drain": 0,
+        "context_p95_ms": 7.809167,
+        "voice_turn_p95_ms": 7.661167,
+        "memory_p95_ms": 4.396751,
+        "rss_mib": 34.16,
+        "compiler_processes": [
+          0
+        ]
+      },
+      "quiet": {
+        "in_window": 2100,
+        "offered": 2100,
+        "scheduling_misses": 0,
+        "error_reasons": {},
+        "drain": 0,
+        "context_p95_ms": 7.7,
+        "voice_turn_p95_ms": 7.936459,
+        "memory_p95_ms": 5.651333,
+        "rss_mib": 27.5,
+        "compiler_processes": [
+          0
+        ]
+      }
+    },
+    "probe_counts": {
+      "mutate/ok": 3,
+      "status_pending/ok": 3,
+      "memory/ok": 3,
+      "before_publish/ok": 3,
+      "during_publish/ok": 3,
+      "publish/ok": 3
+    },
+    "probe_ivf_current_incomplete": 6,
+    "probe_ivf_replayed": 6,
+    "memory_projection_permits": {
+      "2/1/61": 3,
+      "2/3/61": 3
+    },
+    "probe_latency_ms": {
+      "memory": [
+        1.96,
+        2.168,
+        2.176
+      ],
+      "before_publish": [
+        6.739,
+        7.506,
+        9.272
+      ],
+      "during_publish": [
+        6.412,
+        6.613,
+        7.44
+      ],
+      "publish": [
+        27.36,
+        27.578,
+        31.98
+      ]
+    },
+    "recovery": {
+      "acknowledged_documents": 420,
+      "retained_events": 831,
+      "voice_epochs": 4
+    },
+    "valid_permit_capture": true,
+    "rejected_permit_events": [
+      {
+        "available": 0,
+        "available_plus_known": 2,
+        "capacity": 2,
+        "known_holders": [
+          {
+            "age_ms_approx": 37.173166,
+            "last_stage_approx": "worker_submit",
+            "permit_id": 781,
+            "request": {
+              "arm": "overlay",
+              "case": "mixed_service",
+              "lane": "lexical",
+              "operation": "graph_rag",
+              "reason": null,
+              "repeat": 1,
+              "serial": 1082,
+              "slot": 1360,
+              "status": "ok",
+              "suboperation": "context",
+              "tenant": "coral"
+            },
+            "work": "context_lexical"
+          },
+          {
+            "age_ms_approx": 1.711458,
+            "last_stage_approx": "worker_start",
+            "permit_id": 782,
+            "request": {
+              "arm": "overlay",
+              "case": "mixed_service",
+              "lane": "context",
+              "operation": "graph_rag",
+              "reason": null,
+              "repeat": 1,
+              "serial": 1084,
+              "slot": 1363,
+              "status": "ok",
+              "suboperation": "context",
+              "tenant": "amber"
+            },
+            "work": "context_hybrid"
+          }
+        ],
+        "order": 783,
+        "pool": "context",
+        "request": {
+          "arm": "overlay",
+          "case": "mixed_service",
+          "lane": "graph",
+          "operation": "graph_rag",
+          "reason": "context_slots",
+          "repeat": 1,
+          "serial": 1085,
+          "slot": 1359,
+          "status": "OVERLOADED",
+          "suboperation": "context",
+          "tenant": "coral"
+        },
+        "time_unix_ns": 1796193290908944291,
+        "unidentified_at_availability_observation_lower_bound": 0,
+        "work": "context_graph"
+      }
+    ],
+    "peak_held": {
+      "overlay.context": 2,
+      "overlay.foreground": 2,
+      "overlay.maintenance": 1,
+      "quiet.context": 2,
+      "quiet.foreground": 2,
+      "quiet.maintenance": 1
+    }
+  },
+  "native": {
+    "windows": {
+      "quiet": {
+        "in_window": 2100,
+        "offered": 2100,
+        "scheduling_misses": 0,
+        "error_reasons": {},
+        "drain": 0,
+        "context_p95_ms": 6.483417,
+        "voice_turn_p95_ms": 22.671292,
+        "memory_p95_ms": 3.853542,
+        "rss_mib": 32.23,
+        "compiler_processes": [
+          0
+        ]
+      },
+      "overlay": {
+        "in_window": 2100,
+        "offered": 2100,
+        "scheduling_misses": 0,
+        "error_reasons": {},
+        "drain": 0,
+        "context_p95_ms": 7.037875,
+        "voice_turn_p95_ms": 19.050833,
+        "memory_p95_ms": 4.399583,
+        "rss_mib": 32.78,
+        "compiler_processes": [
+          0
+        ]
+      }
+    },
+    "probe_counts": {
+      "mutate/ok": 3,
+      "status_pending/ok": 3,
+      "memory/ok": 3,
+      "before_publish/ok": 3,
+      "during_publish/ok": 3,
+      "publish/ok": 3
+    },
+    "probe_ivf_current_incomplete": 6,
+    "probe_ivf_replayed": 6,
+    "memory_projection_permits": {
+      "2/1/61": 3,
+      "2/3/61": 3
+    },
+    "probe_latency_ms": {
+      "memory": [
+        1.866,
+        2.27,
+        2.918
+      ],
+      "before_publish": [
+        9.218,
+        9.587,
+        11.89
+      ],
+      "during_publish": [
+        5.78,
+        6.523,
+        7.149
+      ],
+      "publish": [
+        22.536,
+        24.2,
+        26.581
+      ]
+    },
+    "recovery": {
+      "acknowledged_documents": 420,
+      "retained_events": 831,
+      "voice_epochs": 4
+    },
+    "valid_permit_capture": true,
+    "rejected_permit_events": [],
+    "peak_held": {
+      "overlay.context": 2,
+      "overlay.foreground": 2,
+      "overlay.maintenance": 1,
+      "quiet.context": 1,
+      "quiet.foreground": 1,
+      "quiet.maintenance": 1
+    }
+  }
+}

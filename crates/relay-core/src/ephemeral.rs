@@ -4,6 +4,8 @@ use std::{
     time::{Duration, Instant},
 };
 
+#[cfg(feature = "native-storage")]
+use relay_storage_native::MemoryClass;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tokio::sync::broadcast;
@@ -23,8 +25,9 @@ pub struct EphemeralValue {
     pub ttl_ms: u64,
 }
 
-#[derive(Clone)]
 struct EntryValue {
+    #[cfg(feature = "native-storage")]
+    _charge: Option<relay_storage_native::MemoryReservation>,
     payload: String,
     version: String,
     expires: Instant,
@@ -48,6 +51,8 @@ struct Update {
 
 pub struct EphemeralSubscription {
     receiver: broadcast::Receiver<Update>,
+    #[cfg(feature = "native-storage")]
+    _charge: Option<relay_storage_native::MemoryReservation>,
     state: Weak<Mutex<State>>,
     scope: Scope,
 }
@@ -79,6 +84,8 @@ impl EphemeralSubscription {
 
 #[derive(Default)]
 struct State {
+    #[cfg(feature = "native-storage")]
+    budget: Option<Arc<relay_storage_native::MemoryBudget>>,
     values: HashMap<(Scope, String), Arc<EntryValue>>,
     watchers: HashMap<Scope, broadcast::Sender<Update>>,
 }
@@ -87,6 +94,14 @@ struct State {
 pub(crate) struct Ephemeral(Arc<Mutex<State>>);
 
 impl Ephemeral {
+    #[cfg(feature = "native-storage")]
+    pub fn with_budget(budget: Option<Arc<relay_storage_native::MemoryBudget>>) -> Self {
+        Self(Arc::new(Mutex::new(State {
+            budget,
+            ..Default::default()
+        })))
+    }
+
     pub fn clear_tenant(&self, tenant: &str) {
         let mut state = self.0.lock().expect("ephemeral mutex poisoned");
         state.values.retain(|(scope, _), _| scope.tenant != tenant);
@@ -115,6 +130,9 @@ impl Ephemeral {
         ttl_ms: u64,
         expected: Option<&str>,
     ) -> Result<EphemeralValue> {
+        if crate::database::encoded_size(&value)? > MAX_VALUE_BYTES {
+            return Err(Error::Invalid("ephemeral value exceeds 4 KiB"));
+        }
         let payload = serde_json::to_string(&value)?;
         self.update(scope, key, ttl_ms, expected, move |_| Ok(payload))
     }
@@ -212,6 +230,22 @@ impl Ephemeral {
             }
         }
         let entry = Arc::new(EntryValue {
+            #[cfg(feature = "native-storage")]
+            _charge: state
+                .budget
+                .as_ref()
+                .map(|b| {
+                    b.reserve_class(
+                        MemoryClass::EphemeralValue,
+                        payload.capacity()
+                            + key.capacity()
+                            + scope.tenant.len()
+                            + scope.partition.len()
+                            + 512,
+                    )
+                    .map_err(|_| Error::Overloaded)
+                })
+                .transpose()?,
             payload,
             version: hex::encode(random),
             expires: now + Duration::from_millis(ttl_ms),
@@ -232,12 +266,23 @@ impl Ephemeral {
         if state.watchers.len() >= MAX_WATCHED_PARTITIONS && !state.watchers.contains_key(scope) {
             return Err(Error::Overloaded);
         }
+        #[cfg(feature = "native-storage")]
+        let charge = state
+            .budget
+            .as_ref()
+            .map(|b| {
+                b.reserve_class(MemoryClass::Subscriber, WATCH_BUFFER * 256)
+                    .map_err(|_| Error::Overloaded)
+            })
+            .transpose()?;
         let sender = state
             .watchers
             .entry(scope.clone())
             .or_insert_with(|| broadcast::channel(WATCH_BUFFER).0);
         Ok(EphemeralSubscription {
             receiver: sender.subscribe(),
+            #[cfg(feature = "native-storage")]
+            _charge: charge,
             state: Arc::downgrade(&self.0),
             scope: scope.clone(),
         })

@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "cc967b8e41f2d56183af5b279f602353a3f1b6717ff6bd1447225cb3addf6a91",
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "executables": {
+    "phase12_memory": "72acbf0bd644a0f0f24281281211171fd5def3edecc6f283bc27d329dbf09f4c",
+    "relaydb": "9d342dd9f501112e8aca5bc9fa68a028880a5c73ff01f5bc5a47600f69234cdc",
+    "relaydb-studio": "d7b4b51484584fe6d54046ee92f51dc9a5dddef0afe1df45a55e383583409429"
+  },
+  "command": "cargo build --release --locked --offline -j 3 -p relay-cli -p relay-client -p relay-studio --features relay-cli/graph,relay-cli/native-shared-wal,relay-cli/studio,relay-client/graph --bin relaydb --bin relaydb-studio --example phase12_memory"
+}

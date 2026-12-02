@@ -11,10 +11,22 @@ fn turn() -> VoiceTurn {
     }
 }
 
+fn backend(path: &std::path::Path, native: bool) -> Options {
+    let mut options = Options::new(path);
+    options.native_storage = native;
+    options
+}
+
 #[tokio::test]
 async fn interruption_is_idempotent_and_late_work_cannot_commit() {
+    interruption_is_idempotent_and_late_work_cannot_commit_case(false).await;
+    #[cfg(feature = "native-storage")]
+    interruption_is_idempotent_and_late_work_cannot_commit_case(true).await;
+}
+
+async fn interruption_is_idempotent_and_late_work_cannot_commit_case(native: bool) {
     let dir = tempdir().unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let db = Database::open(backend(dir.path(), native)).await.unwrap();
     let (_, key) = db.provision_tenant("calls".into()).await.unwrap();
     let (_, other_key) = db.provision_tenant("other".into()).await.unwrap();
     let calls = db.authenticate(&key).await.unwrap();
@@ -75,8 +87,14 @@ async fn interruption_is_idempotent_and_late_work_cannot_commit() {
 
 #[tokio::test]
 async fn restart_reissues_the_generation_and_preserves_completed_turns() {
+    restart_reissues_the_generation_and_preserves_completed_turns_case(false).await;
+    #[cfg(feature = "native-storage")]
+    restart_reissues_the_generation_and_preserves_completed_turns_case(true).await;
+}
+
+async fn restart_reissues_the_generation_and_preserves_completed_turns_case(native: bool) {
     let dir = tempdir().unwrap();
-    let options = Options::new(dir.path());
+    let options = backend(dir.path(), native);
     let db = Database::open(options.clone()).await.unwrap();
     let (_, key) = db.provision_tenant("calls".into()).await.unwrap();
     let calls = db.authenticate(&key).await.unwrap();
@@ -148,10 +166,16 @@ async fn acquire(
 
 #[tokio::test]
 async fn exclusive_voice_lease_fences_media_and_cancels_provider_on_release() {
+    exclusive_voice_lease_fences_media_and_cancels_provider_on_release_case(false).await;
+    #[cfg(feature = "native-storage")]
+    exclusive_voice_lease_fences_media_and_cancels_provider_on_release_case(true).await;
+}
+
+async fn exclusive_voice_lease_fences_media_and_cancels_provider_on_release_case(native: bool) {
     use relay_core::{VoiceAction, VoiceFrame, VoiceFrameData};
 
     let dir = tempdir().unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let db = Database::open(backend(dir.path(), native)).await.unwrap();
     let (_, key) = db.provision_tenant("calls".into()).await.unwrap();
     let calls = db.authenticate(&key).await.unwrap();
     let original = calls
@@ -249,9 +273,17 @@ async fn exclusive_voice_lease_fences_media_and_cancels_provider_on_release() {
 
 #[tokio::test]
 async fn context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_budget() {
+    context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_budget_case(false).await;
+    #[cfg(feature = "native-storage")]
+    context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_budget_case(true).await;
+}
+
+async fn context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_budget_case(
+    native: bool,
+) {
     use relay_core::{AlignmentPoint, VoiceAction, VoiceResult};
     let dir = tempdir().unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let db = Database::open(backend(dir.path(), native)).await.unwrap();
     let (_, key) = db.provision_tenant("calls".into()).await.unwrap();
     let calls = db.authenticate(&key).await.unwrap();
     let session = calls
@@ -410,10 +442,19 @@ async fn context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_
 
 #[tokio::test]
 async fn tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_restart() {
+    tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_restart_case(false)
+        .await;
+    #[cfg(feature = "native-storage")]
+    tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_restart_case(true).await;
+}
+
+async fn tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_restart_case(
+    native: bool,
+) {
     use relay_core::{VoiceAction, VoiceResult};
     use serde_json::json;
     let dir = tempdir().unwrap();
-    let options = Options::new(dir.path());
+    let options = backend(dir.path(), native);
     let db = Database::open(options.clone()).await.unwrap();
     let (_, key) = db.provision_tenant("calls".into()).await.unwrap();
     let calls = db.authenticate(&key).await.unwrap();
@@ -449,6 +490,17 @@ async fn tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_
         tool: "calendar".into(),
         arguments,
     };
+    calls
+        .voice_action(begin(&owner, "numeric", json!({"value":-0.0})))
+        .await
+        .unwrap();
+    assert!(matches!(
+        calls
+            .voice_action(begin(&owner, "numeric", json!({"value":0.0})))
+            .await,
+        Err(Error::IdempotencyConflict)
+    ));
+
     let VoiceResult::Tool(claim) = calls
         .voice_action(begin(&owner, "scheduled", json!({"item":1})))
         .await
@@ -549,9 +601,15 @@ async fn tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_
 
 #[tokio::test]
 async fn lease_expiration_cancels_provider_and_requires_handoff() {
+    lease_expiration_cancels_provider_and_requires_handoff_case(false).await;
+    #[cfg(feature = "native-storage")]
+    lease_expiration_cancels_provider_and_requires_handoff_case(true).await;
+}
+
+async fn lease_expiration_cancels_provider_and_requires_handoff_case(native: bool) {
     use relay_core::{VoiceAction, VoiceFrame, VoiceFrameData};
     let dir = tempdir().unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let db = Database::open(backend(dir.path(), native)).await.unwrap();
     let (_, key) = db.provision_tenant("calls".into()).await.unwrap();
     let calls = db.authenticate(&key).await.unwrap();
     let session = calls
@@ -617,6 +675,7 @@ async fn v5_voice_history_remains_available_after_the_playback_schema_upgrade() 
         .execute_batch(
             "
         DROP TABLE online_migrations;
+        DROP TABLE IF EXISTS graph_keys;
         DROP TABLE partition_retention;
         DROP TABLE partition_streams;
         DROP TABLE memory_terms;
@@ -654,5 +713,219 @@ async fn v5_voice_history_remains_available_after_the_playback_schema_upgrade() 
     assert_eq!(context.turns[0].fence, original);
     assert_eq!(context.turns[0].heard_text, turn().generated);
     assert_ne!(context.fence.generation, original.generation);
+    db.close().await.unwrap();
+}
+
+#[tokio::test]
+async fn maximum_turn_and_replay_share_a_commit_and_exact_retries_emit_one_event() {
+    use relay_core::EventFilter;
+    let backends = [false, true]
+        .into_iter()
+        .filter(|native| !native || cfg!(feature = "native-storage"));
+    for native in backends {
+        let dir = tempdir().unwrap();
+        let options = backend(dir.path(), native);
+        let db = Database::open(options.clone()).await.unwrap();
+        let (_, key) = db.provision_tenant("caller".into()).await.unwrap();
+        let tenant = db.authenticate(&key).await.unwrap();
+        let cursor = tenant.event_head().await.unwrap();
+        let fence = tenant
+            .open_voice_session("max".into(), "conversation".into(), 300)
+            .await
+            .unwrap()
+            .fence;
+        let full = VoiceTurn {
+            transcript: "\0".repeat(65_536),
+            generated: String::new(),
+        };
+        tenant
+            .commit_voice_turn(fence.clone(), full.clone())
+            .await
+            .unwrap();
+        tenant
+            .commit_voice_turn(fence.clone(), full.clone())
+            .await
+            .unwrap();
+        assert!(matches!(
+            tenant.commit_voice_turn(fence.clone(), turn()).await,
+            Err(Error::IdempotencyConflict)
+        ));
+        db.close().await.unwrap();
+        let db = Database::open(options).await.unwrap();
+        let tenant = db.authenticate(&key).await.unwrap();
+        assert_eq!(tenant.voice_turn(fence.clone()).await.unwrap(), Some(full));
+        let page = tenant
+            .read_events(
+                Some(cursor),
+                EventFilter {
+                    collection: Some("voice".into()),
+                    conversation_id: Some("conversation".into()),
+                    ..Default::default()
+                },
+                8,
+            )
+            .await
+            .unwrap();
+        assert_eq!(page.events.len(), 1);
+        assert_eq!(page.events[0].operation, "finalize_turn");
+        assert_eq!(page.events[0].record_id, "max");
+        assert_eq!(
+            page.events[0].topic,
+            Some(format!("{}/{}", fence.generation, fence.turn_epoch))
+        );
+        db.close().await.unwrap();
+    }
+}
+
+#[cfg(feature = "native-storage")]
+#[tokio::test]
+async fn native_catalog_restore_preserves_voice_context_and_rotates_provider_ownership() {
+    use relay_core::{EventFilter, VoiceAction, VoiceResult};
+    use serde_json::json;
+    let dir = tempdir().unwrap();
+    let db = Database::open(backend(&dir.path().join("live"), true))
+        .await
+        .unwrap();
+    let (_, key) = db.provision_tenant("voice-backup".into()).await.unwrap();
+    let tenant = db.authenticate(&key).await.unwrap();
+    let opened = tenant
+        .open_voice_session("session".into(), "conversation".into(), 300)
+        .await
+        .unwrap();
+    let owned = acquire(&tenant, opened.fence).await;
+    tenant
+        .finalize_voice_turn(owned.fence.clone(), turn(), Some(owned.token.clone()), None)
+        .await
+        .unwrap();
+    tenant
+        .voice_action(VoiceAction::SnapshotPut {
+            fence: owned.fence.clone(),
+            lease: Some(owned.token.clone()),
+            expected_version: Some(0),
+            value: json!({"agent":"frontdesk"}),
+        })
+        .await
+        .unwrap();
+    tenant
+        .voice_action(VoiceAction::MemoryPut {
+            fence: owned.fence.clone(),
+            lease: Some(owned.token.clone()),
+            id: "fact".into(),
+            text: "private context".into(),
+            embedding: vec![1., 0.],
+        })
+        .await
+        .unwrap();
+    let archive = dir.path().join("archive");
+    db.backup(archive.clone()).await.unwrap();
+    let restored = dir.path().join("restored");
+    Database::restore_backup(archive, restored.clone())
+        .await
+        .unwrap();
+    let db = Database::open(backend(&restored, true)).await.unwrap();
+    let tenant = db.authenticate(&key).await.unwrap();
+    assert_eq!(
+        tenant.voice_turn(owned.fence.clone()).await.unwrap(),
+        Some(turn())
+    );
+    assert!(matches!(
+        tenant
+            .provider_cancellation(owned.fence.clone(), &owned.token)
+            .await,
+        Err(Error::StaleFence)
+    ));
+    let VoiceResult::Context(ctx) = tenant
+        .voice_action(VoiceAction::Context {
+            session_id: "session".into(),
+            query_embedding: Some(vec![1., 0.]),
+            budget_bytes: 1024,
+        })
+        .await
+        .unwrap()
+    else {
+        panic!("expected context")
+    };
+    assert_ne!(ctx.fence.generation, owned.fence.generation);
+    assert_eq!(ctx.turns[0].fence, owned.fence);
+    assert_eq!(ctx.memories[0].id, "fact");
+    let VoiceResult::Snapshot(Some(snapshot)) = tenant
+        .voice_action(VoiceAction::SnapshotRead {
+            session_id: "session".into(),
+        })
+        .await
+        .unwrap()
+    else {
+        panic!("expected snapshot")
+    };
+    assert_eq!(snapshot.value, json!({"agent":"frontdesk"}));
+    let page = tenant
+        .read_events(
+            None,
+            EventFilter {
+                collection: Some("voice".into()),
+                ..Default::default()
+            },
+            4,
+        )
+        .await
+        .unwrap();
+    assert_eq!(page.events.len(), 1);
+    assert_eq!(page.events[0].operation, "finalize_turn");
+    db.close().await.unwrap();
+}
+
+#[cfg(feature = "native-storage")]
+#[tokio::test]
+async fn queued_voice_and_memory_reads_charge_the_allocated_request_capacity() {
+    use relay_core::{MemoryRequest, VoiceAction};
+    let dir = tempdir().unwrap();
+    let options = backend(dir.path(), true);
+    let budget = options.native_config.memory_budget.clone().unwrap();
+    let db = Database::open(options).await.unwrap();
+    let (_, key) = db.provision_tenant("voice-pressure".into()).await.unwrap();
+    let tenant = db.authenticate(&key).await.unwrap();
+    tenant
+        .open_voice_session("s".into(), "c".into(), 300)
+        .await
+        .unwrap();
+    let oversized_id = || {
+        let mut id = String::with_capacity(4 * 1024 * 1024);
+        id.push('s');
+        id
+    };
+    let pressure = budget
+        .reserve(budget.capacity() - budget.reserved() - 3 * 1024 * 1024)
+        .unwrap();
+    assert!(matches!(
+        tenant
+            .voice_action(VoiceAction::SnapshotRead {
+                session_id: oversized_id()
+            })
+            .await,
+        Err(Error::Overloaded)
+    ));
+    assert!(matches!(
+        tenant
+            .memory(MemoryRequest::Get {
+                collection: "facts".into(),
+                ids: vec![oversized_id()]
+            })
+            .await,
+        Err(Error::Overloaded)
+    ));
+    drop(pressure);
+    tenant
+        .voice_action(VoiceAction::SnapshotRead {
+            session_id: oversized_id(),
+        })
+        .await
+        .unwrap();
+    tenant
+        .memory(MemoryRequest::Get {
+            collection: "facts".into(),
+            ids: vec![oversized_id()],
+        })
+        .await
+        .unwrap();
     db.close().await.unwrap();
 }

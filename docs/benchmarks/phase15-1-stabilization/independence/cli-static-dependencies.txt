@@ -1,0 +1,13 @@
+libsqlite3-sys v0.40.0
+└── rusqlite v0.42.0
+    └── relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+        ├── relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+        ├── relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+        │   ├── relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+        │   └── relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+        │       └── relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+        ├── relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+        │   ├── relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client) (*)
+        │   └── relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+        │       └── relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+        └── relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server) (*)

@@ -1,0 +1,10 @@
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.68s
+     Running unittests examples/storage_lab/main.rs (experiments/native-storage/target/debug/examples/storage_lab-494b6a0e6c9fcd79)
+
+running 2 tests
+test runtime::tests::ready_bulk_never_waits_to_fill ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+

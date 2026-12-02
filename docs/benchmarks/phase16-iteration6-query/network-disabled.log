@@ -1,0 +1,25 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.60s
+     Running tests/network.rs (target/phase16-iteration3-tests/debug/deps/network-6812044473740823)
+
+running 1 test
+test authenticated_relayql_binds_values_and_keeps_query_limits ... FAILED
+
+failures:
+
+---- authenticated_relayql_binds_values_and_keeps_query_limits stdout ----
+
+thread 'authenticated_relayql_binds_values_and_keeps_query_limits' (6641222) panicked at crates/relay-server/tests/network.rs:651:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    authenticated_relayql_binds_values_and_keeps_query_limits
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p relay-server --test network`

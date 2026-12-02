@@ -1,0 +1,8 @@
+Python verified resumable staging, source correction, empty evidence and voice fencing.
+JavaScript verified the current quotation and bounded evidence paths.
+Rust WebSocket verified the published source and replaced chunk version.
+Dart verified multilingual evidence and the exclusive validity endpoint.
+CLI read the same authorized evidence envelope.
+MCP returned current evidence and denied the write and ingestion recipe for a read-only grant.
+MCP exposed the ingestion recipe to a grant with only GraphRAG read and write.
+{"backend": "sqlite", "release_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88", "interop_verified": true}

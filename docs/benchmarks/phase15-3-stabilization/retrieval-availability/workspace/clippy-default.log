@@ -1,0 +1,19 @@
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Checking relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+    Checking relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Checking relay-client-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client-native)
+    Checking relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+error: unused import: `HashSet`
+ --> crates/relay-core/examples/phase15_memory_scale/qualification.rs:3:34
+  |
+3 | use std::collections::{BTreeMap, HashSet};
+  |                                  ^^^^^^^
+  |
+  = note: `-D unused-imports` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: could not compile `relay-core` (example "phase15_memory_scale") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

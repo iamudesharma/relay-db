@@ -10,6 +10,12 @@ SQLite remains the production default; native integration is opt-in through
 `relay-core`'s `native-storage` feature. See the
 [native kernel contracts and measurements](docs/NATIVE_STORAGE.md).
 
+## Documentation
+
+Launch the searchable documentation app from the repository root with `uv run --with mkdocs-material==9.6.22 mkdocs serve -f docs-app/mkdocs.yml`, then open [the local docs](http://127.0.0.1:8000). Replace `serve` with `build` to generate the static site in `target/docs-web/`.
+
+The [documentation guide](docs/README.md) covers setup, client integration, storage, recovery and workload measurements. For a first local database, follow the quickstart below. To connect an existing application, start with the [SDK guide](docs/SDK.md). For a coding agent, start with [agent installation](docs/AGENT_INSTALLATION.md). Before deploying, review the [production readiness guide](docs/PRODUCTION_READINESS.md).
+
 ## Try it
 
 Build with stable Rust 1.89 or newer and a C compiler for bundled SQLite.
@@ -134,3 +140,26 @@ application code and pass tenant sessions to tenant-facing code.
 [Phase checklist](TODO.md) ·
 [Voice sessions](docs/VOICE.md) ·
 [Implementation status](IMPLEMENTATION_STATUS.md)
+
+## Connect an agent
+
+Use `relaydb capabilities` against the running server to discover operations
+available to the current credential. `relaydb call` invokes a discovered tool
+and returns its evidence, consistency and pagination metadata. Scope the
+credential to the agent and project. Use the portable installer to stage the
+standard skills and stdio settings in your project.
+
+```sh
+relaydb --output jsonl capabilities
+relaydb agent install --client portable --dry-run
+relaydb agent install --client portable
+relaydb agent config
+```
+
+Register the printed command and arguments with a stdio MCP client. Forward
+`RELAYDB_API_KEY` and `RELAYDB_URL` through the client's secret and environment
+configuration. Use `--skills-dir` if the client discovers skills in a different
+directory.
+
+[Agent ecosystem](docs/AGENT_ECOSYSTEM.md) · [CLI](docs/CLI.md) · [MCP](docs/MCP.md) ·
+[Agent Skills](docs/AGENT_SKILLS.md) · [Studio](docs/STUDIO.md) · [SDKs](docs/SDK.md)

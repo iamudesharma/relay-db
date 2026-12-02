@@ -1,0 +1,13 @@
+{
+  "previous": "docs/benchmarks/phase16-parallel-iteration2/source-verification/source.json",
+  "release": "docs/benchmarks/phase16-parallel-iteration3/source/source.json",
+  "verification": "docs/benchmarks/phase16-parallel-iteration3/source-verification/source.json",
+  "protected_compared": 41,
+  "protected_changed": [
+    "Cargo.lock"
+  ],
+  "test_and_example_overlay": [
+    "crates/relay-client/examples/chat.rs",
+    "crates/relay-core/tests/phase10_1_disk.rs"
+  ]
+}

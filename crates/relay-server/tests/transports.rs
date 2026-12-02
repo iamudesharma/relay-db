@@ -107,8 +107,7 @@ async fn browser_ticket_is_bound_to_configured_origin_and_consumed_once() {
         db.clone(),
         ServerOptions {
             browser_origin: Some(origin.into()),
-            #[cfg(feature = "webrtc")]
-            rtc: None,
+            ..Default::default()
         },
     )
     .await;

@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.54s
+     Running tests/document_query.rs (target/phase10-runtime-qa/debug/deps/document_query-cb91b01a9aa87138)
+
+running 2 tests
+test native_does_not_fall_back_to_an_implicit_scan ... ok
+test page_boundaries_and_aggregate_keep_partition_and_collection_scope ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

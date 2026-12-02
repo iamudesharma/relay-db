@@ -1,0 +1,9 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.18s
+     Running unittests src/lib.rs (target/phase16-iteration2-tests/debug/deps/relay_core-6ff7d87f0fbd1e41)
+
+running 1 test
+test database::reactive_documents::tests::a_write_between_cursor_and_page_is_replayed_after_consistent_snapshot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 52 filtered out; finished in 0.13s
+

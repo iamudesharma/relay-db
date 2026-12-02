@@ -1,0 +1,2 @@
+{"backend": "sqlite", "argv": ["target/phase10-vector-durable-build/release/examples/phase10_durable_vectors", "sqlite", "10000", "target/phase10-vector-data"], "exit_code": 0, "started": "2026-12-01T11:28:39.106999+00:00", "ended": "2026-12-01T11:28:48.256031+00:00"}
+{"backend": "native", "argv": ["target/phase10-vector-durable-build/release/examples/phase10_durable_vectors", "native", "10000", "target/phase10-vector-data"], "exit_code": 0, "started": "2026-12-01T11:28:48.256249+00:00", "ended": "2026-12-01T11:29:02.899314+00:00"}

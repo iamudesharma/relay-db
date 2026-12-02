@@ -1,0 +1,9 @@
+{
+  "source_archive_sha256": "9218992123c987b09e291a0f19a8ed5e6faba836477184e4fd1fa799596d5aa2",
+  "base_revision": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "binary_sha256": "6deb59e3b53c29f862eede7ddc707d28c2296af4e4f32cbcfaf7829d8dc676dd",
+  "rust_probe_sha256": "8fda2a14e2bdcb27ec833ab84f51e41326358324ffe91f86fd21e8016a78a45a",
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "build": "cargo build --release --locked --offline -j 6 -p relay-cli -p relay-client --features relay-cli/graph,relay-cli/native-shared-wal,relay-cli/studio,relay-client/graph --bin relaydb --example phase11_graphrag"
+}

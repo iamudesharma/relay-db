@@ -1,0 +1,2 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `release` profile [optimized] target(s) in 2.06s

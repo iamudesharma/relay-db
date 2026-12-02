@@ -1,0 +1,29 @@
+{
+  "git_head": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "sources": {
+    "crates/relay-core/examples/phase16_workflow_runtime.rs": "2916131eb15daac1b991da72eca8ca71719dfda02e99b2901614bb99813897ac",
+    "crates/relay-core/src/durable_jobs.rs": "330d339ca21b32af301f7c8391ef334b64e3ce3f25b6e89f1b4f9aa68c2d20cd",
+    "crates/relay-core/src/durable_jobs/batch.rs": "6cbcd36af4aec01068a98139ae3c32107cdb83c4ae641786e1d7bad1fee17e77",
+    "crates/relay-core/src/durable_jobs/workflow.rs": "fd13059ddf7cd1453d50dec11e6e7a5fb3849bddd9dac046a220a5cde373bba7",
+    "crates/relay-core/src/durable_jobs/workflow_runtime.rs": "119de101da33f05d366d3c3ce5339108ee24f074e9e4136cb080b7f5032f3f79",
+    "crates/relay-core/tests/autonomous_workflows.rs": "0a330753fcfc678ef7cc9fabb184b6de0833a20d614c3c6bcb0e291cb15b269e",
+    "crates/relay-server/src/workflow_runtime.rs": "e1329414d34a1a35143d7d16d1f44cc3fda5174aa8c466467fc51f019f684e54",
+    "scripts/phase16/workflow_runtime.py": "f417fdd28502c192144a7ea204ef52de2dd99c17274ccad534924a020a8fc5af",
+    "scripts/phase16/workflow_server_timing.py": "e8b6a8fb1e19ea80cf432d36a2372781bf04b67095deed3c7fda83344a5cf909",
+    "docs/benchmarks/phase16-iteration6-workflows/benchmark-fixture.patch": "84170922574a7386912b1601aee1aa1da6d55ae2ed8607ca9e3ae584d1339f4e"
+  },
+  "temporary_benchmark_overlay_files": {
+    "crates/relay-core/examples/phase16_workflow_runtime.rs": "4889c80ddf3ddfba33cd61c88f1ae25abf7be5778ded4937ec246a3eb1b595f5",
+    "scripts/phase16/workflow_runtime.py": "655bb13713e10c0461c4b251af8bc507d2a9a7f5d20c79b0eb618b5e49b74f2e"
+  },
+  "executables": {
+    "embedded_release": {
+      "path": "target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa"
+    },
+    "server_release": {
+      "path": "target/phase16-iteration6-release/release/relaydb",
+      "sha256": "b6f01cc3b7b21252636f22be557873db6122f7f6b8827e2f09ca5f841c45e963"
+    }
+  }
+}

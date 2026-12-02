@@ -1,0 +1,14 @@
+{
+  "source_archive_sha256": "31007feb2b41f133820162ec25461e67eb864130978a4a1f6edd4e43e1e48ce5",
+  "head": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "cli_sha256": "718db4ea6b9b8b0ddfda04785570aab7fc9e82ca6195075babe98b5100605c22",
+  "verification_utc": "2026-12-01T11:32:13.687837+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "command": "cargo build --release --locked --offline -j 6 -p relay-cli --features graph,native-shared-wal",
+  "cwd": "/Users/udesh/Documents/Code/relay-db/target/phase10-final-src",
+  "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase10-final-build",
+  "CARGO_INCREMENTAL": "0",
+  "rust_probe_sha256": "35d74983e1753530aa9164603b56d2c02acec1c902cb48fa9aec95ffba5cf88a",
+  "rust_probe_command": "cargo build --release --locked --offline -j 4 -p relay-client --features graph --example phase10_search"
+}

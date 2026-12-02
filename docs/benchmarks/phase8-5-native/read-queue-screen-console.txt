@@ -1,0 +1,4 @@
+1 native-compact-events-read-32
+1 native-compact-events-read-64
+2 native-compact-events-read-64
+2 native-compact-events-read-32

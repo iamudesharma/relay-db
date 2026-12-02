@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "cargo",
+    "tree",
+    "--locked",
+    "--offline",
+    "--package",
+    "relay-cli",
+    "--edges",
+    "normal,build",
+    "--prefix",
+    "none",
+    "--format",
+    "{p}",
+    "--features",
+    "derived-vector-hw-sha,durable-jobs,durable-workflows,graph,native-shared-wal,native-storage,optimizer-statistics,reactive-shared-evaluation,relayql,sqlite-backend,studio,workflow-runtime"
+  ],
+  "exit_code": 0
+}

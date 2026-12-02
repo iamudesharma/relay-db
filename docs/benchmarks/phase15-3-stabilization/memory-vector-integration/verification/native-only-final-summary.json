@@ -1,0 +1,99 @@
+{
+  "name": "native-only-final",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--jobs",
+    "1",
+    "-p",
+    "relay-core",
+    "--no-default-features",
+    "--features",
+    "native-multimodel,native-shared-wal",
+    "--lib",
+    "--test",
+    "document_query",
+    "--test",
+    "native_budget",
+    "--test",
+    "native_indexes",
+    "--test",
+    "native_purge",
+    "--test",
+    "native_shared_wal",
+    "--test",
+    "native_storage",
+    "--test",
+    "phase10_1_disk",
+    "--test",
+    "phase12_persistent_memory",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/Users/udesh/Documents/Code/relay-db",
+  "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase15-2-native-tests",
+  "started": "2026-12-02T07:35:10.276811+00:00",
+  "ended": "2026-12-02T07:36:34.964308+00:00",
+  "status": 0,
+  "groups": [
+    {
+      "group": "unit",
+      "passed": 65,
+      "failed": 0,
+      "ignored": 1
+    },
+    {
+      "group": "document_query",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "native_budget",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "native_indexes",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "native_purge",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 1
+    },
+    {
+      "group": "native_shared_wal",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 1
+    },
+    {
+      "group": "native_storage",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "phase10_1_disk",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "phase12_persistent_memory",
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "passed": 105,
+  "failed": 0,
+  "ignored": 3
+}

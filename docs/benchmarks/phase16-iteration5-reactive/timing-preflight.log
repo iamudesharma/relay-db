@@ -1,0 +1,29 @@
+Wed Dec  2 14:19:06 UTC 2026
+19:49  up 2 days,  9:14, 1 user, load averages: 4.69 8.58 17.25
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4893.
+Pages active:                                 182821.
+Pages inactive:                               179671.
+Pages speculative:                              2285.
+Pages throttled:                                   0.
+Pages wired down:                             209206.
+Pages purgeable:                                   2.
+"Translation faults":                     8253771385.
+Pages copy-on-write:                       132929815.
+Pages zero filled:                        1452287675.
+Pages reactivated:                        3337465706.
+Pages purged:                               59548533.
+File-backed pages:                            136444.
+Anonymous pages:                              228333.
+Pages stored in compressor:                   895205.
+Pages occupied by compressor:                 417504.
+Decompressions:                           3562266483.
+Compressions:                             3772519131.
+Pageins:                                   126410276.
+Pageouts:                                    7606131.
+Swapins:                                    64809196.
+Swapouts:                                   70050808.
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   859Gi    30Gi    97%    8.4M  317M    3%   /System/Volumes/Data
+47659 /Users/udesh/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo
+47661 /Users/udesh/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc

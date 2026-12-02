@@ -1,0 +1,26 @@
+{
+  "host_class": "shared local developer environment",
+  "logical_cpus": 10,
+  "free_bytes": 13613727744,
+  "samples": [
+    {
+      "utc": "2026-12-02T07:01:39.950180+00:00",
+      "load": [
+        4.30126953125,
+        4.09521484375,
+        4.23876953125
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                    32846.",
+          "Pages occupied by compressor:                 470872.",
+          "Pageouts:                                    7262247.",
+          "Swapins:                                    59201744.",
+          "Swapouts:                                   64206351."
+        ],
+        "compiler_processes": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/scripts/benchmark_phase83.py
++++ b/scripts/benchmark_phase83.py
+@@ -82,7 +82,7 @@
+                 for shards in (4, 8) for cache, dirty in ((4096, 1024), (1024, 256))
+                 for arm in (independent, global_wal)]
+     if suite == "long-soak":
+-        return [case(global_wal, 8, 1200, 1300, dwell=100, cache=1024, dirty=256)]
++        return [case(global_wal, 8, 1200, 1300, dwell=1000, cache=1024, dirty=256)]
+     raise ValueError(f"unknown suite {suite}")
+ 
+ 

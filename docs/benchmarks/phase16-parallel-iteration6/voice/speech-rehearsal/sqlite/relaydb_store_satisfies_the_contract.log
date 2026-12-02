@@ -1,0 +1,3 @@
+dyld[78790]: Library not loaded: @rpath/libsherpa-onnx-c-api.dylib
+  Referenced from: <DEBBE571-D6FA-342A-ADA1-7BA0A814266A> /private/tmp/relaydb-voice-duplex-integration/target/debug/deps/store_contract-34c7d2f8658e04ae
+  Reason: no LC_RPATH's found

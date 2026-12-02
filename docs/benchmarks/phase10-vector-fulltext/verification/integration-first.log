@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error: mismatched closing delimiter: `)`
+  --> crates/relay-core/tests/phase10_search.rs:11:14
+   |
+11 | ...on!({"op":"put_node","value":{"labels":["Product"],"node":{"id":id,"properties":{"embedding_id":vid,"text":"résistant folding dock","identifiers":[format!("SKU-{id}")],"in_stock":available,"price":9007199254740993u64},"fact":{"valid_from":0,"valid_until":20,"evidence":format!("catalog/{id}"),"inferred":false}}}))
+   |       -^ unclosed delimiter                                                                                                                                                                                                                                                                                                ^ mismatched closing delimiter
+   |       |
+   |       closing delimiter possibly meant for this
+
+error: could not compile `relay-core` (test "phase10_search") due to 1 previous error

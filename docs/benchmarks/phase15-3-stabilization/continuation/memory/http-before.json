@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T05:26:50Z",
+  "compiler_processes": 0,
+  "load": [
+    3.82861328125,
+    7.7294921875,
+    7.6572265625
+  ],
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4441.\nPages active:                                 236640.\nPages inactive:                               234950.\nPages speculative:                               361.\nPages throttled:                                   0.\nPages wired down:                             173164.\nPages purgeable:                                 348.\n\"Translation faults\":                     6912511026.\nPages copy-on-write:                       112450025.\nPages zero filled:                        1167446569.\nPages reactivated:                        2814891817.\nPages purged:                               43143657.\nFile-backed pages:                             96478.\nAnonymous pages:                              375473.\nPages stored in compressor:                   719084.\nPages occupied by compressor:                 346828.\nDecompressions:                           3027161111.\nCompressions:                             3200752458.\nPageins:                                    97834563.\nPageouts:                                    7252727.\nSwapins:                                    58804972.\nSwapouts:                                   63827074.",
+  "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s1   926Gi   871Gi    14Gi    99%    8.3M  147M    5%   /System/Volumes/Data",
+  "swap": "total = 18432.00M  used = 17479.19M  free = 952.81M  (encrypted)"
+}

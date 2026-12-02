@@ -1,0 +1,27 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.35s
+     Running tests/backup.rs (target/debug/deps/backup-f3108f698f5da904)
+
+running 5 tests
+test corrupt_backups_are_rejected_and_partial_restores_cannot_open ... ok
+test interrupted_native_restore_can_be_quarantined_and_retried ... ok
+test native_catalog_restores_routes_overflow_receipts_events_and_rotates_generation ... ok
+test restores_routes_data_versions_and_idempotency_from_multiple_shards ... ok
+test valid_native_archives_cannot_be_swapped_between_catalog_shards ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.92s
+
+     Running tests/native_shared_wal.rs (target/debug/deps/native_shared_wal-e2dcfad57bad99b2)
+
+running 7 tests
+test compact_shared_wal_recovers_acknowledged_records_with_torn_or_missing_data_pages ... ok
+test explicit_groups_share_the_live_log_and_refuse_layout_changes ... ok
+test global_backup_restores_voice_models_and_index_in_the_original_scope ... ok
+test grouped_backup_restores_overflow_receipts_routing_and_event_generations ... ok
+test invalid_group_membership_does_not_publish_a_layout ... ok
+test shared_acknowledgements_survive_process_exit ... ok
+test shared_writer_process_fixture ... ignored, subprocess fixture invoked by shared_acknowledgements_survive_process_exit
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.07s
+

@@ -1,0 +1,24 @@
+   Compiling serde_json v1.0.154
+   Compiling rustix v1.1.6
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0382]: borrow of moved value: `bytes`
+   --> /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/disk.rs:402:29
+    |
+395 |             let bytes = &mut block[..count];
+    |                 ----- move occurs because `bytes` has type `&mut [u8]`, which does not implement the `Copy` trait
+396 |             self.file.read_exact(bytes)?;
+397 |             if Sha256::digest(bytes)[..] != head[4..] {
+    |                               ----- value moved here
+...
+402 |             let mut data = &bytes[..];
+    |                             ^^^^^ value borrowed here after move
+    |
+help: consider creating a fresh reborrow of `bytes` here
+    |
+397 |             if Sha256::digest(&mut *bytes)[..] != head[4..] {
+    |                               ++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `relay-core` (lib) due to 1 previous error

@@ -1,0 +1,84 @@
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling cc v1.12.0
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling zmij v1.0.23
+   Compiling libsqlite3-sys v0.40.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling bitflags v2.13.2
+   Compiling foldhash v0.2.0
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.17.2
+   Compiling digest v0.10.7
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling itoa v1.0.19
+   Compiling adler2 v2.0.1
+   Compiling crc-catalog v2.5.0
+   Compiling rustix v1.1.6
+   Compiling redb v5.0.0
+   Compiling memchr v2.8.3
+   Compiling getrandom v0.4.3
+   Compiling anyhow v1.0.105
+   Compiling crc v3.4.0
+   Compiling miniz_oxide v0.8.9
+   Compiling sha2 v0.10.9
+   Compiling hashlink v0.12.2
+   Compiling tokio-macros v2.7.2
+   Compiling errno v0.3.15
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling smallvec v1.16.6
+   Compiling pin-project-lite v0.2.18
+   Compiling tokio v1.54.1
+   Compiling rusqlite v0.42.0
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling hex v0.4.3
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0583]: file not found for module `catalog`
+ --> /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/mod.rs:7:1
+  |
+7 | mod catalog;
+  | ^^^^^^^^^^^^
+  |
+  = help: to create the module `catalog`, create file "/Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/catalog.rs" or "/Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/catalog/mod.rs"
+  = note: if there is a `mod catalog` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `query`
+ --> /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/mod.rs:9:1
+  |
+9 | mod query;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `query`, create file "/Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/query.rs" or "/Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/query/mod.rs"
+  = note: if there is a `mod query` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0599]: no method named `validate` found for reference `&Box<SearchQuery>` in the current scope
+  --> /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/retrieval/mod.rs:86:40
+   |
+86 |             Self::Query{query}=>{query.validate()?; Ok(query.timeout_ms)},
+   |                                        ^^^^^^^^ method not found in `&Box<SearchQuery>`
+
+Some errors have detailed explanations: E0583, E0599.
+For more information about an error, try `rustc --explain E0583`.
+error: could not compile `relay-core` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...

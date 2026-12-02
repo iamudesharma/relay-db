@@ -1,5 +1,9 @@
 #![forbid(unsafe_code)]
 
+mod agent_cli;
+mod identity_cli;
+mod job_cli;
+
 use std::{
     env,
     io::{self, Read},
@@ -19,8 +23,24 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 #[derive(Parser)]
-#[command(name = "relaydb", version, about = "Operate a local RelayDB database")]
+#[command(
+    name = "relaydb",
+    version,
+    about = "Operate RelayDB and connect agents to a scoped database API"
+)]
 struct Cli {
+    /// Agent API origin. Defaults to RELAYDB_URL or http://127.0.0.1:7400.
+    #[arg(long, global = true)]
+    url: Option<String>,
+    /// Agent request deadline, including response download.
+    #[arg(long, global = true, default_value_t = 10000, value_parser = clap::value_parser!(u64).range(1..=60000))]
+    timeout_ms: u64,
+    /// Emit a JSON value or one compact JSON envelope per operation.
+    #[arg(long, global = true, value_enum, default_value = "json")]
+    output: agent_cli::Output,
+    /// Run without interaction. Commands taking stdin require a supplied payload.
+    #[arg(long, global = true)]
+    non_interactive: bool,
     #[arg(long, global = true)]
     config: Option<PathBuf>,
     #[arg(long, global = true)]
@@ -29,8 +49,23 @@ struct Cli {
     readers_per_shard: Option<usize>,
     #[arg(long, global = true)]
     queue_capacity: Option<usize>,
+    /// Keep this many bytes free on the data filesystem. Zero disables the policy.
+    #[arg(long, global = true)]
+    disk_headroom_bytes: Option<u64>,
     #[arg(long, global = true)]
     idle_unload_seconds: Option<u64>,
+    /// SQLite shard synchronization. Balanced can lose recent acknowledgements on system failure.
+    #[arg(long, global = true, value_parser = clap::value_parser!(relay_core::SqliteDurability))]
+    sqlite_durability: Option<relay_core::SqliteDurability>,
+    /// Open an experimental native storage root.
+    #[cfg(feature = "native-storage")]
+    #[arg(long, global = true)]
+    native_storage: bool,
+    /// Select the global shared WAL layout for a native root.
+    #[cfg(feature = "native-shared-wal")]
+    #[arg(long, global = true)]
+    #[cfg_attr(feature = "sqlite-backend", arg(requires = "native_storage"))]
+    global_wal: bool,
     #[command(subcommand)]
     command: Command,
 }
@@ -42,9 +77,14 @@ struct Config {
     initial_shards: Option<u32>,
     readers_per_shard: Option<usize>,
     queue_capacity: Option<usize>,
+    disk_headroom_bytes: Option<u64>,
     idle_unload_seconds: Option<u64>,
+    sqlite_durability: Option<relay_core::SqliteDurability>,
     listen: Option<SocketAddr>,
     max_connections: Option<usize>,
+    persistent_memory_expiry: Option<Vec<relay_server::PersistentExpiryScope>>,
+    #[cfg(feature = "workflow-runtime")]
+    workflow_runtime: Option<Vec<relay_server::WorkflowRuntimeScope>>,
 }
 
 impl Config {
@@ -118,6 +158,22 @@ impl From<CredentialRole> for Role {
 
 #[derive(Subcommand)]
 enum Command {
+    #[command(flatten)]
+    Remote(agent_cli::Remote),
+    /// Install or inspect RelayDB integrations for coding agents.
+    Agent(relay_agent_install::AgentArgs),
+    /// Run an MCP transport until the client disconnects or the process stops.
+    #[command(subcommand)]
+    Mcp(agent_cli::Mcp),
+    /// Manage durable agent identities and their partition keys as the local owner.
+    #[command(subcommand)]
+    AgentIdentity(identity_cli::AgentIdentityCommand),
+    /// Sweep expired agent memories on one SQLite shard as the local owner.
+    AgentMemorySweep {
+        shard: ShardId,
+        #[arg(long, default_value_t = 64)]
+        limit: u32,
+    },
     /// Initialize a database or expand its physical shard count.
     Init {
         #[arg(long)]
@@ -133,6 +189,14 @@ enum Command {
         metrics_on_shutdown: bool,
         #[arg(long)]
         browser_origin: Option<String>,
+        /// Enable Studio operator controls on a separate numeric loopback address.
+        #[cfg(feature = "studio")]
+        #[arg(long)]
+        studio_operator_listen: Option<SocketAddr>,
+        /// Existing private directory for Studio-created backups.
+        #[cfg(feature = "studio")]
+        #[arg(long, requires = "studio_operator_listen")]
+        studio_backup_dir: Option<PathBuf>,
         #[cfg(feature = "webrtc")]
         #[arg(long)]
         webrtc: bool,
@@ -183,6 +247,18 @@ enum Command {
     },
     /// Apply a memory request from standard input using RELAYDB_API_KEY.
     Memory,
+    /// Run one experimental durable-job request from stdin on a local database.
+    Jobs { collection: String },
+    /// Display local-build support and limits for experimental durable jobs.
+    JobsCapabilities,
+    /// Print whether this build includes the bounded RelayQL adapter.
+    RelayqlCapabilities,
+    /// Compile a bounded RelayQL v1 statement into an authenticated document query.
+    Relayql {
+        statement: String,
+        #[arg(long, default_value_t = 1024)]
+        scan_limit: u32,
+    },
     /// Create a tenant and print its one-time API key.
     TenantCreate { id: String },
     /// Create a partition and print its actor's one-time API key.
@@ -201,6 +277,17 @@ enum Command {
         collection: Option<String>,
         #[arg(long, default_value_t = 3600)]
         ttl_seconds: u64,
+    },
+    /// Grant or revoke read access to one shared graph catalog collection.
+    #[cfg(feature = "graph")]
+    GraphCatalogAccess {
+        tenant: String,
+        credential_id: String,
+        target_partition: String,
+        collection: String,
+        /// Remove this exact grant instead of issuing it.
+        #[arg(long)]
+        revoke: bool,
     },
     /// Revoke an API key by its public credential identifier.
     CredentialRevoke { id: String },
@@ -228,6 +315,11 @@ enum Command {
     },
     /// Back up a local database to a new directory.
     Backup { destination: PathBuf },
+    /// Convert a verified backup into a fresh root with the selected storage backend.
+    #[cfg(all(feature = "sqlite-backend", feature = "native-storage"))]
+    ConvertBackup { source: PathBuf },
+    /// Move an interrupted backup or restore aside so its destination can be retried.
+    QuarantineInterrupted { destination: PathBuf },
     /// Verify and restore a backup into a new data directory.
     Restore { source: PathBuf },
     /// Run a local administrative SELECT with optional JSON array parameters.
@@ -244,16 +336,58 @@ enum Command {
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    match run(Cli::parse()).await {
-        Ok(()) => ExitCode::SUCCESS,
-        Err(error) => {
-            eprintln!("{error}");
-            ExitCode::FAILURE
+    let cli = Cli::try_parse().unwrap_or_else(|error| {
+        if error.use_stderr() {
+            eprintln!(
+                "{}",
+                json!({"error":{"code":"USAGE","message":error.kind().to_string()}})
+            );
+            std::process::exit(2);
         }
+        error.exit()
+    });
+    match run(cli).await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => agent_cli::report(error.as_ref()),
     }
 }
 
 async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+    let endpoint = || {
+        cli.url
+            .clone()
+            .or_else(|| env::var("RELAYDB_URL").ok())
+            .unwrap_or_else(|| "http://127.0.0.1:7400".to_owned())
+    };
+    match cli.command {
+        Command::Remote(command) => {
+            let origin = endpoint();
+            let deadline = Duration::from_millis(cli.timeout_ms);
+            let result = tokio::select! {
+                result = tokio::time::timeout(deadline, agent_cli::run(command, &origin, deadline, cli.non_interactive)) =>
+                    result.map_err(|_| agent_cli::failure("DEADLINE_EXCEEDED"))??,
+                _ = tokio::signal::ctrl_c() => return Err(agent_cli::failure("CANCELLED").into()),
+            };
+            return cli.output.write(&result);
+        }
+        Command::Agent(args) => return cli.output.write(&relay_agent_install::run(args)?),
+        Command::Mcp(mode) => return mode.serve(&endpoint()).await,
+        Command::JobsCapabilities => return cli.output.write(&job_cli::capabilities()?),
+        Command::RelayqlCapabilities => {
+            let enabled = cfg!(feature = "relayql");
+            return cli.output.write(
+                &json!({"enabled":enabled,"version":enabled.then_some(1),"experimental":true}),
+            );
+        }
+        Command::Jobs { .. } if !cfg!(feature = "durable-jobs") => {
+            return Err(agent_cli::failure("UNSUPPORTED_CAPABILITY").into());
+        }
+        Command::Relayql { .. } if !cfg!(feature = "relayql") => {
+            return Err(agent_cli::failure("UNSUPPORTED_CAPABILITY").into());
+        }
+        _ if cli.url.is_some() => return Err(agent_cli::failure("LOCAL_COMMAND_WITH_URL").into()),
+        _ => {}
+    }
     let config = Config::load(cli.config)?;
     let data_dir = cli
         .data_dir
@@ -261,6 +395,14 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         .or(config.data_dir)
         .unwrap_or_else(|| PathBuf::from("./data"));
     let mut options = Options::new(data_dir);
+    #[cfg(feature = "native-storage")]
+    {
+        options.native_storage |= cli.native_storage;
+    }
+    #[cfg(feature = "native-shared-wal")]
+    if cli.global_wal {
+        options.native_durability = relay_core::NativeDurability::Global;
+    }
     options.readers_per_shard = setting(
         cli.readers_per_shard,
         "RELAYDB_READERS_PER_SHARD",
@@ -273,6 +415,18 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         config.queue_capacity,
         options.queue_capacity,
     )?;
+    options.disk_headroom_bytes = setting(
+        cli.disk_headroom_bytes,
+        "RELAYDB_DISK_HEADROOM_BYTES",
+        config.disk_headroom_bytes,
+        options.disk_headroom_bytes,
+    )?;
+    options.sqlite_durability = setting(
+        cli.sqlite_durability,
+        "RELAYDB_SQLITE_DURABILITY",
+        config.sqlite_durability,
+        options.sqlite_durability,
+    )?;
     let idle = setting(
         cli.idle_unload_seconds,
         "RELAYDB_IDLE_UNLOAD_SECONDS",
@@ -280,9 +434,18 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         60,
     )?;
     let idle_unload = (idle != 0).then(|| Duration::from_secs(idle));
+    #[cfg(all(feature = "sqlite-backend", feature = "native-storage"))]
+    if let Command::ConvertBackup { source } = cli.command {
+        Database::convert_storage_backup(source, options).await?;
+        println!("{{\"converted\":true}}");
+        return Ok(());
+    }
     let output = if let Command::Restore { source } = cli.command {
         Database::restore_backup(source, options.data_dir).await?;
         json!({ "restored": true })
+    } else if let Command::QuarantineInterrupted { destination } = cli.command {
+        let preserved = Database::quarantine_interrupted_backup(destination).await?;
+        json!({ "preserved": preserved })
     } else {
         if let Command::Init { shards } = &cli.command {
             options.initial_shards = setting(
@@ -291,7 +454,7 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                 config.initial_shards,
                 options.initial_shards,
             )?;
-        } else if !options.data_dir.join("catalog.db").try_exists()? {
+        } else if !options.catalog_exists()? {
             return Err("catalog does not exist; initialize this data directory first".into());
         }
 
@@ -301,6 +464,10 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             max_connections,
             metrics_on_shutdown,
             browser_origin,
+            #[cfg(feature = "studio")]
+            studio_operator_listen,
+            #[cfg(feature = "studio")]
+            studio_backup_dir,
             #[cfg(feature = "webrtc")]
             webrtc,
             #[cfg(feature = "webrtc")]
@@ -324,7 +491,25 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             let listener = tokio::net::TcpListener::bind(listen).await?;
             let address = listener.local_addr()?;
             let database = Arc::new(database);
-            eprintln!("RelayDB listening on {address}");
+            #[cfg(feature = "studio")]
+            let studio = if let Some(listen) = studio_operator_listen {
+                if !listen.ip().is_loopback() {
+                    return Err("Studio operator requires a loopback listener".into());
+                }
+                let key = env::var("RELAYDB_STUDIO_OPERATOR_KEY").map_err(
+                    |_| "set RELAYDB_STUDIO_OPERATOR_KEY to enable Studio operator access",
+                )?;
+                let operator_listener = tokio::net::TcpListener::bind(listen).await?;
+                let operator_address = operator_listener.local_addr()?;
+                let settings = relay_server::StudioOperatorOptions::new(
+                    operator_listener,
+                    &key,
+                    studio_backup_dir,
+                )?;
+                Some((operator_address, settings))
+            } else {
+                None
+            };
             let metrics = relay_server::ServerMetrics::default();
             #[cfg(feature = "webrtc")]
             let rtc = if webrtc {
@@ -350,18 +535,40 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             };
             let transports = relay_server::ServerOptions {
                 browser_origin,
+                persistent_memory_expiry: config.persistent_memory_expiry.unwrap_or_default(),
+                #[cfg(feature = "workflow-runtime")]
+                workflow_runtime: config.workflow_runtime.unwrap_or_default(),
                 #[cfg(feature = "webrtc")]
                 rtc,
             };
+            let shutdown = async {
+                let _ = tokio::signal::ctrl_c().await;
+            };
+            eprintln!("RelayDB listening on {address}");
+            #[cfg(feature = "studio")]
+            {
+                if let Some((address, _)) = &studio {
+                    eprintln!("Studio operator listening on http://{address}/studio/operator/");
+                }
+                relay_server::serve_with_studio_operator(
+                    listener,
+                    database.clone(),
+                    max_connections,
+                    metrics.clone(),
+                    transports,
+                    studio.map(|(_, settings)| settings),
+                    shutdown,
+                )
+                .await?;
+            }
+            #[cfg(not(feature = "studio"))]
             relay_server::serve_with_options(
                 listener,
                 database.clone(),
                 max_connections,
                 metrics.clone(),
                 transports,
-                async {
-                    let _ = tokio::signal::ctrl_c().await;
-                },
+                shutdown,
             )
             .await?;
             if metrics_on_shutdown {
@@ -370,6 +577,7 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                     "{}",
                     json!({
                         "write_queues": database.write_queue_metrics(),
+                        "write_budget": database.write_budget_metrics(),
                         "event_time_to_socket_send": {
                             "samples": delivery.samples(),
                             "p50_us": delivery.percentile_upper_us(50),
@@ -384,7 +592,7 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             }
             return Ok(());
         }
-        if let Command::Backup { destination } = cli.command {
+        if let Command::Backup { destination, .. } = cli.command {
             database.backup(destination).await?;
             json!({ "backed_up": true })
         } else {
@@ -403,17 +611,49 @@ async fn execute(
     command: Command,
 ) -> Result<Value, Box<dyn std::error::Error>> {
     Ok(match command {
-        Command::Serve { .. } | Command::Backup { .. } | Command::Restore { .. } => {
+        Command::Remote(_) | Command::Agent(_) | Command::Mcp(_) => {
+            unreachable!("handled before opening a local catalog")
+        }
+        Command::JobsCapabilities | Command::RelayqlCapabilities => {
+            unreachable!("handled without opening a local catalog")
+        }
+        Command::Relayql {
+            statement,
+            scan_limit,
+        } => {
+            #[cfg(feature = "relayql")]
+            {
+                let tenant = database.authenticate(&api_key()?).await?;
+                serde_json::to_value(tenant.relayql(&statement, scan_limit).await?)?
+            }
+            #[cfg(not(feature = "relayql"))]
+            {
+                let _ = (statement, scan_limit);
+                unreachable!("checked unavailable capability before opening the catalog")
+            }
+        }
+        #[cfg(all(feature = "sqlite-backend", feature = "native-storage"))]
+        Command::ConvertBackup { .. } => unreachable!("handled by run"),
+        Command::Serve { .. }
+        | Command::Backup { .. }
+        | Command::Restore { .. }
+        | Command::QuarantineInterrupted { .. } => {
             unreachable!("handled by run")
         }
         Command::Init { .. } => {
             json!({ "shards": database.shard_ids().collect::<Vec<_>>() })
+        }
+        Command::AgentIdentity(command) => command.run(database).await?,
+        Command::AgentMemorySweep { shard, limit } => {
+            json!({"shard": shard, "deleted": database.sweep_expired_agent_memory(shard, limit).await?})
         }
         Command::Status => json!({
             "shards": database.shard_ids().collect::<Vec<_>>(),
             "placement": database.shard_placement().await?,
             "lifecycle": database.shard_status(),
             "write_queues": database.write_queue_metrics(),
+            "write_budget": database.write_budget_metrics(),
+            "sqlite_durability": database.sqlite_durability(),
         }),
         Command::Doctor => {
             database.doctor().await?;
@@ -467,6 +707,7 @@ async fn execute(
             let request: MemoryRequest = serde_json::from_slice(&bytes)?;
             serde_json::to_value(database.authenticate(&key).await?.memory(request).await?)?
         }
+        Command::Jobs { collection } => job_cli::run(database, collection).await?,
         Command::TenantCreate { id } => {
             let (shard, key) = database.provision_tenant(id).await?;
             let credential_id = database
@@ -502,6 +743,25 @@ async fn execute(
                 .issue_credential(tenant, partition, role.into(), collection, ttl_seconds)
                 .await?;
             json!({"credential_id": credential.id, "api_key": credential.api_key, "expires_at": credential.expires_at})
+        }
+        #[cfg(feature = "graph")]
+        Command::GraphCatalogAccess {
+            tenant,
+            credential_id,
+            target_partition,
+            collection,
+            revoke,
+        } => {
+            database
+                .set_graph_catalog_access(
+                    tenant,
+                    credential_id,
+                    target_partition,
+                    collection,
+                    !revoke,
+                )
+                .await?;
+            json!({"allowed":!revoke})
         }
         Command::CredentialRevoke { id } => {
             database.revoke_credential(id).await?;

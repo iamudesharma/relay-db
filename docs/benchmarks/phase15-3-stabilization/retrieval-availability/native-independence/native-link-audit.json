@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "4a5cea739eddccac3c0b8fa4c132d875e9f5e788227b2b764e72d5d849ddacbd",
+  "cargo_fingerprint": "release/.fingerprint/relay-cli-90bd236e390bc5dc/bin-relaydb.json",
+  "dependency_matches": [],
+  "dynamic_library_matches": [],
+  "features": [
+    "graph",
+    "native-shared-wal",
+    "native-storage",
+    "studio"
+  ],
+  "release_artifact_matches": [],
+  "requested_features": [
+    "graph",
+    "native-shared-wal",
+    "studio"
+  ],
+  "symbol_matches": [],
+  "target_directory": "/Users/udesh/Documents/Code/relay-db/target/phase15-3-retrieval-native"
+}

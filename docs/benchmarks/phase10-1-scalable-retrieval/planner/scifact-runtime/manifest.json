@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "7019b66879d83fa83c8b2a1954d8a1d11b666d950d01b6470c3dc5af306270cc",
+  "source_sha256": "35606c5161ed7d5814a3b0e3575c59197b02b70a5c9b79074cf1fb88f9a8a463",
+  "command_prefix": [
+    "target/phase10-runtime-qa/release/examples/phase10_1_lexical_runtime"
+  ],
+  "dataset": "target/phase10-text/datasets/scifact",
+  "budget_bytes": 100663296,
+  "timing_scope": "authenticated embedded shared-host functional control"
+}

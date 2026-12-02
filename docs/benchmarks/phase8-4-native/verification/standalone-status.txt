@@ -1,0 +1,3 @@
+research format exit 0
+research tests exit 0
+research clippy exit 0

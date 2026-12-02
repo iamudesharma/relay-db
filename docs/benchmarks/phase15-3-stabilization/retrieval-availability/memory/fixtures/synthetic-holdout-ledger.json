@@ -1,0 +1,11 @@
+{
+  "split": "holdout",
+  "source": "independently seeded authored synthetic memory",
+  "query_count": 48,
+  "fixtures": {
+    "fixture.json": "127cb38173ddc70b1e22073d3a3e9621674b1e4cb42e6a94d056ccc63b0ecb7c",
+    "projected-screen.json": "baeab47698276bc9ff5a53809fed2ce92e374ded023c92c0965299cb7934d819",
+    "vectors.f32": "6fabe37af7f23200757a97215aa2215c8c23a3b3bae3a9e47b6a3c0db85bfc0d"
+  },
+  "driver_sha256": "47c723f4b34092fcc9b127731f9e89023cc95b7509b76b3572f900b5c3b17093"
+}

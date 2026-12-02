@@ -1,0 +1,14 @@
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.07s
+     Running unittests src/lib.rs (target/iteration2-context/debug/deps/relay_core-58e5fa1c922653d4)
+
+running 3 tests
+test database::graph_memory::tests::concurrent_graph_deletion_requires_resynchronization ... ok
+test database::graph_memory::tests::revision_alias_conflict_budgets_and_authority ... ok
+test database::graph_memory::tests::unavailable_knowledge_source_removes_link_evidence ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 0.44s
+

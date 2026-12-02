@@ -1,0 +1,43 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 4.15s
+     Running tests/phase10_recovery.rs (target/phase10-runtime-qa/debug/deps/phase10_recovery-cf962f3370a96134)
+
+running 2 tests
+test acknowledged_search_transaction_survives_process_kill ... ok
+test search_writer_process_fixture ... ignored, child process for acknowledged_search_transaction_survives_process_kill
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+     Running tests/phase10_search.rs (target/phase10-runtime-qa/debug/deps/phase10_search-4ffcde460682414e)
+
+running 5 tests
+test derived_document_tracks_absent_and_recreated_embedding_versions ... ok
+test evicted_journal_and_failed_build_fall_back_without_exposing_stale_data ... ok
+test finalized_voice_recall_requires_the_live_fence_and_voice_collection_grant ... ok
+test scoped_search_indexes_replay_recover_and_preserve_hard_filters ... ok
+test vector_record_timestamps_and_document_derived_text_follow_commits ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.74s
+
+     Running tests/phase10_vector_properties.rs (target/phase10-runtime-qa/debug/deps/phase10_vector_properties-6e77c5791b8bc40c)
+
+running 1 test
+test direct_vector_properties_are_typed_atomic_temporal_and_recoverable ... FAILED
+
+failures:
+
+---- direct_vector_properties_are_typed_atomic_temporal_and_recoverable stdout ----
+
+thread 'direct_vector_properties_are_typed_atomic_temporal_and_recoverable' (3674777) panicked at crates/relay-core/tests/phase10_vector_properties.rs:223:9:
+assertion `left == right` failed
+  left: 3
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    direct_vector_properties_are_typed_atomic_temporal_and_recoverable
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+error: test failed, to rerun pass `-p relay-core --test phase10_vector_properties`

@@ -1,0 +1,224 @@
+{
+  "sqlite": {
+    "before": {
+      "utc": "2026-12-02T06:02:01.010493+00:00",
+      "load": [
+        2.32421875,
+        3.3564453125,
+        3.98583984375
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                     4286.",
+          "Pages occupied by compressor:                 400288.",
+          "Pageouts:                                    7257097.",
+          "Swapins:                                    59046652.",
+          "Swapouts:                                   64058657."
+        ],
+        "compiler_processes": 0
+      }
+    },
+    "after": {
+      "utc": "2026-12-02T06:03:35.277515+00:00",
+      "load": [
+        3.64013671875,
+        3.421875,
+        3.9365234375
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                    47382.",
+          "Pages occupied by compressor:                 453035.",
+          "Pageouts:                                    7257113.",
+          "Swapins:                                    59048367.",
+          "Swapouts:                                   64058657."
+        ],
+        "compiler_processes": 0
+      }
+    },
+    "paging_delta": {
+      "Pageouts": 16,
+      "Swapins": 1715,
+      "Swapouts": 0
+    },
+    "query": {
+      "broad_semantic-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 12,
+        "p50_ms": 2.506,
+        "p95_ms": 10.03,
+        "p99_ms": 10.03,
+        "recall_at_10": 0.9
+      },
+      "broad_semantic-all": {
+        "offered": 24,
+        "hit_top1": 12,
+        "incomplete": 24,
+        "p50_ms": 2.571,
+        "p95_ms": 10.03,
+        "p99_ms": 10.512,
+        "recall_at_10": 0.45
+      },
+      "historical_lexical-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.163,
+        "p95_ms": 0.469,
+        "p99_ms": 0.469,
+        "recall_at_10": null
+      },
+      "historical_lexical-all": {
+        "offered": 24,
+        "hit_top1": 24,
+        "incomplete": 0,
+        "p50_ms": 0.157,
+        "p95_ms": 0.469,
+        "p99_ms": 0.551,
+        "recall_at_10": null
+      },
+      "broad_semantic-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 0,
+        "incomplete": 12,
+        "p50_ms": 2.611,
+        "p95_ms": 10.512,
+        "p99_ms": 10.512,
+        "recall_at_10": 0.0
+      },
+      "historical_lexical-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.156,
+        "p95_ms": 0.551,
+        "p99_ms": 0.551,
+        "recall_at_10": null
+      }
+    },
+    "rss_mib": 13.359375,
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  },
+  "native": {
+    "before": {
+      "utc": "2026-12-02T06:03:35.443056+00:00",
+      "load": [
+        3.64013671875,
+        3.421875,
+        3.9365234375
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                    46541.",
+          "Pages occupied by compressor:                 452600.",
+          "Pageouts:                                    7257113.",
+          "Swapins:                                    59048367.",
+          "Swapouts:                                   64058657."
+        ],
+        "compiler_processes": 0
+      }
+    },
+    "after": {
+      "utc": "2026-12-02T06:09:56.782381+00:00",
+      "load": [
+        3.73388671875,
+        3.7314453125,
+        3.90673828125
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                    53681.",
+          "Pages occupied by compressor:                 442817.",
+          "Pageouts:                                    7257132.",
+          "Swapins:                                    59054117.",
+          "Swapouts:                                   64058657."
+        ],
+        "compiler_processes": 0
+      }
+    },
+    "paging_delta": {
+      "Pageouts": 19,
+      "Swapins": 5750,
+      "Swapouts": 0
+    },
+    "query": {
+      "broad_semantic-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 12,
+        "p50_ms": 1.597,
+        "p95_ms": 2.983,
+        "p99_ms": 2.983,
+        "recall_at_10": 0.9
+      },
+      "broad_semantic-all": {
+        "offered": 24,
+        "hit_top1": 12,
+        "incomplete": 24,
+        "p50_ms": 1.572,
+        "p95_ms": 2.983,
+        "p99_ms": 5.148,
+        "recall_at_10": 0.45
+      },
+      "historical_lexical-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.096,
+        "p95_ms": 0.214,
+        "p99_ms": 0.214,
+        "recall_at_10": null
+      },
+      "historical_lexical-all": {
+        "offered": 24,
+        "hit_top1": 24,
+        "incomplete": 0,
+        "p50_ms": 0.102,
+        "p95_ms": 0.176,
+        "p99_ms": 0.214,
+        "recall_at_10": null
+      },
+      "broad_semantic-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 0,
+        "incomplete": 12,
+        "p50_ms": 1.537,
+        "p95_ms": 5.148,
+        "p99_ms": 5.148,
+        "recall_at_10": 0.0
+      },
+      "historical_lexical-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.11,
+        "p95_ms": 0.176,
+        "p99_ms": 0.176,
+        "recall_at_10": null
+      }
+    },
+    "rss_mib": 37.109375,
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  }
+}

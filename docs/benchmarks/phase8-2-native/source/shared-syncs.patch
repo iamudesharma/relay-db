@@ -1,0 +1,28 @@
+--- a/crates/relay-storage-native/src/engine.rs
++++ b/crates/relay-storage-native/src/engine.rs
+@@ -730,7 +730,7 @@
+         &self,
+         requests: Vec<PreparedTransaction>,
+     ) -> Vec<Result<Option<CommitOutcome>>> {
+-        if requests.len() > self.inner().config.max_queue {
++        if requests.len() > self.inner().config.max_group_entries {
+             return requests
+                 .into_iter()
+                 .map(|_| Err(Error::Overloaded))
+--- a/crates/relay-storage-native/src/lib.rs
++++ b/crates/relay-storage-native/src/lib.rs
+@@ -30,10 +30,11 @@
+ //! Workflows that read a snapshot and later submit a batch must declare the
+ //! expectations they need to validate.
+ //!
+-//! # Storage limits
++//! # Initial limits
+ //!
+-//! Keys must fit in a leaf cell. Values up to 64 KiB may span validated overflow
+-//! pages. Ordered secondary-key and shared-WAL research interfaces are optional.
++//! Keys and values must fit in a leaf cell of one page. Values above roughly
++//! 3.8 KiB, secondary indexes over very large keys, overflow pages and
++//! higher-level SQL are intentionally out of scope for this first kernel.
+ 
+ #![forbid(unsafe_code)]
+ 

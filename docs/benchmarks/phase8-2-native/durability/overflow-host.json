@@ -1,0 +1,39 @@
+{
+  "start_utc_approximate": "2026-11-30T04:11:28Z",
+  "git_base": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "cargo_lock_sha256_at_launch": "2438bfd6ab47c2c16f8f3f7e5c6953f803428e6b8aac4b3bff4de91714d3a185",
+  "binary_sha256_at_launch": "3f0e25fbc5d71e12b40a365b2e2eaa3efb7a792f276732ebb1cc68b7823eb329",
+  "example_source_sha256_at_launch": "904bdb851e770bb1d1ddd764f3431a0b132b539c8bfb9ac58325dd24edac408b",
+  "os": "macOS 27.0 (26A428)",
+  "arch": "aarch64",
+  "filesystem": "APFS local journaled, /dev/disk3s1",
+  "physical_memory_bytes": 17179869184,
+  "available_disk_at_start_gib_rounded": 51,
+  "args": [
+    "overflow_random",
+    "270000",
+    "16000",
+    "82"
+  ],
+  "host_conditions": "Workspace builds, verification and storage screening overlapped this run. The machine was not idle.",
+  "rss_collection": "Five-second ps samples for the individual benchmark PID; sampling began after seeding had started. These report process RSS, excluding filesystem cache outside the process.",
+  "host_load_sample": {
+    "utc": "2026-11-30T04:35:55Z",
+    "averages_1_5_15min": [
+      66.48,
+      43.71,
+      29.36
+    ],
+    "vm_page_size_bytes": 16384,
+    "free_pages": 23824,
+    "active_pages": 211757,
+    "inactive_pages": 220933,
+    "speculative_pages": 9787,
+    "wired_pages": 202461
+  },
+  "finished_utc": "2026-11-30T04:38:19Z",
+  "wall_seconds": 1611.36,
+  "user_cpu_seconds": 28.02,
+  "system_cpu_seconds": 61.74,
+  "process_max_sampled_rss_bytes": 16171008
+}

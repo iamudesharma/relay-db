@@ -1,0 +1,19 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.06s
+     Running tests/agent_api.rs (target/phase10-runtime-qa/debug/deps/agent_api-f1f59d254defdb93)
+
+running 8 tests
+test context_selects_document_and_vector_work_and_bounds_evidence ... ok
+test delegated_graphrag_voice_join_requires_independent_voice_authority ... ok
+test discovery_delegation_routing_and_idempotent_transactions ... ok
+test graph_relationships_and_customer_preferences_have_shared_evidence ... ok
+test knowledge_and_retrieval_tools_have_separate_scopes_and_authoritative_evidence ... ok
+test stable_identity_scopes_tokens_and_preserves_retention_on_correction ... ok
+test two_agents_recall_correct_and_delete_without_leaking_private_memory ... ok
+test versioned_memory_tools_respect_delegation_and_require_explicit_forget ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+

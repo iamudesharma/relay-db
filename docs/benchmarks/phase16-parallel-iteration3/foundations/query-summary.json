@@ -1,0 +1,84 @@
+{
+  "sqlite": {
+    "control": {
+      "sample_count": 150,
+      "p50_us": 4471.1669999999995,
+      "p95_us": 5033.25,
+      "p99_us": 8158.250000000001,
+      "actual_candidates": [
+        1024
+      ],
+      "index_candidates": [
+        1024
+      ],
+      "document_batches": [
+        64
+      ],
+      "decoded_bytes": [
+        873386
+      ]
+    },
+    "indexed": {
+      "sample_count": 150,
+      "p50_us": 788.875,
+      "p95_us": 1127.292,
+      "p99_us": 2211.959,
+      "actual_candidates": [
+        8
+      ],
+      "index_candidates": [
+        1032
+      ],
+      "document_batches": [
+        1
+      ],
+      "decoded_bytes": [
+        6822,
+        6823,
+        6824,
+        6825
+      ]
+    }
+  },
+  "native": {
+    "control": {
+      "sample_count": 150,
+      "p50_us": 2307.708,
+      "p95_us": 2459.709,
+      "p99_us": 2566.833,
+      "actual_candidates": [
+        1024
+      ],
+      "index_candidates": [
+        1024
+      ],
+      "document_batches": [
+        1024
+      ],
+      "decoded_bytes": [
+        873386
+      ]
+    },
+    "indexed": {
+      "sample_count": 150,
+      "p50_us": 206.458,
+      "p95_us": 271.333,
+      "p99_us": 321.709,
+      "actual_candidates": [
+        8
+      ],
+      "index_candidates": [
+        1032
+      ],
+      "document_batches": [
+        8
+      ],
+      "decoded_bytes": [
+        6822,
+        6823,
+        6824,
+        6825
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"completed_in_window": 1199, "decisions": {"submitted": 1200}, "drain": 0, "finished_ns": 115072618440708, "kind": "window_end", "offered": 1200, "outcomes": {"OVERLOADED": 1, "ok": 1199}, "rate": 60, "window": "warmup"}
+{"completed_in_window": 10800, "decisions": {"submitted": 10800}, "drain": 0, "finished_ns": 115252636387708, "kind": "window_end", "offered": 10800, "outcomes": {"ok": 10800}, "rate": 60, "window": "measured"}

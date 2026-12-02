@@ -1,0 +1,114 @@
+[
+  {
+    "bytes": 20480,
+    "path": "catalog.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "catalog.native-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 24,
+    "path": "native-layout",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "runtime.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 16384,
+    "path": "shards/shard-000001/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000001/data.native-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000001/data.native.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 16384,
+    "path": "shards/shard-000002/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000002/data.native-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000002/data.native.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 16384,
+    "path": "shards/shard-000003/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000003/data.native-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000003/data.native.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 16384,
+    "path": "shards/shard-000004/data.native",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000004/data.native-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "shards/shard-000004/data.native.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  }
+]

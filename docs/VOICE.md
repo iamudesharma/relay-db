@@ -13,7 +13,7 @@ final turn. A repeated interruption request ID returns the same result
 within a generation. A different epoch or changed acknowledgement under
 that request ID is rejected.
 
-A barge-in signals the in-memory coordinator before waiting for the SQLite
+A barge-in signals the in-memory coordinator before waiting for the shard
 writer. A final turn that already acquired its commit permit can finish.
 Uncommitted work that has lost the permit rolls back. If a durable
 interruption is rejected under overload, retry its original request ID.
@@ -53,6 +53,12 @@ maps strictly increasing playback offsets in milliseconds to UTF-8 byte
 boundaries in the original text. The last point must cover the full text.
 An aligned turn allows up to 32 KiB of text and 4,096 points. RelayDB
 retains original output while deriving heard text from fully played points.
+
+Finalization also appends one durable change event in the turn transaction.
+Subscribe to collection `voice` and read events with operation `finalize_turn`.
+The record ID identifies the session. The topic contains
+`<generation>/<turn_epoch>`, which identifies the stored turn together with
+that session ID. Repeating the same finalization returns its original outcome.
 
 Report confirmed playback with `playback_ack`. It advances monotonically.
 Send `voice_interrupt_playback` to seal the final confirmed position and

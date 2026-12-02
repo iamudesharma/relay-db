@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/private/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase15-2-archives-g1nxozix/native/relaydb",
+    "--config",
+    "/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase11-__gbn28g/config.json",
+    "--data-dir",
+    "/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase11-__gbn28g/db",
+    "--native-storage",
+    "--global-wal",
+    "doctor"
+  ],
+  "exit_code": 1
+}

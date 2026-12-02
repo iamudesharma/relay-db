@@ -1,0 +1,18 @@
+       96.62 real        45.48 user        13.04 sys
+            36913152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               13535  page reclaims
+                 739  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2348  voluntary context switches
+              369736  involuntary context switches
+        475543361704  instructions retired
+        171012657678  cycles elapsed
+            49381976  peak memory footprint

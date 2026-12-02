@@ -1,0 +1,7 @@
+Python 3.13.2
+reproduced due-bins.jsonl
+reproduced failure-bursts.jsonl
+reproduced summary.json
+interval boundary and same-microsecond controls passed
+all six input hashes match the original Iteration 5 capture manifest
+all 600 bins and outcome bursts reconcile

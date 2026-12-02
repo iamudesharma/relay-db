@@ -1,0 +1,2 @@
+{"completed_in_window": 2100, "decisions": {"submitted": 2100}, "drain": 0, "finished_ns": 164353071298166, "kind": "window_end", "offered": 2100, "outcomes": {"ok": 2100}, "rate": 60, "window": "quiet"}
+{"completed_in_window": 2100, "decisions": {"submitted": 2100}, "drain": 0, "finished_ns": 164388072772625, "kind": "window_end", "offered": 2100, "outcomes": {"ok": 2100}, "rate": 60, "window": "overlay"}

@@ -1,0 +1,1232 @@
+{
+  "native": {
+    "configuration": {
+      "backend": "native",
+      "embedding_dimensions": 51,
+      "event": "configuration",
+      "max_rows": 100000,
+      "query_holdouts": 24,
+      "semantic": true,
+      "storage": "ephemeral test directory",
+      "transport": "embedded authenticated",
+      "workers": 8
+    },
+    "raw_sha256": "42b076bafe3d5e0f654404ebad7736495b8924be758256a916d0d9b51daf2bda",
+    "populations": [
+      {
+        "event": "insert",
+        "inserted": 999,
+        "rows": 1000,
+        "seconds": 2.753088625
+      },
+      {
+        "event": "insert",
+        "inserted": 9000,
+        "rows": 10000,
+        "seconds": 30.395073708
+      },
+      {
+        "event": "insert",
+        "inserted": 90000,
+        "rows": 100000,
+        "seconds": 338.203172958
+      }
+    ],
+    "ground_truth": [
+      {
+        "event": "ground_truth",
+        "queries": 24,
+        "rows": 1000,
+        "seconds": 0.001177708
+      },
+      {
+        "event": "ground_truth",
+        "queries": 24,
+        "rows": 10000,
+        "seconds": 0.009572125
+      },
+      {
+        "event": "ground_truth",
+        "queries": 24,
+        "rows": 100000,
+        "seconds": 0.079226333
+      }
+    ],
+    "query_statistics": [
+      {
+        "rows": 1000,
+        "kind": "broad_semantic",
+        "family": "aligned",
+        "queries": 12,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 9,
+        "p50_ms": 2.645333,
+        "p95_ms": 3.5092909999999997,
+        "p99_ms": 3.5092909999999997,
+        "exact_recall_at_10": 0.4083333333333333,
+        "misses": []
+      },
+      {
+        "rows": 1000,
+        "kind": "broad_semantic",
+        "family": "all",
+        "queries": 24,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 24,
+        "targets_outside_legacy_prefix": 21,
+        "p50_ms": 2.645333,
+        "p95_ms": 3.6011670000000002,
+        "p99_ms": 3.680709,
+        "exact_recall_at_10": 0.275,
+        "misses": [
+          {
+            "id": "memory-000679",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000705",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000731",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000757",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000783",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000809",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000835",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000861",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000887",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000913",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000939",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000965",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 1000,
+        "kind": "broad_semantic",
+        "family": "changed_dominant",
+        "queries": 12,
+        "found": 0,
+        "top1": 0,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 2.606667,
+        "p95_ms": 3.680709,
+        "p99_ms": 3.680709,
+        "exact_recall_at_10": 0.14166666666666666,
+        "misses": [
+          {
+            "id": "memory-000679",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000705",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000731",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000757",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000783",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000809",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000835",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000861",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000887",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000913",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000939",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000965",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 1000,
+        "kind": "historical_lexical",
+        "family": "all",
+        "queries": 24,
+        "found": 24,
+        "top1": 24,
+        "incomplete": 0,
+        "targets_outside_legacy_prefix": 21,
+        "p50_ms": 0.11012499999999999,
+        "p95_ms": 0.20024999999999998,
+        "p99_ms": 0.25395799999999996,
+        "exact_recall_at_10": null,
+        "misses": []
+      },
+      {
+        "rows": 10000,
+        "kind": "broad_semantic",
+        "family": "aligned",
+        "queries": 12,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 1.351083,
+        "p95_ms": 2.892291,
+        "p99_ms": 2.892291,
+        "exact_recall_at_10": 0.625,
+        "misses": []
+      },
+      {
+        "rows": 10000,
+        "kind": "broad_semantic",
+        "family": "all",
+        "queries": 24,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 24,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 1.293458,
+        "p95_ms": 2.234375,
+        "p99_ms": 2.892291,
+        "exact_recall_at_10": 0.325,
+        "misses": [
+          {
+            "id": "memory-006804",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007080",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007356",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007632",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007908",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008184",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008460",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008736",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009012",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009288",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009564",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009840",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 10000,
+        "kind": "broad_semantic",
+        "family": "changed_dominant",
+        "queries": 12,
+        "found": 0,
+        "top1": 0,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 1.292,
+        "p95_ms": 2.234375,
+        "p99_ms": 2.234375,
+        "exact_recall_at_10": 0.025,
+        "misses": [
+          {
+            "id": "memory-006804",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007080",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007356",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007632",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007908",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008184",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008460",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008736",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009012",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009288",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009564",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009840",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 10000,
+        "kind": "historical_lexical",
+        "family": "all",
+        "queries": 24,
+        "found": 24,
+        "top1": 24,
+        "incomplete": 0,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 0.096708,
+        "p95_ms": 0.166083,
+        "p99_ms": 0.16916699999999998,
+        "exact_recall_at_10": null,
+        "misses": []
+      },
+      {
+        "rows": 100000,
+        "kind": "broad_semantic",
+        "family": "aligned",
+        "queries": 12,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 1.732833,
+        "p95_ms": 126.13491700000002,
+        "p99_ms": 126.13491700000002,
+        "exact_recall_at_10": 0.9,
+        "misses": []
+      },
+      {
+        "rows": 100000,
+        "kind": "broad_semantic",
+        "family": "all",
+        "queries": 24,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 24,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 1.4774580000000002,
+        "p95_ms": 102.14395900000001,
+        "p99_ms": 126.13491700000002,
+        "exact_recall_at_10": 0.45,
+        "misses": [
+          {
+            "id": "memory-068054",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-070830",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-073606",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-076382",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-079158",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-081934",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-084710",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-087486",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-090262",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-093038",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-095814",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-098590",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 100000,
+        "kind": "broad_semantic",
+        "family": "changed_dominant",
+        "queries": 12,
+        "found": 0,
+        "top1": 0,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 1.4442089999999999,
+        "p95_ms": 100.247084,
+        "p99_ms": 100.247084,
+        "exact_recall_at_10": 0.0,
+        "misses": [
+          {
+            "id": "memory-068054",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-070830",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-073606",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-076382",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-079158",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-081934",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-084710",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-087486",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-090262",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-093038",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-095814",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-098590",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 100000,
+        "kind": "historical_lexical",
+        "family": "all",
+        "queries": 24,
+        "found": 24,
+        "top1": 24,
+        "incomplete": 0,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 0.163083,
+        "p95_ms": 1.949667,
+        "p99_ms": 12.647625,
+        "exact_recall_at_10": null,
+        "misses": []
+      }
+    ],
+    "process_bytes": {
+      "maximum resident set size": 39337984,
+      "peak memory footprint": 35832288
+    },
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  },
+  "sqlite": {
+    "configuration": {
+      "backend": "sqlite",
+      "embedding_dimensions": 51,
+      "event": "configuration",
+      "max_rows": 100000,
+      "query_holdouts": 24,
+      "semantic": true,
+      "storage": "ephemeral test directory",
+      "transport": "embedded authenticated",
+      "workers": 8
+    },
+    "raw_sha256": "dc5f453699d8c3aa2941049227a89afd826845dfb579fa820d9b643fd4cf867e",
+    "populations": [
+      {
+        "event": "insert",
+        "inserted": 999,
+        "rows": 1000,
+        "seconds": 0.334133291
+      },
+      {
+        "event": "insert",
+        "inserted": 9000,
+        "rows": 10000,
+        "seconds": 6.294136667
+      },
+      {
+        "event": "insert",
+        "inserted": 90000,
+        "rows": 100000,
+        "seconds": 87.38032425
+      }
+    ],
+    "ground_truth": [
+      {
+        "event": "ground_truth",
+        "queries": 24,
+        "rows": 1000,
+        "seconds": 0.00093875
+      },
+      {
+        "event": "ground_truth",
+        "queries": 24,
+        "rows": 10000,
+        "seconds": 0.008071791
+      },
+      {
+        "event": "ground_truth",
+        "queries": 24,
+        "rows": 100000,
+        "seconds": 0.0803385
+      }
+    ],
+    "query_statistics": [
+      {
+        "rows": 1000,
+        "kind": "broad_semantic",
+        "family": "aligned",
+        "queries": 12,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 1.7235,
+        "p95_ms": 2.6575420000000003,
+        "p99_ms": 2.6575420000000003,
+        "exact_recall_at_10": 0.43333333333333335,
+        "misses": []
+      },
+      {
+        "rows": 1000,
+        "kind": "broad_semantic",
+        "family": "all",
+        "queries": 24,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 24,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 1.727791,
+        "p95_ms": 2.17775,
+        "p99_ms": 2.6575420000000003,
+        "exact_recall_at_10": 0.2833333333333333,
+        "misses": [
+          {
+            "id": "memory-000679",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000705",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000731",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000757",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000783",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000809",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000835",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000861",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000887",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000913",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000939",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000965",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 1000,
+        "kind": "broad_semantic",
+        "family": "changed_dominant",
+        "queries": 12,
+        "found": 0,
+        "top1": 0,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 1.727791,
+        "p95_ms": 2.065958,
+        "p99_ms": 2.065958,
+        "exact_recall_at_10": 0.13333333333333333,
+        "misses": [
+          {
+            "id": "memory-000679",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000705",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000731",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000757",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000783",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000809",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000835",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000861",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000887",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000913",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000939",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-000965",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 1000,
+        "kind": "historical_lexical",
+        "family": "all",
+        "queries": 24,
+        "found": 24,
+        "top1": 24,
+        "incomplete": 0,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 0.144459,
+        "p95_ms": 0.19487500000000002,
+        "p99_ms": 0.23374999999999999,
+        "exact_recall_at_10": null,
+        "misses": []
+      },
+      {
+        "rows": 10000,
+        "kind": "broad_semantic",
+        "family": "aligned",
+        "queries": 12,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 2.1011670000000002,
+        "p95_ms": 2.257167,
+        "p99_ms": 2.257167,
+        "exact_recall_at_10": 0.625,
+        "misses": []
+      },
+      {
+        "rows": 10000,
+        "kind": "broad_semantic",
+        "family": "all",
+        "queries": 24,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 24,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 2.072042,
+        "p95_ms": 2.2586250000000003,
+        "p99_ms": 2.363375,
+        "exact_recall_at_10": 0.325,
+        "misses": [
+          {
+            "id": "memory-006804",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007080",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007356",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007632",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007908",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008184",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008460",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008736",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009012",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009288",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009564",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009840",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 10000,
+        "kind": "broad_semantic",
+        "family": "changed_dominant",
+        "queries": 12,
+        "found": 0,
+        "top1": 0,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 2.005583,
+        "p95_ms": 2.363375,
+        "p99_ms": 2.363375,
+        "exact_recall_at_10": 0.025,
+        "misses": [
+          {
+            "id": "memory-006804",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007080",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007356",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007632",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-007908",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008184",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008460",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-008736",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009012",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009288",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009564",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-009840",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 10000,
+        "kind": "historical_lexical",
+        "family": "all",
+        "queries": 24,
+        "found": 24,
+        "top1": 24,
+        "incomplete": 0,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 0.132416,
+        "p95_ms": 0.199416,
+        "p99_ms": 0.206,
+        "exact_recall_at_10": null,
+        "misses": []
+      },
+      {
+        "rows": 100000,
+        "kind": "broad_semantic",
+        "family": "aligned",
+        "queries": 12,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 2.400416,
+        "p95_ms": 2.7411250000000003,
+        "p99_ms": 2.7411250000000003,
+        "exact_recall_at_10": 0.9,
+        "misses": []
+      },
+      {
+        "rows": 100000,
+        "kind": "broad_semantic",
+        "family": "all",
+        "queries": 24,
+        "found": 12,
+        "top1": 12,
+        "incomplete": 24,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 2.3961249999999996,
+        "p95_ms": 2.6992499999999997,
+        "p99_ms": 2.7411250000000003,
+        "exact_recall_at_10": 0.45,
+        "misses": [
+          {
+            "id": "memory-068054",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-070830",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-073606",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-076382",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-079158",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-081934",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-084710",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-087486",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-090262",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-093038",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-095814",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-098590",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 100000,
+        "kind": "broad_semantic",
+        "family": "changed_dominant",
+        "queries": 12,
+        "found": 0,
+        "top1": 0,
+        "incomplete": 12,
+        "targets_outside_legacy_prefix": 12,
+        "p50_ms": 2.374167,
+        "p95_ms": 2.695541,
+        "p99_ms": 2.695541,
+        "exact_recall_at_10": 0.0,
+        "misses": [
+          {
+            "id": "memory-068054",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-070830",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-073606",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-076382",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-079158",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-081934",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-084710",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-087486",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-090262",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-093038",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-095814",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          },
+          {
+            "id": "memory-098590",
+            "expected_version": 2,
+            "reason": "strongest_coordinate_unprobed_and_outside_legacy_prefix"
+          }
+        ]
+      },
+      {
+        "rows": 100000,
+        "kind": "historical_lexical",
+        "family": "all",
+        "queries": 24,
+        "found": 24,
+        "top1": 24,
+        "incomplete": 0,
+        "targets_outside_legacy_prefix": 24,
+        "p50_ms": 0.13466699999999998,
+        "p95_ms": 0.177125,
+        "p99_ms": 0.214625,
+        "exact_recall_at_10": null,
+        "misses": []
+      }
+    ],
+    "process_bytes": {
+      "maximum resident set size": 14565376,
+      "peak memory footprint": 9355720
+    },
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  }
+}

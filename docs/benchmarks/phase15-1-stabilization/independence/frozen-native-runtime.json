@@ -1,0 +1,206 @@
+{
+  "archive_files": [
+    {
+      "bytes": 1202,
+      "path": "backup-manifest.json",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 81920,
+      "path": "catalog.db",
+      "sqlite_header": true
+    },
+    {
+      "bytes": 0,
+      "path": "runtime.lock",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 72408,
+      "path": "shards/shard-000001/shard.archive",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 96,
+      "path": "shards/shard-000002/shard.archive",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 96,
+      "path": "shards/shard-000003/shard.archive",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 96,
+      "path": "shards/shard-000004/shard.archive",
+      "sqlite_header": false
+    }
+  ],
+  "backend": "native-shared-wal",
+  "binary_sha256": "2e42d3492b5c8eb7b301e0445abe2a4507024bdc712b933f2fb3d003b0b65108",
+  "live_files": [
+    {
+      "bytes": 81920,
+      "path": "catalog.db",
+      "sqlite_header": true
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/domain.lock",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 76,
+      "path": "durability/domain-01/domain.meta",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 519328,
+      "path": "durability/domain-01/segment-0000000000000000",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-1.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-2.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-3.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-4.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 80,
+      "path": "native-layout",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "runtime.lock",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 180224,
+      "path": "shards/shard-000001/data.native",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 20480,
+      "path": "shards/shard-000002/data.native",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 20480,
+      "path": "shards/shard-000003/data.native",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 20480,
+      "path": "shards/shard-000004/data.native",
+      "sqlite_header": false
+    }
+  ],
+  "reopen": {
+    "acknowledged_docs_verified": 1,
+    "last_acknowledged_turn_verified": true,
+    "last_memory_version": 2,
+    "replayed": 2,
+    "tenant": "probe"
+  },
+  "restored_document_turn_and_memory": true,
+  "restored_files": [
+    {
+      "bytes": 81920,
+      "path": "catalog.db",
+      "sqlite_header": true
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/domain.lock",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 76,
+      "path": "durability/domain-01/domain.meta",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 191328,
+      "path": "durability/domain-01/segment-0000000000000000",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-1.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-2.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-3.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "durability/domain-01/shard-4.projection",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 80,
+      "path": "native-layout",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 0,
+      "path": "runtime.lock",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 118784,
+      "path": "shards/shard-000001/data.native",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 20480,
+      "path": "shards/shard-000002/data.native",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 20480,
+      "path": "shards/shard-000003/data.native",
+      "sqlite_header": false
+    },
+    {
+      "bytes": 20480,
+      "path": "shards/shard-000004/data.native",
+      "sqlite_header": false
+    }
+  ],
+  "structured_queries": false,
+  "tenant_isolation": true,
+  "workflows_checked": [
+    "write",
+    "turn",
+    "ann",
+    "lexical",
+    "graph",
+    "context",
+    "memory_read",
+    "memory_write",
+    "replay"
+  ]
+}

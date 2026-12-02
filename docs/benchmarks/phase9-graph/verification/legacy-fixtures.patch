@@ -1,0 +1,20 @@
+--- a/crates/relay-core/tests/events.rs
++++ b/crates/relay-core/tests/events.rs
+@@ -146,6 +146,7 @@
+         .execute_batch(
+             "
+         DROP TABLE online_migrations;
++        DROP TABLE IF EXISTS graph_keys;
+         DROP TABLE partition_retention;
+         DROP TABLE partition_streams;
+         DROP TABLE memory_terms;
+--- a/crates/relay-core/tests/voice.rs
++++ b/crates/relay-core/tests/voice.rs
+@@ -675,6 +675,7 @@
+         .execute_batch(
+             "
+         DROP TABLE online_migrations;
++        DROP TABLE IF EXISTS graph_keys;
+         DROP TABLE partition_retention;
+         DROP TABLE partition_streams;
+         DROP TABLE memory_terms;

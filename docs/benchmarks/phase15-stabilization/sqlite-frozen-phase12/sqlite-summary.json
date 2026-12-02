@@ -1,0 +1,730 @@
+{
+  "capture_sha256": "d29b958d0f802497c4885cb3fb4f4c215dc08d1c9bb34f047f2034f2c64c29cb",
+  "windows": [
+    {
+      "window": "screen-60",
+      "seconds": 20,
+      "rate": 60,
+      "pass": true,
+      "offered": 1200,
+      "completed": 1200,
+      "drain_completed": 0,
+      "completed_in_window": 1200,
+      "missed": 0,
+      "driver_refusals": 0,
+      "server_errors": {},
+      "voice_error_stages": {},
+      "resumed_turns": 0,
+      "peak_pending": 1,
+      "rss_peak_bytes": 27639808,
+      "footprint_peak_bytes": 18760160,
+      "cpu_counters_delta": {
+        "total_user": 39893996,
+        "total_system": 12244359
+      },
+      "os_disk_delta": {
+        "read_bytes": 0,
+        "written_bytes": 19955712
+      },
+      "single_maintained_index_max_bytes": 1260113,
+      "admission_delta": {
+        "graph_refused": 0,
+        "knowledge_context_refused": 0,
+        "maintenance_refused": 0,
+        "memory_refused": 0,
+        "retrieval_refused": 0
+      },
+      "native": null,
+      "lanes": {
+        "context": {
+          "completed": 216,
+          "attempted": 216,
+          "reasons": {},
+          "p95_ms": 7.824625,
+          "p99_ms": 8.749042,
+          "dispatch_p95_ms": 1.546209,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "ann": {
+          "completed": 168,
+          "attempted": 168,
+          "reasons": {},
+          "p95_ms": 5.266542,
+          "p99_ms": 6.939125,
+          "dispatch_p95_ms": 1.510875,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "lexical": {
+          "completed": 120,
+          "attempted": 120,
+          "reasons": {},
+          "p95_ms": 6.693417,
+          "p99_ms": 8.493084,
+          "dispatch_p95_ms": 1.416583,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "graph": {
+          "completed": 96,
+          "attempted": 96,
+          "reasons": {},
+          "p95_ms": 6.492458,
+          "p99_ms": 22.07925,
+          "dispatch_p95_ms": 1.275291,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "turn": {
+          "completed": 96,
+          "attempted": 96,
+          "reasons": {},
+          "p95_ms": 7.667541,
+          "p99_ms": 18.054625,
+          "dispatch_p95_ms": 1.435209,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "write": {
+          "completed": 120,
+          "attempted": 120,
+          "reasons": {},
+          "p95_ms": 5.592208,
+          "p99_ms": 6.456792,
+          "dispatch_p95_ms": 1.479042,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "replay": {
+          "completed": 48,
+          "attempted": 48,
+          "reasons": {},
+          "p95_ms": 4.210167,
+          "p99_ms": 5.726625,
+          "dispatch_p95_ms": 1.361792,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "memory_read": {
+          "completed": 240,
+          "attempted": 240,
+          "reasons": {},
+          "p95_ms": 6.254458,
+          "p99_ms": 7.527667,
+          "dispatch_p95_ms": 1.317375,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "memory_write": {
+          "completed": 96,
+          "attempted": 96,
+          "reasons": {},
+          "p95_ms": 7.154,
+          "p99_ms": 12.421125,
+          "dispatch_p95_ms": 1.372917,
+          "missed": 0,
+          "driver_refusals": 0
+        },
+        "maintenance": {
+          "completed": 1,
+          "attempted": 1,
+          "reasons": {},
+          "p95_ms": 89.970291,
+          "p99_ms": 89.970291,
+          "dispatch_p95_ms": 0.191791,
+          "missed": 0,
+          "driver_refusals": 0
+        }
+      }
+    },
+    {
+      "window": "sustained-60",
+      "seconds": 1200,
+      "rate": 60,
+      "pass": false,
+      "offered": 72000,
+      "completed": 71757,
+      "drain_completed": 0,
+      "completed_in_window": 71757,
+      "missed": 118,
+      "driver_refusals": 0,
+      "server_errors": {
+        "OVERLOADED/context_slots": 45,
+        "OVERLOADED": 64,
+        "OVERLOADED/search_slots": 15,
+        "RESYNC_REQUIRED": 1
+      },
+      "voice_error_stages": {},
+      "resumed_turns": 0,
+      "peak_pending": 4,
+      "rss_peak_bytes": 29425664,
+      "footprint_peak_bytes": 23527904,
+      "cpu_counters_delta": {
+        "total_user": 1889143736,
+        "total_system": 610996835
+      },
+      "os_disk_delta": {
+        "read_bytes": 255913984,
+        "written_bytes": 1397530624
+      },
+      "single_maintained_index_max_bytes": 1260196,
+      "admission_delta": {
+        "graph_refused": 15,
+        "knowledge_context_refused": 45,
+        "maintenance_refused": 0,
+        "memory_refused": 25,
+        "retrieval_refused": 39
+      },
+      "native": null,
+      "lanes": {
+        "context": {
+          "completed": 12893,
+          "attempted": 12938,
+          "reasons": {
+            "OVERLOADED/context_slots": 22,
+            "OVERLOADED": 14,
+            "OVERLOADED/search_slots": 8,
+            "RESYNC_REQUIRED": 1
+          },
+          "p95_ms": 14.429875,
+          "p99_ms": 44.183375,
+          "dispatch_p95_ms": 2.341917,
+          "missed": 22,
+          "driver_refusals": 0
+        },
+        "ann": {
+          "completed": 10054,
+          "attempted": 10064,
+          "reasons": {
+            "OVERLOADED": 10
+          },
+          "p95_ms": 8.938875,
+          "p99_ms": 27.812792,
+          "dispatch_p95_ms": 2.454334,
+          "missed": 16,
+          "driver_refusals": 0
+        },
+        "lexical": {
+          "completed": 7175,
+          "attempted": 7187,
+          "reasons": {
+            "OVERLOADED": 8,
+            "OVERLOADED/context_slots": 4
+          },
+          "p95_ms": 11.747792,
+          "p99_ms": 36.147958,
+          "dispatch_p95_ms": 2.411958,
+          "missed": 13,
+          "driver_refusals": 0
+        },
+        "graph": {
+          "completed": 5718,
+          "attempted": 5751,
+          "reasons": {
+            "OVERLOADED/search_slots": 7,
+            "OVERLOADED/context_slots": 19,
+            "OVERLOADED": 7
+          },
+          "p95_ms": 10.610917,
+          "p99_ms": 31.675876,
+          "dispatch_p95_ms": 2.405417,
+          "missed": 9,
+          "driver_refusals": 0
+        },
+        "turn": {
+          "completed": 5751,
+          "attempted": 5751,
+          "reasons": {},
+          "p95_ms": 25.407875,
+          "p99_ms": 59.668626,
+          "dispatch_p95_ms": 2.200375,
+          "missed": 9,
+          "driver_refusals": 0
+        },
+        "write": {
+          "completed": 7189,
+          "attempted": 7189,
+          "reasons": {},
+          "p95_ms": 12.126792,
+          "p99_ms": 31.149833,
+          "dispatch_p95_ms": 2.361042,
+          "missed": 11,
+          "driver_refusals": 0
+        },
+        "replay": {
+          "completed": 2873,
+          "attempted": 2873,
+          "reasons": {},
+          "p95_ms": 8.020792,
+          "p99_ms": 23.827917,
+          "dispatch_p95_ms": 2.643125,
+          "missed": 7,
+          "driver_refusals": 0
+        },
+        "memory_read": {
+          "completed": 14357,
+          "attempted": 14379,
+          "reasons": {
+            "OVERLOADED": 22
+          },
+          "p95_ms": 9.08375,
+          "p99_ms": 24.2115,
+          "dispatch_p95_ms": 2.589125,
+          "missed": 21,
+          "driver_refusals": 0
+        },
+        "memory_write": {
+          "completed": 5747,
+          "attempted": 5750,
+          "reasons": {
+            "OVERLOADED": 3
+          },
+          "p95_ms": 17.9495,
+          "p99_ms": 45.114042,
+          "dispatch_p95_ms": 2.578667,
+          "missed": 10,
+          "driver_refusals": 0
+        },
+        "maintenance": {
+          "completed": 119,
+          "attempted": 119,
+          "reasons": {},
+          "p95_ms": 133.870334,
+          "p99_ms": 189.916584,
+          "dispatch_p95_ms": 1.266,
+          "missed": 0,
+          "driver_refusals": 0
+        }
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "kind": "recovered",
+      "tenant": "amber",
+      "replayed": 3639,
+      "acknowledged_docs_verified": 1826,
+      "last_acknowledged_turn_verified": true,
+      "last_memory_version": 1464
+    },
+    {
+      "kind": "recovered",
+      "tenant": "blue",
+      "replayed": 3663,
+      "acknowledged_docs_verified": 1827,
+      "last_acknowledged_turn_verified": true,
+      "last_memory_version": 1464
+    },
+    {
+      "kind": "recovered",
+      "tenant": "coral",
+      "replayed": 3647,
+      "acknowledged_docs_verified": 1827,
+      "last_acknowledged_turn_verified": true,
+      "last_memory_version": 1459
+    },
+    {
+      "kind": "recovered",
+      "tenant": "dusk",
+      "replayed": 3647,
+      "acknowledged_docs_verified": 1829,
+      "last_acknowledged_turn_verified": true,
+      "last_memory_version": 1460
+    }
+  ],
+  "configuration": {
+    "kind": "configuration",
+    "backend": "sqlite",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "cli_sha256": "54d614a778dc1fc52bdc9d6d27b9fa503cfe5526aa2a42194a5bed18e7fbda0b",
+    "script_sha256": "0bc09c3ae97d8c3fcc2d228905bfd576f937f40aef1dab85fb3670c52b621c22",
+    "tenants": [
+      "amber",
+      "blue",
+      "coral",
+      "dusk"
+    ],
+    "sources_per_tenant": 80,
+    "shards": 4,
+    "pending_limit": 64,
+    "reuse": true,
+    "connection_slots": 16,
+    "rates": [
+      60
+    ],
+    "screen_seconds": 20,
+    "sustained_seconds": 1200,
+    "sustained_rate": 60
+  },
+  "trace": {
+    "maintenance_http_calls": 600,
+    "matched_workflows": 73082,
+    "lanes": {
+      "screen-60": {
+        "context": {
+          "requests": 216,
+          "reused": 215,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 2546,
+          "p95_ms": {
+            "thread_wait_ns": 0.168416,
+            "pool_wait_ns": 0.01275,
+            "connect_ns": 0.000958,
+            "wire_ns": 5.904041,
+            "elapsed_ns": 6.20525,
+            "auth_ms": 0.017,
+            "decode_ms": 0.151,
+            "dispatch_ms": 5.128,
+            "reader_queue_ms": 0.376,
+            "reader_service_ms": 1.134
+          }
+        },
+        "lexical": {
+          "requests": 120,
+          "reused": 120,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 960,
+          "p95_ms": {
+            "thread_wait_ns": 0.160625,
+            "pool_wait_ns": 0.011417,
+            "connect_ns": 0.000834,
+            "wire_ns": 4.891666,
+            "elapsed_ns": 5.403042,
+            "auth_ms": 0.016,
+            "decode_ms": 0.049,
+            "dispatch_ms": 4.105,
+            "reader_queue_ms": 0.165,
+            "reader_service_ms": 0.772
+          }
+        },
+        "memory_read": {
+          "requests": 240,
+          "reused": 240,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 240,
+          "p95_ms": {
+            "thread_wait_ns": 0.175834,
+            "pool_wait_ns": 0.012709,
+            "connect_ns": 0.000958,
+            "wire_ns": 4.351083,
+            "elapsed_ns": 4.889834,
+            "auth_ms": 0.016,
+            "decode_ms": 0.058,
+            "dispatch_ms": 3.424,
+            "reader_queue_ms": 0.048,
+            "reader_service_ms": 0.39
+          }
+        },
+        "graph": {
+          "requests": 96,
+          "reused": 96,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 192,
+          "p95_ms": {
+            "thread_wait_ns": 0.134666,
+            "pool_wait_ns": 0.010791,
+            "connect_ns": 0.000792,
+            "wire_ns": 4.662083,
+            "elapsed_ns": 5.069,
+            "auth_ms": 0.018,
+            "decode_ms": 0.063,
+            "dispatch_ms": 3.545,
+            "reader_queue_ms": 0.054,
+            "reader_service_ms": 0.269
+          }
+        },
+        "ann": {
+          "requests": 168,
+          "reused": 168,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 0,
+          "p95_ms": {
+            "thread_wait_ns": 0.165417,
+            "pool_wait_ns": 0.012458,
+            "connect_ns": 0.001,
+            "wire_ns": 2.61325,
+            "elapsed_ns": 3.479917,
+            "auth_ms": 0.017,
+            "decode_ms": 0.116,
+            "dispatch_ms": 1.127,
+            "reader_queue_ms": 0.0,
+            "reader_service_ms": 0.0
+          }
+        },
+        "write": {
+          "requests": 120,
+          "reused": 120,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 0,
+          "p95_ms": {
+            "thread_wait_ns": 0.202958,
+            "pool_wait_ns": 0.012334,
+            "connect_ns": 0.000959,
+            "wire_ns": 3.288542,
+            "elapsed_ns": 3.691667,
+            "auth_ms": 0.017,
+            "decode_ms": 0.057,
+            "dispatch_ms": 1.865,
+            "reader_queue_ms": 0.0,
+            "reader_service_ms": 0.0
+          }
+        },
+        "memory_write": {
+          "requests": 192,
+          "reused": 192,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 480,
+          "p95_ms": {
+            "thread_wait_ns": 0.142541,
+            "pool_wait_ns": 0.011791,
+            "connect_ns": 0.000875,
+            "wire_ns": 2.322667,
+            "elapsed_ns": 2.684167,
+            "auth_ms": 0.016,
+            "decode_ms": 0.039,
+            "dispatch_ms": 1.52,
+            "reader_queue_ms": 0.087,
+            "reader_service_ms": 0.41
+          }
+        },
+        "replay": {
+          "requests": 48,
+          "reused": 48,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 48,
+          "p95_ms": {
+            "thread_wait_ns": 0.146333,
+            "pool_wait_ns": 0.013083,
+            "connect_ns": 0.000917,
+            "wire_ns": 1.491916,
+            "elapsed_ns": 2.229916,
+            "auth_ms": 0.016,
+            "decode_ms": 0.04,
+            "dispatch_ms": 0.44,
+            "reader_queue_ms": 0.042,
+            "reader_service_ms": 0.317
+          }
+        },
+        "turn": {
+          "requests": 288,
+          "reused": 288,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 96,
+          "p95_ms": {
+            "thread_wait_ns": 0.137916,
+            "pool_wait_ns": 0.011375,
+            "connect_ns": 0.000792,
+            "wire_ns": 1.929416,
+            "elapsed_ns": 2.435583,
+            "auth_ms": 0.016,
+            "decode_ms": 0.026,
+            "dispatch_ms": 1.437,
+            "reader_queue_ms": 0.033,
+            "reader_service_ms": 0.148
+          }
+        }
+      },
+      "sustained-60": {
+        "context": {
+          "requests": 12938,
+          "reused": 12937,
+          "errors": {
+            "OVERLOADED/context_slots": 22,
+            "OVERLOADED": 14,
+            "OVERLOADED/search_slots": 8,
+            "RESYNC_REQUIRED": 1
+          },
+          "reader_refusals": 0,
+          "reader_calls": 152250,
+          "p95_ms": {
+            "thread_wait_ns": 0.275875,
+            "pool_wait_ns": 0.012291,
+            "connect_ns": 0.000833,
+            "wire_ns": 9.038791,
+            "elapsed_ns": 10.364125,
+            "auth_ms": 0.016,
+            "decode_ms": 0.125,
+            "dispatch_ms": 7.889,
+            "reader_queue_ms": 1.071,
+            "reader_service_ms": 1.562
+          }
+        },
+        "lexical": {
+          "requests": 7187,
+          "reused": 7187,
+          "errors": {
+            "OVERLOADED": 8,
+            "OVERLOADED/context_slots": 4
+          },
+          "reader_refusals": 0,
+          "reader_calls": 57432,
+          "p95_ms": {
+            "thread_wait_ns": 0.247375,
+            "pool_wait_ns": 0.011792,
+            "connect_ns": 0.000708,
+            "wire_ns": 6.122958,
+            "elapsed_ns": 7.232833,
+            "auth_ms": 0.016,
+            "decode_ms": 0.049,
+            "dispatch_ms": 4.919,
+            "reader_queue_ms": 0.616,
+            "reader_service_ms": 0.888
+          }
+        },
+        "memory_read": {
+          "requests": 14379,
+          "reused": 14378,
+          "errors": {
+            "OVERLOADED": 22
+          },
+          "reader_refusals": 0,
+          "reader_calls": 14357,
+          "p95_ms": {
+            "thread_wait_ns": 0.273625,
+            "pool_wait_ns": 0.012375,
+            "connect_ns": 0.00075,
+            "wire_ns": 4.07925,
+            "elapsed_ns": 4.865459,
+            "auth_ms": 0.015,
+            "decode_ms": 0.053,
+            "dispatch_ms": 2.986,
+            "reader_queue_ms": 0.109,
+            "reader_service_ms": 0.402
+          }
+        },
+        "graph": {
+          "requests": 5751,
+          "reused": 5751,
+          "errors": {
+            "OVERLOADED/search_slots": 7,
+            "OVERLOADED/context_slots": 19,
+            "OVERLOADED": 7
+          },
+          "reader_refusals": 0,
+          "reader_calls": 11446,
+          "p95_ms": {
+            "thread_wait_ns": 0.316417,
+            "pool_wait_ns": 0.011167,
+            "connect_ns": 0.000666,
+            "wire_ns": 5.47875,
+            "elapsed_ns": 6.745083,
+            "auth_ms": 0.015,
+            "decode_ms": 0.045,
+            "dispatch_ms": 4.102,
+            "reader_queue_ms": 0.118,
+            "reader_service_ms": 0.421
+          }
+        },
+        "ann": {
+          "requests": 10064,
+          "reused": 10064,
+          "errors": {
+            "OVERLOADED": 10
+          },
+          "reader_refusals": 0,
+          "reader_calls": 0,
+          "p95_ms": {
+            "thread_wait_ns": 0.295333,
+            "pool_wait_ns": 0.012333,
+            "connect_ns": 0.000833,
+            "wire_ns": 2.609875,
+            "elapsed_ns": 3.754042,
+            "auth_ms": 0.016,
+            "decode_ms": 0.115,
+            "dispatch_ms": 1.164,
+            "reader_queue_ms": 0.0,
+            "reader_service_ms": 0.0
+          }
+        },
+        "write": {
+          "requests": 7189,
+          "reused": 7189,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 0,
+          "p95_ms": {
+            "thread_wait_ns": 0.271417,
+            "pool_wait_ns": 0.012458,
+            "connect_ns": 0.000875,
+            "wire_ns": 7.608958,
+            "elapsed_ns": 8.465334,
+            "auth_ms": 0.016,
+            "decode_ms": 0.043,
+            "dispatch_ms": 6.75,
+            "reader_queue_ms": 0.0,
+            "reader_service_ms": 0.0
+          }
+        },
+        "memory_write": {
+          "requests": 11497,
+          "reused": 11496,
+          "errors": {
+            "OVERLOADED": 3
+          },
+          "reader_refusals": 0,
+          "reader_calls": 28735,
+          "p95_ms": {
+            "thread_wait_ns": 0.23,
+            "pool_wait_ns": 0.01125,
+            "connect_ns": 0.000625,
+            "wire_ns": 6.31475,
+            "elapsed_ns": 6.871916,
+            "auth_ms": 0.014,
+            "decode_ms": 0.042,
+            "dispatch_ms": 5.61,
+            "reader_queue_ms": 0.259,
+            "reader_service_ms": 0.5
+          }
+        },
+        "replay": {
+          "requests": 2873,
+          "reused": 2872,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 2873,
+          "p95_ms": {
+            "thread_wait_ns": 0.2575,
+            "pool_wait_ns": 0.01275,
+            "connect_ns": 0.000792,
+            "wire_ns": 2.072292,
+            "elapsed_ns": 3.054708,
+            "auth_ms": 0.016,
+            "decode_ms": 0.031,
+            "dispatch_ms": 0.664,
+            "reader_queue_ms": 0.112,
+            "reader_service_ms": 0.346
+          }
+        },
+        "turn": {
+          "requests": 17253,
+          "reused": 17253,
+          "errors": {},
+          "reader_refusals": 0,
+          "reader_calls": 5751,
+          "p95_ms": {
+            "thread_wait_ns": 0.202542,
+            "pool_wait_ns": 0.010042,
+            "connect_ns": 0.000584,
+            "wire_ns": 6.256792,
+            "elapsed_ns": 6.708709,
+            "auth_ms": 0.013,
+            "decode_ms": 0.024,
+            "dispatch_ms": 5.554,
+            "reader_queue_ms": 0.034,
+            "reader_service_ms": 0.124
+          }
+        }
+      }
+    }
+  }
+}

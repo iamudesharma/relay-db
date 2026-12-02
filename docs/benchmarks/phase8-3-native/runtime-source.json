@@ -1,0 +1,8 @@
+{
+  "base": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "release_profile": "release",
+  "source_input_count": 70,
+  "binary_sha256": "7f263e841f17d8f8b7833ed35551eead8f084267a8b7c3edba491bf1698d82ed",
+  "patch_sha256": "c2ee4fedbc6e9cd06261233b56021cfa85465a8c066354ec5ceeca73063ea3cb",
+  "uncompressed_patch_sha256": "d8152c0abfe0bca553f602b9574ce675bed5db400e5c9bdcdd3e9a6a15f5dc3e"
+}

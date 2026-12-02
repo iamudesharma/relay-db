@@ -1,0 +1,22 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0425]: cannot find value `knowledge_context_refused` in this scope
+   --> crates/relay-core/src/database.rs:365:13
+    |
+365 |             knowledge_context_refused,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0527]: pattern requires 4 elements but array has 5
+   --> crates/relay-core/src/database.rs:351:13
+    |
+351 |           let [
+    |  _____________^
+352 | |             memory_refused,
+353 | |             graph_refused,
+354 | |             retrieval_refused,
+355 | |             maintenance_refused,
+356 | |         ] = self
+    | |_________^ expected 5 elements
+
+Some errors have detailed explanations: E0425, E0527.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `relay-core` (lib) due to 2 previous errors

@@ -1,0 +1,11 @@
+voice_format=0
+voice_clippy=101
+voice_clippy_with_baseline=0
+voice_suite=0
+release_release=0
+historical_voice_live=1
+workspace=1
+native_only=101
+release_native=0
+release_dual_final=0
+release_native_final=0

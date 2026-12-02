@@ -1,0 +1,70 @@
+{
+  "objective": "One-million word-vector angular geometry control",
+  "source": {
+    "url": "https://ann-benchmarks.com/glove-100-angular.hdf5",
+    "upstream_preparation": "https://github.com/erikbern/ann-benchmarks/blob/main/ann_benchmarks/datasets.py",
+    "file": "glove-100-angular.hdf5",
+    "bytes": 485413888,
+    "sha256": "544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4",
+    "train_rows": 1183514,
+    "test_rows": 10000,
+    "dimensions": 100
+  },
+  "fixture": {
+    "model": "glove-twitter-27b-100-padded-384",
+    "training_selection": "First 1,000,000 upstream train records in file order",
+    "query_selection": "Midpoints of 24 equal-width strata in upstream test order",
+    "test_row_indices": [
+      208,
+      625,
+      1041,
+      1458,
+      1875,
+      2291,
+      2708,
+      3125,
+      3541,
+      3958,
+      4375,
+      4791,
+      5208,
+      5625,
+      6041,
+      6458,
+      6875,
+      7291,
+      7708,
+      8125,
+      8541,
+      8958,
+      9375,
+      9791
+    ],
+    "rows": 1000000,
+    "queries": 24,
+    "dimensions": 384,
+    "encoding": "Little-endian Float32, original 100 coordinates then 284 exact zeros",
+    "normalization": "None; zero padding preserves cosine geometry",
+    "metric": "Cosine",
+    "ground_truth": "phase10_1_disk_vectors exhaustively scores the cropped corpus in Float64, then keeps ten results by descending cosine and ascending row ID on ties",
+    "working_batch_rows": 2048
+  },
+  "files": {
+    "corpus.f32": {
+      "bytes": 1536000000,
+      "sha256": "63f2ae4082dfffb0af3ab41529e17d5f88ea3f82fc36a193f134e2ced045116c"
+    },
+    "holdout.f32": {
+      "bytes": 36864,
+      "sha256": "4775d4cd54a7eac7c0b46591b11df40694f50fa4246d797e3e353b5c19eb3c22"
+    }
+  },
+  "preparation": {
+    "python": "3.13.2",
+    "h5py": "3.16.0",
+    "hdf5": "2.0.0",
+    "numpy": "2.5.5",
+    "script_sha256": "10ef2d97351933f03ed683a00e15cc44946ea0564cb808ba1d9a556c57a50c04"
+  },
+  "scope": "Real word-vector geometry, with separate passage relevance qualification"
+}

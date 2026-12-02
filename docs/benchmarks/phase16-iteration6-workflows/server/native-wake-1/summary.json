@@ -1,0 +1,38 @@
+{
+  "backend": "native",
+  "mode": "wake",
+  "active_scopes": 1,
+  "completed_workflows": 2,
+  "completed_jobs": 8,
+  "elapsed_s": 1.9818408749997616,
+  "jobs_per_second": 4.036651025275156,
+  "verified_events": 8,
+  "enqueue_ms": {
+    "p50": 7.319374999497086,
+    "p95": 7.362875010585412,
+    "p99": 7.362875010585412
+  },
+  "first_progress_recorded_ms": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0
+  },
+  "first_progress_observed_after_ack_ms": {
+    "p50": 9.872624999843538,
+    "p95": 107.69020800944418,
+    "p99": 107.69020800944418
+  },
+  "terminal_observed_after_ack_ms": {
+    "p50": 823.070332990028,
+    "p95": 988.0418330139946,
+    "p99": 988.0418330139946
+  },
+  "foreground_get_ms": {
+    "p50": 2.0305409852880985,
+    "p95": 3.4999589843209833,
+    "p99": 5.511666997335851
+  },
+  "peak_sampled_rss_bytes": 16908288,
+  "live_bytes_before": 140488,
+  "live_bytes_after": 443760
+}

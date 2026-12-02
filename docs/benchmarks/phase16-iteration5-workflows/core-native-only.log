@@ -1,0 +1,33 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.60s
+     Running tests/autonomous_workflows.rs (target/phase16-iteration3-tests/debug/deps/autonomous_workflows-7451f57b172365c1)
+
+running 2 tests
+test autonomous_workflows_reclaim_restart_replay_and_retire ... ok
+test recurring_workflows_coalesce_misses_and_resume_one_shot_after_restart ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+     Running tests/durable_jobs.rs (target/phase16-iteration3-tests/debug/deps/durable_jobs-01aae23f6b817c66)
+
+running 7 tests
+test batch_transitions_are_atomic_scoped_and_retryable ... ok
+test bounded_internal_worker_and_ordinary_backup_and_purge ... ok
+test competing_batch_claims_commit_distinct_generations ... ok
+test durable_job_lease_child ... ignored, isolated worker fixture
+test enqueue_and_claim_replay_are_atomic_and_scoped ... ok
+test restart_recovers_expired_lease_and_fences_old_worker ... ok
+test worker_loss_recovers_every_batch_lease ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.90s
+
+     Running tests/durable_workflows.rs (target/phase16-iteration3-tests/debug/deps/durable_workflows-8d53d619e836251e)
+
+running 4 tests
+test durable_workflow_child ... ignored, isolated workflow worker fixture
+test workflow_bounds_scope_document_rollback_and_purge ... ok
+test workflow_branch_and_join_recover_after_worker_loss_with_document_replay ... ok
+test workflow_failure_propagates_and_cancellation_fences_claims ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.72s
+

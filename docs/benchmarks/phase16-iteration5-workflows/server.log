@@ -1,0 +1,30 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+error[E0609]: no field `credential_id` on type `IssuedCredential`
+   --> crates/relay-server/src/workflow_runtime.rs:153:31
+    |
+153 |                 &scope(reader.credential_id, "notes"),
+    |                               ^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `api_key`, `expires_at`
+
+error[E0609]: no field `credential_id` on type `IssuedCredential`
+   --> crates/relay-server/src/workflow_runtime.rs:162:31
+    |
+162 |                 &scope(scoped.credential_id.clone(), "other"),
+    |                               ^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `api_key`, `expires_at`
+
+error[E0609]: no field `credential_id` on type `IssuedCredential`
+   --> crates/relay-server/src/workflow_runtime.rs:168:40
+    |
+168 |         let scopes = vec![scope(scoped.credential_id, "notes")];
+    |                                        ^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `api_key`, `expires_at`
+
+For more information about this error, try `rustc --explain E0609`.
+error: could not compile `relay-server` (lib test) due to 3 previous errors

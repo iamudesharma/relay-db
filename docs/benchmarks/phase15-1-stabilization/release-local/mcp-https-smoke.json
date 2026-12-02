@@ -1,0 +1,61 @@
+{
+  "run": {
+    "utc": "2026-12-01T16:35:47.536919+00:00",
+    "machine": "arm64",
+    "system": "Darwin",
+    "binary_sha256": "8d886c4492de4b238b65ad254a5797be497b346c49c9390f85deff02ef1e18c7",
+    "backend": "SQLite, one disposable shard",
+    "issuer": "disposable loopback HTTPS authorization server with fixture identity",
+    "resource": "separate loopback HTTPS reverse proxy to RelayDB MCP gateway",
+    "scope": "operations:read"
+  },
+  "reference": {
+    "status": "pass",
+    "protocol": "2025-11-25",
+    "authorized_tool_count": 2,
+    "one_use_code": true,
+    "incorrect_pkce_verifier_rejected": true,
+    "active_tls_validation": true
+  },
+  "deployed_probe_private_ca": [
+    {
+      "status": "pass",
+      "protocol": "2026-07-28",
+      "issuer_discovery": "oauth",
+      "backend": "sqlite",
+      "tools": [
+        "relaydb_v1_health",
+        "relaydb_v1_info"
+      ],
+      "scope": "operations:read",
+      "missing_token_status": 401,
+      "invalid_token_status": 401
+    },
+    {
+      "status": "pass",
+      "protocol": "2025-11-25",
+      "issuer_discovery": "oauth",
+      "backend": "sqlite",
+      "tools": [
+        "relaydb_v1_health",
+        "relaydb_v1_info"
+      ],
+      "scope": "operations:read",
+      "missing_token_status": 401,
+      "invalid_token_status": 401
+    },
+    {
+      "status": "pass",
+      "protocol": "2025-06-18",
+      "issuer_discovery": "oauth",
+      "backend": "sqlite",
+      "tools": [
+        "relaydb_v1_health",
+        "relaydb_v1_info"
+      ],
+      "scope": "operations:read",
+      "missing_token_status": 401,
+      "invalid_token_status": 401
+    }
+  ]
+}

@@ -1,0 +1,1597 @@
+{
+  "arms": {
+    "generator": {
+      "counts_by_operation": {
+        "read": {
+          "OK_IN_WINDOW": 76800
+        },
+        "write": {
+          "OK_IN_WINDOW": 19200
+        }
+      },
+      "dispatched": 96000,
+      "driver_observed_queue_peak": 8,
+      "driver_queue_limit": 256,
+      "driver_workers": 64,
+      "due_bin_cooccurrence": {
+        "bins_by_outcome": {
+          "DRIVER_QUEUE_DROP": 0,
+          "OVERLOADED": 0,
+          "SCHEDULING_MISS": 0
+        },
+        "drop_and_overload_bins": 0,
+        "miss_and_drop_bins": 0,
+        "miss_and_overload_bins": 0
+      },
+      "duration_us": 20000000,
+      "failure_context": {
+        "DRIVER_QUEUE_DROP": {
+          "active_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 0,
+          "largest_bursts": [],
+          "lateness_us": {
+            "samples": 0
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          }
+        },
+        "OVERLOADED": {
+          "active_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 0,
+          "largest_bursts": [],
+          "lateness_us": {
+            "samples": 0
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          }
+        },
+        "SCHEDULING_MISS": {
+          "active_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 0,
+          "largest_bursts": [],
+          "lateness_us": {
+            "samples": 0
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          }
+        }
+      },
+      "generator_cpu_seconds": 3.728157,
+      "lateness_limit_us": 20000,
+      "observed_issue_or_response_bin_cooccurrence": {
+        "bins_by_outcome": {
+          "DRIVER_QUEUE_DROP": 0,
+          "OVERLOADED": 0,
+          "SCHEDULING_MISS": 0
+        },
+        "drop_and_overload_bins": 0,
+        "miss_and_drop_bins": 0,
+        "miss_and_overload_bins": 0
+      },
+      "offered": 96000,
+      "rate": 4800,
+      "reply_timing": {
+        "read": {
+          "OK_DRAIN": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          },
+          "OK_IN_WINDOW": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 7211,
+              "min": 4,
+              "p50": 19,
+              "p95": 186,
+              "p99": 280,
+              "samples": 76800
+            },
+            "client_worker_us": {
+              "max": 1131,
+              "min": 2,
+              "p50": 5,
+              "p95": 19,
+              "p99": 36,
+              "samples": 76800
+            },
+            "end_to_end_us": {
+              "max": 10267,
+              "min": -983,
+              "p50": 396,
+              "p95": 2086,
+              "p99": 2794,
+              "samples": 76800
+            },
+            "generator_lateness_us": {
+              "max": 10030,
+              "min": -992,
+              "p50": 288,
+              "p95": 2005,
+              "p99": 2689,
+              "samples": 76800
+            }
+          },
+          "OVERLOADED": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          }
+        },
+        "write": {
+          "OK_DRAIN": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          },
+          "OK_IN_WINDOW": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 6756,
+              "min": 4,
+              "p50": 19,
+              "p95": 147,
+              "p99": 203,
+              "samples": 19200
+            },
+            "client_worker_us": {
+              "max": 7443,
+              "min": 73,
+              "p50": 97,
+              "p95": 149,
+              "p99": 244,
+              "samples": 19200
+            },
+            "end_to_end_us": {
+              "max": 10215,
+              "min": -907,
+              "p50": 466,
+              "p95": 2200,
+              "p99": 2932,
+              "samples": 19200
+            },
+            "generator_lateness_us": {
+              "max": 9208,
+              "min": -991,
+              "p50": 294,
+              "p95": 2056,
+              "p99": 2758,
+              "samples": 19200
+            }
+          },
+          "OVERLOADED": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          }
+        }
+      },
+      "response_status_by_outcome": {
+        "OK": {
+          "0": 96000
+        }
+      },
+      "writer_counter_deltas": null
+    },
+    "postgres": {
+      "counts_by_operation": {
+        "read": {
+          "DRIVER_QUEUE_DROP": 6056,
+          "OK_DRAIN": 101,
+          "OK_IN_WINDOW": 70236,
+          "SCHEDULING_MISS": 407
+        },
+        "write": {
+          "DRIVER_QUEUE_DROP": 1540,
+          "OK_DRAIN": 54,
+          "OK_IN_WINDOW": 17504,
+          "SCHEDULING_MISS": 102
+        }
+      },
+      "dispatched": 87895,
+      "driver_observed_queue_peak": 256,
+      "driver_queue_limit": 256,
+      "driver_workers": 64,
+      "due_bin_cooccurrence": {
+        "bins_by_outcome": {
+          "DRIVER_QUEUE_DROP": 69,
+          "OVERLOADED": 0,
+          "SCHEDULING_MISS": 4
+        },
+        "drop_and_overload_bins": 0,
+        "miss_and_drop_bins": 1,
+        "miss_and_overload_bins": 0
+      },
+      "duration_us": 20000000,
+      "failure_context": {
+        "DRIVER_QUEUE_DROP": {
+          "active_at_issue": {
+            "definitely_saturated": 7596,
+            "lower_counts": {
+              "64": 7596
+            },
+            "possibly_saturated": 7596,
+            "samples": 7596,
+            "upper_counts": {
+              "64": 7596
+            }
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 698,
+          "largest_bursts": [
+            {
+              "arm": "postgres",
+              "count": 511,
+              "first_request": 14115,
+              "last_due_us": 3046875,
+              "last_issued_us": 3047056,
+              "last_request": 14625,
+              "max_lateness_us": 2675,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 2940625,
+              "start_issued_us": 2941941
+            },
+            {
+              "arm": "postgres",
+              "count": 408,
+              "first_request": 11318,
+              "last_due_us": 2442708,
+              "last_issued_us": 2442811,
+              "last_request": 11725,
+              "max_lateness_us": 2339,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 2357916,
+              "start_issued_us": 2358794
+            },
+            {
+              "arm": "postgres",
+              "count": 395,
+              "first_request": 1992,
+              "last_due_us": 497083,
+              "last_issued_us": 497245,
+              "last_request": 2386,
+              "max_lateness_us": 2497,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 415000,
+              "start_issued_us": 415644
+            },
+            {
+              "arm": "postgres",
+              "count": 384,
+              "first_request": 17083,
+              "last_due_us": 3638750,
+              "last_issued_us": 3638908,
+              "last_request": 17466,
+              "max_lateness_us": 2777,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 3558958,
+              "start_issued_us": 3559839
+            },
+            {
+              "arm": "postgres",
+              "count": 365,
+              "first_request": 69004,
+              "last_due_us": 14451666,
+              "last_issued_us": 14451864,
+              "last_request": 69368,
+              "max_lateness_us": 2610,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 14375833,
+              "start_issued_us": 14376059
+            }
+          ],
+          "lateness_us": {
+            "max": 18554,
+            "min": 0,
+            "p50": 822,
+            "p95": 2992,
+            "p99": 14567,
+            "samples": 7596
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 7591,
+            "lower_counts": {
+              "255": 5,
+              "256": 7591
+            },
+            "possibly_saturated": 7596,
+            "samples": 7596,
+            "upper_counts": {
+              "256": 7596
+            }
+          }
+        },
+        "OVERLOADED": {
+          "active_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 0,
+          "largest_bursts": [],
+          "lateness_us": {
+            "samples": 0
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {},
+            "possibly_saturated": 0,
+            "samples": 0,
+            "upper_counts": {}
+          }
+        },
+        "SCHEDULING_MISS": {
+          "active_at_issue": {
+            "definitely_saturated": 63,
+            "lower_counts": {
+              "10": 66,
+              "33": 86,
+              "34": 22,
+              "38": 8,
+              "41": 16,
+              "43": 43,
+              "45": 16,
+              "48": 9,
+              "51": 48,
+              "52": 29,
+              "53": 48,
+              "55": 32,
+              "56": 8,
+              "60": 15,
+              "64": 63
+            },
+            "possibly_saturated": 63,
+            "samples": 509,
+            "upper_counts": {
+              "10": 66,
+              "33": 86,
+              "34": 22,
+              "38": 8,
+              "41": 16,
+              "43": 43,
+              "45": 16,
+              "48": 9,
+              "51": 48,
+              "52": 29,
+              "53": 48,
+              "55": 32,
+              "56": 8,
+              "60": 15,
+              "64": 63
+            }
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 8,
+          "largest_bursts": [
+            {
+              "arm": "postgres",
+              "count": 125,
+              "first_request": 56481,
+              "last_due_us": 11792708,
+              "last_issued_us": 11812893,
+              "last_request": 56605,
+              "max_lateness_us": 39139,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 11766875,
+              "start_issued_us": 11799180
+            },
+            {
+              "arm": "postgres",
+              "count": 123,
+              "first_request": 56696,
+              "last_due_us": 11837083,
+              "last_issued_us": 11857097,
+              "last_request": 56818,
+              "max_lateness_us": 29569,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 11811666,
+              "start_issued_us": 11833283
+            },
+            {
+              "arm": "postgres",
+              "count": 87,
+              "first_request": 80235,
+              "last_due_us": 16733541,
+              "last_issued_us": 16753603,
+              "last_request": 80321,
+              "max_lateness_us": 35012,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 16715625,
+              "start_issued_us": 16750637
+            },
+            {
+              "arm": "postgres",
+              "count": 73,
+              "first_request": 56831,
+              "last_due_us": 11854791,
+              "last_issued_us": 11874855,
+              "last_request": 56903,
+              "max_lateness_us": 34560,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 11839791,
+              "start_issued_us": 11864025
+            },
+            {
+              "arm": "postgres",
+              "count": 46,
+              "first_request": 56616,
+              "last_due_us": 11804375,
+              "last_issued_us": 11824490,
+              "last_request": 56661,
+              "max_lateness_us": 28195,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 11795000,
+              "start_issued_us": 11823195
+            }
+          ],
+          "lateness_us": {
+            "max": 39139,
+            "min": 20014,
+            "p50": 25700,
+            "p95": 35007,
+            "p99": 38129,
+            "samples": 509
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {
+              "0": 445,
+              "5": 8,
+              "7": 14,
+              "201": 3,
+              "203": 8,
+              "208": 8,
+              "210": 8,
+              "221": 7,
+              "231": 8
+            },
+            "possibly_saturated": 0,
+            "samples": 509,
+            "upper_counts": {
+              "0": 445,
+              "5": 8,
+              "7": 14,
+              "201": 3,
+              "203": 8,
+              "208": 8,
+              "210": 8,
+              "221": 7,
+              "231": 8
+            }
+          }
+        }
+      },
+      "generator_cpu_seconds": 8.38561,
+      "lateness_limit_us": 20000,
+      "observed_issue_or_response_bin_cooccurrence": {
+        "bins_by_outcome": {
+          "DRIVER_QUEUE_DROP": 69,
+          "OVERLOADED": 0,
+          "SCHEDULING_MISS": 5
+        },
+        "drop_and_overload_bins": 0,
+        "miss_and_drop_bins": 2,
+        "miss_and_overload_bins": 0
+      },
+      "offered": 96000,
+      "rate": 4800,
+      "reply_timing": {
+        "read": {
+          "OK_DRAIN": {
+            "after_window_us": {
+              "max": 56846,
+              "min": 32718,
+              "p50": 49899,
+              "p95": 56321,
+              "p99": 56769,
+              "samples": 101
+            },
+            "client_queue_us": {
+              "max": 50653,
+              "min": 6,
+              "p50": 46673,
+              "p95": 50043,
+              "p99": 50623,
+              "samples": 101
+            },
+            "client_worker_us": {
+              "max": 68383,
+              "min": 5671,
+              "p50": 13125,
+              "p95": 57518,
+              "p99": 67048,
+              "samples": 101
+            },
+            "end_to_end_us": {
+              "max": 69721,
+              "min": 56722,
+              "p50": 59770,
+              "p95": 65568,
+              "p99": 66410,
+              "samples": 101
+            },
+            "generator_lateness_us": {
+              "max": 2246,
+              "min": -644,
+              "p50": 849,
+              "p95": 1888,
+              "p99": 2096,
+              "samples": 101
+            }
+          },
+          "OK_IN_WINDOW": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 187603,
+              "min": 4,
+              "p50": 23664,
+              "p95": 81329,
+              "p99": 143361,
+              "samples": 70236
+            },
+            "client_worker_us": {
+              "max": 203426,
+              "min": 385,
+              "p50": 9061,
+              "p95": 19934,
+              "p99": 55818,
+              "samples": 70236
+            },
+            "end_to_end_us": {
+              "max": 223518,
+              "min": -479,
+              "p50": 35540,
+              "p95": 102769,
+              "p99": 161040,
+              "samples": 70236
+            },
+            "generator_lateness_us": {
+              "max": 19987,
+              "min": -984,
+              "p50": 379,
+              "p95": 3024,
+              "p99": 6114,
+              "samples": 70236
+            }
+          },
+          "OVERLOADED": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          }
+        },
+        "write": {
+          "OK_DRAIN": {
+            "after_window_us": {
+              "max": 57652,
+              "min": 27884,
+              "p50": 35258,
+              "p95": 57500,
+              "p99": 57652,
+              "samples": 54
+            },
+            "client_queue_us": {
+              "max": 50582,
+              "min": 5,
+              "p50": 452,
+              "p95": 49680,
+              "p99": 50582,
+              "samples": 54
+            },
+            "client_worker_us": {
+              "max": 89316,
+              "min": 7751,
+              "p50": 64989,
+              "p95": 87089,
+              "p99": 89316,
+              "samples": 54
+            },
+            "end_to_end_us": {
+              "max": 88674,
+              "min": 55152,
+              "p50": 68504,
+              "p95": 87108,
+              "p99": 88674,
+              "samples": 54
+            },
+            "generator_lateness_us": {
+              "max": 4221,
+              "min": -902,
+              "p50": 307,
+              "p95": 2789,
+              "p99": 4221,
+              "samples": 54
+            }
+          },
+          "OK_IN_WINDOW": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 187437,
+              "min": 4,
+              "p50": 23577,
+              "p95": 81335,
+              "p99": 143035,
+              "samples": 17504
+            },
+            "client_worker_us": {
+              "max": 280575,
+              "min": 1688,
+              "p50": 16133,
+              "p95": 75178,
+              "p99": 122658,
+              "samples": 17504
+            },
+            "end_to_end_us": {
+              "max": 279657,
+              "min": 870,
+              "p50": 46571,
+              "p95": 130488,
+              "p99": 184557,
+              "samples": 17504
+            },
+            "generator_lateness_us": {
+              "max": 19658,
+              "min": -979,
+              "p50": 374,
+              "p95": 3024,
+              "p99": 5988,
+              "samples": 17504
+            }
+          },
+          "OVERLOADED": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          }
+        }
+      },
+      "response_status_by_outcome": {
+        "DRIVER_QUEUE_DROP": {
+          "0": 7596
+        },
+        "OK": {
+          "200": 87895
+        },
+        "SCHEDULING_MISS": {
+          "0": 509
+        }
+      },
+      "writer_counter_deltas": null
+    },
+    "sqlite": {
+      "counts_by_operation": {
+        "read": {
+          "DRIVER_QUEUE_DROP": 533,
+          "OK_IN_WINDOW": 74730,
+          "OVERLOADED": 52,
+          "SCHEDULING_MISS": 1485
+        },
+        "write": {
+          "DRIVER_QUEUE_DROP": 128,
+          "OK_DRAIN": 22,
+          "OK_IN_WINDOW": 18657,
+          "OVERLOADED": 21,
+          "SCHEDULING_MISS": 372
+        }
+      },
+      "dispatched": 93482,
+      "driver_observed_queue_peak": 256,
+      "driver_queue_limit": 256,
+      "driver_workers": 64,
+      "due_bin_cooccurrence": {
+        "bins_by_outcome": {
+          "DRIVER_QUEUE_DROP": 9,
+          "OVERLOADED": 12,
+          "SCHEDULING_MISS": 12
+        },
+        "drop_and_overload_bins": 1,
+        "miss_and_drop_bins": 3,
+        "miss_and_overload_bins": 1
+      },
+      "duration_us": 20000000,
+      "failure_context": {
+        "DRIVER_QUEUE_DROP": {
+          "active_at_issue": {
+            "definitely_saturated": 661,
+            "lower_counts": {
+              "64": 661
+            },
+            "possibly_saturated": 661,
+            "samples": 661,
+            "upper_counts": {
+              "64": 661
+            }
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 114,
+          "largest_bursts": [
+            {
+              "arm": "sqlite",
+              "count": 46,
+              "first_request": 69157,
+              "last_due_us": 14417083,
+              "last_issued_us": 14417136,
+              "last_request": 69202,
+              "max_lateness_us": 2352,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 14407708,
+              "start_issued_us": 14410060
+            },
+            {
+              "arm": "sqlite",
+              "count": 31,
+              "first_request": 27129,
+              "last_due_us": 5658125,
+              "last_issued_us": 5658635,
+              "last_request": 27159,
+              "max_lateness_us": 5416,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 5651875,
+              "start_issued_us": 5657291
+            },
+            {
+              "arm": "sqlite",
+              "count": 20,
+              "first_request": 24626,
+              "last_due_us": 5134375,
+              "last_issued_us": 5134553,
+              "last_request": 24645,
+              "max_lateness_us": 1579,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 5130416,
+              "start_issued_us": 5130757
+            },
+            {
+              "arm": "sqlite",
+              "count": 20,
+              "first_request": 24919,
+              "last_due_us": 5195416,
+              "last_issued_us": 5195486,
+              "last_request": 24938,
+              "max_lateness_us": 3595,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 5191458,
+              "start_issued_us": 5195053
+            },
+            {
+              "arm": "sqlite",
+              "count": 20,
+              "first_request": 26388,
+              "last_due_us": 5501458,
+              "last_issued_us": 5502462,
+              "last_request": 26407,
+              "max_lateness_us": 4500,
+              "outcome": "DRIVER_QUEUE_DROP",
+              "start_due_us": 5497500,
+              "start_issued_us": 5502000
+            }
+          ],
+          "lateness_us": {
+            "max": 8550,
+            "min": 0,
+            "p50": 963,
+            "p95": 4590,
+            "p99": 7771,
+            "samples": 661
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 660,
+            "lower_counts": {
+              "255": 1,
+              "256": 660
+            },
+            "possibly_saturated": 661,
+            "samples": 661,
+            "upper_counts": {
+              "256": 661
+            }
+          }
+        },
+        "OVERLOADED": {
+          "active_at_issue": {
+            "definitely_saturated": 30,
+            "lower_counts": {
+              "22": 1,
+              "26": 3,
+              "33": 1,
+              "35": 1,
+              "37": 1,
+              "38": 7,
+              "39": 2,
+              "40": 1,
+              "41": 1,
+              "46": 1,
+              "48": 2,
+              "49": 1,
+              "50": 1,
+              "51": 1,
+              "52": 2,
+              "53": 4,
+              "54": 3,
+              "57": 1,
+              "58": 3,
+              "59": 1,
+              "60": 3,
+              "61": 1,
+              "62": 1,
+              "64": 30
+            },
+            "possibly_saturated": 30,
+            "samples": 73,
+            "upper_counts": {
+              "22": 1,
+              "26": 3,
+              "33": 1,
+              "35": 1,
+              "37": 1,
+              "38": 7,
+              "39": 2,
+              "40": 1,
+              "41": 1,
+              "46": 1,
+              "48": 2,
+              "49": 1,
+              "50": 1,
+              "51": 1,
+              "52": 2,
+              "53": 4,
+              "54": 3,
+              "57": 1,
+              "58": 3,
+              "59": 1,
+              "60": 3,
+              "61": 1,
+              "62": 1,
+              "64": 30
+            }
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 55,
+          "largest_bursts": [
+            {
+              "arm": "sqlite",
+              "count": 4,
+              "first_request": 31406,
+              "last_due_us": 6543541,
+              "last_issued_us": 6545202,
+              "last_request": 31409,
+              "max_lateness_us": 1865,
+              "outcome": "OVERLOADED",
+              "start_due_us": 6542916,
+              "start_issued_us": 6542212
+            },
+            {
+              "arm": "sqlite",
+              "count": 4,
+              "first_request": 31471,
+              "last_due_us": 6557083,
+              "last_issued_us": 6557898,
+              "last_request": 31474,
+              "max_lateness_us": 1410,
+              "outcome": "OVERLOADED",
+              "start_due_us": 6556458,
+              "start_issued_us": 6557868
+            },
+            {
+              "arm": "sqlite",
+              "count": 3,
+              "first_request": 31422,
+              "last_due_us": 6546666,
+              "last_issued_us": 6546032,
+              "last_request": 31424,
+              "max_lateness_us": -303,
+              "outcome": "OVERLOADED",
+              "start_due_us": 6546250,
+              "start_issued_us": 6545947
+            },
+            {
+              "arm": "sqlite",
+              "count": 3,
+              "first_request": 31461,
+              "last_due_us": 6554791,
+              "last_issued_us": 6555734,
+              "last_request": 31463,
+              "max_lateness_us": 1357,
+              "outcome": "OVERLOADED",
+              "start_due_us": 6554375,
+              "start_issued_us": 6555732
+            },
+            {
+              "arm": "sqlite",
+              "count": 2,
+              "first_request": 31391,
+              "last_due_us": 6540000,
+              "last_issued_us": 6541266,
+              "last_request": 31392,
+              "max_lateness_us": 1266,
+              "outcome": "OVERLOADED",
+              "start_due_us": 6539791,
+              "start_issued_us": 6538937
+            }
+          ],
+          "lateness_us": {
+            "max": 6529,
+            "min": -967,
+            "p50": 142,
+            "p95": 2292,
+            "p99": 6529,
+            "samples": 73
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {
+              "0": 30,
+              "1": 6,
+              "2": 6,
+              "3": 2,
+              "4": 3,
+              "5": 1,
+              "6": 2,
+              "7": 2,
+              "8": 1,
+              "10": 2,
+              "11": 2,
+              "12": 1,
+              "13": 1,
+              "19": 1,
+              "24": 1,
+              "51": 1,
+              "59": 1,
+              "125": 1,
+              "128": 1,
+              "136": 1,
+              "146": 1,
+              "157": 1,
+              "171": 1,
+              "172": 1,
+              "173": 1,
+              "222": 1,
+              "225": 1
+            },
+            "possibly_saturated": 0,
+            "samples": 73,
+            "upper_counts": {
+              "1": 30,
+              "2": 6,
+              "3": 6,
+              "4": 2,
+              "5": 3,
+              "6": 1,
+              "7": 2,
+              "8": 2,
+              "9": 1,
+              "11": 2,
+              "12": 2,
+              "13": 1,
+              "14": 1,
+              "20": 1,
+              "25": 1,
+              "52": 1,
+              "60": 1,
+              "126": 1,
+              "129": 1,
+              "137": 1,
+              "147": 1,
+              "158": 1,
+              "172": 1,
+              "173": 1,
+              "174": 1,
+              "223": 1,
+              "226": 1
+            }
+          }
+        },
+        "SCHEDULING_MISS": {
+          "active_at_issue": {
+            "definitely_saturated": 1333,
+            "lower_counts": {
+              "1": 29,
+              "9": 129,
+              "10": 16,
+              "19": 81,
+              "25": 8,
+              "30": 9,
+              "35": 6,
+              "36": 28,
+              "37": 24,
+              "42": 32,
+              "43": 14,
+              "46": 16,
+              "47": 64,
+              "48": 16,
+              "49": 32,
+              "51": 20,
+              "64": 1333
+            },
+            "possibly_saturated": 1333,
+            "samples": 1857,
+            "upper_counts": {
+              "1": 29,
+              "9": 129,
+              "10": 16,
+              "19": 81,
+              "25": 8,
+              "30": 9,
+              "35": 6,
+              "36": 28,
+              "37": 24,
+              "42": 32,
+              "43": 14,
+              "46": 16,
+              "47": 64,
+              "48": 16,
+              "49": 32,
+              "51": 20,
+              "64": 1333
+            }
+          },
+          "after_window_responses": 0,
+          "contiguous_bursts": 12,
+          "largest_bursts": [
+            {
+              "arm": "sqlite",
+              "count": 955,
+              "first_request": 9544,
+              "last_due_us": 2187083,
+              "last_issued_us": 2207141,
+              "last_request": 10498,
+              "max_lateness_us": 205081,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 1988333,
+              "start_issued_us": 2167283
+            },
+            {
+              "arm": "sqlite",
+              "count": 300,
+              "first_request": 25176,
+              "last_due_us": 5307291,
+              "last_issued_us": 5327477,
+              "last_request": 25475,
+              "max_lateness_us": 56236,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 5245000,
+              "start_issued_us": 5278805
+            },
+            {
+              "arm": "sqlite",
+              "count": 193,
+              "first_request": 26504,
+              "last_due_us": 5561666,
+              "last_issued_us": 5581785,
+              "last_request": 26696,
+              "max_lateness_us": 35152,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 5521666,
+              "start_issued_us": 5555209
+            },
+            {
+              "arm": "sqlite",
+              "count": 169,
+              "first_request": 81376,
+              "last_due_us": 16988333,
+              "last_issued_us": 17008440,
+              "last_request": 81544,
+              "max_lateness_us": 53164,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 16953333,
+              "start_issued_us": 17006473
+            },
+            {
+              "arm": "sqlite",
+              "count": 113,
+              "first_request": 22624,
+              "last_due_us": 4736666,
+              "last_issued_us": 4756767,
+              "last_request": 22736,
+              "max_lateness_us": 38182,
+              "outcome": "SCHEDULING_MISS",
+              "start_due_us": 4713333,
+              "start_issued_us": 4745565
+            }
+          ],
+          "lateness_us": {
+            "max": 205081,
+            "min": 20015,
+            "p50": 50393,
+            "p95": 190757,
+            "p99": 202509,
+            "samples": 1857
+          },
+          "queued_at_issue": {
+            "definitely_saturated": 0,
+            "lower_counts": {
+              "0": 524,
+              "3": 16,
+              "4": 8,
+              "5": 5,
+              "16": 8,
+              "28": 8,
+              "45": 8,
+              "60": 7,
+              "62": 8,
+              "63": 16,
+              "70": 8,
+              "73": 8,
+              "80": 539,
+              "81": 48,
+              "82": 312,
+              "88": 16,
+              "90": 8,
+              "94": 8,
+              "106": 8,
+              "117": 8,
+              "130": 25,
+              "131": 24,
+              "136": 16,
+              "137": 8,
+              "143": 16,
+              "146": 8,
+              "149": 8,
+              "161": 8,
+              "162": 8,
+              "167": 8,
+              "169": 8,
+              "170": 8,
+              "181": 8,
+              "186": 8,
+              "190": 8,
+              "193": 8,
+              "199": 8,
+              "209": 8,
+              "213": 8,
+              "215": 13,
+              "216": 8,
+              "218": 8,
+              "219": 8,
+              "220": 8,
+              "223": 8,
+              "224": 16,
+              "232": 8,
+              "237": 8
+            },
+            "possibly_saturated": 0,
+            "samples": 1857,
+            "upper_counts": {
+              "0": 524,
+              "3": 16,
+              "4": 8,
+              "5": 5,
+              "16": 8,
+              "28": 8,
+              "45": 8,
+              "60": 7,
+              "62": 8,
+              "63": 16,
+              "70": 8,
+              "73": 8,
+              "80": 539,
+              "81": 48,
+              "82": 312,
+              "88": 16,
+              "90": 8,
+              "94": 8,
+              "106": 8,
+              "117": 8,
+              "130": 25,
+              "131": 24,
+              "136": 16,
+              "137": 8,
+              "143": 16,
+              "146": 8,
+              "149": 8,
+              "161": 8,
+              "162": 8,
+              "167": 8,
+              "169": 8,
+              "170": 8,
+              "181": 8,
+              "186": 8,
+              "190": 8,
+              "193": 8,
+              "199": 8,
+              "209": 8,
+              "213": 8,
+              "215": 13,
+              "216": 8,
+              "218": 8,
+              "219": 8,
+              "220": 8,
+              "223": 8,
+              "224": 16,
+              "232": 8,
+              "237": 8
+            }
+          }
+        }
+      },
+      "generator_cpu_seconds": 12.715653,
+      "lateness_limit_us": 20000,
+      "observed_issue_or_response_bin_cooccurrence": {
+        "bins_by_outcome": {
+          "DRIVER_QUEUE_DROP": 9,
+          "OVERLOADED": 10,
+          "SCHEDULING_MISS": 10
+        },
+        "drop_and_overload_bins": 1,
+        "miss_and_drop_bins": 2,
+        "miss_and_overload_bins": 0
+      },
+      "offered": 96000,
+      "rate": 4800,
+      "reply_timing": {
+        "read": {
+          "OK_DRAIN": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "samples": 0
+            },
+            "client_worker_us": {
+              "samples": 0
+            },
+            "end_to_end_us": {
+              "samples": 0
+            },
+            "generator_lateness_us": {
+              "samples": 0
+            }
+          },
+          "OK_IN_WINDOW": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 239844,
+              "min": 5,
+              "p50": 15,
+              "p95": 34211,
+              "p99": 74325,
+              "samples": 74730
+            },
+            "client_worker_us": {
+              "max": 168263,
+              "min": 107,
+              "p50": 477,
+              "p95": 4089,
+              "p99": 9360,
+              "samples": 74730
+            },
+            "end_to_end_us": {
+              "max": 257055,
+              "min": -840,
+              "p50": 84,
+              "p95": 39052,
+              "p99": 86128,
+              "samples": 74730
+            },
+            "generator_lateness_us": {
+              "max": 19978,
+              "min": -985,
+              "p50": -553,
+              "p95": 2188,
+              "p99": 11680,
+              "samples": 74730
+            }
+          },
+          "OVERLOADED": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 4149,
+              "min": 6,
+              "p50": 37,
+              "p95": 3018,
+              "p99": 4149,
+              "samples": 52
+            },
+            "client_worker_us": {
+              "max": 13356,
+              "min": 10351,
+              "p50": 11868,
+              "p95": 13066,
+              "p99": 13356,
+              "samples": 52
+            },
+            "end_to_end_us": {
+              "max": 16601,
+              "min": 9914,
+              "p50": 12268,
+              "p95": 16188,
+              "p99": 16601,
+              "samples": 52
+            },
+            "generator_lateness_us": {
+              "max": 1979,
+              "min": -967,
+              "p50": 122,
+              "p95": 1825,
+              "p99": 1979,
+              "samples": 52
+            }
+          }
+        },
+        "write": {
+          "OK_DRAIN": {
+            "after_window_us": {
+              "max": 25585,
+              "min": 13932,
+              "p50": 20630,
+              "p95": 25553,
+              "p99": 25585,
+              "samples": 22
+            },
+            "client_queue_us": {
+              "max": 228,
+              "min": 6,
+              "p50": 10,
+              "p95": 156,
+              "p99": 228,
+              "samples": 22
+            },
+            "client_worker_us": {
+              "max": 44218,
+              "min": 23253,
+              "p50": 32978,
+              "p95": 43171,
+              "p99": 44218,
+              "samples": 22
+            },
+            "end_to_end_us": {
+              "max": 43366,
+              "min": 23307,
+              "p50": 32090,
+              "p95": 42505,
+              "p99": 43366,
+              "samples": 22
+            },
+            "generator_lateness_us": {
+              "max": 317,
+              "min": -973,
+              "p50": -820,
+              "p95": 35,
+              "p99": 317,
+              "samples": 22
+            }
+          },
+          "OK_IN_WINDOW": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 238539,
+              "min": 5,
+              "p50": 14,
+              "p95": 34212,
+              "p99": 74759,
+              "samples": 18657
+            },
+            "client_worker_us": {
+              "max": 266956,
+              "min": 1312,
+              "p50": 9390,
+              "p95": 68272,
+              "p99": 109472,
+              "samples": 18657
+            },
+            "end_to_end_us": {
+              "max": 309728,
+              "min": 386,
+              "p50": 8960,
+              "p95": 101486,
+              "p99": 168707,
+              "samples": 18657
+            },
+            "generator_lateness_us": {
+              "max": 19934,
+              "min": -984,
+              "p50": -675,
+              "p95": 2138,
+              "p99": 11473,
+              "samples": 18657
+            }
+          },
+          "OVERLOADED": {
+            "after_window_us": {
+              "samples": 0
+            },
+            "client_queue_us": {
+              "max": 69150,
+              "min": 6,
+              "p50": 14974,
+              "p95": 42900,
+              "p99": 69150,
+              "samples": 21
+            },
+            "client_worker_us": {
+              "max": 4412,
+              "min": 502,
+              "p50": 897,
+              "p95": 2901,
+              "p99": 4412,
+              "samples": 21
+            },
+            "end_to_end_us": {
+              "max": 76027,
+              "min": 39,
+              "p50": 17618,
+              "p95": 45850,
+              "p99": 76027,
+              "samples": 21
+            },
+            "generator_lateness_us": {
+              "max": 6529,
+              "min": -947,
+              "p50": 168,
+              "p95": 4600,
+              "p99": 6529,
+              "samples": 21
+            }
+          }
+        }
+      },
+      "response_status_by_outcome": {
+        "DRIVER_QUEUE_DROP": {
+          "0": 661
+        },
+        "OK": {
+          "200": 93409
+        },
+        "OVERLOADED": {
+          "503": 73
+        },
+        "SCHEDULING_MISS": {
+          "0": 1857
+        }
+      },
+      "writer_counter_deltas": {
+        "admitted": 18679,
+        "byte_budget_rejected": 0,
+        "expired_before_execution": 0,
+        "rejected": 21
+      }
+    }
+  },
+  "bin_width_us": 100000,
+  "captures": {
+    "generator": {
+      "binary_sha256": null,
+      "capture_sha256": "d3d3079dc96966a8013ef4726d02c76cace7d44d6c69a8dfd6b79016ca761bc3",
+      "descriptor_sha256": "e4398d5fa1ed5c0468e0776765739e2edff2bba31ad2af4928b7bb504f12992e"
+    },
+    "postgres": {
+      "binary_sha256": "9f376309c35ee79385e6d497f2c8e48547a556f06df7e5c9f3f3ef3f6473a85d",
+      "capture_sha256": "bdc1523798afa6e283c2ca0a397967e1944e6862e282dd9e1650e1b5fdf61a22",
+      "descriptor_sha256": "1a04c47bbc0200334fde321e1ae9f98d91d0017d2274886b17a63e650ce1e4b7"
+    },
+    "sqlite": {
+      "binary_sha256": "5114cfa3dac15bdc1cb40238bf5ea052ea95437076e2c5109908c86936be5f81",
+      "capture_sha256": "a59f227e4cbd3c95fc246a80bbeed1ad513b67644bf0919e12160fa0018f70e6",
+      "descriptor_sha256": "be45a81d2f82238d891cb385749b0c5ffc2fc8d5c15589545d8bb6e20525fc4f"
+    }
+  },
+  "separate_run_overlap": {
+    "failed_due_bins": 13,
+    "failed_request_ids": 52
+  }
+}

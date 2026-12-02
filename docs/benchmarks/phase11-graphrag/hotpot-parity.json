@@ -1,0 +1,13 @@
+{
+  "sha256": {
+    "hotpot-sqlite/requests.jsonl": "a2944ecf5372940144acdbb3f8700df36ceb4289723d2361593ff9e47957e5b0",
+    "hotpot-native/requests.jsonl": "8b9893419613e611e29a01507325385c72ec8b1abdba0a96e0021bbbcb27f004"
+  },
+  "paired_queries": 384,
+  "same_ordered_source_and_chunk_ids": true,
+  "attributed_quotes_per_backend": 854,
+  "unsupported_quotes_per_backend": [
+    0,
+    0
+  ]
+}

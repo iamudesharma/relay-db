@@ -1,0 +1,10 @@
+legacy=0
+graph_sqlite=0
+memory_sqlite=0
+studio_sqlite=1
+graph_native=0
+memory_native=0
+studio_native=1
+agent=0
+studio_sqlite_candidate=0
+studio_native_candidate=0

@@ -1,0 +1,53 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: function `adjacency_prefix` is never used
+   --> crates/relay-core/src/native_models.rs:319:15
+    |
+319 | pub(crate) fn adjacency_prefix(
+    |               ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: for loop over an `Option`. This is more readably written as an `if let` statement
+   --> crates/relay-core/src/graph_store.rs:219:21
+    |
+219 |         for edge in new_edge.as_ref(){
+    |                     ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(for_loops_over_fallibles)]` on by default
+help: to check pattern in a loop use `while let`
+    |
+219 -         for edge in new_edge.as_ref(){
+219 +         while let Some(edge) = new_edge.as_ref(){
+    |
+help: consider using `if let` to clear intent
+    |
+219 -         for edge in new_edge.as_ref(){
+219 +         if let Some(edge) = new_edge.as_ref(){
+    |
+
+warning: `relay-core` (lib) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.58s
+     Running tests/phase9_query.rs (target/debug/deps/phase9_query-3d383099768ae38b)
+
+running 4 tests
+test bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends ... FAILED
+test corrections_hard_constraints_and_vector_ranking_preserve_evidence_on_both_backends ... ok
+test duplicate_suggestions_never_merge_or_cross_scope_and_external_ids_are_exact ... ok
+test temporal_wildcard_adjacency_and_filtered_patterns_respect_one_snapshot ... ok
+
+failures:
+
+---- bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends stdout ----
+
+thread 'bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends' (2436025) panicked at crates/relay-core/tests/phase9_query.rs:78:14:
+called `Result::unwrap()` on an `Err` value: Overloaded
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+
+error: test failed, to rerun pass `-p relay-core --test phase9_query`

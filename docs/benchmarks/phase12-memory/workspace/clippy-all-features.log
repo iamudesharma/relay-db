@@ -1,0 +1,10 @@
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Checking relay-agent-install v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-agent-install)
+    Checking relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+    Checking relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+    Checking relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Checking relay-client-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client-native)
+    Finished `dev` profile [unoptimized] target(s) in 34.90s

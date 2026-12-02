@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-02T04:21:42.601353+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "logical_cpus": 10,
+  "cpu": null,
+  "ram_bytes": null,
+  "free_bytes": 10936320000,
+  "benchmark_environment_keys": [],
+  "ssh_config_files_checked": 1,
+  "matching_ssh_aliases": 0,
+  "repo_self_hosted_workflows": [],
+  "authorized_dedicated_target_identified": false,
+  "scope": "Local configuration and environment review. No remote host contacted and no host or deployment authorization was supplied."
+}

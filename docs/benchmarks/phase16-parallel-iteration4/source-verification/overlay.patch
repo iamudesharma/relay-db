@@ -1,0 +1,59 @@
+--- release/crates/relay-core/examples/phase16_jobs/batched.rs
++++ verified/crates/relay-core/examples/phase16_jobs/batched.rs
+@@ -44,6 +44,7 @@
+             Ok(JobResponse::Claim { job }) => return Ok(job.into_iter().map(|job| *job).collect()),
+             Ok(JobResponse::Batch { jobs }) => return Ok(jobs),
+             Ok(JobResponse::Page { .. }) => return Err(Error::Invalid("unexpected jobs page")),
++            Ok(JobResponse::Workflow { .. }) => return Err(Error::Invalid("unexpected workflow")),
+             Err(error @ (Error::Overloaded | Error::VersionConflict))
+                 if Instant::now() < retries =>
+             {
+--- release/crates/relay-core/tests/phase10_1_disk.rs
++++ verified/crates/relay-core/tests/phase10_1_disk.rs
+@@ -305,7 +305,9 @@
+             .await
+             .unwrap();
+         assert!(
+-            matches!(cleanup, JobResponse::Record { job } if job.state == relay_core::durable_jobs::JobState::Completed)
++            matches!(&cleanup, JobResponse::Claim { job: Some(job) }
++                if job.state == relay_core::durable_jobs::JobState::Completed),
++            "unexpected workflow cleanup result {cleanup:?}"
+         );
+         let JobResponse::Workflow { workflow } = owner
+             .durable_job(
+--- release/scripts/phase16/adaptive_context.py
++++ verified/scripts/phase16/adaptive_context.py
+@@ -46,6 +46,9 @@
+                                "--collection", GRAPH)["api_key"]
+             with db.running():
+                 client = Paced(db.clients["bench"])
++                caps = await client.client.capabilities()
++                assert caps["adaptive_intelligent_context"] is True
++                emit(out, event="capabilities", adaptive_intelligent_context=True)
+                 labels = await seed_cases(client)
+                 client.interval = .025
+                 emit(out, event="resources", stage="before", values=sample(db.process.pid))
+--- release/scripts/phase16/capacity_transport.py
++++ verified/scripts/phase16/capacity_transport.py
+@@ -3,7 +3,7 @@
+ import asyncio
+ from pathlib import Path
+ 
+-from capacity import main
++import capacity
+ 
+ 
+ if __name__ == "__main__":
+@@ -12,9 +12,11 @@
+     parser.add_argument("binary", type=Path)
+     parser.add_argument("rate", type=int)
+     parser.add_argument("seconds", type=int)
++    parser.add_argument("--connections", type=int, choices=(16, 32, 64), default=64)
+     args = parser.parse_args()
+     if not (1 <= args.rate <= 10_000 and 1 <= args.seconds <= 120):
+         parser.error("unsupported control window")
+     args.backend = "transport"
+     args.policy = 100
+-    asyncio.run(main(args))
++    capacity.WORKERS = args.connections
++    asyncio.run(capacity.main(args))

@@ -1,0 +1,7 @@
+{
+  "wrapper_exit": 1,
+  "wrapper_error": "zsh:7: read-only variable: status",
+  "child_exit": null,
+  "raw_query_groups_complete": true,
+  "process_counters": "clustered-1m-sqlite.time.log"
+}

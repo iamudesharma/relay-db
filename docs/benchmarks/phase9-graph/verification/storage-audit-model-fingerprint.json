@@ -1,0 +1,13 @@
+{
+  "kind": "phase9_graph_storage_integration",
+  "run_utc": "2026-12-01T02:41:20.369413+00:00",
+  "source_scope": "six-package isolated workspace, relay-core native-multimodel",
+  "test_executable": "target/debug/deps/phase9_storage-43533da2bcd2947b",
+  "binary_sha256": "480f112a7b6a3e4f68c7da57523a7d81649aa540351ee574fdb9c4d1b6c58a8e",
+  "arguments": [
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "stdout": "\nrunning 6 tests\ntest create_and_update_validate_every_property_before_admission ... ok\ntest history_eviction_reports_an_explicit_resynchronization_frontier ... ok\ntest intermediate_states_of_one_transaction_hold_no_historical_endpoint_or_vector ... ok\ntest model_wire_rejects_undeclared_scope_and_cross_partition_endpoint_fields ... ok\ntest scoped_graph_commits_recover_with_history_indexes_and_idempotent_events ... ok\ntest unique_identifiers_merges_and_vector_history_reject_dangling_references ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.98s\n\n",
+  "stderr": ""
+}

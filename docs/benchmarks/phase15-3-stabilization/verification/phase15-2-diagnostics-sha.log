@@ -1,0 +1,4 @@
+target/phase15-2-permit-dual/release/relaydb: OK
+target/phase15-2-permit-native/release/relaydb: OK
+scripts/phase15_1/measure.py: OK
+scripts/phase15_1/arrivals.py: OK

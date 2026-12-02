@@ -1,0 +1,510 @@
+INFO: Loading model from config at english_18m_2026-10.yaml...
+INFO: Loading TTSModel weights from hf://kyutai/pocket-tts/languages/english_18m_2026-10/model.safetensors@db04f0e653473e5c7333c69686ac92b7460b0c1d
+INFO: Loading sentencepiece tokenizer from hf://kyutai/pocket-tts-without-voice-cloning/languages/english_18m_2026-10/tokenizer.model@08ffc58775e62aad9409511b9591c9af626270f3
+INFO: Started server process [83011]
+INFO: Server running on http://127.0.0.1:53051 (Press CTRL+C to quit)
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 23 ms so 48.70x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 38 ms so 48.42x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 39 ms so 57.44x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 38 ms so 46.32x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1200 ms of audio in 20 ms so 60.00x faster than real-time
+INFO: Prompting text took 9 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2160 ms of audio in 54 ms so 40.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1360 ms of audio in 26 ms so 52.31x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 35 ms so 57.14x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2400 ms of audio in 43 ms so 55.81x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 35 ms so 54.86x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 31 ms so 54.19x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 31 ms so 54.19x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 34 ms so 56.47x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 33 ms so 55.76x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 30 ms so 56.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2160 ms of audio in 33 ms so 65.45x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 30 ms so 58.67x faster than real-time
+INFO: Prompting text took 3 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 33 ms so 60.61x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1280 ms of audio in 22 ms so 58.18x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1040 ms of audio in 17 ms so 61.18x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 28 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 38 ms so 52.63x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 26 ms so 61.54x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 23 ms so 62.61x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 37 ms so 45.41x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2080 ms of audio in 35 ms so 59.43x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 29 ms so 55.17x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1280 ms of audio in 22 ms so 58.18x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 39 ms so 45.13x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 44 ms so 43.64x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 30 ms so 56.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 30 ms so 58.67x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 29 ms so 57.93x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 30 ms so 58.67x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 42 ms so 47.62x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 880 ms of audio in 17 ms so 51.76x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 31 ms so 59.35x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 28 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 25 ms so 57.60x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Prompting text took 3 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 44 ms so 41.82x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 42 ms so 53.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 36 ms so 53.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 33 ms so 55.76x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 880 ms of audio in 17 ms so 51.76x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 27 ms so 56.30x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 44 ms so 43.64x faster than real-time
+INFO: Prompting text took 4 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 41 ms so 46.83x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 34 ms so 56.47x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 30 ms so 50.67x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 26 ms so 55.38x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 37 ms so 51.89x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 35 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 30 ms so 64.00x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 18 ms so 62.22x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 27 ms so 59.26x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 28 ms so 62.86x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 31 ms so 64.52x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 17 ms so 65.88x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 28 ms so 60.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 27 ms so 68.15x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 33 ms so 60.61x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 18 ms so 62.22x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 27 ms so 59.26x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 30 ms so 61.33x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 24 ms so 63.33x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 47 ms so 37.45x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 44 ms so 50.91x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1360 ms of audio in 28 ms so 48.57x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 1 ms
+INFO: Generated: 880 ms of audio in 35 ms so 25.14x faster than real-time
+INFO: Prompting text took 10 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 61 ms so 31.48x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 37 ms so 54.05x faster than real-time
+INFO: Prompting text took 3 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 34 ms so 58.82x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 20 ms so 56.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 37 ms so 45.41x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 27 ms so 53.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2160 ms of audio in 39 ms so 55.38x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 30 ms so 58.67x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1360 ms of audio in 24 ms so 56.67x faster than real-time
+INFO: Prompting text took 3 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2720 ms of audio in 49 ms so 55.51x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 33 ms so 53.33x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 28 ms so 54.29x faster than real-time
+INFO: Prompting text took 3 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 34 ms so 54.12x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 880 ms of audio in 16 ms so 55.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 27 ms so 59.26x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 34 ms so 58.82x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 35 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 31 ms so 56.77x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 30 ms so 61.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 39 ms so 57.44x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2080 ms of audio in 40 ms so 52.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 27 ms so 53.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 39 ms so 57.44x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1280 ms of audio in 19 ms so 67.37x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2400 ms of audio in 40 ms so 60.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 30 ms so 61.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2720 ms of audio in 46 ms so 59.13x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 32 ms so 60.00x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 880 ms of audio in 19 ms so 46.32x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 1 ms
+INFO: Generated: 2160 ms of audio in 53 ms so 40.75x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 25 ms so 57.60x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 25 ms so 60.80x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2160 ms of audio in 37 ms so 58.38x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1200 ms of audio in 20 ms so 60.00x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2080 ms of audio in 43 ms so 48.37x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 24 ms so 60.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1360 ms of audio in 28 ms so 48.57x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 29 ms so 55.17x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 30 ms so 58.67x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 34 ms so 56.47x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2480 ms of audio in 45 ms so 55.11x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 29 ms so 63.45x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 28 ms so 62.86x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 29 ms so 60.69x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1280 ms of audio in 21 ms so 60.95x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 36 ms so 53.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 45 ms so 44.44x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 33 ms so 53.33x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 26 ms so 58.46x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 28 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 37 ms so 49.73x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2320 ms of audio in 38 ms so 61.05x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 33 ms so 58.18x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 32 ms so 62.50x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 21 ms so 53.33x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 29 ms so 55.17x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 35 ms so 52.57x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 33 ms so 60.61x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 31 ms so 56.77x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1280 ms of audio in 23 ms so 55.65x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 29 ms so 60.69x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 24 ms so 60.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 35 ms so 50.29x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 34 ms so 56.47x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1440 ms of audio in 28 ms so 51.43x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2320 ms of audio in 41 ms so 56.59x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 34 ms so 56.47x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 31 ms so 59.35x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 28 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 31 ms so 56.77x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2320 ms of audio in 40 ms so 58.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 1 ms
+INFO: Generated: 2240 ms of audio in 64 ms so 35.00x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 32 ms so 52.50x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2800 ms of audio in 53 ms so 52.83x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 49 ms so 34.29x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2080 ms of audio in 38 ms so 54.74x faster than real-time
+INFO: Prompting text took 70 ms
+INFO: Average generation step time: 1 ms
+INFO: Generated: 2400 ms of audio in 155 ms so 15.48x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 29 ms so 57.93x faster than real-time
+INFO: Prompting text took 3 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2400 ms of audio in 40 ms so 60.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 28 ms so 62.86x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 25 ms so 60.80x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1200 ms of audio in 19 ms so 63.16x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 30 ms so 61.33x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1520 ms of audio in 26 ms so 58.46x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 28 ms so 60.00x faster than real-time
+INFO: Prompting text took 10 ms
+INFO: Average generation step time: 1 ms
+INFO: Generated: 1680 ms of audio in 64 ms so 26.25x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2080 ms of audio in 47 ms so 44.26x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1600 ms of audio in 29 ms so 55.17x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1360 ms of audio in 25 ms so 54.40x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 37 ms so 51.89x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1920 ms of audio in 34 ms so 56.47x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2000 ms of audio in 35 ms so 57.14x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1840 ms of audio in 32 ms so 57.50x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1680 ms of audio in 27 ms so 62.22x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1760 ms of audio in 29 ms so 60.69x faster than real-time
+INFO: Prompting text took 2 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 40 ms so 56.00x faster than real-time
+INFO: Prompting text took 1 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 2240 ms of audio in 38 ms so 58.95x faster than real-time
+INFO: Prompting text took 0 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1360 ms of audio in 23 ms so 59.13x faster than real-time

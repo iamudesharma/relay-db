@@ -1,0 +1,140 @@
+{
+  "source_archive": "docs/benchmarks/phase9-graph/qualified-source-v2.tar.gz",
+  "source_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "source_files_verified_before_and_after": 196,
+  "rust": "1.96.0",
+  "platform": "Linux 6.10.14-linuxkit aarch64 on Docker Desktop",
+  "docker_context": "desktop-linux",
+  "container_exit_code": 0,
+  "log": "linux-v2-graph.log",
+  "log_sha256": "0e2ecb1dfccf788cdeee1db5fceb778187e415a55d9280627b5018198c819616",
+  "log_created_utc": "2026-12-01T09:26:13.234637+00:00",
+  "last_log_write_utc": "2026-12-01T09:29:17.214565+00:00",
+  "argv": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform",
+    "linux/arm64",
+    "--read-only",
+    "--network",
+    "none",
+    "--cpus=1",
+    "--memory=3g",
+    "--pids-limit=320",
+    "--security-opt",
+    "no-new-privileges",
+    "--cap-drop",
+    "ALL",
+    "--user",
+    "501:20",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,size=512m",
+    "--mount",
+    "type=bind,source=/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-linux-v2-sfzvoxk3/source,target=/src,readonly",
+    "--mount",
+    "type=bind,source=/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-linux-v2-sfzvoxk3/target,target=/build",
+    "--mount",
+    "type=bind,source=/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-linux-v2-sfzvoxk3/cargo,target=/cargo",
+    "--mount",
+    "type=bind,source=/Users/udesh/.cargo/registry/index,target=/cargo/registry/index,readonly",
+    "--mount",
+    "type=bind,source=/Users/udesh/.cargo/registry/cache,target=/cargo/registry/cache,readonly",
+    "-w",
+    "/src",
+    "-e",
+    "CARGO_HOME=/cargo",
+    "-e",
+    "CARGO_TARGET_DIR=/build",
+    "-e",
+    "CARGO_NET_OFFLINE=true",
+    "-e",
+    "RUSTUP_TOOLCHAIN=1.96.0-aarch64-unknown-linux-gnu",
+    "-e",
+    "CARGO_PROFILE_TEST_DEBUG=0",
+    "-e",
+    "CARGO_INCREMENTAL=0",
+    "rust:1.96.0-slim-bookworm@sha256:4732ca96fd086cb9be682050c3f0176288eebaac2b80aa2bcefccfaf198e1950",
+    "sh",
+    "-ec",
+    "uname -srm\nrustc -Vv\ncargo -V\ncargo test -j1 --locked --offline -p relay-core --features native-shared-wal,native-multimodel --test phase9_query --test phase9_history_budget --test phase9_storage --test graph_scope_voice --test graph_merged_preferences -- --test-threads=1\ncargo test -j1 --locked --offline -p relay-core --features native-shared-wal,native-multimodel --lib phase9_graph -- --test-threads=1\n"
+  ],
+  "passed": 28,
+  "failed": 0,
+  "ignored": 0,
+  "runs": [
+    {
+      "executable": "/build/debug/deps/graph_merged_preferences-c74707f483b9696d",
+      "sha256": "93877b76ac428d0f17b1c344c7c4704e7e996822f446bf06e6b3dae3241db2f5",
+      "passed": 1,
+      "tests": [
+        "reviewed_duplicate_customer_product_and_feature_cannot_bypass_exclusions"
+      ]
+    },
+    {
+      "executable": "/build/debug/deps/graph_scope_voice-92fceaf1308f695f",
+      "sha256": "79e8a59c5e98f73d7974c9c89c44d2eaf58de950119c3ed63f84c9c2cd745fef",
+      "passed": 3,
+      "tests": [
+        "deleting_derived_voice_memory_removes_text_and_embedding_in_both_adapters",
+        "finalized_turn_facts_require_an_authorized_current_committed_turn",
+        "graph_partition_references_respect_actor_and_tenant_collection_grants"
+      ]
+    },
+    {
+      "executable": "/build/debug/deps/phase9_history_budget-e73a55b959f1b246",
+      "sha256": "a92e1abe0dac2527b25dc9f587fb7ae720ed1d5132fd074f7b1bec4da64d035c",
+      "passed": 1,
+      "tests": [
+        "current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens"
+      ]
+    },
+    {
+      "executable": "/build/debug/deps/phase9_query-5c3fc136a701c07e",
+      "sha256": "0b3f66444a8659cc6cad97b61923a9f9bdf81dbdbc466e69c4a0f395d64420fd",
+      "passed": 11,
+      "tests": [
+        "audit_retention_is_bounded_for_either_subject_and_reports_prior_eviction",
+        "bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends",
+        "corrections_hard_constraints_and_vector_ranking_preserve_evidence_on_both_backends",
+        "decode_budget_checks_large_nested_documents_before_returning_any_result",
+        "duplicate_suggestions_never_merge_or_cross_scope_and_external_ids_are_exact",
+        "identity_review_evidence_survives_undo_and_subject_erasure_reaches_both_indexes",
+        "pagination_exact_work_limits_and_late_exclusions_on_both_backends",
+        "per_id_timelines_page_clamp_knowledge_and_report_validity_on_both_backends",
+        "retained_node_timeline_marks_eviction_and_never_fills_missing_time_with_current_data",
+        "simultaneous_updates_and_reads_never_mix_revisions_or_timestamps",
+        "temporal_wildcard_adjacency_and_filtered_patterns_respect_one_snapshot"
+      ]
+    },
+    {
+      "executable": "/build/debug/deps/phase9_storage-7cdebdeee755d7a6",
+      "sha256": "c4647e432c1ffe47e877be0e12daee5e118c60b60f8c2d19ba1bd0cde086413a",
+      "passed": 6,
+      "tests": [
+        "create_and_update_validate_every_property_before_admission",
+        "history_eviction_reports_an_explicit_resynchronization_frontier",
+        "intermediate_states_of_one_transaction_hold_no_historical_endpoint_or_vector",
+        "model_wire_rejects_undeclared_scope_and_cross_partition_endpoint_fields",
+        "scoped_graph_commits_recover_with_history_indexes_and_idempotent_events",
+        "unique_identifiers_merges_and_vector_history_reject_dangling_references"
+      ]
+    },
+    {
+      "executable": "/build/debug/deps/relay_core-15c3906212923aec",
+      "sha256": "ebfed8f5ce9b6a67e87b1de7623987b709721fce7f5a06b18e58ccf7300ed798",
+      "passed": 6,
+      "tests": [
+        "database::graph_queued_tests::phase9_graph_rejects_a_revoked_waiting_write_and_commits_its_live_neighbor",
+        "database::graph_queued_tests::phase9_graph_replay_rechecks_the_grant_after_waiting_for_a_reader",
+        "native_adapter::graph::tests::phase9_graph_ambiguous_barrier_recovers_a_whole_mutation_with_both_indexes",
+        "native_adapter::graph::tests::phase9_graph_backfills_legacy_primary_and_resumes_after_partial_metadata",
+        "native_adapter::graph::tests::phase9_graph_protects_a_vector_that_arrives_after_legacy_node_upgrade",
+        "sqlite::graph::tests::phase9_graph_sqlite_index_fault_rolls_back_primary_reverse_index_receipt_and_event"
+      ]
+    }
+  ]
+}

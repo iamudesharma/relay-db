@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "15e12c75057dcf52c378dc71381ef02c0dd1fe698da3ac5a5edee267b49837da",
+  "corpus_sha256": "1dfdbe03f24bdaeb8975cb41043cb8d7acc9cfbef18c528fda42a2666c3b2610",
+  "queries_sha256": "e0884899214e83936e2d9962d7b4636812b70edccac25a72c1fd0eba5f5e476a",
+  "rows": 10000,
+  "query_start": 32,
+  "query_count": 32,
+  "isolation": "shared host effectiveness control"
+}

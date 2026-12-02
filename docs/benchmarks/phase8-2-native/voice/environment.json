@@ -1,0 +1,23 @@
+{
+  "started": "2026-11-30T04:13:38.800197+00:00",
+  "binary_sha256": "fc73416abfa0e0b15a81a37b86b507bf836d4b8c49662ca8d88f299af417314b",
+  "source_tree_sha256_at_run_start": "85c9e8e62624f39aaad2a39318422a90af7bdeeddde4ab316833255158fb7d82",
+  "source_count": 75,
+  "head": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "host": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "load_at_start": [
+    22.341796875,
+    11.7373046875,
+    8.70263671875
+  ],
+  "concurrent_work": "shared development host; other phase verification and benchmark processes may be active",
+  "verified_hardware": {
+    "source": "sysctl hw.model machdep.cpu.brand_string hw.memsize hw.physicalcpu hw.logicalcpu",
+    "model": "MacBookPro18,3",
+    "cpu": "Apple M1 Pro",
+    "physical_cpus": 10,
+    "logical_cpus": 10,
+    "ram_bytes": 17179869184
+  }
+}

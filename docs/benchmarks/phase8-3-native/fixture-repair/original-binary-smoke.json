@@ -1,0 +1,35 @@
+{
+  "binary_sha256": "7f263e841f17d8f8b7833ed35551eead8f084267a8b7c3edba491bf1698d82ed",
+  "args": [
+    "mixed",
+    "runtime83-global",
+    "native",
+    "32",
+    "1",
+    "0",
+    "400",
+    "80",
+    "uniform",
+    "32",
+    "7204"
+  ],
+  "fixture": "phase83-native-32-runtime83-global-2-4096",
+  "fixture_setup": "independent copy of closed fixed-32-row seeded fixture",
+  "measurement_observed": true,
+  "read": {
+    "offered": 320,
+    "completed_in_window": 320,
+    "completed_during_drain": 0,
+    "queue_refused": 0,
+    "scheduler_expired": 0,
+    "worker_errors": 0
+  },
+  "write": {
+    "offered": 80,
+    "completed_in_window": 80,
+    "completed_during_drain": 0,
+    "queue_refused": 0,
+    "scheduler_expired": 0,
+    "worker_errors": 0
+  }
+}

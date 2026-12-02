@@ -1,0 +1,1 @@
+Archives, SQLite-independence, migration, SDK, CLI, MCP, skills and Studio verification passed

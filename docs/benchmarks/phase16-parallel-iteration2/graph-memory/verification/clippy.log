@@ -1,0 +1,193 @@
+    Checking libc v0.2.191
+   Compiling syn v3.0.10
+    Checking cfg-if v1.0.5
+   Compiling syn v2.0.119
+    Checking typenum v1.20.1
+   Compiling zeroize_derive v1.5.0
+    Checking subtle v2.6.1
+    Checking zeroize v1.9.2
+    Checking rand_core v0.10.1
+   Compiling getrandom v0.4.3
+    Checking hybrid-array v0.4.15
+    Checking cmov v0.5.4
+    Checking ctutils v0.4.8
+    Checking const-oid v0.10.3
+   Compiling synstructure v0.14.0
+    Checking itoa v1.0.19
+    Checking bytes v1.12.2
+   Compiling zerofrom-derive v0.1.8
+    Checking crypto-common v0.2.2
+    Checking pin-project-lite v0.2.18
+   Compiling yoke-derive v0.8.4
+    Checking zerofrom v0.1.8
+    Checking stable_deref_trait v1.2.1
+    Checking block-buffer v0.12.1
+   Compiling autocfg v1.5.1
+    Checking yoke v0.8.4
+    Checking base64ct v1.8.3
+   Compiling num-traits v0.2.19
+    Checking digest v0.11.3
+    Checking pem-rfc7468 v1.0.0
+   Compiling zerovec-derive v0.11.7
+    Checking errno v0.3.15
+    Checking smallvec v1.16.6
+    Checking futures-core v0.3.34
+    Checking signal-hook-registry v1.4.8
+    Checking der v0.8.3
+    Checking zerovec v0.11.9
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+    Checking socket2 v0.6.5
+    Checking mio v1.2.5
+    Checking tokio v1.54.1
+    Checking http v1.5.0
+    Checking cpubits v0.1.1
+   Compiling serde_core v1.0.229
+    Checking crypto-bigint v0.7.11
+    Checking generic-array v0.14.7
+    Checking spki v0.8.1
+   Compiling getrandom v0.3.4
+    Checking tinystr v0.8.5
+    Checking writeable v0.6.4
+   Compiling httparse v1.10.1
+    Checking litemap v0.8.3
+    Checking utf_types v1.0.0
+    Checking utf8_iter v1.1.0
+    Checking icu_locale_core v2.4.0
+    Checking pkcs8 v0.11.0
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking http-body v1.1.0
+    Checking zerotrie v0.2.5
+    Checking potential_utf v0.1.6
+   Compiling ring v0.17.14
+    Checking ff v0.14.0
+    Checking once_cell v1.21.4
+    Checking futures-task v0.3.34
+    Checking futures-sink v0.3.34
+   Compiling icu_normalizer_data v2.4.0
+    Checking slab v0.4.12
+   Compiling icu_properties_data v2.4.0
+   Compiling zerocopy v0.8.66
+    Checking percent-encoding v2.3.2
+    Checking futures-util v0.3.34
+    Checking icu_provider v2.4.0
+    Checking icu_collections v2.4.0
+    Checking digest v0.10.7
+    Checking cpufeatures v0.2.17
+    Checking tower-service v0.3.3
+    Checking zmij v1.0.23
+    Checking group v0.14.0
+    Checking signature v3.0.0
+    Checking rustls-pki-types v1.16.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+    Checking getrandom v0.2.17
+    Checking memchr v2.8.3
+    Checking untrusted v0.9.0
+    Checking base16ct v1.0.0
+    Checking try-lock v0.2.5
+    Checking serde_json v1.0.154
+    Checking want v0.3.2
+    Checking sec1 v0.8.1
+    Checking thiserror v2.0.21
+    Checking serde v1.0.229
+    Checking ppv-lite86 v0.2.21
+    Checking icu_properties v2.4.0
+    Checking icu_normalizer v2.4.0
+    Checking tracing-core v0.1.36
+    Checking rand_core v0.9.5
+    Checking sync_wrapper v1.0.2
+    Checking hmac v0.13.0
+    Checking cpufeatures v0.3.1
+   Compiling semver v1.0.28
+   Compiling rustls v0.23.46
+    Checking atomic-waker v1.1.2
+    Checking httpdate v1.0.3
+    Checking foldhash v0.2.0
+    Checking base64 v0.23.1
+    Checking tower-layer v0.3.3
+    Checking bitflags v2.13.2
+    Checking hyper v1.13.0
+    Checking hashbrown v0.17.2
+   Compiling rustc_version v0.4.1
+    Checking sha2 v0.11.2
+    Checking idna_adapter v1.2.2
+    Checking rand_chacha v0.9.0
+    Checking tracing v0.1.44
+    Checking rustls-webpki v0.103.17
+    Checking elliptic-curve v0.14.3
+    Checking form_urlencoded v1.2.3
+    Checking primefield v0.14.0
+    Checking futures-channel v0.3.34
+    Checking log v0.4.35
+    Checking crc-catalog v2.5.0
+    Checking ipnet v2.12.3
+    Checking crc v3.4.0
+    Checking wnaf v0.14.1
+    Checking hyper-util v0.1.21
+    Checking libsqlite3-sys v0.40.0
+    Checking rand v0.9.5
+    Checking idna v1.1.0
+   Compiling curve25519-dalek v5.1.0
+    Checking hashlink v0.12.2
+    Checking tower v0.5.3
+    Checking rfc6979 v0.6.0
+    Checking sha1 v0.10.7
+    Checking http-body-util v0.1.5
+    Checking fallible-iterator v0.3.0
+    Checking fallible-streaming-iterator v0.1.9
+    Checking data-encoding v2.11.1
+    Checking rusqlite v0.42.0
+    Checking tungstenite v0.29.0
+    Checking ecdsa v0.17.0
+    Checking tokio-rustls v0.26.6
+    Checking url v2.5.9
+    Checking primeorder v0.14.0
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Checking webpki-roots v1.0.12
+    Checking sha2 v0.10.9
+    Checking fs2 v0.4.3
+    Checking ryu v1.0.23
+    Checking hex v0.4.3
+    Checking base64 v0.22.1
+    Checking serde_urlencoded v0.7.1
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking hyper-rustls v0.27.10
+    Checking tower-http v0.6.11
+    Checking tokio-tungstenite v0.29.0
+    Checking ed25519 v3.0.0
+    Checking crypto-primes v0.7.2
+    Checking pkcs1 v0.8.0
+    Checking mime v0.3.18
+    Checking axum-core v0.5.6
+    Checking rsa v0.10.0
+    Checking ed25519-dalek v3.0.0
+    Checking reqwest v0.12.28
+    Checking p384 v0.14.0
+    Checking p256 v0.14.0
+    Checking serde_path_to_error v0.1.20
+    Checking matchit v0.8.4
+    Checking axum v0.8.9
+    Checking jsonwebtoken v12.0.0
+error: large size difference between variants
+  --> crates/relay-core/src/write_worker.rs:37:1
+   |
+37 | / enum Job {
+38 | |     Transact(GroupEntry, oneshot::Sender<Result<CommitReceipt>>),
+   | |     ------------------------------------------------------------ the largest variant contains at least 240 bytes
+39 | |     Other(Other),
+   | |     ------------ the second-largest variant contains at least 16 bytes
+40 | | }
+   | |_^ the entire enum is at least 240 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+   = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+38 -     Transact(GroupEntry, oneshot::Sender<Result<CommitReceipt>>),
+38 +     Transact(Box<GroupEntry>, oneshot::Sender<Result<CommitReceipt>>),
+   |
+
+error: could not compile `relay-core` (lib) due to 1 previous error

@@ -1,0 +1,15 @@
+{
+  "case": "sqlite/search_mixed/64/1200",
+  "start_utc": "2026-12-01T10:36:43.570202+00:00",
+  "last_process_sample_utc": "2026-12-01T10:46:08.948236+00:00",
+  "sample_count": 564,
+  "last_sample_s": 565.3780337909993,
+  "process_samples_peak_rss_bytes": 12402688,
+  "binary_sha256": "ed0887b556ee7ce9497831e6b60c19c5a4a8821baa388562e2b21dda9e35918a",
+  "raw_file": "sustained.jsonl",
+  "raw_sha256": "d342aa7721977ac260e08135d6874af5da8e2c66625bc267d45af843a37aed83",
+  "host_file": "host.jsonl",
+  "host_sha256": "058bc7645512693a6b07057d10f0f72cb905abffea09c083219301eab944cdd9",
+  "driver_status": "Sampling ceased while the terminal task was interrupted. The original terminal session no longer existed and host pgrep found no driver, observer or benchmark process at 10:46:44 UTC. No worker exit status or in-window operation counters were available. Native had not started.",
+  "qualified": false
+}

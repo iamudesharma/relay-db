@@ -1,0 +1,350 @@
+{
+  "native-1": {
+    "host": {
+      "load_before": [
+        3.1455078125,
+        3.8173828125,
+        4.24609375
+      ],
+      "load_after": [
+        3.34716796875,
+        3.78857421875,
+        4.21923828125
+      ],
+      "compiler_before": 0,
+      "compiler_after": 0,
+      "paging_delta": {
+        "Pageouts": 0,
+        "Swapins": 1593,
+        "Swapouts": 0
+      }
+    },
+    "query": {
+      "broad_semantic-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 12,
+        "p50_ms": 1.382,
+        "p95_ms": 1.887,
+        "p99_ms": 1.887,
+        "recall_at_10": 0.625
+      },
+      "broad_semantic-all": {
+        "offered": 24,
+        "hit_top1": 12,
+        "incomplete": 24,
+        "p50_ms": 1.43,
+        "p95_ms": 1.725,
+        "p99_ms": 1.887,
+        "recall_at_10": 0.325
+      },
+      "historical_lexical-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.084,
+        "p95_ms": 0.152,
+        "p99_ms": 0.152,
+        "recall_at_10": null
+      },
+      "historical_lexical-all": {
+        "offered": 24,
+        "hit_top1": 24,
+        "incomplete": 0,
+        "p50_ms": 0.087,
+        "p95_ms": 0.139,
+        "p99_ms": 0.152,
+        "recall_at_10": null
+      },
+      "broad_semantic-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 0,
+        "incomplete": 12,
+        "p50_ms": 1.439,
+        "p95_ms": 1.725,
+        "p99_ms": 1.725,
+        "recall_at_10": 0.025
+      },
+      "historical_lexical-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.091,
+        "p95_ms": 0.139,
+        "p99_ms": 0.139,
+        "recall_at_10": null
+      }
+    },
+    "rss_mib": 37.03125,
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  },
+  "sqlite-1": {
+    "host": {
+      "load_before": [
+        3.34716796875,
+        3.78857421875,
+        4.21923828125
+      ],
+      "load_after": [
+        3.4794921875,
+        3.80859375,
+        4.2236328125
+      ],
+      "compiler_before": 0,
+      "compiler_after": 0,
+      "paging_delta": {
+        "Pageouts": 0,
+        "Swapins": 84,
+        "Swapouts": 0
+      }
+    },
+    "query": {
+      "broad_semantic-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 12,
+        "p50_ms": 2.198,
+        "p95_ms": 2.492,
+        "p99_ms": 2.492,
+        "recall_at_10": 0.625
+      },
+      "broad_semantic-all": {
+        "offered": 24,
+        "hit_top1": 12,
+        "incomplete": 24,
+        "p50_ms": 2.138,
+        "p95_ms": 2.455,
+        "p99_ms": 2.492,
+        "recall_at_10": 0.325
+      },
+      "historical_lexical-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.13,
+        "p95_ms": 0.238,
+        "p99_ms": 0.238,
+        "recall_at_10": null
+      },
+      "historical_lexical-all": {
+        "offered": 24,
+        "hit_top1": 24,
+        "incomplete": 0,
+        "p50_ms": 0.137,
+        "p95_ms": 0.213,
+        "p99_ms": 0.238,
+        "recall_at_10": null
+      },
+      "broad_semantic-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 0,
+        "incomplete": 12,
+        "p50_ms": 2.116,
+        "p95_ms": 2.236,
+        "p99_ms": 2.236,
+        "recall_at_10": 0.025
+      },
+      "historical_lexical-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.14,
+        "p95_ms": 0.213,
+        "p99_ms": 0.213,
+        "recall_at_10": null
+      }
+    },
+    "rss_mib": 13.328125,
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  },
+  "sqlite-2": {
+    "host": {
+      "load_before": [
+        3.4794921875,
+        3.80859375,
+        4.2236328125
+      ],
+      "load_after": [
+        3.65185546875,
+        3.83154296875,
+        4.2265625
+      ],
+      "compiler_before": 0,
+      "compiler_after": 0,
+      "paging_delta": {
+        "Pageouts": 0,
+        "Swapins": 48,
+        "Swapouts": 0
+      }
+    },
+    "query": {
+      "broad_semantic-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 12,
+        "p50_ms": 2.301,
+        "p95_ms": 5.504,
+        "p99_ms": 5.504,
+        "recall_at_10": 0.625
+      },
+      "broad_semantic-all": {
+        "offered": 24,
+        "hit_top1": 12,
+        "incomplete": 24,
+        "p50_ms": 2.183,
+        "p95_ms": 5.504,
+        "p99_ms": 8.754,
+        "recall_at_10": 0.325
+      },
+      "historical_lexical-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.155,
+        "p95_ms": 0.221,
+        "p99_ms": 0.221,
+        "recall_at_10": null
+      },
+      "historical_lexical-all": {
+        "offered": 24,
+        "hit_top1": 24,
+        "incomplete": 0,
+        "p50_ms": 0.167,
+        "p95_ms": 0.221,
+        "p99_ms": 0.222,
+        "recall_at_10": null
+      },
+      "broad_semantic-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 0,
+        "incomplete": 12,
+        "p50_ms": 2.122,
+        "p95_ms": 8.754,
+        "p99_ms": 8.754,
+        "recall_at_10": 0.025
+      },
+      "historical_lexical-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.167,
+        "p95_ms": 0.222,
+        "p99_ms": 0.222,
+        "recall_at_10": null
+      }
+    },
+    "rss_mib": 13.40625,
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  },
+  "native-2": {
+    "host": {
+      "load_before": [
+        3.65185546875,
+        3.83154296875,
+        4.2265625
+      ],
+      "load_after": [
+        3.08935546875,
+        3.671875,
+        4.15380859375
+      ],
+      "compiler_before": 0,
+      "compiler_after": 0,
+      "paging_delta": {
+        "Pageouts": 1,
+        "Swapins": 461,
+        "Swapouts": 0
+      }
+    },
+    "query": {
+      "broad_semantic-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 12,
+        "p50_ms": 1.376,
+        "p95_ms": 2.317,
+        "p99_ms": 2.317,
+        "recall_at_10": 0.625
+      },
+      "broad_semantic-all": {
+        "offered": 24,
+        "hit_top1": 12,
+        "incomplete": 24,
+        "p50_ms": 1.424,
+        "p95_ms": 1.771,
+        "p99_ms": 2.317,
+        "recall_at_10": 0.325
+      },
+      "historical_lexical-aligned": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.106,
+        "p95_ms": 0.158,
+        "p99_ms": 0.158,
+        "recall_at_10": null
+      },
+      "historical_lexical-all": {
+        "offered": 24,
+        "hit_top1": 24,
+        "incomplete": 0,
+        "p50_ms": 0.106,
+        "p95_ms": 0.158,
+        "p99_ms": 0.158,
+        "recall_at_10": null
+      },
+      "broad_semantic-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 0,
+        "incomplete": 12,
+        "p50_ms": 1.429,
+        "p95_ms": 1.702,
+        "p99_ms": 1.702,
+        "recall_at_10": 0.025
+      },
+      "historical_lexical-changed_dominant": {
+        "offered": 12,
+        "hit_top1": 12,
+        "incomplete": 0,
+        "p50_ms": 0.093,
+        "p95_ms": 0.136,
+        "p99_ms": 0.136,
+        "recall_at_10": null
+      }
+    },
+    "rss_mib": 35.921875,
+    "recovery": {
+      "authorization": true,
+      "event": "recovery",
+      "forgotten": true,
+      "history": [
+        2,
+        1
+      ]
+    }
+  }
+}

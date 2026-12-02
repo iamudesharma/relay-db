@@ -1,0 +1,6 @@
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `release` profile [optimized] target(s) in 13.54s

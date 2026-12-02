@@ -1,0 +1,149 @@
+Linux 6.10.14-linuxkit aarch64
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: aarch64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+cargo 1.96.0 (30a34c682 2026-05-25)
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling shlex v2.0.1
+   Compiling typenum v1.20.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling cc v1.12.0
+   Compiling vcpkg v0.2.15
+   Compiling cfg-if v1.0.5
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling libsqlite3-sys v0.40.0
+   Compiling zmij v1.0.23
+   Compiling bitflags v2.13.2
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling adler2 v2.0.1
+   Compiling crc-catalog v2.5.0
+   Compiling thiserror v2.0.21
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.3.4
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling crc v3.4.0
+   Compiling miniz_oxide v0.8.9
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling cpufeatures v0.2.17
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling linux-raw-sys v0.12.1
+   Compiling fallible-iterator v0.3.0
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.18
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.16.6
+   Compiling rusqlite v0.42.0
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling relay-storage-native v0.1.0 (/src/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling hex v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/src/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 2m 14s
+     Running tests/graph_merged_preferences.rs (/build/debug/deps/graph_merged_preferences-c74707f483b9696d)
+
+running 1 test
+test reviewed_duplicate_customer_product_and_feature_cannot_bypass_exclusions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/graph_scope_voice.rs (/build/debug/deps/graph_scope_voice-92fceaf1308f695f)
+
+running 3 tests
+test deleting_derived_voice_memory_removes_text_and_embedding_in_both_adapters ... ok
+test finalized_turn_facts_require_an_authorized_current_committed_turn ... ok
+test graph_partition_references_respect_actor_and_tenant_collection_grants ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/phase9_history_budget.rs (/build/debug/deps/phase9_history_budget-e73a55b959f1b246)
+
+running 1 test
+test current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/phase9_query.rs (/build/debug/deps/phase9_query-5c3fc136a701c07e)
+
+running 11 tests
+test audit_retention_is_bounded_for_either_subject_and_reports_prior_eviction ... ok
+test bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends ... ok
+test corrections_hard_constraints_and_vector_ranking_preserve_evidence_on_both_backends ... ok
+test decode_budget_checks_large_nested_documents_before_returning_any_result ... ok
+test duplicate_suggestions_never_merge_or_cross_scope_and_external_ids_are_exact ... ok
+test identity_review_evidence_survives_undo_and_subject_erasure_reaches_both_indexes ... ok
+test pagination_exact_work_limits_and_late_exclusions_on_both_backends ... ok
+test per_id_timelines_page_clamp_knowledge_and_report_validity_on_both_backends ... ok
+test retained_node_timeline_marks_eviction_and_never_fills_missing_time_with_current_data ... ok
+test simultaneous_updates_and_reads_never_mix_revisions_or_timestamps ... ok
+test temporal_wildcard_adjacency_and_filtered_patterns_respect_one_snapshot ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests/phase9_storage.rs (/build/debug/deps/phase9_storage-7cdebdeee755d7a6)
+
+running 6 tests
+test create_and_update_validate_every_property_before_admission ... ok
+test history_eviction_reports_an_explicit_resynchronization_frontier ... ok
+test intermediate_states_of_one_transaction_hold_no_historical_endpoint_or_vector ... ok
+test model_wire_rejects_undeclared_scope_and_cross_partition_endpoint_fields ... ok
+test scoped_graph_commits_recover_with_history_indexes_and_idempotent_events ... ok
+test unique_identifiers_merges_and_vector_history_reject_dangling_references ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling cpufeatures v0.2.17
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling tempfile v3.27.0
+   Compiling serde_json v1.0.154
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling sha2 v0.10.9
+   Compiling getrandom v0.3.4
+   Compiling fs2 v0.4.3
+   Compiling relay-core v0.1.0 (/src/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 45.55s
+     Running unittests src/lib.rs (/build/debug/deps/relay_core-15c3906212923aec)
+
+running 6 tests
+test database::graph_queued_tests::phase9_graph_rejects_a_revoked_waiting_write_and_commits_its_live_neighbor ... ok
+test database::graph_queued_tests::phase9_graph_replay_rechecks_the_grant_after_waiting_for_a_reader ... ok
+test native_adapter::graph::tests::phase9_graph_ambiguous_barrier_recovers_a_whole_mutation_with_both_indexes ... ok
+test native_adapter::graph::tests::phase9_graph_backfills_legacy_primary_and_resumes_after_partial_metadata ... ok
+test native_adapter::graph::tests::phase9_graph_protects_a_vector_that_arrives_after_legacy_node_upgrade ... ok
+test sqlite::graph::tests::phase9_graph_sqlite_index_fault_rolls_back_primary_reverse_index_receipt_and_event ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.16s
+

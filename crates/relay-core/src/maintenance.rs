@@ -1,9 +1,13 @@
+#[cfg(feature = "sqlite-backend")]
 use std::path::{Path, PathBuf};
 
+#[cfg(feature = "sqlite-backend")]
 use rusqlite::{Connection, OpenFlags};
 use serde::Serialize;
 
-use crate::{Error, Result, ShardId, catalog::shard_path, sqlite};
+use crate::{Error, Result, ShardId};
+#[cfg(feature = "sqlite-backend")]
+use crate::{catalog::shard_path, sqlite};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CheckpointMode {
@@ -21,11 +25,13 @@ pub struct CheckpointReport {
     pub checkpointed_pages: i64,
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn files(root: &Path, ids: &[ShardId]) -> impl Iterator<Item = (Option<ShardId>, PathBuf)> {
     std::iter::once((None, root.join("catalog.db")))
         .chain(ids.iter().map(|&id| (Some(id), shard_path(root, id))))
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn checkpoint(
     root: &Path,
     ids: &[ShardId],
@@ -53,6 +59,7 @@ pub(crate) fn checkpoint(
         .collect()
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn doctor(root: &Path, ids: &[ShardId]) -> Result<()> {
     for (_, path) in files(root, ids) {
         let connection = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
@@ -90,6 +97,7 @@ pub enum OnlineMigration {
     ConversationEventIndex,
 }
 
+#[cfg(feature = "sqlite-backend")]
 impl OnlineMigration {
     pub(crate) fn id(self) -> &'static str {
         match self {
@@ -108,6 +116,7 @@ impl OnlineMigration {
     }
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn migrate(
     root: &Path,
     ids: &[ShardId],
@@ -128,4 +137,31 @@ pub(crate) fn migrate(
         }
     }
     Ok(applied)
+}
+
+/// Synchronization policy for SQLite shard writes. Catalog, backup and maintenance
+/// connections always use the strict profile.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SqliteDurability {
+    /// Request a WAL sync before acknowledging each durable commit.
+    #[default]
+    Strict,
+    /// Request syncs at checkpoints. Recent acknowledgements can be lost on a
+    /// system crash or power loss.
+    Balanced,
+}
+
+impl std::str::FromStr for SqliteDurability {
+    type Err = Error;
+
+    fn from_str(profile: &str) -> Result<Self> {
+        match profile {
+            "strict" => Ok(Self::Strict),
+            "balanced" => Ok(Self::Balanced),
+            _ => Err(Error::Invalid(
+                "SQLite durability must be strict or balanced",
+            )),
+        }
+    }
 }

@@ -1,0 +1,206 @@
+--- previous/crates/relay-core/src/native_indexes.rs
++++ current/crates/relay-core/src/native_indexes.rs
+@@ -1,11 +1,11 @@
+ //! Declared document indexes share their document's commit record and snapshot.
+ use super::*;
+-use crate::document_query::{
+-    DocumentPlan, FieldCondition, IndexCandidates, QueryPage, choose_index_candidates,
+-};
+ #[cfg(feature = "optimizer-statistics")]
+ use crate::document_query::optimizer_stats::{
+     Declaration, RECORD_ID, ScalarType, StatisticsRead, candidate_preference, namespace,
++};
++use crate::document_query::{
++    DocumentPlan, FieldCondition, IndexCandidates, QueryPage, choose_index_candidates,
+ };
+ use crate::request_deadline::RequestDeadline;
+ use relay_storage_native::{
+@@ -136,22 +136,31 @@
+         if active.definition.fields.len() > 2 {
+             continue;
+         }
+-        let fields = active.definition.fields.iter().map(|field| {
+-            let kind = match field.kind {
+-                IndexKind::Bool => ScalarType::Bool,
+-                IndexKind::Signed => ScalarType::Signed,
+-                IndexKind::Unsigned => ScalarType::Unsigned,
+-                IndexKind::Float => ScalarType::Number,
+-                IndexKind::Text => ScalarType::Text,
+-                IndexKind::Bytes => return None,
+-            };
+-            Some((field.field.clone(), kind))
+-        }).collect::<Option<Vec<_>>>();
++        let fields = active
++            .definition
++            .fields
++            .iter()
++            .map(|field| {
++                let kind = match field.kind {
++                    IndexKind::Bool => ScalarType::Bool,
++                    IndexKind::Signed => ScalarType::Signed,
++                    IndexKind::Unsigned => ScalarType::Unsigned,
++                    IndexKind::Float => ScalarType::Number,
++                    IndexKind::Text => ScalarType::Text,
++                    IndexKind::Bytes => return None,
++                };
++                Some((field.field.clone(), kind))
++            })
++            .collect::<Option<Vec<_>>>();
+         if let Some(fields) = fields {
+-            declarations.push(Declaration::new(active.definition.name.clone(), fields, &serde_json::to_vec(active)?));
+-        }
+-    }
+-    declarations.sort_unstable_by(|a,b| a.name.cmp(&b.name));
++            declarations.push(Declaration::new(
++                active.definition.name.clone(),
++                fields,
++                &serde_json::to_vec(active)?,
++            ));
++        }
++    }
++    declarations.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+     declarations.truncate(crate::document_query::optimizer_stats::MAX_INDEXES);
+     Ok(declarations)
+ }
+@@ -449,7 +458,12 @@
+         scope: &Scope,
+         collection: &str,
+     ) -> Result<Vec<Declaration>> {
+-        let schema = decode_schema(snapshot.get(&schema_key(scope, collection)).map_err(map_native)?.as_deref())?;
++        let schema = decode_schema(
++            snapshot
++                .get(&schema_key(scope, collection))
++                .map_err(map_native)?
++                .as_deref(),
++        )?;
+         optimizer_declarations(&schema)
+     }
+ 
+@@ -474,10 +488,16 @@
+         #[cfg(feature = "optimizer-statistics")]
+         let mut statistics = StatisticsRead::at(
+             self.decode_reply(
+-                snapshot.get(&document_key(scope, &namespace(collection), RECORD_ID)).map_err(map_native)?,
++                snapshot
++                    .get(&document_key(scope, &namespace(collection), RECORD_ID))
++                    .map_err(map_native)?,
+                 RECORD_ID,
+-            )?.take(),
+-            || self.event_position(scope, snapshot).map(|(cursor, _)| cursor),
++            )?
++            .take(),
++            || {
++                self.event_position(scope, snapshot)
++                    .map(|(cursor, _)| cursor)
++            },
+             || optimizer_declarations(&schema),
+         )?;
+         let scan = |start: Vec<u8>, end: Vec<u8>, limit| -> Result<Vec<String>> {
+@@ -520,7 +540,11 @@
+                         active.typed_bounds(&index, &[&leading], &condition)?
+                     {
+                         let ids = scan(start, end, plan.index_candidate_budget())?;
+-                        composite = Some((active.definition.name.clone(), ids, vec![first.field.clone(), last.field.clone()]));
++                        composite = Some((
++                            active.definition.name.clone(),
++                            ids,
++                            vec![first.field.clone(), last.field.clone()],
++                        ));
+                         break;
+                     }
+                 }
+@@ -533,24 +557,33 @@
+         let preferred = None;
+         #[cfg(feature = "optimizer-statistics")]
+         let preferred = candidate_preference(plan, &mut statistics, composite.is_some());
+-        let result = choose_index_candidates(plan, composite, preferred, |field, condition, limit| {
+-            for active in &schema.active {
+-                // An index omits any document with a missing/null component.
+-                // A prefix on a sparse composite does not prove full coverage.
+-                if !matches!(active.definition.fields.as_slice(), [indexed] if indexed.field == field)
+-                {
+-                    continue;
+-                }
+-                deadline.map_or(Ok(()), RequestDeadline::check)?;
+-                let index = active.index(scope, collection)?;
+-                let Some((start, end)) = active.typed_bounds(&index, &[], &condition)? else {
+-                    continue;
+-                };
+-                let ids = scan(start, end, limit)?;
+-                return Ok(Some((active.definition.name.clone(), ids, vec![field.to_owned()])));
+-            }
+-            Ok(None)
+-        });
++        let result = choose_index_candidates(
++            plan,
++            composite,
++            preferred,
++            |field, condition, limit| {
++                for active in &schema.active {
++                    // An index omits any document with a missing/null component.
++                    // A prefix on a sparse composite does not prove full coverage.
++                    if !matches!(active.definition.fields.as_slice(), [indexed] if indexed.field == field)
++                    {
++                        continue;
++                    }
++                    deadline.map_or(Ok(()), RequestDeadline::check)?;
++                    let index = active.index(scope, collection)?;
++                    let Some((start, end)) = active.typed_bounds(&index, &[], &condition)? else {
++                        continue;
++                    };
++                    let ids = scan(start, end, limit)?;
++                    return Ok(Some((
++                        active.definition.name.clone(),
++                        ids,
++                        vec![field.to_owned()],
++                    )));
++                }
++                Ok(None)
++            },
++        );
+         #[cfg(feature = "optimizer-statistics")]
+         _page.note_optimizer_statistics(statistics.diagnostic());
+         result
+--- previous/scripts/phase16/postgres_capacity_fixture.py
++++ current/scripts/phase16/postgres_capacity_fixture.py
+@@ -127,8 +127,11 @@
+     counts = dict(await pool.fetchrow("""SELECT (SELECT count(*) FROM fixture_documents) AS documents,
+         (SELECT count(*) FROM fixture_receipts) AS receipts, (SELECT count(*) FROM fixture_events) AS events"""))
+     assert counts["documents"] == 32768 and counts["events"] == counts["receipts"] * 32
++    relation_bytes = {name: await pool.fetchval("SELECT pg_total_relation_size($1::text::regclass)", name)
++                      for name in ("fixture_documents", "fixture_receipts", "fixture_events")}
+     await pool.close()
+-    print(json.dumps({"postgres_durability": durability, "postgres_counts": counts}), flush=True)
++    print(json.dumps({"postgres_durability": durability, "postgres_counts": counts,
++                      "postgres_relation_bytes": relation_bytes}), flush=True)
+ 
+ 
+ if __name__ == "__main__":
+--- previous/scripts/phase16/run_postgres_capacity.sh
++++ current/scripts/phase16/run_postgres_capacity.sh
+@@ -37,6 +37,12 @@
+ }
+ 
+ docker image inspect "$app_image" "$pg_image" --format '{{.Id}} {{.Architecture}} {{.Os}}' > "$out/images.log"
++if [[ "$mode" == measure ]]; then
++    docker run --rm --network none --cpuset-cpus 0-3 --memory 8g --memory-swap 8g \
++        -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/relay:ro" -v "$out:/captures" \
++        -w /relay --entrypoint python3 "$app_image" scripts/phase16/capacity.py \
++        /captures/generator generator 4800 20 > "$out/generator-run.log" 2>&1
++fi
+ docker volume create "$volume" >/dev/null
+ docker run --rm --network none -v "$volume:/socket" --entrypoint /bin/sh "$pg_image" -ec 'chmod 777 /socket'
+ docker run -d --name "$postgres" --network none --cpuset-cpus 0-3 --memory 5g --memory-swap 5g \
+@@ -52,6 +58,12 @@
+         cat /sys/fs/cgroup/cpuset.cpus.effective /sys/fs/cgroup/memory.max 2>/dev/null || true
+         python3 scripts/phase16/capacity_postgres.py /captures/postgres "$1" "$2"
+     ' fixture "$rate" "$seconds" > "$out/postgres-run.log" 2>&1
++
++docker exec "$postgres" /bin/sh -ec '
++    for name in cpu.stat memory.peak memory.events io.stat; do
++        if test -r "/sys/fs/cgroup/$name"; then echo "$name"; cat "/sys/fs/cgroup/$name"; fi
++    done
++' > "$out/postgres-cgroup.log"
+ 
+ docker restart "$postgres" >/dev/null
+ ready

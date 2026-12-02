@@ -1,0 +1,11 @@
+{
+  "build_source_unchanged": true,
+  "changes": [
+    {
+      "file": "scripts/phase16/verify_iteration6_release.sh",
+      "archived_sha256": "8c77e03637ea98acc729799464189cbc636d828a026bfa3f6da74a5afdb98a57",
+      "verified_sha256": "1ed78874c8740bdc347263888215a36064edb3c70248da2962051b9dc70bb4d2"
+    }
+  ],
+  "purpose": "Select the SDK Python environment for the extracted package audit."
+}

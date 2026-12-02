@@ -1,0 +1,11 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase10-vector-screen-src/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.37s
+     Running unittests src/lib.rs (target/phase10-vector-screen-build/debug/deps/relay_core-1c5350dc65e1b337)
+
+running 3 tests
+test retrieval_vector::tests::exact_metric_order_matches_reference_and_selective_posting_list ... ok
+test retrieval_vector::tests::incompatible_inputs_and_capacity_fail_before_publication ... ok
+test retrieval_vector::tests::mutation_cancellation_deletion_and_compact_snapshot_integrity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.52s
+

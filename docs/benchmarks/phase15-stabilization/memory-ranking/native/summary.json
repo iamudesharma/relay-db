@@ -1,0 +1,56 @@
+{
+  "development": {
+    "cases": 6,
+    "relevant": 8,
+    "lost_gold_by_type": {
+      "semantic": 2
+    },
+    "complete": 6,
+    "response_p95_ms": 2.205541,
+    "baseline": {
+      "found": 8,
+      "returned": 15,
+      "recall": 1.0,
+      "precision": 0.5333333333333333,
+      "ndcg": 1.0,
+      "record_bytes": 9494,
+      "gold_negatives_found": 2
+    },
+    "lexical": {
+      "found": 6,
+      "returned": 7,
+      "recall": 0.75,
+      "precision": 0.8571428571428571,
+      "ndcg": 0.8452588771061833,
+      "record_bytes": 4520,
+      "gold_negatives_found": 2
+    }
+  },
+  "holdout": {
+    "cases": 12,
+    "relevant": 19,
+    "lost_gold_by_type": {
+      "semantic": 5
+    },
+    "complete": 12,
+    "response_p95_ms": 2.299042,
+    "baseline": {
+      "found": 19,
+      "returned": 34,
+      "recall": 1.0,
+      "precision": 0.5588235294117647,
+      "ndcg": 0.9328963188311742,
+      "record_bytes": 21446,
+      "gold_negatives_found": 6
+    },
+    "lexical": {
+      "found": 14,
+      "returned": 17,
+      "recall": 0.7368421052631579,
+      "precision": 0.8235294117647058,
+      "ndcg": 0.6929622523719087,
+      "record_bytes": 10950,
+      "gold_negatives_found": 6
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "backend": "native",
+  "rows": 1000000,
+  "test_queries": 24,
+  "accuracy_metric": "mean Recall@10 against exact cropped Float64 cosine ground truth, with zero recall assigned to missing replies",
+  "percentiles": "nearest rank over every offered query",
+  "source_vector_dimensions": 100,
+  "indexed_dimensions": 384,
+  "cases": [
+    {
+      "probes": 1,
+      "offered": 24,
+      "completed": 24,
+      "failures": {},
+      "mean_recall_at_10": 0.39999999999999997,
+      "p50_ms": 37.430708,
+      "p95_ms": 65.38404200000001,
+      "p99_ms": 78.060666,
+      "candidate_bytes_p95": 4821291,
+      "scanned_rows_p95": 9737,
+      "geometry_objective": false
+    },
+    {
+      "probes": 4,
+      "offered": 24,
+      "completed": 24,
+      "failures": {},
+      "mean_recall_at_10": 0.5916666666666667,
+      "p50_ms": 42.294875000000005,
+      "p95_ms": 68.794542,
+      "p99_ms": 94.054125,
+      "candidate_bytes_p95": 10620504,
+      "scanned_rows_p95": 23416,
+      "geometry_objective": false
+    },
+    {
+      "probes": 8,
+      "offered": 24,
+      "completed": 24,
+      "failures": {},
+      "mean_recall_at_10": 0.7458333333333332,
+      "p50_ms": 62.80733300000001,
+      "p95_ms": 103.15020799999999,
+      "p99_ms": 113.535166,
+      "candidate_bytes_p95": 18027369,
+      "scanned_rows_p95": 40887,
+      "geometry_objective": false
+    },
+    {
+      "probes": 16,
+      "offered": 24,
+      "completed": 24,
+      "failures": {},
+      "mean_recall_at_10": 0.8333333333333334,
+      "p50_ms": 120.66091700000001,
+      "p95_ms": 148.410834,
+      "p99_ms": 159.864542,
+      "candidate_bytes_p95": 34090065,
+      "scanned_rows_p95": 78775,
+      "geometry_objective": false
+    },
+    {
+      "probes": 32,
+      "offered": 24,
+      "completed": 24,
+      "failures": {},
+      "mean_recall_at_10": 0.9083333333333333,
+      "p50_ms": 189.352708,
+      "p95_ms": 276.303083,
+      "p99_ms": 299.94512499999996,
+      "candidate_bytes_p95": 64976535,
+      "scanned_rows_p95": 151629,
+      "geometry_objective": false
+    },
+    {
+      "probes": 64,
+      "offered": 24,
+      "completed": 24,
+      "failures": {},
+      "mean_recall_at_10": 0.975,
+      "p50_ms": 386.920042,
+      "p95_ms": 471.7725,
+      "p99_ms": 483.62283299999996,
+      "candidate_bytes_p95": 116649459,
+      "scanned_rows_p95": 273513,
+      "geometry_objective": false
+    }
+  ],
+  "reference_seconds": 8.143361833,
+  "ingest_seconds": 465.60078775,
+  "ingest_events": 1000000,
+  "build_ms": 59705.875374999996,
+  "artifact_bytes": 424648116,
+  "verify_ms": 1315.755792,
+  "reopen_ready_ms": 45.29325,
+  "unbuilt_exact": {
+    "ms": 2000.876125,
+    "error": "GraphOverload(Deadline)"
+  },
+  "native_reservations": {
+    "codec": "disk_ivf_int8",
+    "event": "native_reservations",
+    "index_work_current_bytes": 0,
+    "index_work_peak_bytes": 29460992,
+    "peak_bytes": 127733152
+  },
+  "process_seconds": 557.240971,
+  "process_max_rss_bytes": 46956544,
+  "process_cpu_seconds": 208.666636,
+  "process_exit": 0,
+  "binary_sha256": "db812b20a97be11604b8cb4870dc50b1d308ffb33459fde36cdc1e845de7598b"
+}

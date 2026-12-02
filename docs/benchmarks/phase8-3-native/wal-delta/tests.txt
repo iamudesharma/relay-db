@@ -1,0 +1,12 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.20s
+     Running unittests examples/phase83_wal_delta.rs (experiments/native-storage/target/debug/examples/phase83_wal_delta-bf024ea9145eb8d6)
+
+running 2 tests
+test tests::run_rejects_out_of_bounds_and_record_requires_same_segment_anchor ... ok
+test tests::corrupted_delta_is_rejected_at_segment_record_and_base_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

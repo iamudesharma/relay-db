@@ -1,0 +1,8 @@
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-server)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-cli)
+    Finished `release` profile [optimized] target(s) in 2m 06s

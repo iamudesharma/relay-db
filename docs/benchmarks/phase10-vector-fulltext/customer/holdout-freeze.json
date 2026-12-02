@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-01T10:06:55.541208+00:00",
+  "source": "retail-holdout.json",
+  "sha256": "2c40d7929cfdb7fbacf3b7bd22cd41e1f3f8c4a201683a9c6828c7353561de51",
+  "comparison_k": 3,
+  "products": 20,
+  "queries": 32,
+  "tuned_on_holdout": false,
+  "definition": "Grade 3 is most relevant, 2 relevant, 1 partially relevant. Eligible IDs are independently listed for hard constraints. Non-listed items are forbidden. Stale lists identify time-expired nodes."
+}

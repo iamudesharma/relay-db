@@ -1,0 +1,15 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.44s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-7149e4b561586044)
+
+running 1 test
+{"backend":"sqlite","context":{"events":[[203334,{"event":"context_start","watermark":"6dddc282df9b3483f96baae10592179d-1"}],[1426459,{"event":"context_final","watermark":"6dddc282df9b3483f96baae10592179d-1"}]],"origin_unix_ns":1796185385698212000},"context_status":"ok","maintenance":null,"scenario":"index_rebuild"}
+{"backend":"sqlite","context":{"events":[[236291,{"event":"context_start","watermark":"6dddc282df9b3483f96baae10592179d-1"}],[3325583,{"event":"context_final","watermark":"6dddc282df9b3483f96baae10592179d-3"}]],"origin_unix_ns":1796185385703479000},"context_status":"RESYNC_REQUIRED","maintenance":{"events":[[3148583,{"event":"source_publish_acknowledged","version":2}]],"origin_unix_ns":1796185385703471000},"scenario":"source_correction"}
+{"backend":"sqlite","context":{"events":[[183959,{"event":"context_start","watermark":"6dddc282df9b3483f96baae10592179d-3"}],[2174334,{"event":"context_final","watermark":"6dddc282df9b3483f96baae10592179d-4"}]],"origin_unix_ns":1796185385708637000},"context_status":"RESYNC_REQUIRED","maintenance":{"events":[[2043083,{"event":"source_delete_acknowledged","version":2}]],"origin_unix_ns":1796185385708629000},"scenario":"source_deletion"}
+{"backend":"native","context":{"events":[[105667,{"event":"context_start","watermark":"c78070e5eebba1a7ef23d93f7ad43236-1"}],[832792,{"event":"context_final","watermark":"c78070e5eebba1a7ef23d93f7ad43236-1"}]],"origin_unix_ns":1796185385823035000},"context_status":"ok","maintenance":null,"scenario":"index_rebuild"}
+{"backend":"native","context":{"events":[[248083,{"event":"context_start","watermark":"c78070e5eebba1a7ef23d93f7ad43236-1"}],[14175375,{"event":"context_final","watermark":"c78070e5eebba1a7ef23d93f7ad43236-3"}]],"origin_unix_ns":1796185385834368000},"context_status":"RESYNC_REQUIRED","maintenance":{"events":[[13998125,{"event":"source_publish_acknowledged","version":2}]],"origin_unix_ns":1796185385834354000},"scenario":"source_correction"}
+{"backend":"native","context":{"events":[[114500,{"event":"context_start","watermark":"c78070e5eebba1a7ef23d93f7ad43236-3"}],[5347250,{"event":"context_final","watermark":"c78070e5eebba1a7ef23d93f7ad43236-4"}]],"origin_unix_ns":1796185385849946000},"context_status":"RESYNC_REQUIRED","maintenance":{"events":[[5215500,{"event":"source_delete_acknowledged","version":2}]],"origin_unix_ns":1796185385849940000},"scenario":"source_deletion"}
+test database::graphrag::context::trace_tests::final_context_watermark_fences_concurrent_publication_and_deletion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.26s
+

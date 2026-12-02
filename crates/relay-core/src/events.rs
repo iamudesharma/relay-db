@@ -1,13 +1,19 @@
+#[cfg(feature = "sqlite-backend")]
 use std::{collections::VecDeque, sync::Mutex};
 
+#[cfg(feature = "sqlite-backend")]
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use crate::{Error, Mutation, Result, ShardId, storage::Scope};
+#[cfg(feature = "sqlite-backend")]
+use crate::{Error, Mutation, storage::Scope};
+use crate::{Result, ShardId};
 
+#[cfg(feature = "sqlite-backend")]
 const RETAINED_EVENTS: i64 = 4096;
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const MIGRATION: &str = "
 ALTER TABLE shard_identity ADD COLUMN generation TEXT;
 UPDATE shard_identity SET generation = lower(hex(randomblob(16)));
@@ -31,6 +37,7 @@ CREATE TABLE change_watermarks (
     PRIMARY KEY (tenant_id, partition_id)
 ) STRICT, WITHOUT ROWID;";
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const MIGRATION_FILTERS: &str = "
 ALTER TABLE change_events ADD COLUMN conversation_id TEXT;
 ALTER TABLE change_events ADD COLUMN topic TEXT;
@@ -40,6 +47,7 @@ ALTER TABLE change_events ADD COLUMN schema_version INTEGER NOT NULL DEFAULT 1;"
 /// only the events it evicts instead of seeking past the whole retention window.
 /// A separate table keeps the migration idempotent for layouts that already
 /// contain the newer watermark columns.
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const MIGRATION_RETENTION: &str = "
 CREATE TABLE IF NOT EXISTS change_retention(
     tenant_id TEXT NOT NULL,
@@ -113,6 +121,17 @@ pub struct ChangeEvent {
     pub topic: Option<String>,
 }
 
+impl ChangeEvent {
+    /// System-authored workflow progress, separate from document mutations.
+    pub fn is_workflow_status(&self) -> bool {
+        self.operation == WORKFLOW_STATUS_OPERATION
+    }
+}
+
+/// Topic used for authorized workflow progress replay.
+pub const WORKFLOW_STATUS_TOPIC: &str = "relaydb.workflow.status.v1";
+pub(crate) const WORKFLOW_STATUS_OPERATION: &str = "workflow_status";
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct EventPage {
     pub events: Vec<ChangeEvent>,
@@ -133,11 +152,14 @@ pub struct PartitionEvents {
     pub page: EventPage,
 }
 
+#[cfg(feature = "sqlite-backend")]
 const RING_CAPACITY: usize = 256;
 
+#[cfg(feature = "sqlite-backend")]
 #[derive(Default)]
 pub(crate) struct ChangeRing(Mutex<VecDeque<ChangeEvent>>);
 
+#[cfg(feature = "sqlite-backend")]
 impl ChangeRing {
     pub fn publish(&self, events: Vec<ChangeEvent>) {
         let mut ring = self.0.lock().expect("change ring mutex poisoned");
@@ -149,6 +171,7 @@ impl ChangeRing {
         }
     }
 
+    #[cfg(feature = "sqlite-backend")]
     fn read(
         &self,
         scope: &Scope,
@@ -195,12 +218,113 @@ impl ChangeRing {
     }
 }
 
+pub(crate) const JOB_NAMESPACE: &str = "\0relay-jobs/v1/";
+pub(crate) const MATERIALIZED_QUERY_NAMESPACE: &str = "\0relay-materialized/v1/";
+const WORKFLOW_STATUS_NAMESPACE: &str = "\0relay-jobs/v1/workflow-status/";
+
+pub(crate) fn workflow_status_collection(collection: &str) -> Option<&str> {
+    collection.strip_prefix(WORKFLOW_STATUS_NAMESPACE)
+}
+
+pub(crate) fn silent_collection(collection: &str) -> bool {
+    collection.starts_with(crate::persistent_memory::NAMESPACE)
+        || (collection.starts_with(JOB_NAMESPACE)
+            && workflow_status_collection(collection).is_none())
+        || collection.starts_with(crate::document_query::optimizer_stats::NAMESPACE)
+        || collection.starts_with(MATERIALIZED_QUERY_NAMESPACE)
+}
+
+pub(crate) fn silent_batch(mutations: &[crate::Mutation]) -> bool {
+    !mutations.is_empty()
+        && mutations.iter().all(|mutation| match mutation {
+            crate::Mutation::Insert { collection, .. }
+            | crate::Mutation::Update { collection, .. }
+            | crate::Mutation::Upsert { collection, .. }
+            | crate::Mutation::CompareAndSwap { collection, .. }
+            | crate::Mutation::Delete { collection, .. } => silent_collection(collection),
+        })
+}
+
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn record_batch(
     db: &Connection,
     shard_id: ShardId,
     scope: &Scope,
     mutations: &[Mutation],
     labels: Vec<Labels>,
+) -> Result<Vec<ChangeEvent>> {
+    if silent_batch(mutations) {
+        return Ok(Vec::new());
+    }
+    let rows = mutations
+        .iter()
+        .zip(labels)
+        .filter_map(|(mutation, mut labels)| {
+            let (collection, id, operation) = match mutation {
+                Mutation::Insert {
+                    collection,
+                    document,
+                } => (collection, &document.id, "insert"),
+                Mutation::Update {
+                    collection,
+                    document,
+                }
+                | Mutation::CompareAndSwap {
+                    collection,
+                    document,
+                    ..
+                } => (collection, &document.id, "update"),
+                Mutation::Upsert {
+                    collection,
+                    document,
+                } => (collection, &document.id, "upsert"),
+                Mutation::Delete { collection, id } => (collection, id, "delete"),
+            };
+            let collection = collection.as_str();
+            if silent_collection(collection) {
+                return None;
+            }
+            if let Some(public) = workflow_status_collection(collection) {
+                labels.topic = Some(WORKFLOW_STATUS_TOPIC.into());
+                return Some((public, id.as_str(), WORKFLOW_STATUS_OPERATION, labels));
+            }
+            #[cfg(feature = "native-multimodel")]
+            let collection = crate::native_adapter::models::public_collection(collection);
+            Some((collection, id.as_str(), operation, labels))
+        });
+    record_events(db, shard_id, scope, rows)
+}
+
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn record_turn(
+    db: &Connection,
+    shard: ShardId,
+    scope: &Scope,
+    fence: &crate::SessionFence,
+    conversation_id: String,
+) -> Result<Vec<ChangeEvent>> {
+    record_events(
+        db,
+        shard,
+        scope,
+        std::iter::once((
+            "voice",
+            fence.session_id.as_str(),
+            "finalize_turn",
+            Labels {
+                conversation_id: Some(conversation_id),
+                topic: Some(fence.event_topic()),
+            },
+        )),
+    )
+}
+
+#[cfg(feature = "sqlite-backend")]
+fn record_events<'a>(
+    db: &Connection,
+    shard_id: ShardId,
+    scope: &Scope,
+    rows: impl Iterator<Item = (&'a str, &'a str, &'a str, Labels)>,
 ) -> Result<Vec<ChangeEvent>> {
     let (transaction_id, occurred_at_ms): (String, i64) = db.query_row(
         "SELECT lower(hex(randomblob(16))), CAST(unixepoch('subsec') * 1000 AS INTEGER)",
@@ -212,28 +336,8 @@ pub(crate) fn record_batch(
           collection, record_id, operation, occurred_at_ms, conversation_id, topic, schema_version)
          VALUES (?1, ?2, lower(hex(randomblob(16))), ?3, ?4, ?5, ?6, ?7, ?8, ?9, 2) RETURNING sequence, event_id",
     )?;
-    let mut events = Vec::with_capacity(mutations.len());
-    for (mutation, labels) in mutations.iter().zip(labels) {
-        let (collection, id, operation) = match mutation {
-            Mutation::Insert {
-                collection,
-                document,
-            } => (collection, &document.id, "insert"),
-            Mutation::Update {
-                collection,
-                document,
-            }
-            | Mutation::CompareAndSwap {
-                collection,
-                document,
-                ..
-            } => (collection, &document.id, "update"),
-            Mutation::Upsert {
-                collection,
-                document,
-            } => (collection, &document.id, "upsert"),
-            Mutation::Delete { collection, id } => (collection, id, "delete"),
-        };
+    let mut events = Vec::with_capacity(rows.size_hint().1.unwrap_or(0));
+    for (collection, id, operation, labels) in rows {
         let (sequence, event_id) = insert.query_row(
             params![
                 scope.tenant,
@@ -258,9 +362,9 @@ pub(crate) fn record_batch(
             topic: labels.topic,
             tenant_id: scope.tenant.clone(),
             partition_id: scope.partition.clone(),
-            collection: collection.clone(),
+            collection: collection.into(),
             transaction_id: transaction_id.clone(),
-            record_id: id.clone(),
+            record_id: id.into(),
             operation: operation.into(),
         });
     }
@@ -312,6 +416,7 @@ pub(crate) fn record_batch(
 /// Delete the oldest events until at most `keep` remain. `retained` is the
 /// number of events above `floor` before this call. The scan is bounded by the
 /// evicted rows, not the full retention window.
+#[cfg(feature = "sqlite-backend")]
 fn prune_oldest(
     db: &Connection,
     scope: &Scope,
@@ -345,6 +450,7 @@ fn prune_oldest(
     Ok((floor.max(cutoff), keep))
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn set_retention(db: &Connection, scope: &Scope, count: u32) -> Result<()> {
     db.execute(
         "INSERT INTO partition_retention VALUES (?1,?2,?3)
@@ -379,23 +485,15 @@ pub(crate) fn set_retention(db: &Connection, scope: &Scope, count: u32) -> Resul
     Ok(())
 }
 
-pub(crate) fn replay(
-    db: &Connection,
-    ring: &ChangeRing,
-    scope: &Scope,
-    after: Option<&StreamCursor>,
-    filter: &EventFilter,
-    limit: u32,
-    tail: bool,
-) -> Result<EventPage> {
-    let tx = db.unchecked_transaction()?;
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn position(db: &Connection, scope: &Scope) -> Result<(StreamCursor, i64)> {
     let (shard_id, generation, head, floor, partition_generation): (
         ShardId,
         String,
         Option<i64>,
         Option<i64>,
         Option<String>,
-    ) = tx.query_row(
+    ) = db.query_row(
         "SELECT s.id, s.generation, w.head, w.floor, ps.generation
          FROM shard_identity s
          LEFT JOIN change_watermarks w
@@ -423,12 +521,29 @@ pub(crate) fn replay(
         digest.update([0]);
         digest.update(partition_generation.as_bytes());
     }
-    let mut cursor = StreamCursor {
+    let cursor = StreamCursor {
         shard_id,
         generation,
         stream_id: hex::encode(digest.finalize()),
         sequence: head,
     };
+    Ok((cursor, floor))
+}
+
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn replay(
+    db: &Connection,
+    ring: &ChangeRing,
+    scope: &Scope,
+    after: Option<&StreamCursor>,
+    filter: &EventFilter,
+    limit: u32,
+    tail: bool,
+) -> Result<EventPage> {
+    let tx = db.unchecked_transaction()?;
+    let (mut cursor, floor) = position(&tx, scope)?;
+    let head = cursor.sequence;
+    let shard_id = cursor.shard_id;
     if tail {
         return Ok(EventPage {
             events: vec![],

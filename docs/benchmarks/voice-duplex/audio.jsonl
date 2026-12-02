@@ -1,0 +1,57 @@
+{"model": "Qwen", "backend": "SQLite", "memory": false, "audio_bytes": 360960, "first_audio_ms": 106, "response_done_ms": 251, "turn": 1}
+{"model": "Qwen", "backend": "SQLite", "memory": false, "audio_bytes": 364800, "first_audio_ms": 78, "response_done_ms": 212, "turn": 2}
+{"model": "Qwen", "backend": "SQLite", "memory": false, "audio_bytes": 357120, "first_audio_ms": 136, "response_done_ms": 303, "turn": 3}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "audio_bytes": 407040, "first_audio_ms": 153, "response_done_ms": 313, "turn": 1}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "audio_bytes": 387840, "first_audio_ms": 93, "response_done_ms": 234, "turn": 2}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "audio_bytes": 399360, "first_audio_ms": 161, "response_done_ms": 313, "turn": 3}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_dropped_input_frames_total 0"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_dropped_output_frames_total 0"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_context_seconds_sum{} 0.013060"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_context_seconds_count{} 3"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_stt_seconds_sum{} 19.416928"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_stt_seconds_count{} 3"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_llm_seconds_sum{} 0.252404"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_llm_seconds_count{} 3"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_tts_seconds_sum{} 0.475696"}
+{"model": "Qwen", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_tts_seconds_count{} 12"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "audio_bytes": 1198080, "first_audio_ms": 134, "response_done_ms": 555, "turn": 1}
+{"model": "LFM", "backend": "SQLite", "memory": false, "audio_bytes": 1288320, "first_audio_ms": 66, "response_done_ms": 505, "turn": 2}
+{"model": "LFM", "backend": "SQLite", "memory": false, "audio_bytes": 1549440, "first_audio_ms": 78, "response_done_ms": 599, "turn": 3}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_dropped_input_frames_total 0"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_dropped_output_frames_total 0"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_context_seconds_sum{} 0.000000"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_context_seconds_count{} 0"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_stt_seconds_sum{} 19.804720"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_stt_seconds_count{} 3"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_llm_seconds_sum{} 0.190488"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_llm_seconds_count{} 3"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_tts_seconds_sum{} 1.400176"}
+{"model": "LFM", "backend": "SQLite", "memory": false, "prometheus": "voice_duplex_tts_seconds_count{} 40"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "audio_bytes": 1514880, "first_audio_ms": 448, "response_done_ms": 1038, "turn": 1}
+{"model": "LFM", "backend": "SQLite", "memory": true, "audio_bytes": 1562880, "first_audio_ms": 146, "response_done_ms": 782, "turn": 2}
+{"model": "LFM", "backend": "SQLite", "memory": true, "audio_bytes": 1428480, "first_audio_ms": 72, "response_done_ms": 578, "turn": 3}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_dropped_input_frames_total 0"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_dropped_output_frames_total 0"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_context_seconds_sum{} 0.012735"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_context_seconds_count{} 3"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_stt_seconds_sum{} 19.598508"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_stt_seconds_count{} 3"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_llm_seconds_sum{} 0.509299"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_llm_seconds_count{} 3"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_tts_seconds_sum{} 1.762994"}
+{"model": "LFM", "backend": "SQLite", "memory": true, "prometheus": "voice_duplex_tts_seconds_count{} 45"}
+{"model": "LFM", "backend": "Native", "memory": true, "audio_bytes": 364800, "first_audio_ms": 147, "response_done_ms": 278, "turn": 1}
+{"model": "LFM", "backend": "Native", "memory": true, "audio_bytes": 940800, "first_audio_ms": 70, "response_done_ms": 422, "turn": 2}
+{"model": "LFM", "backend": "Native", "memory": true, "audio_bytes": 1038720, "first_audio_ms": 74, "response_done_ms": 446, "turn": 3}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_dropped_input_frames_total 0"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_dropped_output_frames_total 0"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_context_seconds_sum{} 0.014400"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_context_seconds_count{} 3"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_stt_seconds_sum{} 19.817315"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_stt_seconds_count{} 3"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_llm_seconds_sum{} 0.179817"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_llm_seconds_count{} 3"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_tts_seconds_sum{} 0.871752"}
+{"model": "LFM", "backend": "Native", "memory": true, "prometheus": "voice_duplex_tts_seconds_count{} 25"}
+{"model": "LFM", "backend": "Native", "memory": true, "capacity_refusals": 1, "real_session_target": 2, "running": 1}
+{"model": "LFM", "backend": "Native", "memory": true, "capacity_refusals": 3, "real_session_target": 4, "running": 1}

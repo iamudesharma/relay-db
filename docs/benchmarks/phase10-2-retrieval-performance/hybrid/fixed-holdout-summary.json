@@ -1,0 +1,149 @@
+{
+  "fixed_development_profile": "normalized-5-0.25",
+  "fixed_development_settings": {
+    "fusion": "normalized",
+    "rank_window": 5,
+    "text_weight": 0.25
+  },
+  "development_selection_sha256": "175587c5cf07439531543cba94bd5e0b24e564804307256ba1118ef3c9a27b83",
+  "holdout_fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+  "cases": 64,
+  "arms": {
+    "native": {
+      "quality": {
+        "text": {
+          "cases": 64,
+          "recall": 0.6484375,
+          "precision": 0.43229166666666663,
+          "mrr": 0.8255208333333334,
+          "ndcg": 0.6621855083740504,
+          "supporting_sentence_recall": 0.6598958333333333,
+          "evidence_precision": 0.43229166666666663,
+          "all_supporting_sources": 27
+        },
+        "vector": {
+          "cases": 64,
+          "recall": 0.8203125,
+          "precision": 0.546875,
+          "mrr": 0.9270833333333334,
+          "ndcg": 0.8163812595044476,
+          "supporting_sentence_recall": 0.8333333333333334,
+          "evidence_precision": 0.546875,
+          "all_supporting_sources": 42
+        },
+        "matched_reference": {
+          "cases": 64,
+          "recall": 0.7734375,
+          "precision": 0.515625,
+          "mrr": 0.9036458333333334,
+          "ndcg": 0.7768051972870469,
+          "supporting_sentence_recall": 0.7864583333333334,
+          "evidence_precision": 0.515625,
+          "all_supporting_sources": 37
+        },
+        "selected": {
+          "cases": 64,
+          "recall": 0.8203125,
+          "precision": 0.546875,
+          "mrr": 0.9244791666666666,
+          "ndcg": 0.8201443475131263,
+          "supporting_sentence_recall": 0.8333333333333334,
+          "evidence_precision": 0.546875,
+          "all_supporting_sources": 42
+        }
+      },
+      "queries": {
+        "vector": {
+          "p95_ms": 1.730541,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "text": {
+          "p95_ms": 1.669292,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "matched_reference": {
+          "p95_ms": 2.435583,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "selected": {
+          "p95_ms": 4.716083,
+          "incomplete": 64,
+          "cases": 64
+        }
+      },
+      "raw_sha256": "b5cf23874e18103dabd8a2b9a4da56d99e49e6f766a622a5c83c4252fb1ee3e3",
+      "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88"
+    },
+    "sqlite": {
+      "quality": {
+        "text": {
+          "cases": 64,
+          "recall": 0.6484375,
+          "precision": 0.43229166666666663,
+          "mrr": 0.8255208333333334,
+          "ndcg": 0.6621855083740504,
+          "supporting_sentence_recall": 0.6598958333333333,
+          "evidence_precision": 0.43229166666666663,
+          "all_supporting_sources": 27
+        },
+        "vector": {
+          "cases": 64,
+          "recall": 0.8203125,
+          "precision": 0.546875,
+          "mrr": 0.9270833333333334,
+          "ndcg": 0.8163812595044476,
+          "supporting_sentence_recall": 0.8333333333333334,
+          "evidence_precision": 0.546875,
+          "all_supporting_sources": 42
+        },
+        "matched_reference": {
+          "cases": 64,
+          "recall": 0.7734375,
+          "precision": 0.515625,
+          "mrr": 0.9036458333333334,
+          "ndcg": 0.7768051972870469,
+          "supporting_sentence_recall": 0.7864583333333334,
+          "evidence_precision": 0.515625,
+          "all_supporting_sources": 37
+        },
+        "selected": {
+          "cases": 64,
+          "recall": 0.8203125,
+          "precision": 0.546875,
+          "mrr": 0.9244791666666666,
+          "ndcg": 0.8201443475131263,
+          "supporting_sentence_recall": 0.8333333333333334,
+          "evidence_precision": 0.546875,
+          "all_supporting_sources": 42
+        }
+      },
+      "queries": {
+        "vector": {
+          "p95_ms": 2.34075,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "text": {
+          "p95_ms": 2.722708,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "matched_reference": {
+          "p95_ms": 2.882333,
+          "incomplete": 0,
+          "cases": 64
+        },
+        "selected": {
+          "p95_ms": 1.985041,
+          "incomplete": 64,
+          "cases": 64
+        }
+      },
+      "raw_sha256": "99c522d89a9b88730847633f3aee5ba598aea859aaf707bc1ef8a026710ee283",
+      "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88"
+    }
+  }
+}

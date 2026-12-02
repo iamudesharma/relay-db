@@ -1,0 +1,12 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.08s
+     Running tests/document_query.rs (target/phase15-3-memory-vector-tests/debug/deps/document_query-ca0bbbca41a27f45)
+
+running 4 tests
+test sqlite_structured_document_query ... ok
+test native_structured_document_query ... ok
+test sqlite_structured_numeric_ranges ... ok
+test native_shared_wal_structured_numeric_ranges ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+

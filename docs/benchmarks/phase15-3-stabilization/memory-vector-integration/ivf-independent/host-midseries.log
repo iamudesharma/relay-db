@@ -1,0 +1,8 @@
+Wed Dec  2 08:32:14 UTC 2026
+14:02  up 2 days,  3:27, 1 user, load averages: 5.92 4.44 4.73
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Swapins:                                    59603262.
+Swapouts:                                   64597970.
+phase10_1_disk_vectors 1
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   761Gi   124Gi    86%    7.9M  1.3G    1%   /System/Volumes/Data

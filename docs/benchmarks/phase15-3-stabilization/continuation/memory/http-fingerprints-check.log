@@ -1,0 +1,3 @@
+target/phase15-3-cont-dual/release/relaydb: OK
+target/phase15-3-cont-native/release/relaydb: OK
+scripts/phase15_3/memory_corpus.py: OK

@@ -1,0 +1,5 @@
+{"utc": "2026-12-01T08:14:35.938989+00:00", "source": "/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2", "source_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674", "cargo_target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase9-semantic-v2-release", "prior_crud_binary_sha256": "2ec9bac0076acf0cc1668e3b57d8af25cc0c552d739a72b452bba080866e9114", "command": ["/opt/homebrew/opt/python@3.13/bin/python3.13", "docs/benchmarks/phase8-6-native/semantic_controls.py", "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase8-6-native/semantic-sustained-v2", "--seconds", "1200", "--rate", "1300", "--seed", "7204", "--repeats", "1"]}
+2026-12-01T08:17:01.887279+00:00 1 sqlite-production
+2026-12-01T08:37:03.434469+00:00 1 native-compact
+2026-12-01T08:57:07.663202+00:00 1 sqlite-device
+{"finished_utc": "2026-12-01T09:17:09.160790+00:00", "driver_exit": 0}

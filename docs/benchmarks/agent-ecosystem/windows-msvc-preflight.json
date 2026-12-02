@@ -1,0 +1,44 @@
+{
+  "recorded_at_utc": "2026-12-01T03:41:52Z",
+  "host": "macOS 27.2.1 arm64",
+  "target": "x86_64-pc-windows-msvc",
+  "rustc": {
+    "version": "1.89.0",
+    "commit": "29483883eed69d5fb4db01964cdf2af4d86e9cb2",
+    "host": "aarch64-apple-darwin"
+  },
+  "cargo_lock_sha256": "e061637c3b5b81d5ef92f226ff72efbd9e97e93b45467aca1de44de81bfa5884",
+  "target_standard_library": {
+    "url": "https://static.rust-lang.org/dist/2025-08-07/rust-std-1.89.0-x86_64-pc-windows-msvc.tar.xz",
+    "sha256": "ba81500406fdf8a3a81078df2129bd6e4793b579c9e1a498563670bccad92611",
+    "verified_against": "Rustup's installed Rust 1.89.0 channel manifest",
+    "installation": "Temporary sysroot with the checksum-verified Windows standard library and a symlink to the installed host standard library"
+  },
+  "environment": {
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS": "--sysroot <temporary-sysroot>"
+  },
+  "checks": [
+    {
+      "command": "cargo +1.89.0 check --offline --locked --target x86_64-pc-windows-msvc --target-dir <temporary-target-dir> -p relay-agent-install -p relay-studio --all-targets",
+      "exit_code": 0,
+      "elapsed_seconds": 8.22
+    },
+    {
+      "command": "cargo +1.89.0 clippy --offline --locked --target x86_64-pc-windows-msvc --target-dir <temporary-target-dir> -p relay-agent-install -p relay-studio --all-targets -- -D warnings",
+      "exit_code": 0,
+      "elapsed_seconds": 2.04
+    },
+    {
+      "command": "cargo +1.89.0 clippy --offline --locked --target x86_64-pc-windows-msvc --target-dir <temporary-target-dir> -p relay-storage-native --all-targets --all-features -- -D warnings",
+      "exit_code": 0,
+      "elapsed_seconds": 6.51
+    },
+    {
+      "command": "cargo +1.89.0 check --offline --locked --target x86_64-pc-windows-msvc --target-dir <temporary-target-dir> -p relay-cli --all-features",
+      "exit_code": 101,
+      "status": "blocked by missing Windows C runtime headers",
+      "diagnostic": "ring 0.17.14 C build for x86_64-pc-windows-msvc: fatal error: 'assert.h' file not found"
+    }
+  ],
+  "coverage": "Target Rust type checking and linting for the installer, Studio's platform stub and the experimental native storage crate. Native Windows linking, executable tests and hosted CI are pending."
+}

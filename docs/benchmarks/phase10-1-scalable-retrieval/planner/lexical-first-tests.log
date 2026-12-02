@@ -1,0 +1,57 @@
+   Compiling serde_json v1.0.154
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: type alias `Identifiers` is never used
+  --> crates/relay-core/src/retrieval_text.rs:17:6
+   |
+17 | type Identifiers = SortedList<()>;
+   |      ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `relay-core` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 5.62s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-13dfc7e66120e88d)
+
+running 8 tests
+test retrieval_text::tests::missing_required_token_revalidates_authority_before_an_empty_reply ... ok
+test retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings ... FAILED
+test retrieval_text::tests::visit_budget_bounds_lexical_and_exact_identifier_postings ... ok
+test retrieval_text::tests::replace_delete_and_refused_replacement_preserve_consistent_indexes ... ok
+test retrieval_text::tests::scratch_and_cancelled_build_fail_before_publication ... ok
+test retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 ... FAILED
+test retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings ... FAILED
+test retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes ... FAILED
+
+failures:
+
+---- retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings stdout ----
+
+thread 'retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings' (3773091) panicked at crates/relay-core/src/retrieval_text/tests.rs:148:20:
+called `Result::unwrap()` on an `Err` value: Layout("inconsistent full-text index")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 stdout ----
+
+thread 'retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25' (3773087) panicked at crates/relay-core/src/retrieval_text/tests.rs:70:20:
+called `Result::unwrap()` on an `Err` value: Layout("inconsistent full-text index")
+
+---- retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings stdout ----
+
+thread 'retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings' (3773088) panicked at crates/relay-core/src/retrieval_text/tests.rs:141:20:
+called `Result::unwrap()` on an `Err` value: Layout("inconsistent full-text index")
+
+---- retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes stdout ----
+
+thread 'retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes' (3773085) panicked at crates/relay-core/src/retrieval_text/tests.rs:193:20:
+called `Result::unwrap()` on an `Err` value: Layout("inconsistent full-text index")
+
+
+failures:
+    retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes
+    retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25
+    retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings
+    retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings
+
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.16s
+
+error: test failed, to rerun pass `-p relay-core --lib`

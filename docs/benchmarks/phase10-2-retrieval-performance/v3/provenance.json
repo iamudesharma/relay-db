@@ -1,0 +1,19 @@
+{
+  "release": {
+    "source_archive_sha256": "87cce8333ddffe153f0404804c2ce6f874738a52e7795b3faec1eb0bf5fd22a0",
+    "base_revision": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+    "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88",
+    "rust_probe_sha256": "6b4c530a98b4b90a0ed7a16235f7ae4f6136e9f5a5cdcf6c44879ff9abc2bfa7",
+    "disk_vectors_example_sha256": "12fec54ef704514522832e7fd0f894b07193ec3cebd47e3ba840c3f90fc13b6d",
+    "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "build": "rustup run stable cargo build --release --locked --offline -j 4 -p relay-cli -p relay-client -p relay-core --features relay-cli/graph,relay-cli/native-shared-wal,relay-cli/studio,relay-client/graph,relay-core/native-multimodel,relay-core/native-shared-wal --bin relaydb --example phase11_graphrag --example phase10_1_disk_vectors"
+  },
+  "fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+  "drivers": {
+    "hotpot_bench.py": "3b7fa29e83638a254ca173c9c83a14b12e248567b25fbaf0200c5c7208befb59",
+    "verify.py": "0c6d40142f526457ce8f552b0cbde67c5e59f8f10c179468b525b933a624d107",
+    "mixed.py": "0b0116a08c10fe76d01a94a3fbd38a2d47e5b543800771d453180308e252c4c9",
+    "runtime.py": "f522f1bfa5c57e8e2bda1e6a49c51b5602145980153448c2efd8400b8eefe967"
+  }
+}

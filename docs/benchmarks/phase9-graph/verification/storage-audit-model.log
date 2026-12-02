@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-storage-check/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7m 59s
+     Running tests/phase9_storage.rs (target/debug/deps/phase9_storage-43533da2bcd2947b)
+
+running 6 tests
+test create_and_update_validate_every_property_before_admission ... ok
+test history_eviction_reports_an_explicit_resynchronization_frontier ... ok
+test intermediate_states_of_one_transaction_hold_no_historical_endpoint_or_vector ... ok
+test model_wire_rejects_undeclared_scope_and_cross_partition_endpoint_fields ... ok
+test scoped_graph_commits_recover_with_history_indexes_and_idempotent_events ... ok
+test unique_identifiers_merges_and_vector_history_reject_dangling_references ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.51s
+

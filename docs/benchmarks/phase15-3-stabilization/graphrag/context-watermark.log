@@ -1,0 +1,9 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.11s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-7149e4b561586044)
+
+running 1 test
+test database::graphrag::context::trace_tests::final_context_watermark_fences_concurrent_publication_and_deletion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.26s
+

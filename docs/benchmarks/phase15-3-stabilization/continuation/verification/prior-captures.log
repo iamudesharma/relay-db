@@ -1,0 +1,17 @@
+docs/benchmarks/phase15-3-stabilization/lexical/native-2000.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/lexical/native.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/lexical/sqlite-2000.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/lexical/sqlite.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/maintenance/native/http.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/maintenance/native/operations.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/maintenance/sqlite/http.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/maintenance/sqlite/operations.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/memory/native-1000/capture.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/memory/native-10000/capture.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/memory/sqlite-1000/capture.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/memory/sqlite-10000/capture.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/vector/esci-100k-native.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/vector/esci-100k-sqlite.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/vector/mixed-10k-1536-native.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/vector/mixed-10k-1536-sqlite.jsonl: OK
+docs/benchmarks/phase15-3-stabilization/vector/processes.jsonl: OK

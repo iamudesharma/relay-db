@@ -1,0 +1,7 @@
+target/phase15-2-native-only/release/relaydb: OK
+target/phase15-2-dual/release/relaydb: OK
+target/phase15-2-dual/release/relaydb-studio: OK
+target/phase15-2-dual/release/examples/phase15_2_catalog: OK
+target/phase15-1-frozen/phase12_memory: OK
+target/phase15-1-frozen/relaydb: OK
+target/phase15-2-frozen/relaydb-sqlite-only: OK

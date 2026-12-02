@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running unittests src/lib.rs (target/phase15-3-memory-vector-tests/debug/deps/relay_core-7149e4b561586044)
+
+running 2 tests
+test sqlite::structured_documents::tests::empty_plan_does_not_open_a_document_cursor ... ok
+test sqlite::structured_documents::tests::sql_plan_seeks_the_scoped_id_range_with_typed_predicates ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 0.02s
+

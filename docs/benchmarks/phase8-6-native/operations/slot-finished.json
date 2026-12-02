@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-01T06:08:19.098876+00:00",
+  "status": "completed",
+  "http_exit_code": 0,
+  "linux_exit_code": 0,
+  "http_cases_reconciled": 6,
+  "linux_passed": 18,
+  "linux_ignored_process_fixture": 1,
+  "http_archive_sha256": "fa5e8903648cb9fcafcbc265042b40f4e2da871f27a2fe345d15333b5c16feb3",
+  "http_executable_sha256": "a3306e217a1d1b6c56a03517677f43b9f73f5b230b412407583cb787e459c9d0",
+  "artifacts": [
+    "http-release.json",
+    "http-release-build.log",
+    "paced-final/results.jsonl",
+    "paced-console.log",
+    "paced-reconciled.jsonl",
+    "paced-final/1-native-compact-events.csv.gz",
+    "paced-final/1-sqlite-device.csv.gz",
+    "paced-final/1-sqlite-production.csv.gz",
+    "paced-final/2-native-compact-events.csv.gz",
+    "paced-final/2-sqlite-device.csv.gz",
+    "paced-final/2-sqlite-production.csv.gz",
+    "linux-functional.log",
+    "linux-functional-retry.log",
+    "linux-orbstack-stop.txt",
+    "linux-desktop-image.log",
+    "linux-desktop-functional.log"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "backend": "sqlite",
+  "argv": [
+    "scripts/phase10/esci_retrieval.py",
+    "--relaydb",
+    "target/phase10-qualified/relaydb",
+    "--backend",
+    "sqlite",
+    "target/phase10-text/shopping-inputs",
+    "docs/benchmarks/phase10-vector-fulltext/shopping/sqlite"
+  ],
+  "binary_sha256": "f993b563243d2c8c06af37bfe0b543dba58816505a3b4b8244b2fabee0466834",
+  "source_sha256": "11371ee03990fed4e154a11a65e8fdccd5514557b2c4cb11b3f404b629b7ddc8",
+  "prepared_manifest_sha256": "5dfa5f8e52c49339e6ca42241d69297c96f80267bf5d5c1dde9bcf8c092d63d3",
+  "start": "2026-12-01T10:35:14.996764+00:00"
+}

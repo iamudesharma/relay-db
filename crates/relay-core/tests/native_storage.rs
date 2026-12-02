@@ -270,6 +270,7 @@ fn native_adapter_unsupported_surfaces_are_explicit() {
     assert!(row.is_none());
 }
 
+#[cfg(feature = "sqlite-backend")]
 #[tokio::test]
 async fn native_and_sqlite_preserve_atomic_document_and_replay_semantics() {
     use relay_core::{Database, Options};
@@ -377,6 +378,7 @@ async fn embedded_native_uses_catalog_routes_and_persists_large_documents_and_ev
     );
     assert!(db.doctor().await.is_err());
     db.close().await.unwrap();
+    #[cfg(feature = "sqlite-backend")]
     assert!(Database::open(Options::new(dir.path())).await.is_err());
     let db = Database::open(options).await.unwrap();
     assert_eq!(

@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.25s
+     Running unittests src/lib.rs (target/phase15-3-memory-vector-tests/debug/deps/relay_core-7149e4b561586044)
+
+running 2 tests
+test database::document_query::plan::tests::selects_empty_keys_or_documents_with_one_bounded_lookahead ... ok
+test database::document_query::plan::tests::typed_predicates_preserve_null_and_exact_integer_real_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 0.00s
+

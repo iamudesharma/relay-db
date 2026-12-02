@@ -1,0 +1,14 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.00s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-23ce2a7dcb0f4300)
+
+running 5 tests
+test backup::tests::native_catalog_archive_rejects_catalog_and_manifest_corruption ... ok
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+test backup::tests::abrupt_shared_restore_preserves_the_archive_and_can_be_retried ... ok
+test backup::tests::legacy_native_archive_converts_to_a_fresh_native_catalog ... ok
+test backup::tests::interrupted_conversion_can_be_quarantined_then_retried_in_either_direction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 59 filtered out; finished in 2.55s
+

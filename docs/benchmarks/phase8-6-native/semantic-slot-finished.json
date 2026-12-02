@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-01T07:17:47.539726+00:00",
+  "status": "completed_with_failures",
+  "driver_exit_code": 1,
+  "timed_children_exited": 3,
+  "all_request_counts_reconciled": true,
+  "all_recovered_state_checks_passed": false,
+  "v1_binary_sha256": "78045b2291233e46ebf0bd5158fac699388cfaa0de106d1415f4a83500a3b533",
+  "v1_windows": [
+    {
+      "profile": "sqlite-production",
+      "started": "2026-12-01T06:10:42.324549+00:00",
+      "ended": "2026-12-01T06:30:43.504874+00:00",
+      "exit_code": 1,
+      "raw": "semantic-sustained/trial-1-sqlite-production.jsonl"
+    },
+    {
+      "profile": "native-compact",
+      "started": "2026-12-01T06:30:43.513201+00:00",
+      "ended": "2026-12-01T06:50:45.437658+00:00",
+      "exit_code": 1,
+      "raw": "semantic-sustained/trial-1-native-compact.jsonl"
+    },
+    {
+      "profile": "sqlite-device",
+      "started": "2026-12-01T06:50:45.506624+00:00",
+      "ended": "2026-12-01T07:10:46.903401+00:00",
+      "exit_code": 1,
+      "raw": "semantic-sustained/trial-1-sqlite-device.jsonl"
+    }
+  ],
+  "v1_reconciliation": "semantic-sustained/reconciled.jsonl",
+  "probe_baseline": "semantic-history-budget/baseline.log",
+  "probe_candidate": "semantic-history-budget/candidate-isolated.log",
+  "v2_strict_probe_passed_both_backends": true,
+  "v2_focused_tests_passed": 19,
+  "v2_core_feature_strict_clippy": true,
+  "v2_source_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "v2_manifest": "../phase9-graph/qualified-source-v2.json"
+}

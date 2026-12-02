@@ -1,0 +1,188 @@
+{
+  "offered": 150000,
+  "dispatched": 150000,
+  "in_window": 149999,
+  "drain_ok": 1,
+  "outcomes": {
+    "OK": 150000
+  },
+  "queue_peak": 8,
+  "workers": 64,
+  "queue_limit": 256,
+  "samples": [
+    {
+      "issued_us": 1744,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 1000026,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 2000031,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 3000033,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 4000032,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 5000020,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 6000028,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 7000031,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 8000057,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 9000031,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 10000025,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 11000030,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 12000030,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 13000034,
+      "queue": 0,
+      "server_process": null
+    },
+    {
+      "issued_us": 14000029,
+      "queue": 0,
+      "server_process": null
+    }
+  ],
+  "lateness_limit_us": 20000,
+  "in_window_per_second": 9999.933333333332,
+  "generator_cpu_seconds": 5.57738,
+  "generator_max_rss_native_units": 61947904,
+  "timings": {
+    "generator_lateness_us": {
+      "p50": 33,
+      "p95": 76,
+      "p99": 119
+    },
+    "client_queue_us": {
+      "p50": 16,
+      "p95": 32,
+      "p99": 51
+    },
+    "write_us": {
+      "p50": 121,
+      "p95": 171,
+      "p99": 209
+    },
+    "write_transport_us": {
+      "p50": 73,
+      "p95": 91,
+      "p99": 107
+    },
+    "read_us": {
+      "p50": 58,
+      "p95": 113,
+      "p99": 165
+    },
+    "read_transport_us": {
+      "p50": 5,
+      "p95": 13,
+      "p99": 19
+    }
+  },
+  "backend": "generator",
+  "duration_s": 15,
+  "rate": 10000,
+  "tenant_policy": null,
+  "host_before": {
+    "cpu": "Apple M1 Pro",
+    "model": "MacBookPro18,3",
+    "architecture": "arm64",
+    "logical_cpus": 10,
+    "physical_ram_bytes": "17179869184",
+    "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "os_version": "27.2.1",
+    "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1699829440 164056832    92%    /System/Volumes/Data",
+    "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+    "host_load_1_5_15": [
+      3.1201171875,
+      6.654296875,
+      11.82861328125
+    ],
+    "power": "Now drawing from 'AC Power'",
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "storage": {
+      "FileSystemPersonality": null,
+      "FilesystemType": "apfs",
+      "BusProtocol": "Apple Fabric",
+      "MediaName": "",
+      "SolidState": true,
+      "Internal": true,
+      "TotalSize": 994662584320
+    },
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4709.\nPages active:                                 219110.\nPages inactive:                               217595.\nPages speculative:                               530.\nPages throttled:                                   0.\nPages wired down:                             184328.\nPages purgeable:                                  26.\n\"Translation faults\":                     7843731461.\nPages copy-on-write:                       126774138.\nPages zero filled:                        1349551264.\nPages reactivated:                        3172125743.\nPages purged:                               55675096.\nFile-backed pages:                            104718.\nAnonymous pages:                              332517.\nPages stored in compressor:                   800636.\nPages occupied by compressor:                 370108.\nDecompressions:                           3407001594.\nCompressions:                             3603542733.\nPageins:                                   118009165.\nPageouts:                                    7569178.\nSwapins:                                    63320056.\nSwapouts:                                   68424194."
+  },
+  "host_after": {
+    "cpu": "Apple M1 Pro",
+    "model": "MacBookPro18,3",
+    "architecture": "arm64",
+    "logical_cpus": 10,
+    "physical_ram_bytes": "17179869184",
+    "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "os_version": "27.2.1",
+    "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1699832464 164053808    92%    /System/Volumes/Data",
+    "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+    "host_load_1_5_15": [
+      3.44287109375,
+      6.55517578125,
+      11.70263671875
+    ],
+    "power": "Now drawing from 'AC Power'",
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "storage": {
+      "FileSystemPersonality": null,
+      "FilesystemType": "apfs",
+      "BusProtocol": "Apple Fabric",
+      "MediaName": "",
+      "SolidState": true,
+      "Internal": true,
+      "TotalSize": 994662584320
+    },
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4185.\nPages active:                                 213980.\nPages inactive:                               210049.\nPages speculative:                              1101.\nPages throttled:                                   0.\nPages wired down:                             181217.\nPages purgeable:                                  18.\n\"Translation faults\":                     7843914102.\nPages copy-on-write:                       126780160.\nPages zero filled:                        1349586307.\nPages reactivated:                        3172224208.\nPages purged:                               55680155.\nFile-backed pages:                            102359.\nAnonymous pages:                              322771.\nPages stored in compressor:                   822430.\nPages occupied by compressor:                 385848.\nDecompressions:                           3407059235.\nCompressions:                             3603625165.\nPageins:                                   118011588.\nPageouts:                                    7569178.\nSwapins:                                    63320088.\nSwapouts:                                   68424194."
+  },
+  "binary_sha256": null,
+  "native_before": null,
+  "writer_before": null
+}

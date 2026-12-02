@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase9-graph/age/run.py", line 151, in <module>
+    main()
+    ~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase9-graph/age/run.py", line 143, in main
+    run_reference(record, env, Path(scratch))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase9-graph/age/run.py", line 59, in run_reference
+    raise RuntimeError(init.stderr)
+RuntimeError: 2026-12-01 12:59:47.656 IST [39595] FATAL:  could not create shared memory segment: Operation not permitted
+2026-12-01 12:59:47.656 IST [39595] DETAIL:  Failed system call was shmget(key=182879983, size=56, 03600).
+child process exited with exit code 1
+initdb: removing data directory "/tmp/r9-age-wt4y5vxy/data"
+

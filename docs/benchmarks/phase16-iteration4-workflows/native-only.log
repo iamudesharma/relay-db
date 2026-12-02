@@ -1,0 +1,26 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 39.72s
+     Running tests/durable_jobs.rs (target/phase16-iteration3-tests/debug/deps/durable_jobs-7cbb4b4a73d0d8d8)
+
+running 7 tests
+test batch_transitions_are_atomic_scoped_and_retryable ... ok
+test bounded_internal_worker_and_ordinary_backup_and_purge ... ok
+test competing_batch_claims_commit_distinct_generations ... ok
+test durable_job_lease_child ... ignored, isolated worker fixture
+test enqueue_and_claim_replay_are_atomic_and_scoped ... ok
+test restart_recovers_expired_lease_and_fences_old_worker ... ok
+test worker_loss_recovers_every_batch_lease ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.08s
+
+     Running tests/durable_workflows.rs (target/phase16-iteration3-tests/debug/deps/durable_workflows-6c847241cd55c3d3)
+
+running 4 tests
+test durable_workflow_child ... ignored, isolated workflow worker fixture
+test workflow_bounds_scope_document_rollback_and_purge ... ok
+test workflow_branch_and_join_recover_after_worker_loss_with_document_replay ... ok
+test workflow_failure_propagates_and_cancellation_fences_claims ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.27s
+

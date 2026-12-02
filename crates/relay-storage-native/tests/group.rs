@@ -145,8 +145,16 @@ fn tentative_receipt_is_not_acknowledged_on_an_ambiguous_group_barrier() {
         );
         Ok(None)
     });
-    let results = engine.commit_prepared_group(vec![first, retry]);
-    assert!(results.iter().all(|result| result.is_err()));
+    let duplicate = PreparedTransaction::new(options("same"), 1024, |view| {
+        assert!(view.get(b"receipt")?.is_some());
+        Err(relay_storage_native::Error::Conflict)
+    });
+    let results = engine.commit_prepared_group(vec![first, retry, duplicate]);
+    assert!(
+        results
+            .iter()
+            .all(|result| matches!(result, Err(relay_storage_native::Error::Io(_))))
+    );
     assert!(engine.get(b"receipt").unwrap().is_none());
     drop(engine);
     let restored = Engine::open(data).unwrap();
@@ -154,4 +162,158 @@ fn tentative_receipt_is_not_acknowledged_on_an_ambiguous_group_barrier() {
         restored.get(b"receipt").unwrap().as_deref(),
         Some(b"committed".as_slice())
     );
+}
+
+#[test]
+fn scheduler_group_can_span_multiple_kernel_barriers_in_request_order() {
+    use relay_storage_native::{Config, PreparedTransaction};
+    let dir = tempfile::tempdir().unwrap();
+    let engine = Engine::open_with_config(
+        dir.path().join("db"),
+        Config {
+            max_group_entries: 1,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    let requests = (0..3)
+        .map(|n| {
+            PreparedTransaction::new(options("same"), 1024, move |view| {
+                assert_eq!(
+                    view.get(b"counter")?,
+                    if n == 0 { None } else { Some(vec![n - 1]) }
+                );
+                let mut batch = WriteBatch::new();
+                batch.put(b"counter", [n]);
+                Ok(Some(batch))
+            })
+        })
+        .collect();
+    for (i, result) in engine
+        .commit_prepared_group(requests)
+        .into_iter()
+        .enumerate()
+    {
+        assert_eq!(result.unwrap().unwrap().sequence, i as u64 + 1);
+    }
+    assert_eq!(engine.wal_commit_stats().groups, 3);
+}
+
+fn set_counter_after(
+    options: CommitOptions,
+    max_bytes: usize,
+    value: u8,
+) -> relay_storage_native::PreparedTransaction {
+    relay_storage_native::PreparedTransaction::new(options, max_bytes, move |view| {
+        let expected = value.checked_sub(1).map(|previous| vec![previous]);
+        if view.get(b"approved-counter")? != expected {
+            return Err(relay_storage_native::Error::Conflict);
+        }
+        let mut batch = WriteBatch::new();
+        batch.put(b"approved-counter", [value]);
+        Ok(Some(batch))
+    })
+}
+
+#[test]
+fn mixed_priority_members_observe_preceding_tenants_across_barriers() {
+    use relay_storage_native::{Config, Error};
+    let dir = tempfile::tempdir().unwrap();
+    let engine = Engine::open_with_config(
+        dir.path().join("ordered"),
+        Config {
+            max_group_bytes: 2048,
+            per_tenant_group: 1,
+            max_pending_bytes: 8192,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    let members = vec![
+        set_counter_after(CommitOptions::new(Priority::Bulk, "a"), 1024, 0),
+        // Admission rejection has no ordinal in the accepted sequence.
+        set_counter_after(CommitOptions::new(Priority::Voice, "rejected"), 8193, 100),
+        set_counter_after(CommitOptions::new(Priority::Voice, "a"), 1024, 1),
+        set_counter_after(CommitOptions::new(Priority::Realtime, "b"), 1024, 2),
+        set_counter_after(CommitOptions::new(Priority::Voice, "c"), 1024, 3),
+    ];
+    let mut outcomes = engine.commit_prepared_group(members).into_iter();
+    assert_eq!(outcomes.next().unwrap().unwrap().unwrap().sequence, 1);
+    assert!(matches!(outcomes.next().unwrap(), Err(Error::Overloaded)));
+    for expected in 2..=4 {
+        assert_eq!(
+            outcomes.next().unwrap().unwrap().unwrap().sequence,
+            expected
+        );
+    }
+    assert_eq!(engine.get(b"approved-counter").unwrap(), Some(vec![3]));
+    assert_eq!(engine.wal_commit_stats().groups, 3);
+}
+
+#[test]
+fn same_lane_tenant_quota_never_reorders_an_approved_group() {
+    use relay_storage_native::Config;
+    let dir = tempfile::tempdir().unwrap();
+    let engine = Engine::open_with_config(
+        dir.path().join("ordered"),
+        Config {
+            per_tenant_group: 1,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    let members = ["a", "a", "b"]
+        .into_iter()
+        .enumerate()
+        .map(|(i, tenant)| set_counter_after(options(tenant), 1024, i as u8))
+        .collect();
+    let outcomes = engine.commit_prepared_group(members);
+    let sequences = outcomes
+        .into_iter()
+        .map(|outcome| outcome.unwrap().unwrap().sequence)
+        .collect::<Vec<_>>();
+    assert_eq!(sequences, [1, 2, 3]);
+    assert_eq!(engine.wal_commit_stats().groups, 2);
+}
+
+#[test]
+fn ambiguous_split_barrier_keeps_prior_ack_and_stops_later_preparation() {
+    use relay_storage_native::{Config, Error, FaultVfs, FileVfs, PreparedTransaction, Vfs};
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("ordered");
+    let data: Arc<dyn Vfs> = Arc::new(FileVfs::open(&path).unwrap());
+    let wal = Arc::new(FaultVfs::new(Arc::new(
+        FileVfs::open(&dir.path().join("ordered-wal")).unwrap(),
+    )));
+    let engine = Engine::open_with_vfs(
+        data,
+        wal.clone(),
+        Config {
+            max_group_entries: 1,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    wal.fail_syncs_after(wal.syncs() + 1);
+    let later_ran = Arc::new(AtomicBool::new(false));
+    let observed = later_ran.clone();
+    let requests = vec![
+        set_counter_after(CommitOptions::new(Priority::Bulk, "first"), 1024, 0),
+        set_counter_after(CommitOptions::new(Priority::Voice, "second"), 1024, 1),
+        PreparedTransaction::new(options("third"), 1024, move |_| {
+            observed.store(true, Ordering::Relaxed);
+            Ok(None)
+        }),
+    ];
+    let mut outcomes = engine.commit_prepared_group(requests).into_iter();
+    assert_eq!(outcomes.next().unwrap().unwrap().unwrap().sequence, 1);
+    assert!(matches!(outcomes.next().unwrap(), Err(Error::Io(_))));
+    assert!(matches!(outcomes.next().unwrap(), Err(Error::Poisoned)));
+    assert!(!later_ran.load(Ordering::Relaxed));
+    assert_eq!(engine.get(b"approved-counter").unwrap(), Some(vec![0]));
+    drop(engine);
+    // FaultVfs kept the complete unacknowledged second frame on disk.
+    let reopened = Engine::open(&path).unwrap();
+    assert_eq!(reopened.get(b"approved-counter").unwrap(), Some(vec![1]));
 }

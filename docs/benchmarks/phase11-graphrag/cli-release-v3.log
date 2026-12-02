@@ -1,0 +1,65 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-core)
+   Compiling ed25519 v3.0.0
+   Compiling crypto-primes v0.7.2
+   Compiling pkcs1 v0.8.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling unicode-general-category v1.1.0
+   Compiling anstyle v1.0.14
+   Compiling fastrand v2.5.0
+   Compiling anstyle-query v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling colorchoice v1.0.5
+   Compiling mime v0.3.18
+   Compiling anstream v1.0.0
+   Compiling tempfile v3.27.0
+   Compiling axum-core v0.5.6
+   Compiling schemars_derive v1.2.3
+   Compiling ref-cast v1.0.27
+   Compiling rsa v0.10.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling simple_asn1 v0.6.4
+   Compiling p256 v0.14.0
+   Compiling p384 v0.14.0
+   Compiling pem v4.0.0
+   Compiling futures-executor v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling chacha20 v0.10.2
+   Compiling tinyvec v1.13.3
+   Compiling matchit v0.8.4
+   Compiling rmcp v3.12.0
+   Compiling dyn-clone v1.0.20
+   Compiling heck v0.5.0
+   Compiling jiff-core v1.0.2
+   Compiling winnow v1.0.5
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-protocol)
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.2
+   Compiling clap_builder v4.6.10
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-client)
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling jiff v1.0.3
+   Compiling clap_derive v4.6.9
+   Compiling jsonwebtoken v12.0.0
+   Compiling schemars v1.2.3
+   Compiling unicode-normalization v0.1.26
+   Compiling axum v0.8.9
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling uuid v1.26.1
+   Compiling async-trait v0.1.92
+   Compiling pastey v0.2.3
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling clap v4.6.10
+   Compiling jsonc-parser v0.34.0
+   Compiling relay-agent-install v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-agent-install)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-server)
+   Compiling relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-mcp)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase11-final-src-v3/crates/relay-cli)
+    Finished `release` profile [optimized] target(s) in 1m 42s

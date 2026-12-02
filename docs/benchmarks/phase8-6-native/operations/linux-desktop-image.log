@@ -1,0 +1,9 @@
+docker.io/library/rust@sha256:4732ca96fd086cb9be682050c3f0176288eebaac2b80aa2bcefccfaf198e1950: Pulling from library/rust
+74f1dcfcc9c8: Already exists
+4eabf5cd4bc1: Pulling fs layer
+4eabf5cd4bc1: Verifying Checksum
+4eabf5cd4bc1: Download complete
+4eabf5cd4bc1: Pull complete
+Digest: sha256:4732ca96fd086cb9be682050c3f0176288eebaac2b80aa2bcefccfaf198e1950
+Status: Downloaded newer image for rust@sha256:4732ca96fd086cb9be682050c3f0176288eebaac2b80aa2bcefccfaf198e1950
+docker.io/library/rust:1.96.0-slim-bookworm@sha256:4732ca96fd086cb9be682050c3f0176288eebaac2b80aa2bcefccfaf198e1950

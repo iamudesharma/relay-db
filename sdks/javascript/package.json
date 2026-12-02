@@ -2,7 +2,9 @@
   "name": "relaydb-client",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
+  "files": ["index.js", "index.d.ts"],
   "exports": {".": {"types": "./index.d.ts", "default": "./index.js"}},
   "engines": {"node": ">=22"}
 }

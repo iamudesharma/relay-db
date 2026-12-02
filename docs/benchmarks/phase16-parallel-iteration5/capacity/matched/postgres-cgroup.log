@@ -1,0 +1,20 @@
+cpu.stat
+usage_usec 32100757
+user_usec 16397416
+system_usec 15703340
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak
+1285025792
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=12288 wbytes=1799483392 rios=3 wios=34611 dbytes=0 dios=0

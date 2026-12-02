@@ -1,0 +1,2720 @@
+{
+  "fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+  "fixed": {
+    "sqlite_native_order_and_evidence_identity_match": true,
+    "totals": {
+      "same_cases": 51,
+      "changed_top_three_order": 53,
+      "changed_top_three_set": 38,
+      "labeled_sources": 128,
+      "vector_hits": 105,
+      "hybrid_hits": 99,
+      "lost_labeled_sources": 10,
+      "gained_labeled_sources": 4,
+      "lost_sources_in_lexical_capture": 10,
+      "fewer_cases": 10,
+      "more_cases": 3
+    },
+    "cases": [
+      {
+        "case": "5a7c5a87554299683c1c62eb",
+        "labeled": [
+          "17b5bb384ea816a81347d9a0",
+          "1961e6448e869bac328f132c"
+        ],
+        "vector_top_three": [
+          "1961e6448e869bac328f132c",
+          "adb18f5cc19f0d7bc2313c44",
+          "bfa7a1d2116dbf2d2197735f"
+        ],
+        "hybrid_top_three": [
+          "1961e6448e869bac328f132c",
+          "bfa7a1d2116dbf2d2197735f",
+          "adb18f5cc19f0d7bc2313c44"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7293655542991f9a20c4ff",
+        "labeled": [
+          "3ff92349b77056e2aa9c04c0",
+          "555902e726956fa045d5abbf"
+        ],
+        "vector_top_three": [
+          "22deeb5a92317c6104e1c8bc",
+          "3ff92349b77056e2aa9c04c0",
+          "0434d6a447ba9d1e138c6278"
+        ],
+        "hybrid_top_three": [
+          "3ff92349b77056e2aa9c04c0",
+          "22deeb5a92317c6104e1c8bc",
+          "66b487d561c42170c0c97d9a"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8affca55429971feec45e3",
+        "labeled": [
+          "912d76170e8dad28e1599405",
+          "9f87038ff319b42903583fb9"
+        ],
+        "vector_top_three": [
+          "912d76170e8dad28e1599405",
+          "2b5106f7a1852ee79e5f95fc",
+          "9f87038ff319b42903583fb9"
+        ],
+        "hybrid_top_three": [
+          "912d76170e8dad28e1599405",
+          "24dcc1d0926c195c61779092",
+          "2b5106f7a1852ee79e5f95fc"
+        ],
+        "lost": [
+          "9f87038ff319b42903583fb9"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "9f87038ff319b42903583fb9": 7
+        }
+      },
+      {
+        "case": "5addfdfa5542997dc790710b",
+        "labeled": [
+          "541d82a0267b8bc5458eb808",
+          "b7fef74605bd657db202bc51"
+        ],
+        "vector_top_three": [
+          "b7fef74605bd657db202bc51",
+          "46de955d0243817df7138ffa",
+          "541d82a0267b8bc5458eb808"
+        ],
+        "hybrid_top_three": [
+          "b7fef74605bd657db202bc51",
+          "46de955d0243817df7138ffa",
+          "541d82a0267b8bc5458eb808"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7b895c5542997c3ec97206",
+        "labeled": [
+          "8fc96ebdcf0831dae964d6c0",
+          "f73fd2cfb220cdbff9ea479a"
+        ],
+        "vector_top_three": [
+          "f73fd2cfb220cdbff9ea479a",
+          "8fc96ebdcf0831dae964d6c0",
+          "cc706001706777d3d7a4ecfc"
+        ],
+        "hybrid_top_three": [
+          "f73fd2cfb220cdbff9ea479a",
+          "8fc96ebdcf0831dae964d6c0",
+          "7648b4602a9d29f516bfdafe"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a84e4bc5542997b5ce3ff81",
+        "labeled": [
+          "ac1d0fe032da8cf0506fffea",
+          "baf42ba1a6e4881284c001b4"
+        ],
+        "vector_top_three": [
+          "baf42ba1a6e4881284c001b4",
+          "ac1d0fe032da8cf0506fffea",
+          "38aaafdace3e1b25fd3b7f82"
+        ],
+        "hybrid_top_three": [
+          "baf42ba1a6e4881284c001b4",
+          "38aaafdace3e1b25fd3b7f82",
+          "ac1d0fe032da8cf0506fffea"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae3249555429928c423962f",
+        "labeled": [
+          "b6d124a1093c8d6cdf76bb59",
+          "b71025e422d5b0bb284501ff"
+        ],
+        "vector_top_three": [
+          "b71025e422d5b0bb284501ff",
+          "b6d124a1093c8d6cdf76bb59",
+          "3231a3f5598d8bad210d969c"
+        ],
+        "hybrid_top_three": [
+          "b71025e422d5b0bb284501ff",
+          "b6d124a1093c8d6cdf76bb59",
+          "3231a3f5598d8bad210d969c"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adc99ba5542994ed6169ba9",
+        "labeled": [
+          "1b7366c507cb8dcd83951fab",
+          "cc85ff21ab822721b4d33e57"
+        ],
+        "vector_top_three": [
+          "1b7366c507cb8dcd83951fab",
+          "e8e0ee195753e32eb7f3b88c",
+          "cfdb79c1150173ed6ea28465"
+        ],
+        "hybrid_top_three": [
+          "e8e0ee195753e32eb7f3b88c",
+          "1b7366c507cb8dcd83951fab",
+          "cfdb79c1150173ed6ea28465"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a88bd1d554299206df2b357",
+        "labeled": [
+          "59889f415a4ba85be10c49ec",
+          "fd3033500c15d4e5ead8ee54"
+        ],
+        "vector_top_three": [
+          "59889f415a4ba85be10c49ec",
+          "fd3033500c15d4e5ead8ee54",
+          "8928e1befdfb83b546c5672f"
+        ],
+        "hybrid_top_three": [
+          "59889f415a4ba85be10c49ec",
+          "fd3033500c15d4e5ead8ee54",
+          "8928e1befdfb83b546c5672f"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a73520c5542994cef4bc53f",
+        "labeled": [
+          "916a0b9c11488f7f8fcc2151",
+          "98717b10877bbf2f4006fc6e"
+        ],
+        "vector_top_three": [
+          "916a0b9c11488f7f8fcc2151",
+          "03eef78c6dae16eadf6eeda7",
+          "e8bf858e81e090a6b60a4be8"
+        ],
+        "hybrid_top_three": [
+          "916a0b9c11488f7f8fcc2151",
+          "965a755319c5101162062648",
+          "03eef78c6dae16eadf6eeda7"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a85e5345542991dd0999ebb",
+        "labeled": [
+          "324039e389f2caef3e642e28",
+          "4867be8e6d5f56219bff03b1"
+        ],
+        "vector_top_three": [
+          "324039e389f2caef3e642e28",
+          "4867be8e6d5f56219bff03b1",
+          "d6e9910263f9b031cd098d80"
+        ],
+        "hybrid_top_three": [
+          "324039e389f2caef3e642e28",
+          "d6e9910263f9b031cd098d80",
+          "2bf7d8918de6c6dd630489f4"
+        ],
+        "lost": [
+          "4867be8e6d5f56219bff03b1"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "4867be8e6d5f56219bff03b1": 9
+        }
+      },
+      {
+        "case": "5ae7766455429952e35ea920",
+        "labeled": [
+          "48a91d88810807de45a8697b",
+          "72d407638c59a10ecef7d81f"
+        ],
+        "vector_top_three": [
+          "72d407638c59a10ecef7d81f",
+          "48a91d88810807de45a8697b",
+          "f9c606fcf965a652ed458caa"
+        ],
+        "hybrid_top_three": [
+          "72d407638c59a10ecef7d81f",
+          "48a91d88810807de45a8697b",
+          "6e12822afbd7d7507a1e2d1b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5abd573c55429924427fcfb7",
+        "labeled": [
+          "886eed4942887f5a2c01ee77",
+          "94e84ec6df0601a5fb354d98"
+        ],
+        "vector_top_three": [
+          "94e84ec6df0601a5fb354d98",
+          "886eed4942887f5a2c01ee77",
+          "5de475ef7b9a014759d00a12"
+        ],
+        "hybrid_top_three": [
+          "94e84ec6df0601a5fb354d98",
+          "886eed4942887f5a2c01ee77",
+          "ec0ca46b736196ef29bc0cd1"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8fab8c5542995b4424208a",
+        "labeled": [
+          "20aaa3ef9a79b4b070809795",
+          "9d9d5f7b1ce34dc3f11a136a"
+        ],
+        "vector_top_three": [
+          "9d9d5f7b1ce34dc3f11a136a",
+          "20aaa3ef9a79b4b070809795",
+          "4586b64240041b3c95753cf4"
+        ],
+        "hybrid_top_three": [
+          "627dc1f95186e7a207428189",
+          "4586b64240041b3c95753cf4",
+          "20aaa3ef9a79b4b070809795"
+        ],
+        "lost": [
+          "9d9d5f7b1ce34dc3f11a136a"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "9d9d5f7b1ce34dc3f11a136a": 10
+        }
+      },
+      {
+        "case": "5add596f5542990dbb2f7e4d",
+        "labeled": [
+          "b0423af374bf2575591745bd",
+          "ecd4df8827061a617a7c655d"
+        ],
+        "vector_top_three": [
+          "e075445d57bbb6f8f7a8e2c2",
+          "b0423af374bf2575591745bd",
+          "01c06bb100c39837c8bf77c1"
+        ],
+        "hybrid_top_three": [
+          "b0423af374bf2575591745bd",
+          "e075445d57bbb6f8f7a8e2c2",
+          "99a452cb428edba319ac0dd5"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adee8ff55429975fa854fb8",
+        "labeled": [
+          "a72a8092045add411ddbc68e",
+          "dd474f0e7873fb4c75cdd38e"
+        ],
+        "vector_top_three": [
+          "dd474f0e7873fb4c75cdd38e",
+          "a72a8092045add411ddbc68e",
+          "14b26d510e2f5974f16dbb8c"
+        ],
+        "hybrid_top_three": [
+          "dd474f0e7873fb4c75cdd38e",
+          "a72a8092045add411ddbc68e",
+          "b9cd503aa6b831dae15e8ff2"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7625e8554299109176e66a",
+        "labeled": [
+          "60cf5a311e2da84198c29748",
+          "9d6b29caad83cd0c2aaa4601"
+        ],
+        "vector_top_three": [
+          "60cf5a311e2da84198c29748",
+          "cbc823b815afc32e6006c6c0",
+          "49c11b37616d8f5cb45a0861"
+        ],
+        "hybrid_top_three": [
+          "60cf5a311e2da84198c29748",
+          "cbc823b815afc32e6006c6c0",
+          "49c11b37616d8f5cb45a0861"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae0ce4e554299603e41845f",
+        "labeled": [
+          "21ca297d80e26c72116beb4d",
+          "34b6f1e759770d5334e72009"
+        ],
+        "vector_top_three": [
+          "21ca297d80e26c72116beb4d",
+          "34b6f1e759770d5334e72009",
+          "5067de0881a78500c36b23a3"
+        ],
+        "hybrid_top_three": [
+          "21ca297d80e26c72116beb4d",
+          "34b6f1e759770d5334e72009",
+          "5067de0881a78500c36b23a3"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a77c6e05542995d831812c7",
+        "labeled": [
+          "34512b2d97e44dbc7957e198",
+          "79310bc21b74ed3389ccddfb"
+        ],
+        "vector_top_three": [
+          "79310bc21b74ed3389ccddfb",
+          "34512b2d97e44dbc7957e198",
+          "9d7b36202e6aff789d61808b"
+        ],
+        "hybrid_top_three": [
+          "79310bc21b74ed3389ccddfb",
+          "34512b2d97e44dbc7957e198",
+          "9d7b36202e6aff789d61808b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a74a8fa55429929fddd8497",
+        "labeled": [
+          "7de3fd58c9321efbc068c980",
+          "cb7d4262fb549422bc6fe22a"
+        ],
+        "vector_top_three": [
+          "cb7d4262fb549422bc6fe22a",
+          "0765360c10345144f0f80411",
+          "7de3fd58c9321efbc068c980"
+        ],
+        "hybrid_top_three": [
+          "cb7d4262fb549422bc6fe22a",
+          "7de3fd58c9321efbc068c980",
+          "0765360c10345144f0f80411"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a79e1275542990198eaefe7",
+        "labeled": [
+          "18bc00fce7a80224f3435293",
+          "279b00e949a7d4d612b2d4dc"
+        ],
+        "vector_top_three": [
+          "18bc00fce7a80224f3435293",
+          "f5b2370c02bd77967aeca8d5",
+          "f7a645e5d133a829bcd52662"
+        ],
+        "hybrid_top_three": [
+          "18bc00fce7a80224f3435293",
+          "f7a645e5d133a829bcd52662",
+          "f5b2370c02bd77967aeca8d5"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7a8a9c554299042af8f666",
+        "labeled": [
+          "2ab75919a56a8faa409da70c",
+          "c47a86dd38cfd32ac78bbf81"
+        ],
+        "vector_top_three": [
+          "c47a86dd38cfd32ac78bbf81",
+          "2ab75919a56a8faa409da70c",
+          "c7d8709407880341a608074b"
+        ],
+        "hybrid_top_three": [
+          "c47a86dd38cfd32ac78bbf81",
+          "2ab75919a56a8faa409da70c",
+          "b4dd6dfd3f0acf67be84747e"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a80ad7c5542992097ad3018",
+        "labeled": [
+          "0bd08c5e4eace572dda2133c",
+          "5ad2cc3e171d6b1a176e9949"
+        ],
+        "vector_top_three": [
+          "0bd08c5e4eace572dda2133c",
+          "1365eb3c0296740462437d35",
+          "c6661f95d1cd4519f257fd95"
+        ],
+        "hybrid_top_three": [
+          "0bd08c5e4eace572dda2133c",
+          "5ad2cc3e171d6b1a176e9949",
+          "50cc4e9bc131a43bc47921a0"
+        ],
+        "lost": [],
+        "gained": [
+          "5ad2cc3e171d6b1a176e9949"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a85c3225542992a431d1b95",
+        "labeled": [
+          "89cdb5f51a1b5336b87e6d51",
+          "bf900a612f4fcfde11f3ac0a"
+        ],
+        "vector_top_three": [
+          "bf900a612f4fcfde11f3ac0a",
+          "89cdb5f51a1b5336b87e6d51",
+          "742a67c856de5dc4fac6db26"
+        ],
+        "hybrid_top_three": [
+          "89cdb5f51a1b5336b87e6d51",
+          "bf900a612f4fcfde11f3ac0a",
+          "03ebb3fb1d741499441ff87a"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a73cbe4554299623ed4ac5f",
+        "labeled": [
+          "aff0359a33478a7292c2fcfc",
+          "e698657f84363d48607f6514"
+        ],
+        "vector_top_three": [
+          "aff0359a33478a7292c2fcfc",
+          "f01c5482490f4e5245be3a25",
+          "4ef1eaa638b18814a5bc7b13"
+        ],
+        "hybrid_top_three": [
+          "f01c5482490f4e5245be3a25",
+          "aff0359a33478a7292c2fcfc",
+          "4ef1eaa638b18814a5bc7b13"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a81e097554299676cceb129",
+        "labeled": [
+          "a754cbc02bc60527b602d98a",
+          "f88e43d0b6ecafe67bdc69b4"
+        ],
+        "vector_top_three": [
+          "a754cbc02bc60527b602d98a",
+          "6a714e545aea95686faad150",
+          "e2e85b87765b86a8b2ca4313"
+        ],
+        "hybrid_top_three": [
+          "a754cbc02bc60527b602d98a",
+          "a6ffb75ff24b9cac9c050e9c",
+          "48dad0c15fac874fbb0b9946"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae0800055429924de1b70db",
+        "labeled": [
+          "b3f520d5cf417bc02d56052a",
+          "dd7bf43f3c95d01baa95da50"
+        ],
+        "vector_top_three": [
+          "dd7bf43f3c95d01baa95da50",
+          "2052684d78f6d4e6f850f59d",
+          "b3f520d5cf417bc02d56052a"
+        ],
+        "hybrid_top_three": [
+          "dd7bf43f3c95d01baa95da50",
+          "2052684d78f6d4e6f850f59d",
+          "b3f520d5cf417bc02d56052a"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae31ee75542992decbdcdde",
+        "labeled": [
+          "041cf6525d8e8ef17de8a4cb",
+          "c4b7463d6fc7485517eaa84f"
+        ],
+        "vector_top_three": [
+          "041cf6525d8e8ef17de8a4cb",
+          "c4b7463d6fc7485517eaa84f",
+          "d5918bd1f73f12e50583a465"
+        ],
+        "hybrid_top_three": [
+          "041cf6525d8e8ef17de8a4cb",
+          "c4b7463d6fc7485517eaa84f",
+          "06c892bb041f32cc0cd6de3e"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7cad635542996dd594b97f",
+        "labeled": [
+          "84a48600e3c564004f9af640",
+          "daa973655468fe4e5c06922b"
+        ],
+        "vector_top_three": [
+          "84a48600e3c564004f9af640",
+          "daa973655468fe4e5c06922b",
+          "2c2a52e51e96338954799caa"
+        ],
+        "hybrid_top_three": [
+          "84a48600e3c564004f9af640",
+          "daa973655468fe4e5c06922b",
+          "2c2a52e51e96338954799caa"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7cde68554299683c1c63ac",
+        "labeled": [
+          "15a15d4458fd45037e6bbcc3",
+          "c94597b83001fa0bdeb1ec69"
+        ],
+        "vector_top_three": [
+          "1910b2570e38feb63464185a",
+          "c94597b83001fa0bdeb1ec69",
+          "15a15d4458fd45037e6bbcc3"
+        ],
+        "hybrid_top_three": [
+          "15a15d4458fd45037e6bbcc3",
+          "c94597b83001fa0bdeb1ec69",
+          "60d9f2418ac715ef662bbceb"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae72b745542991e8301cb7f",
+        "labeled": [
+          "6bcd33a3297946be34ab7c38",
+          "9d890687188bbaea9ce6f1eb"
+        ],
+        "vector_top_three": [
+          "76ab6017c6bdc4f8d6b11f8e",
+          "abe66a660b410be7b8f25104",
+          "c16c06728d2bd85a54625de4"
+        ],
+        "hybrid_top_three": [
+          "76ab6017c6bdc4f8d6b11f8e",
+          "6bcd33a3297946be34ab7c38",
+          "9d890687188bbaea9ce6f1eb"
+        ],
+        "lost": [],
+        "gained": [
+          "6bcd33a3297946be34ab7c38",
+          "9d890687188bbaea9ce6f1eb"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae47df15542996836b02cba",
+        "labeled": [
+          "4a63d3ee548009e66612b9b5",
+          "d611a091534a833f36fe0af7"
+        ],
+        "vector_top_three": [
+          "4a63d3ee548009e66612b9b5",
+          "760da377ebc7a03ac9cf8114",
+          "7349bcafc1fe806e572392b9"
+        ],
+        "hybrid_top_three": [
+          "4a63d3ee548009e66612b9b5",
+          "11dd280bb8df6aa4bd24a2ab",
+          "760da377ebc7a03ac9cf8114"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7b47765542992d025e67d8",
+        "labeled": [
+          "06391e9b2b6291e97362e7d2",
+          "b56dbea385c9aafcfc8ee562"
+        ],
+        "vector_top_three": [
+          "06391e9b2b6291e97362e7d2",
+          "b56dbea385c9aafcfc8ee562",
+          "97b43a5847ebd397a273f8e6"
+        ],
+        "hybrid_top_three": [
+          "06391e9b2b6291e97362e7d2",
+          "b56dbea385c9aafcfc8ee562",
+          "0ef05121b6542780164e09b8"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a84e61b5542997b5ce3ff86",
+        "labeled": [
+          "16afe158d16d1e51dc01b490",
+          "383dbe38b8b19d43257d2259"
+        ],
+        "vector_top_three": [
+          "16afe158d16d1e51dc01b490",
+          "383dbe38b8b19d43257d2259",
+          "23c2a1672ee658206494e5fa"
+        ],
+        "hybrid_top_three": [
+          "16afe158d16d1e51dc01b490",
+          "23c2a1672ee658206494e5fa",
+          "383dbe38b8b19d43257d2259"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae56a3f5542992663a4f1f4",
+        "labeled": [
+          "9a82daf87a4df27e49d9bcc1",
+          "a73136d322196d9e27328498"
+        ],
+        "vector_top_three": [
+          "9a82daf87a4df27e49d9bcc1",
+          "0eac4b99e566723841210e3e",
+          "2a4cc5a0b72d4aaa342c96c3"
+        ],
+        "hybrid_top_three": [
+          "9a82daf87a4df27e49d9bcc1",
+          "0eac4b99e566723841210e3e",
+          "16495c1539f8356f74d73ea6"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae47fe255429913cc204482",
+        "labeled": [
+          "224744399b5ff17c1969bc04",
+          "b64db0c278e785755251ec7e"
+        ],
+        "vector_top_three": [
+          "b64db0c278e785755251ec7e",
+          "325f4694d540dfa704f719ae",
+          "224744399b5ff17c1969bc04"
+        ],
+        "hybrid_top_three": [
+          "224744399b5ff17c1969bc04",
+          "325f4694d540dfa704f719ae",
+          "b64db0c278e785755251ec7e"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7aa5e75542992d025e66d9",
+        "labeled": [
+          "4c3e3eacb2f9fb27376bc816",
+          "8670438776b34fa969f433bd"
+        ],
+        "vector_top_three": [
+          "8670438776b34fa969f433bd",
+          "debaa53834819cf114b7418d",
+          "4c3e3eacb2f9fb27376bc816"
+        ],
+        "hybrid_top_three": [
+          "8670438776b34fa969f433bd",
+          "debaa53834819cf114b7418d",
+          "139b71dc70fdb2dba0afe920"
+        ],
+        "lost": [
+          "4c3e3eacb2f9fb27376bc816"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "4c3e3eacb2f9fb27376bc816": 7
+        }
+      },
+      {
+        "case": "5a80870d5542992bc0c4a752",
+        "labeled": [
+          "23e392ab523f11abe63ecdc6",
+          "c39d2d79ace0465a24395a56"
+        ],
+        "vector_top_three": [
+          "c39d2d79ace0465a24395a56",
+          "23e392ab523f11abe63ecdc6",
+          "190097310d0563f57420dfcf"
+        ],
+        "hybrid_top_three": [
+          "23e392ab523f11abe63ecdc6",
+          "c39d2d79ace0465a24395a56",
+          "83174ed91e831f640830d32e"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ade03c65542990dbb2f7f2e",
+        "labeled": [
+          "503fcabd72858e9ddfe7883b",
+          "95220b1d6288a506cba33097"
+        ],
+        "vector_top_three": [
+          "503fcabd72858e9ddfe7883b",
+          "88095b6b9c1b622641370e82",
+          "ff6b41e93fabbf4aeb36988e"
+        ],
+        "hybrid_top_three": [
+          "503fcabd72858e9ddfe7883b",
+          "d670e4fefa3ac70b31ef0a59",
+          "150e5b096a421b0f63ba3b27"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ab808ea5542991d3222380e",
+        "labeled": [
+          "0f5f0ae535b19eb71bc78cf1",
+          "f6c981971ecbec45848dec01"
+        ],
+        "vector_top_three": [
+          "0f5f0ae535b19eb71bc78cf1",
+          "84bf6587e91c4a0917f9e926",
+          "f6c981971ecbec45848dec01"
+        ],
+        "hybrid_top_three": [
+          "0f5f0ae535b19eb71bc78cf1",
+          "f6c981971ecbec45848dec01",
+          "84bf6587e91c4a0917f9e926"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adfa6db55429942ec259ad6",
+        "labeled": [
+          "5ad681e12b7ce86ce1a23983",
+          "dd2a4a379c04b944834c66cc"
+        ],
+        "vector_top_three": [
+          "5ad681e12b7ce86ce1a23983",
+          "4e9624c7317f11c54eb48505",
+          "dd2a4a379c04b944834c66cc"
+        ],
+        "hybrid_top_three": [
+          "5ad681e12b7ce86ce1a23983",
+          "dd2a4a379c04b944834c66cc",
+          "4e9624c7317f11c54eb48505"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ab3d2b7554299233954ffb8",
+        "labeled": [
+          "0d0b52f35c63d9d39fdd97bd",
+          "d82fc7deb7972fba657c69bc"
+        ],
+        "vector_top_three": [
+          "d82fc7deb7972fba657c69bc",
+          "0f47a6976103b0caa2b27431",
+          "cfa1c11627219d14929b5a67"
+        ],
+        "hybrid_top_three": [
+          "d82fc7deb7972fba657c69bc",
+          "0d0b52f35c63d9d39fdd97bd",
+          "e8a55af438cf5b13a873311b"
+        ],
+        "lost": [],
+        "gained": [
+          "0d0b52f35c63d9d39fdd97bd"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7c02c45542996dd594b880",
+        "labeled": [
+          "483fc03fdd035f0bec7c5cde",
+          "c46da64e8804b96936762c56"
+        ],
+        "vector_top_three": [
+          "483fc03fdd035f0bec7c5cde",
+          "d0a540dec90e80db782dae1d",
+          "2e47118fabfcaa39ed64e5f9"
+        ],
+        "hybrid_top_three": [
+          "483fc03fdd035f0bec7c5cde",
+          "d0a540dec90e80db782dae1d",
+          "a78ddf831bbadb4becc0bab9"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a72a47d55429901807daf1f",
+        "labeled": [
+          "7643580afba083f5c90fab06",
+          "7d6237b7a83248c01d1206f3"
+        ],
+        "vector_top_three": [
+          "7d6237b7a83248c01d1206f3",
+          "446705d6af6f3349abbb32c0",
+          "bea10bf17f83335fa47ab0ac"
+        ],
+        "hybrid_top_three": [
+          "7d6237b7a83248c01d1206f3",
+          "543261d84cf120d9bbcac0cf",
+          "446705d6af6f3349abbb32c0"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7b3b4f5542992d025e67ac",
+        "labeled": [
+          "37ed42dcd913f931499c51cd",
+          "6003ccbf7e3eafdaf7bb4777"
+        ],
+        "vector_top_three": [
+          "6003ccbf7e3eafdaf7bb4777",
+          "37ed42dcd913f931499c51cd",
+          "1a5a4021286bed041063724f"
+        ],
+        "hybrid_top_three": [
+          "6003ccbf7e3eafdaf7bb4777",
+          "391008b3717dc4745d1f1a75",
+          "ee2df83d8a85ceddaaa7d2e5"
+        ],
+        "lost": [
+          "37ed42dcd913f931499c51cd"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "37ed42dcd913f931499c51cd": 7
+        }
+      },
+      {
+        "case": "5abb2a5f5542996cc5e49fca",
+        "labeled": [
+          "85d2cf400c5c5d1fcba22981",
+          "c3f2786526f5bc9271f5215a"
+        ],
+        "vector_top_three": [
+          "c910d837952b4094cf3454fa",
+          "757aa7474176463fbaed0440",
+          "85d2cf400c5c5d1fcba22981"
+        ],
+        "hybrid_top_three": [
+          "757aa7474176463fbaed0440",
+          "c43a2ab7730b2bded8e18953",
+          "70327d00905099e429e63bed"
+        ],
+        "lost": [
+          "85d2cf400c5c5d1fcba22981"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "85d2cf400c5c5d1fcba22981": 7
+        }
+      },
+      {
+        "case": "5ab45a0b5542991779162c7e",
+        "labeled": [
+          "0949b268f6cd36e1b99cbea6",
+          "521116c4a2c606d49fa9bad3"
+        ],
+        "vector_top_three": [
+          "521116c4a2c606d49fa9bad3",
+          "0949b268f6cd36e1b99cbea6",
+          "dfb461c7b8f669bf7bd9113c"
+        ],
+        "hybrid_top_three": [
+          "521116c4a2c606d49fa9bad3",
+          "0949b268f6cd36e1b99cbea6",
+          "7f133062ff709b2b10823b44"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae33f9a5542990afbd1e0f1",
+        "labeled": [
+          "0c1dfdf3cb5235b83b4f2926",
+          "9e5198cd67d2bcbad933154c"
+        ],
+        "vector_top_three": [
+          "0c1dfdf3cb5235b83b4f2926",
+          "8d23a6e37e0a6431a8f1b43a",
+          "16d810446af0e28c0e347872"
+        ],
+        "hybrid_top_three": [
+          "8d23a6e37e0a6431a8f1b43a",
+          "bb8a87a53c6c79bf27bbea8d",
+          "b9b25854eff82f2274ac973b"
+        ],
+        "lost": [
+          "0c1dfdf3cb5235b83b4f2926"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "0c1dfdf3cb5235b83b4f2926": 9
+        }
+      },
+      {
+        "case": "5adf860e5542993344016cbc",
+        "labeled": [
+          "43651e833d0105ea56925aae",
+          "490b4e7d3ff4cdb5c9d4248c"
+        ],
+        "vector_top_three": [
+          "490b4e7d3ff4cdb5c9d4248c",
+          "43ce50c83396797d7c56b38e",
+          "858e5a0456536858f09b7c1b"
+        ],
+        "hybrid_top_three": [
+          "490b4e7d3ff4cdb5c9d4248c",
+          "858e5a0456536858f09b7c1b",
+          "72a3e7d0c72c35caaad73d02"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8b84905542997f31a41d5d",
+        "labeled": [
+          "8a430ca1e714d43c9d018e0f",
+          "c63e05ddd85193c3026ce74e"
+        ],
+        "vector_top_three": [
+          "36eeba3b01823047c649dcd3",
+          "c63e05ddd85193c3026ce74e",
+          "6951b045366f945bf23200dd"
+        ],
+        "hybrid_top_three": [
+          "6951b045366f945bf23200dd",
+          "c63e05ddd85193c3026ce74e",
+          "36eeba3b01823047c649dcd3"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a78d01d55429974737f78b3",
+        "labeled": [
+          "eb2acd85259ce208fdcd7698",
+          "f31a3a788ea1eda12d27c7f8"
+        ],
+        "vector_top_three": [
+          "f31a3a788ea1eda12d27c7f8",
+          "eb2acd85259ce208fdcd7698",
+          "4f5b799014e3a4408df1aaec"
+        ],
+        "hybrid_top_three": [
+          "f31a3a788ea1eda12d27c7f8",
+          "eb2acd85259ce208fdcd7698",
+          "4f5b799014e3a4408df1aaec"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae30d4b55429928c42395cc",
+        "labeled": [
+          "5b6c264cdf6c01098a8482d1",
+          "93e41394acefbd47bcfb0ccd"
+        ],
+        "vector_top_three": [
+          "5b6c264cdf6c01098a8482d1",
+          "93e41394acefbd47bcfb0ccd",
+          "3a29c6af7757cece68f1d2a6"
+        ],
+        "hybrid_top_three": [
+          "5b6c264cdf6c01098a8482d1",
+          "93e41394acefbd47bcfb0ccd",
+          "3a29c6af7757cece68f1d2a6"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a732ca45542992359bc325d",
+        "labeled": [
+          "198949b3d300384e0c833c7b",
+          "349d4464832c5e8e642db94e"
+        ],
+        "vector_top_three": [
+          "2b9749038b520572f932b91d",
+          "198949b3d300384e0c833c7b",
+          "349d4464832c5e8e642db94e"
+        ],
+        "hybrid_top_three": [
+          "349d4464832c5e8e642db94e",
+          "198949b3d300384e0c833c7b",
+          "2b9749038b520572f932b91d"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5abd6f0855429933744ab7d5",
+        "labeled": [
+          "821b473b425684361df423a3",
+          "82606bfd9a7c39dfa3ec33a5"
+        ],
+        "vector_top_three": [
+          "82606bfd9a7c39dfa3ec33a5",
+          "821b473b425684361df423a3",
+          "23c9089f737b350737e41281"
+        ],
+        "hybrid_top_three": [
+          "821b473b425684361df423a3",
+          "82606bfd9a7c39dfa3ec33a5",
+          "7ff020cfbfd3dfeade3909fc"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a79e7b45542994f819ef0ff",
+        "labeled": [
+          "467c68bac0f9aa81d9ec66bc",
+          "be1666b7d9e4d61bdd683a9c"
+        ],
+        "vector_top_three": [
+          "467c68bac0f9aa81d9ec66bc",
+          "be1666b7d9e4d61bdd683a9c",
+          "c67b28b460b655a22826643e"
+        ],
+        "hybrid_top_three": [
+          "467c68bac0f9aa81d9ec66bc",
+          "df0c57c6d64d10fd9419f454",
+          "a5596d9f3b1f96c3dffb9cd4"
+        ],
+        "lost": [
+          "be1666b7d9e4d61bdd683a9c"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "be1666b7d9e4d61bdd683a9c": 9
+        }
+      },
+      {
+        "case": "5ac43530554299204fd21f0a",
+        "labeled": [
+          "7459f998971d779b8f3229e6",
+          "c97f3951745094104c953900"
+        ],
+        "vector_top_three": [
+          "c97f3951745094104c953900",
+          "7459f998971d779b8f3229e6",
+          "f7d09aeb2c32e7943db3e69a"
+        ],
+        "hybrid_top_three": [
+          "c97f3951745094104c953900",
+          "7459f998971d779b8f3229e6",
+          "63e7ef0aa83638e395a1c02b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a82301155429926c1cdae4a",
+        "labeled": [
+          "96935d2827054a20acc53664",
+          "f97635d1ad499dd3c3fdab9b"
+        ],
+        "vector_top_three": [
+          "96935d2827054a20acc53664",
+          "f97635d1ad499dd3c3fdab9b",
+          "608d0b6cabe41c8cd76ca5f5"
+        ],
+        "hybrid_top_three": [
+          "608d0b6cabe41c8cd76ca5f5",
+          "96935d2827054a20acc53664",
+          "f97635d1ad499dd3c3fdab9b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8078e95542992bc0c4a72c",
+        "labeled": [
+          "5a3c181de9662e6acb0e71bb",
+          "932860ae35c1e629dc542fc6"
+        ],
+        "vector_top_three": [
+          "5a3c181de9662e6acb0e71bb",
+          "932860ae35c1e629dc542fc6",
+          "37a820ba772b89f3fdd5b7c2"
+        ],
+        "hybrid_top_three": [
+          "5a3c181de9662e6acb0e71bb",
+          "37a820ba772b89f3fdd5b7c2",
+          "932860ae35c1e629dc542fc6"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5add889b5542997545bbbd68",
+        "labeled": [
+          "3309550d13ede0ff0a6c86e0",
+          "45f0d67b926823703a501381"
+        ],
+        "vector_top_three": [
+          "e8e9cfc5c02b248a63811b12",
+          "3309550d13ede0ff0a6c86e0",
+          "019c728d6ab4e616a678b8c9"
+        ],
+        "hybrid_top_three": [
+          "019c728d6ab4e616a678b8c9",
+          "3309550d13ede0ff0a6c86e0",
+          "1ccc20376ac5e6c96bd82932"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7518cb55429916b0164259",
+        "labeled": [
+          "a07bbf8ab228d95f443a4019",
+          "ac51e236af59b10f73660a4d"
+        ],
+        "vector_top_three": [
+          "ac51e236af59b10f73660a4d",
+          "a07bbf8ab228d95f443a4019",
+          "4604281efd92a2837850eac6"
+        ],
+        "hybrid_top_three": [
+          "734f0ef86a989e3336f1be12",
+          "a07bbf8ab228d95f443a4019",
+          "4604281efd92a2837850eac6"
+        ],
+        "lost": [
+          "ac51e236af59b10f73660a4d"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "ac51e236af59b10f73660a4d": 8
+        }
+      },
+      {
+        "case": "5ab4341c55429942dd415ede",
+        "labeled": [
+          "708b3f52b3add855e1305bb2",
+          "fb4d48c81c93c1ae4853cda4"
+        ],
+        "vector_top_three": [
+          "fb4d48c81c93c1ae4853cda4",
+          "27f2e063134d5c9d2b4dd4ff",
+          "708b3f52b3add855e1305bb2"
+        ],
+        "hybrid_top_three": [
+          "fb4d48c81c93c1ae4853cda4",
+          "27f2e063134d5c9d2b4dd4ff",
+          "708b3f52b3add855e1305bb2"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adff1a255429925eb1afb5e",
+        "labeled": [
+          "30144c26ab260388d1d04ba9",
+          "bf0502c0ec143b1e3b719691"
+        ],
+        "vector_top_three": [
+          "30144c26ab260388d1d04ba9",
+          "bf0502c0ec143b1e3b719691",
+          "cf23a271fbfd031677eaa813"
+        ],
+        "hybrid_top_three": [
+          "bf0502c0ec143b1e3b719691",
+          "30144c26ab260388d1d04ba9",
+          "cf23a271fbfd031677eaa813"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ac2a399554299218029dada",
+        "labeled": [
+          "10e36b5d57221f4b991fc6bb",
+          "8b7c30e3108efa9da88833d3"
+        ],
+        "vector_top_three": [
+          "10e36b5d57221f4b991fc6bb",
+          "8b7c30e3108efa9da88833d3",
+          "6cdc44d2801ec1d8eb4cf77a"
+        ],
+        "hybrid_top_three": [
+          "8b7c30e3108efa9da88833d3",
+          "10e36b5d57221f4b991fc6bb",
+          "532dcc503fc2b0a0b9d57828"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adf0cbd5542993a75d263e0",
+        "labeled": [
+          "aadacbe761ecfd5c1877dc42",
+          "b09f7b150c4e67fbb391bc51"
+        ],
+        "vector_top_three": [
+          "aadacbe761ecfd5c1877dc42",
+          "1d820e4115ad8de254e27baa",
+          "b09f7b150c4e67fbb391bc51"
+        ],
+        "hybrid_top_three": [
+          "aadacbe761ecfd5c1877dc42",
+          "1d820e4115ad8de254e27baa",
+          "68d5ed553785adbae331a953"
+        ],
+        "lost": [
+          "b09f7b150c4e67fbb391bc51"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "b09f7b150c4e67fbb391bc51": 6
+        }
+      }
+    ],
+    "captures": {
+      "docs/benchmarks/phase10-2-retrieval-performance/hybrid/fixed-holdout-sqlite.jsonl": "99c522d89a9b88730847633f3aee5ba598aea859aaf707bc1ef8a026710ee283",
+      "docs/benchmarks/phase10-2-retrieval-performance/hybrid/fixed-holdout-native.jsonl": "b5cf23874e18103dabd8a2b9a4da56d99e49e6f766a622a5c83c4252fb1ee3e3"
+    }
+  },
+  "shared": {
+    "sqlite_native_order_and_evidence_identity_match": true,
+    "totals": {
+      "fewer_cases": 14,
+      "changed_top_three_order": 50,
+      "changed_top_three_set": 39,
+      "labeled_sources": 128,
+      "vector_hits": 103,
+      "hybrid_hits": 92,
+      "lost_labeled_sources": 15,
+      "gained_labeled_sources": 4,
+      "lost_sources_in_lexical_capture": 0,
+      "same_cases": 46,
+      "more_cases": 4
+    },
+    "cases": [
+      {
+        "case": "5a7c5a87554299683c1c62eb",
+        "labeled": [
+          "17b5bb384ea816a81347d9a0",
+          "1961e6448e869bac328f132c"
+        ],
+        "vector_top_three": [
+          "1961e6448e869bac328f132c",
+          "adb18f5cc19f0d7bc2313c44",
+          "bfa7a1d2116dbf2d2197735f"
+        ],
+        "hybrid_top_three": [
+          "f964bd1b267ce1ecde3ee40a",
+          "6553536144587826ef0beae0",
+          "adb18f5cc19f0d7bc2313c44"
+        ],
+        "lost": [
+          "1961e6448e869bac328f132c"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "1961e6448e869bac328f132c": null
+        }
+      },
+      {
+        "case": "5a7293655542991f9a20c4ff",
+        "labeled": [
+          "3ff92349b77056e2aa9c04c0",
+          "555902e726956fa045d5abbf"
+        ],
+        "vector_top_three": [
+          "22deeb5a92317c6104e1c8bc",
+          "3ff92349b77056e2aa9c04c0",
+          "0434d6a447ba9d1e138c6278"
+        ],
+        "hybrid_top_three": [
+          "22deeb5a92317c6104e1c8bc",
+          "66b487d561c42170c0c97d9a",
+          "3ff92349b77056e2aa9c04c0"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8affca55429971feec45e3",
+        "labeled": [
+          "912d76170e8dad28e1599405",
+          "9f87038ff319b42903583fb9"
+        ],
+        "vector_top_three": [
+          "912d76170e8dad28e1599405",
+          "2b5106f7a1852ee79e5f95fc",
+          "9f87038ff319b42903583fb9"
+        ],
+        "hybrid_top_three": [
+          "912d76170e8dad28e1599405",
+          "2b5106f7a1852ee79e5f95fc",
+          "24dcc1d0926c195c61779092"
+        ],
+        "lost": [
+          "9f87038ff319b42903583fb9"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "9f87038ff319b42903583fb9": null
+        }
+      },
+      {
+        "case": "5addfdfa5542997dc790710b",
+        "labeled": [
+          "541d82a0267b8bc5458eb808",
+          "b7fef74605bd657db202bc51"
+        ],
+        "vector_top_three": [
+          "b7fef74605bd657db202bc51",
+          "46de955d0243817df7138ffa",
+          "541d82a0267b8bc5458eb808"
+        ],
+        "hybrid_top_three": [
+          "b7fef74605bd657db202bc51",
+          "46de955d0243817df7138ffa",
+          "66f0004c036f7baf06ff1782"
+        ],
+        "lost": [
+          "541d82a0267b8bc5458eb808"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "541d82a0267b8bc5458eb808": null
+        }
+      },
+      {
+        "case": "5a7b895c5542997c3ec97206",
+        "labeled": [
+          "8fc96ebdcf0831dae964d6c0",
+          "f73fd2cfb220cdbff9ea479a"
+        ],
+        "vector_top_three": [
+          "f73fd2cfb220cdbff9ea479a",
+          "16afe158d16d1e51dc01b490",
+          "8fc96ebdcf0831dae964d6c0"
+        ],
+        "hybrid_top_three": [
+          "16afe158d16d1e51dc01b490",
+          "f73fd2cfb220cdbff9ea479a",
+          "8fc96ebdcf0831dae964d6c0"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a84e4bc5542997b5ce3ff81",
+        "labeled": [
+          "ac1d0fe032da8cf0506fffea",
+          "baf42ba1a6e4881284c001b4"
+        ],
+        "vector_top_three": [
+          "baf42ba1a6e4881284c001b4",
+          "ac1d0fe032da8cf0506fffea",
+          "38aaafdace3e1b25fd3b7f82"
+        ],
+        "hybrid_top_three": [
+          "baf42ba1a6e4881284c001b4",
+          "ac1d0fe032da8cf0506fffea",
+          "38aaafdace3e1b25fd3b7f82"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae3249555429928c423962f",
+        "labeled": [
+          "b6d124a1093c8d6cdf76bb59",
+          "b71025e422d5b0bb284501ff"
+        ],
+        "vector_top_three": [
+          "b71025e422d5b0bb284501ff",
+          "b6d124a1093c8d6cdf76bb59",
+          "3231a3f5598d8bad210d969c"
+        ],
+        "hybrid_top_three": [
+          "b71025e422d5b0bb284501ff",
+          "b6d124a1093c8d6cdf76bb59",
+          "3231a3f5598d8bad210d969c"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adc99ba5542994ed6169ba9",
+        "labeled": [
+          "1b7366c507cb8dcd83951fab",
+          "cc85ff21ab822721b4d33e57"
+        ],
+        "vector_top_three": [
+          "1b7366c507cb8dcd83951fab",
+          "e8e0ee195753e32eb7f3b88c",
+          "cfdb79c1150173ed6ea28465"
+        ],
+        "hybrid_top_three": [
+          "e8e0ee195753e32eb7f3b88c",
+          "1b7366c507cb8dcd83951fab",
+          "cfdb79c1150173ed6ea28465"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a88bd1d554299206df2b357",
+        "labeled": [
+          "59889f415a4ba85be10c49ec",
+          "fd3033500c15d4e5ead8ee54"
+        ],
+        "vector_top_three": [
+          "59889f415a4ba85be10c49ec",
+          "fd3033500c15d4e5ead8ee54",
+          "1c4c522d3c0ded04d0c6b214"
+        ],
+        "hybrid_top_three": [
+          "59889f415a4ba85be10c49ec",
+          "fd3033500c15d4e5ead8ee54",
+          "1c4c522d3c0ded04d0c6b214"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a73520c5542994cef4bc53f",
+        "labeled": [
+          "916a0b9c11488f7f8fcc2151",
+          "98717b10877bbf2f4006fc6e"
+        ],
+        "vector_top_three": [
+          "916a0b9c11488f7f8fcc2151",
+          "03eef78c6dae16eadf6eeda7",
+          "e8bf858e81e090a6b60a4be8"
+        ],
+        "hybrid_top_three": [
+          "916a0b9c11488f7f8fcc2151",
+          "03eef78c6dae16eadf6eeda7",
+          "e8bf858e81e090a6b60a4be8"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a85e5345542991dd0999ebb",
+        "labeled": [
+          "324039e389f2caef3e642e28",
+          "4867be8e6d5f56219bff03b1"
+        ],
+        "vector_top_three": [
+          "324039e389f2caef3e642e28",
+          "4867be8e6d5f56219bff03b1",
+          "d6e9910263f9b031cd098d80"
+        ],
+        "hybrid_top_three": [
+          "324039e389f2caef3e642e28",
+          "d6e9910263f9b031cd098d80",
+          "14a2db59f8983c019c87aeab"
+        ],
+        "lost": [
+          "4867be8e6d5f56219bff03b1"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "4867be8e6d5f56219bff03b1": null
+        }
+      },
+      {
+        "case": "5ae7766455429952e35ea920",
+        "labeled": [
+          "48a91d88810807de45a8697b",
+          "72d407638c59a10ecef7d81f"
+        ],
+        "vector_top_three": [
+          "72d407638c59a10ecef7d81f",
+          "48a91d88810807de45a8697b",
+          "f9c606fcf965a652ed458caa"
+        ],
+        "hybrid_top_three": [
+          "72d407638c59a10ecef7d81f",
+          "48a91d88810807de45a8697b",
+          "6e12822afbd7d7507a1e2d1b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5abd573c55429924427fcfb7",
+        "labeled": [
+          "886eed4942887f5a2c01ee77",
+          "94e84ec6df0601a5fb354d98"
+        ],
+        "vector_top_three": [
+          "94e84ec6df0601a5fb354d98",
+          "886eed4942887f5a2c01ee77",
+          "5de475ef7b9a014759d00a12"
+        ],
+        "hybrid_top_three": [
+          "94e84ec6df0601a5fb354d98",
+          "886eed4942887f5a2c01ee77",
+          "ec0ca46b736196ef29bc0cd1"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8fab8c5542995b4424208a",
+        "labeled": [
+          "20aaa3ef9a79b4b070809795",
+          "9d9d5f7b1ce34dc3f11a136a"
+        ],
+        "vector_top_three": [
+          "9d9d5f7b1ce34dc3f11a136a",
+          "20aaa3ef9a79b4b070809795",
+          "4586b64240041b3c95753cf4"
+        ],
+        "hybrid_top_three": [
+          "627dc1f95186e7a207428189",
+          "4586b64240041b3c95753cf4",
+          "5e121c698b081796c04c893b"
+        ],
+        "lost": [
+          "20aaa3ef9a79b4b070809795",
+          "9d9d5f7b1ce34dc3f11a136a"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "20aaa3ef9a79b4b070809795": null,
+          "9d9d5f7b1ce34dc3f11a136a": null
+        }
+      },
+      {
+        "case": "5add596f5542990dbb2f7e4d",
+        "labeled": [
+          "b0423af374bf2575591745bd",
+          "ecd4df8827061a617a7c655d"
+        ],
+        "vector_top_three": [
+          "e075445d57bbb6f8f7a8e2c2",
+          "b0423af374bf2575591745bd",
+          "01c06bb100c39837c8bf77c1"
+        ],
+        "hybrid_top_three": [
+          "e075445d57bbb6f8f7a8e2c2",
+          "01c06bb100c39837c8bf77c1",
+          "99a452cb428edba319ac0dd5"
+        ],
+        "lost": [
+          "b0423af374bf2575591745bd"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "b0423af374bf2575591745bd": null
+        }
+      },
+      {
+        "case": "5adee8ff55429975fa854fb8",
+        "labeled": [
+          "a72a8092045add411ddbc68e",
+          "dd474f0e7873fb4c75cdd38e"
+        ],
+        "vector_top_three": [
+          "dd474f0e7873fb4c75cdd38e",
+          "a72a8092045add411ddbc68e",
+          "14b26d510e2f5974f16dbb8c"
+        ],
+        "hybrid_top_three": [
+          "dd474f0e7873fb4c75cdd38e",
+          "a72a8092045add411ddbc68e",
+          "b9cd503aa6b831dae15e8ff2"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7625e8554299109176e66a",
+        "labeled": [
+          "60cf5a311e2da84198c29748",
+          "9d6b29caad83cd0c2aaa4601"
+        ],
+        "vector_top_three": [
+          "60cf5a311e2da84198c29748",
+          "cbc823b815afc32e6006c6c0",
+          "49c11b37616d8f5cb45a0861"
+        ],
+        "hybrid_top_three": [
+          "60cf5a311e2da84198c29748",
+          "cbc823b815afc32e6006c6c0",
+          "49c11b37616d8f5cb45a0861"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae0ce4e554299603e41845f",
+        "labeled": [
+          "21ca297d80e26c72116beb4d",
+          "34b6f1e759770d5334e72009"
+        ],
+        "vector_top_three": [
+          "21ca297d80e26c72116beb4d",
+          "34b6f1e759770d5334e72009",
+          "5067de0881a78500c36b23a3"
+        ],
+        "hybrid_top_three": [
+          "21ca297d80e26c72116beb4d",
+          "34b6f1e759770d5334e72009",
+          "5067de0881a78500c36b23a3"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a77c6e05542995d831812c7",
+        "labeled": [
+          "34512b2d97e44dbc7957e198",
+          "79310bc21b74ed3389ccddfb"
+        ],
+        "vector_top_three": [
+          "79310bc21b74ed3389ccddfb",
+          "34512b2d97e44dbc7957e198",
+          "9d7b36202e6aff789d61808b"
+        ],
+        "hybrid_top_three": [
+          "79310bc21b74ed3389ccddfb",
+          "34512b2d97e44dbc7957e198",
+          "9d7b36202e6aff789d61808b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a74a8fa55429929fddd8497",
+        "labeled": [
+          "7de3fd58c9321efbc068c980",
+          "cb7d4262fb549422bc6fe22a"
+        ],
+        "vector_top_three": [
+          "cb7d4262fb549422bc6fe22a",
+          "27ce9ed27420003a01bc5ae0",
+          "9f87038ff319b42903583fb9"
+        ],
+        "hybrid_top_three": [
+          "cb7d4262fb549422bc6fe22a",
+          "7de3fd58c9321efbc068c980",
+          "0765360c10345144f0f80411"
+        ],
+        "lost": [],
+        "gained": [
+          "7de3fd58c9321efbc068c980"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a79e1275542990198eaefe7",
+        "labeled": [
+          "18bc00fce7a80224f3435293",
+          "279b00e949a7d4d612b2d4dc"
+        ],
+        "vector_top_three": [
+          "18bc00fce7a80224f3435293",
+          "f5b2370c02bd77967aeca8d5",
+          "f7a645e5d133a829bcd52662"
+        ],
+        "hybrid_top_three": [
+          "18bc00fce7a80224f3435293",
+          "f7a645e5d133a829bcd52662",
+          "5035d23d5f9dfba86f36777a"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7a8a9c554299042af8f666",
+        "labeled": [
+          "2ab75919a56a8faa409da70c",
+          "c47a86dd38cfd32ac78bbf81"
+        ],
+        "vector_top_three": [
+          "c47a86dd38cfd32ac78bbf81",
+          "2ab75919a56a8faa409da70c",
+          "c7d8709407880341a608074b"
+        ],
+        "hybrid_top_three": [
+          "c47a86dd38cfd32ac78bbf81",
+          "2ab75919a56a8faa409da70c",
+          "c7d8709407880341a608074b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a80ad7c5542992097ad3018",
+        "labeled": [
+          "0bd08c5e4eace572dda2133c",
+          "5ad2cc3e171d6b1a176e9949"
+        ],
+        "vector_top_three": [
+          "0bd08c5e4eace572dda2133c",
+          "1365eb3c0296740462437d35",
+          "c6661f95d1cd4519f257fd95"
+        ],
+        "hybrid_top_three": [
+          "0bd08c5e4eace572dda2133c",
+          "50cc4e9bc131a43bc47921a0",
+          "38847c9652fcb1712211c667"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a85c3225542992a431d1b95",
+        "labeled": [
+          "89cdb5f51a1b5336b87e6d51",
+          "bf900a612f4fcfde11f3ac0a"
+        ],
+        "vector_top_three": [
+          "bf900a612f4fcfde11f3ac0a",
+          "89cdb5f51a1b5336b87e6d51",
+          "742a67c856de5dc4fac6db26"
+        ],
+        "hybrid_top_three": [
+          "89cdb5f51a1b5336b87e6d51",
+          "bf900a612f4fcfde11f3ac0a",
+          "742a67c856de5dc4fac6db26"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a73cbe4554299623ed4ac5f",
+        "labeled": [
+          "aff0359a33478a7292c2fcfc",
+          "e698657f84363d48607f6514"
+        ],
+        "vector_top_three": [
+          "aff0359a33478a7292c2fcfc",
+          "f01c5482490f4e5245be3a25",
+          "4ef1eaa638b18814a5bc7b13"
+        ],
+        "hybrid_top_three": [
+          "f01c5482490f4e5245be3a25",
+          "aff0359a33478a7292c2fcfc",
+          "4335d4c22e57a7c3ae9d9244"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a81e097554299676cceb129",
+        "labeled": [
+          "a754cbc02bc60527b602d98a",
+          "f88e43d0b6ecafe67bdc69b4"
+        ],
+        "vector_top_three": [
+          "a754cbc02bc60527b602d98a",
+          "6a714e545aea95686faad150",
+          "e2e85b87765b86a8b2ca4313"
+        ],
+        "hybrid_top_three": [
+          "a754cbc02bc60527b602d98a",
+          "6a714e545aea95686faad150",
+          "48dad0c15fac874fbb0b9946"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae0800055429924de1b70db",
+        "labeled": [
+          "b3f520d5cf417bc02d56052a",
+          "dd7bf43f3c95d01baa95da50"
+        ],
+        "vector_top_three": [
+          "dd7bf43f3c95d01baa95da50",
+          "7d6237b7a83248c01d1206f3",
+          "2052684d78f6d4e6f850f59d"
+        ],
+        "hybrid_top_three": [
+          "dd7bf43f3c95d01baa95da50",
+          "2052684d78f6d4e6f850f59d",
+          "7d6237b7a83248c01d1206f3"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae31ee75542992decbdcdde",
+        "labeled": [
+          "041cf6525d8e8ef17de8a4cb",
+          "c4b7463d6fc7485517eaa84f"
+        ],
+        "vector_top_three": [
+          "041cf6525d8e8ef17de8a4cb",
+          "c4b7463d6fc7485517eaa84f",
+          "d5918bd1f73f12e50583a465"
+        ],
+        "hybrid_top_three": [
+          "041cf6525d8e8ef17de8a4cb",
+          "c4b7463d6fc7485517eaa84f",
+          "e6009aadd2c110ac5bb0f43e"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7cad635542996dd594b97f",
+        "labeled": [
+          "84a48600e3c564004f9af640",
+          "daa973655468fe4e5c06922b"
+        ],
+        "vector_top_three": [
+          "84a48600e3c564004f9af640",
+          "daa973655468fe4e5c06922b",
+          "2c2a52e51e96338954799caa"
+        ],
+        "hybrid_top_three": [
+          "84a48600e3c564004f9af640",
+          "daa973655468fe4e5c06922b",
+          "2c2a52e51e96338954799caa"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7cde68554299683c1c63ac",
+        "labeled": [
+          "15a15d4458fd45037e6bbcc3",
+          "c94597b83001fa0bdeb1ec69"
+        ],
+        "vector_top_three": [
+          "1910b2570e38feb63464185a",
+          "c94597b83001fa0bdeb1ec69",
+          "15a15d4458fd45037e6bbcc3"
+        ],
+        "hybrid_top_three": [
+          "15a15d4458fd45037e6bbcc3",
+          "c94597b83001fa0bdeb1ec69",
+          "1910b2570e38feb63464185a"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae72b745542991e8301cb7f",
+        "labeled": [
+          "6bcd33a3297946be34ab7c38",
+          "9d890687188bbaea9ce6f1eb"
+        ],
+        "vector_top_three": [
+          "76ab6017c6bdc4f8d6b11f8e",
+          "abe66a660b410be7b8f25104",
+          "c16c06728d2bd85a54625de4"
+        ],
+        "hybrid_top_three": [
+          "76ab6017c6bdc4f8d6b11f8e",
+          "abe66a660b410be7b8f25104",
+          "9d890687188bbaea9ce6f1eb"
+        ],
+        "lost": [],
+        "gained": [
+          "9d890687188bbaea9ce6f1eb"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae47df15542996836b02cba",
+        "labeled": [
+          "4a63d3ee548009e66612b9b5",
+          "d611a091534a833f36fe0af7"
+        ],
+        "vector_top_three": [
+          "4a63d3ee548009e66612b9b5",
+          "760da377ebc7a03ac9cf8114",
+          "7349bcafc1fe806e572392b9"
+        ],
+        "hybrid_top_three": [
+          "4a63d3ee548009e66612b9b5",
+          "7349bcafc1fe806e572392b9",
+          "760da377ebc7a03ac9cf8114"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7b47765542992d025e67d8",
+        "labeled": [
+          "06391e9b2b6291e97362e7d2",
+          "b56dbea385c9aafcfc8ee562"
+        ],
+        "vector_top_three": [
+          "06391e9b2b6291e97362e7d2",
+          "b56dbea385c9aafcfc8ee562",
+          "97b43a5847ebd397a273f8e6"
+        ],
+        "hybrid_top_three": [
+          "06391e9b2b6291e97362e7d2",
+          "b56dbea385c9aafcfc8ee562",
+          "0ef05121b6542780164e09b8"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a84e61b5542997b5ce3ff86",
+        "labeled": [
+          "16afe158d16d1e51dc01b490",
+          "383dbe38b8b19d43257d2259"
+        ],
+        "vector_top_three": [
+          "16afe158d16d1e51dc01b490",
+          "383dbe38b8b19d43257d2259",
+          "23c2a1672ee658206494e5fa"
+        ],
+        "hybrid_top_three": [
+          "16afe158d16d1e51dc01b490",
+          "23c2a1672ee658206494e5fa",
+          "383dbe38b8b19d43257d2259"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae56a3f5542992663a4f1f4",
+        "labeled": [
+          "9a82daf87a4df27e49d9bcc1",
+          "a73136d322196d9e27328498"
+        ],
+        "vector_top_three": [
+          "9a82daf87a4df27e49d9bcc1",
+          "0eac4b99e566723841210e3e",
+          "2a4cc5a0b72d4aaa342c96c3"
+        ],
+        "hybrid_top_three": [
+          "9a82daf87a4df27e49d9bcc1",
+          "0eac4b99e566723841210e3e",
+          "16495c1539f8356f74d73ea6"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae47fe255429913cc204482",
+        "labeled": [
+          "224744399b5ff17c1969bc04",
+          "b64db0c278e785755251ec7e"
+        ],
+        "vector_top_three": [
+          "b64db0c278e785755251ec7e",
+          "325f4694d540dfa704f719ae",
+          "224744399b5ff17c1969bc04"
+        ],
+        "hybrid_top_three": [
+          "325f4694d540dfa704f719ae",
+          "3d8a8abe6ea3257e9ae071af",
+          "224744399b5ff17c1969bc04"
+        ],
+        "lost": [
+          "b64db0c278e785755251ec7e"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "b64db0c278e785755251ec7e": null
+        }
+      },
+      {
+        "case": "5a7aa5e75542992d025e66d9",
+        "labeled": [
+          "4c3e3eacb2f9fb27376bc816",
+          "8670438776b34fa969f433bd"
+        ],
+        "vector_top_three": [
+          "8670438776b34fa969f433bd",
+          "debaa53834819cf114b7418d",
+          "4c3e3eacb2f9fb27376bc816"
+        ],
+        "hybrid_top_three": [
+          "8670438776b34fa969f433bd",
+          "debaa53834819cf114b7418d",
+          "139b71dc70fdb2dba0afe920"
+        ],
+        "lost": [
+          "4c3e3eacb2f9fb27376bc816"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "4c3e3eacb2f9fb27376bc816": null
+        }
+      },
+      {
+        "case": "5a80870d5542992bc0c4a752",
+        "labeled": [
+          "23e392ab523f11abe63ecdc6",
+          "c39d2d79ace0465a24395a56"
+        ],
+        "vector_top_three": [
+          "c39d2d79ace0465a24395a56",
+          "23e392ab523f11abe63ecdc6",
+          "b9cd503aa6b831dae15e8ff2"
+        ],
+        "hybrid_top_three": [
+          "23e392ab523f11abe63ecdc6",
+          "c39d2d79ace0465a24395a56",
+          "b5da9e7c955ea93617751750"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ade03c65542990dbb2f7f2e",
+        "labeled": [
+          "503fcabd72858e9ddfe7883b",
+          "95220b1d6288a506cba33097"
+        ],
+        "vector_top_three": [
+          "503fcabd72858e9ddfe7883b",
+          "88095b6b9c1b622641370e82",
+          "ff6b41e93fabbf4aeb36988e"
+        ],
+        "hybrid_top_three": [
+          "503fcabd72858e9ddfe7883b",
+          "ff6b41e93fabbf4aeb36988e",
+          "88095b6b9c1b622641370e82"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ab808ea5542991d3222380e",
+        "labeled": [
+          "0f5f0ae535b19eb71bc78cf1",
+          "f6c981971ecbec45848dec01"
+        ],
+        "vector_top_three": [
+          "0f5f0ae535b19eb71bc78cf1",
+          "84bf6587e91c4a0917f9e926",
+          "f6c981971ecbec45848dec01"
+        ],
+        "hybrid_top_three": [
+          "0f5f0ae535b19eb71bc78cf1",
+          "84bf6587e91c4a0917f9e926",
+          "f6c981971ecbec45848dec01"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adfa6db55429942ec259ad6",
+        "labeled": [
+          "5ad681e12b7ce86ce1a23983",
+          "dd2a4a379c04b944834c66cc"
+        ],
+        "vector_top_three": [
+          "5ad681e12b7ce86ce1a23983",
+          "4e9624c7317f11c54eb48505",
+          "dd2a4a379c04b944834c66cc"
+        ],
+        "hybrid_top_three": [
+          "5ad681e12b7ce86ce1a23983",
+          "dd2a4a379c04b944834c66cc",
+          "4e9624c7317f11c54eb48505"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ab3d2b7554299233954ffb8",
+        "labeled": [
+          "0d0b52f35c63d9d39fdd97bd",
+          "d82fc7deb7972fba657c69bc"
+        ],
+        "vector_top_three": [
+          "d82fc7deb7972fba657c69bc",
+          "0f47a6976103b0caa2b27431",
+          "cfa1c11627219d14929b5a67"
+        ],
+        "hybrid_top_three": [
+          "d82fc7deb7972fba657c69bc",
+          "0d0b52f35c63d9d39fdd97bd",
+          "e8a55af438cf5b13a873311b"
+        ],
+        "lost": [],
+        "gained": [
+          "0d0b52f35c63d9d39fdd97bd"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7c02c45542996dd594b880",
+        "labeled": [
+          "483fc03fdd035f0bec7c5cde",
+          "c46da64e8804b96936762c56"
+        ],
+        "vector_top_three": [
+          "483fc03fdd035f0bec7c5cde",
+          "d0a540dec90e80db782dae1d",
+          "2e47118fabfcaa39ed64e5f9"
+        ],
+        "hybrid_top_three": [
+          "483fc03fdd035f0bec7c5cde",
+          "a78ddf831bbadb4becc0bab9",
+          "d0a540dec90e80db782dae1d"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a72a47d55429901807daf1f",
+        "labeled": [
+          "7643580afba083f5c90fab06",
+          "7d6237b7a83248c01d1206f3"
+        ],
+        "vector_top_three": [
+          "7d6237b7a83248c01d1206f3",
+          "446705d6af6f3349abbb32c0",
+          "bea10bf17f83335fa47ab0ac"
+        ],
+        "hybrid_top_three": [
+          "7d6237b7a83248c01d1206f3",
+          "446705d6af6f3349abbb32c0",
+          "543261d84cf120d9bbcac0cf"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7b3b4f5542992d025e67ac",
+        "labeled": [
+          "37ed42dcd913f931499c51cd",
+          "6003ccbf7e3eafdaf7bb4777"
+        ],
+        "vector_top_three": [
+          "6003ccbf7e3eafdaf7bb4777",
+          "37ed42dcd913f931499c51cd",
+          "a69ddd46d9f038ce369f3d54"
+        ],
+        "hybrid_top_three": [
+          "6003ccbf7e3eafdaf7bb4777",
+          "a69ddd46d9f038ce369f3d54",
+          "391008b3717dc4745d1f1a75"
+        ],
+        "lost": [
+          "37ed42dcd913f931499c51cd"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "37ed42dcd913f931499c51cd": null
+        }
+      },
+      {
+        "case": "5abb2a5f5542996cc5e49fca",
+        "labeled": [
+          "85d2cf400c5c5d1fcba22981",
+          "c3f2786526f5bc9271f5215a"
+        ],
+        "vector_top_three": [
+          "c910d837952b4094cf3454fa",
+          "757aa7474176463fbaed0440",
+          "85d2cf400c5c5d1fcba22981"
+        ],
+        "hybrid_top_three": [
+          "757aa7474176463fbaed0440",
+          "c910d837952b4094cf3454fa",
+          "c43a2ab7730b2bded8e18953"
+        ],
+        "lost": [
+          "85d2cf400c5c5d1fcba22981"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "85d2cf400c5c5d1fcba22981": null
+        }
+      },
+      {
+        "case": "5ab45a0b5542991779162c7e",
+        "labeled": [
+          "0949b268f6cd36e1b99cbea6",
+          "521116c4a2c606d49fa9bad3"
+        ],
+        "vector_top_three": [
+          "521116c4a2c606d49fa9bad3",
+          "0949b268f6cd36e1b99cbea6",
+          "dfb461c7b8f669bf7bd9113c"
+        ],
+        "hybrid_top_three": [
+          "521116c4a2c606d49fa9bad3",
+          "0949b268f6cd36e1b99cbea6",
+          "dfb461c7b8f669bf7bd9113c"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae33f9a5542990afbd1e0f1",
+        "labeled": [
+          "0c1dfdf3cb5235b83b4f2926",
+          "9e5198cd67d2bcbad933154c"
+        ],
+        "vector_top_three": [
+          "0c1dfdf3cb5235b83b4f2926",
+          "adb18f5cc19f0d7bc2313c44",
+          "c817c5ec52d1b441ce1c5926"
+        ],
+        "hybrid_top_three": [
+          "8d23a6e37e0a6431a8f1b43a",
+          "0c1dfdf3cb5235b83b4f2926",
+          "4229561387bc3de576ab90dd"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adf860e5542993344016cbc",
+        "labeled": [
+          "43651e833d0105ea56925aae",
+          "490b4e7d3ff4cdb5c9d4248c"
+        ],
+        "vector_top_three": [
+          "490b4e7d3ff4cdb5c9d4248c",
+          "43ce50c83396797d7c56b38e",
+          "858e5a0456536858f09b7c1b"
+        ],
+        "hybrid_top_three": [
+          "490b4e7d3ff4cdb5c9d4248c",
+          "858e5a0456536858f09b7c1b",
+          "43651e833d0105ea56925aae"
+        ],
+        "lost": [],
+        "gained": [
+          "43651e833d0105ea56925aae"
+        ],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8b84905542997f31a41d5d",
+        "labeled": [
+          "8a430ca1e714d43c9d018e0f",
+          "c63e05ddd85193c3026ce74e"
+        ],
+        "vector_top_three": [
+          "36eeba3b01823047c649dcd3",
+          "c63e05ddd85193c3026ce74e",
+          "6951b045366f945bf23200dd"
+        ],
+        "hybrid_top_three": [
+          "6951b045366f945bf23200dd",
+          "c63e05ddd85193c3026ce74e",
+          "36eeba3b01823047c649dcd3"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a78d01d55429974737f78b3",
+        "labeled": [
+          "eb2acd85259ce208fdcd7698",
+          "f31a3a788ea1eda12d27c7f8"
+        ],
+        "vector_top_three": [
+          "f31a3a788ea1eda12d27c7f8",
+          "eb2acd85259ce208fdcd7698",
+          "23d1015f308001b2b4671ca0"
+        ],
+        "hybrid_top_three": [
+          "f31a3a788ea1eda12d27c7f8",
+          "4f5b799014e3a4408df1aaec",
+          "eb2acd85259ce208fdcd7698"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ae30d4b55429928c42395cc",
+        "labeled": [
+          "5b6c264cdf6c01098a8482d1",
+          "93e41394acefbd47bcfb0ccd"
+        ],
+        "vector_top_three": [
+          "5b6c264cdf6c01098a8482d1",
+          "93e41394acefbd47bcfb0ccd",
+          "3a29c6af7757cece68f1d2a6"
+        ],
+        "hybrid_top_three": [
+          "5b6c264cdf6c01098a8482d1",
+          "93e41394acefbd47bcfb0ccd",
+          "3a29c6af7757cece68f1d2a6"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a732ca45542992359bc325d",
+        "labeled": [
+          "198949b3d300384e0c833c7b",
+          "349d4464832c5e8e642db94e"
+        ],
+        "vector_top_three": [
+          "2b9749038b520572f932b91d",
+          "198949b3d300384e0c833c7b",
+          "349d4464832c5e8e642db94e"
+        ],
+        "hybrid_top_three": [
+          "2b9749038b520572f932b91d",
+          "198949b3d300384e0c833c7b",
+          "ef3e711b9f6d5da4a4e43922"
+        ],
+        "lost": [
+          "349d4464832c5e8e642db94e"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "349d4464832c5e8e642db94e": null
+        }
+      },
+      {
+        "case": "5abd6f0855429933744ab7d5",
+        "labeled": [
+          "821b473b425684361df423a3",
+          "82606bfd9a7c39dfa3ec33a5"
+        ],
+        "vector_top_three": [
+          "82606bfd9a7c39dfa3ec33a5",
+          "821b473b425684361df423a3",
+          "23c9089f737b350737e41281"
+        ],
+        "hybrid_top_three": [
+          "821b473b425684361df423a3",
+          "7ff020cfbfd3dfeade3909fc",
+          "50197d4854a8e956df7520c2"
+        ],
+        "lost": [
+          "82606bfd9a7c39dfa3ec33a5"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "82606bfd9a7c39dfa3ec33a5": null
+        }
+      },
+      {
+        "case": "5a79e7b45542994f819ef0ff",
+        "labeled": [
+          "467c68bac0f9aa81d9ec66bc",
+          "be1666b7d9e4d61bdd683a9c"
+        ],
+        "vector_top_three": [
+          "467c68bac0f9aa81d9ec66bc",
+          "be1666b7d9e4d61bdd683a9c",
+          "d711d2893570cdd80d77044c"
+        ],
+        "hybrid_top_three": [
+          "467c68bac0f9aa81d9ec66bc",
+          "a5596d9f3b1f96c3dffb9cd4",
+          "be1666b7d9e4d61bdd683a9c"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ac43530554299204fd21f0a",
+        "labeled": [
+          "7459f998971d779b8f3229e6",
+          "c97f3951745094104c953900"
+        ],
+        "vector_top_three": [
+          "c97f3951745094104c953900",
+          "7459f998971d779b8f3229e6",
+          "f7d09aeb2c32e7943db3e69a"
+        ],
+        "hybrid_top_three": [
+          "c97f3951745094104c953900",
+          "7459f998971d779b8f3229e6",
+          "63e7ef0aa83638e395a1c02b"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a82301155429926c1cdae4a",
+        "labeled": [
+          "96935d2827054a20acc53664",
+          "f97635d1ad499dd3c3fdab9b"
+        ],
+        "vector_top_three": [
+          "96935d2827054a20acc53664",
+          "f97635d1ad499dd3c3fdab9b",
+          "608d0b6cabe41c8cd76ca5f5"
+        ],
+        "hybrid_top_three": [
+          "96935d2827054a20acc53664",
+          "f97635d1ad499dd3c3fdab9b",
+          "608d0b6cabe41c8cd76ca5f5"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a8078e95542992bc0c4a72c",
+        "labeled": [
+          "5a3c181de9662e6acb0e71bb",
+          "932860ae35c1e629dc542fc6"
+        ],
+        "vector_top_three": [
+          "5a3c181de9662e6acb0e71bb",
+          "932860ae35c1e629dc542fc6",
+          "37a820ba772b89f3fdd5b7c2"
+        ],
+        "hybrid_top_three": [
+          "5a3c181de9662e6acb0e71bb",
+          "37a820ba772b89f3fdd5b7c2",
+          "932860ae35c1e629dc542fc6"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5add889b5542997545bbbd68",
+        "labeled": [
+          "3309550d13ede0ff0a6c86e0",
+          "45f0d67b926823703a501381"
+        ],
+        "vector_top_three": [
+          "e8e9cfc5c02b248a63811b12",
+          "3309550d13ede0ff0a6c86e0",
+          "019c728d6ab4e616a678b8c9"
+        ],
+        "hybrid_top_three": [
+          "3309550d13ede0ff0a6c86e0",
+          "019c728d6ab4e616a678b8c9",
+          "1ccc20376ac5e6c96bd82932"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5a7518cb55429916b0164259",
+        "labeled": [
+          "a07bbf8ab228d95f443a4019",
+          "ac51e236af59b10f73660a4d"
+        ],
+        "vector_top_three": [
+          "ac51e236af59b10f73660a4d",
+          "a07bbf8ab228d95f443a4019",
+          "4604281efd92a2837850eac6"
+        ],
+        "hybrid_top_three": [
+          "734f0ef86a989e3336f1be12",
+          "4604281efd92a2837850eac6",
+          "ac51e236af59b10f73660a4d"
+        ],
+        "lost": [
+          "a07bbf8ab228d95f443a4019"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "a07bbf8ab228d95f443a4019": null
+        }
+      },
+      {
+        "case": "5ab4341c55429942dd415ede",
+        "labeled": [
+          "708b3f52b3add855e1305bb2",
+          "fb4d48c81c93c1ae4853cda4"
+        ],
+        "vector_top_three": [
+          "fb4d48c81c93c1ae4853cda4",
+          "27f2e063134d5c9d2b4dd4ff",
+          "708b3f52b3add855e1305bb2"
+        ],
+        "hybrid_top_three": [
+          "fb4d48c81c93c1ae4853cda4",
+          "27f2e063134d5c9d2b4dd4ff",
+          "708b3f52b3add855e1305bb2"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adff1a255429925eb1afb5e",
+        "labeled": [
+          "30144c26ab260388d1d04ba9",
+          "bf0502c0ec143b1e3b719691"
+        ],
+        "vector_top_three": [
+          "30144c26ab260388d1d04ba9",
+          "bf0502c0ec143b1e3b719691",
+          "b4dd6dfd3f0acf67be84747e"
+        ],
+        "hybrid_top_three": [
+          "bf0502c0ec143b1e3b719691",
+          "30144c26ab260388d1d04ba9",
+          "cf23a271fbfd031677eaa813"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5ac2a399554299218029dada",
+        "labeled": [
+          "10e36b5d57221f4b991fc6bb",
+          "8b7c30e3108efa9da88833d3"
+        ],
+        "vector_top_three": [
+          "10e36b5d57221f4b991fc6bb",
+          "8b7c30e3108efa9da88833d3",
+          "6cdc44d2801ec1d8eb4cf77a"
+        ],
+        "hybrid_top_three": [
+          "8b7c30e3108efa9da88833d3",
+          "10e36b5d57221f4b991fc6bb",
+          "532dcc503fc2b0a0b9d57828"
+        ],
+        "lost": [],
+        "gained": [],
+        "lost_lexical_ranks": {}
+      },
+      {
+        "case": "5adf0cbd5542993a75d263e0",
+        "labeled": [
+          "aadacbe761ecfd5c1877dc42",
+          "b09f7b150c4e67fbb391bc51"
+        ],
+        "vector_top_three": [
+          "aadacbe761ecfd5c1877dc42",
+          "1d820e4115ad8de254e27baa",
+          "b09f7b150c4e67fbb391bc51"
+        ],
+        "hybrid_top_three": [
+          "aadacbe761ecfd5c1877dc42",
+          "1d820e4115ad8de254e27baa",
+          "68d5ed553785adbae331a953"
+        ],
+        "lost": [
+          "b09f7b150c4e67fbb391bc51"
+        ],
+        "gained": [],
+        "lost_lexical_ranks": {
+          "b09f7b150c4e67fbb391bc51": null
+        }
+      }
+    ],
+    "captures": {
+      "docs/benchmarks/phase15-stabilization/graphrag/qualification-sqlite/requests.jsonl": "b8c79807988ab40d3c591185d829dbcc70a0de6915de8edd8974d26a6cee95ce",
+      "docs/benchmarks/phase15-stabilization/graphrag/qualification-native/requests.jsonl": "81ec01504b3aefced7a9f8b728f53a0916f153936068563d2eec1e7835ae2ade"
+    }
+  }
+}

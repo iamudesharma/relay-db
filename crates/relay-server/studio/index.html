@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RelayDB Studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> RelayDB <span class="studio-name">Studio</span></div>
+    <button id="disconnect" type="button" hidden>Disconnect</button>
+  </header>
+  <main>
+    <section id="connect-panel" class="connect">
+      <h1>Connect to RelayDB</h1>
+      <p>Use a scoped credential for the project you want to inspect.</p>
+      <form id="connect" autocomplete="off">
+        <label for="credential">Bearer credential</label>
+        <input id="credential" type="password" autocomplete="off" spellcheck="false" required>
+        <button class="primary" type="submit">Connect</button>
+      </form>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="workspace" hidden>
+      <div class="workspace-heading">
+        <div class="eyebrow" id="tenant"></div>
+        <h1 id="project">Project</h1>
+        <p id="identity"></p>
+      </div>
+      <div class="grid">
+        <aside>
+          <h2>Tools</h2>
+          <nav id="tools" aria-label="Authorized tools"></nav>
+        </aside>
+        <section class="workbench">
+          <div class="inspector">
+            <h2 id="tool-title">Discover capabilities</h2>
+            <p id="description"></p>
+            <details><summary>Input schema</summary><pre id="schema"></pre></details>
+            <form id="tool-form" hidden>
+              <label for="args">Arguments</label>
+              <textarea id="args" spellcheck="false" rows="8" aria-describedby="description"></textarea>
+              <label id="write-confirm" hidden><input id="allow-write" type="checkbox"> Confirm this write</label>
+              <div class="actions">
+                <button type="submit" class="primary">Run tool</button>
+                <button id="next" type="button" hidden>Next page</button>
+              </div>
+            </form>
+          </div>
+          <section class="result">
+            <div class="result-header"><h2>Result</h2><button id="refresh" type="button">Refresh capabilities</button></div>
+            <ol id="relationships" aria-label="Graph relationships" hidden></ol>
+            <pre id="result" tabindex="0"></pre>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

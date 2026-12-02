@@ -1,0 +1,9 @@
+dual=0
+disabled-loopback=0
+native-loopback=0
+legacy-loopback=0
+typed-query=0
+clippy=0
+native-dependencies=0
+cli-feature-boundary=0
+native-without-sqlite=0

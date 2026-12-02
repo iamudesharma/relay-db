@@ -1,0 +1,12 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.59s
+     Running tests/durable_jobs.rs (target/iteration2-jobs/debug/deps/durable_jobs-ea472cb1937cc101)
+
+running 4 tests
+test bounded_internal_worker_and_ordinary_backup_and_purge ... ok
+test durable_job_lease_child ... ignored, isolated worker fixture
+test enqueue_and_claim_replay_are_atomic_and_scoped ... ok
+test restart_recovers_expired_lease_and_fences_old_worker ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.24s
+

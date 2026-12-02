@@ -1,0 +1,72 @@
+{
+  "native": {
+    "arms": {
+      "control": {
+        "samples": 150,
+        "p50_us": 2442.9579999999996,
+        "p95_us": 3354.75,
+        "p99_us": 5278.042,
+        "access": "documents",
+        "actual_candidates": 1024,
+        "index_candidates": 0,
+        "document_batches": 65,
+        "decoded_bytes": 859050
+      },
+      "indexed": {
+        "samples": 150,
+        "p50_us": 51.958,
+        "p95_us": 103.166,
+        "p99_us": 121.667,
+        "access": "field_index",
+        "actual_candidates": 8,
+        "index_candidates": 8,
+        "document_batches": 8,
+        "decoded_bytes": [
+          6710,
+          6713
+        ]
+      }
+    },
+    "maximum_process_rss_mib": 9.53125,
+    "pre_post_swap_equal": false,
+    "compile_counts": [
+      0,
+      0
+    ]
+  },
+  "sqlite": {
+    "arms": {
+      "control": {
+        "samples": 150,
+        "p50_us": 1161.2910000000002,
+        "p95_us": 1467.2920000000001,
+        "p99_us": 1865.2079999999999,
+        "access": "documents",
+        "actual_candidates": 1024,
+        "index_candidates": 0,
+        "document_batches": 1,
+        "decoded_bytes": 859050
+      },
+      "indexed": {
+        "samples": 150,
+        "p50_us": 148.75,
+        "p95_us": 244.37500000000003,
+        "p99_us": 264.875,
+        "access": "field_index",
+        "actual_candidates": 8,
+        "index_candidates": 8,
+        "document_batches": 1,
+        "decoded_bytes": [
+          6710,
+          6713
+        ]
+      }
+    },
+    "maximum_process_rss_mib": 10.15625,
+    "pre_post_swap_equal": true,
+    "compile_counts": [
+      0,
+      0
+    ]
+  }
+}

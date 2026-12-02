@@ -1,0 +1,6 @@
+{
+  "experiments/native-storage/examples/phase10_durable_vectors.rs": "c2bcc4a89f688d4db0fafaa984d1b9fe6a3074406d7bba52e6c0f20c3d98f5d6",
+  "scripts/phase10/qualify_durable_vectors.py": "e8f514e1bb8fd8d794734d64f6e36b1d587403b7326602eddd4532f9dc93cfcb",
+  "scripts/phase10/report_durable_vectors.py": "ce1d66ec258eccac9450bdad1c80219c610f6246335a526e60549a84141b7424",
+  "source-overlay.tar.gz": "2da8a6712abafd23d35b4e650e80adb17e0a2b238416173fe343eb5f9e648bce"
+}

@@ -41,10 +41,22 @@ fn ids(result: MemoryResult) -> Vec<String> {
     }
 }
 
+fn backend(path: &std::path::Path, native: bool) -> Options {
+    let mut options = Options::new(path);
+    options.native_storage = native;
+    options
+}
+
 #[tokio::test]
 async fn memory_search_is_scoped_and_fts_tracks_atomic_batch_changes() {
+    memory_search_is_scoped_and_fts_tracks_atomic_batch_changes_case(false).await;
+    #[cfg(feature = "native-storage")]
+    memory_search_is_scoped_and_fts_tracks_atomic_batch_changes_case(true).await;
+}
+
+async fn memory_search_is_scoped_and_fts_tracks_atomic_batch_changes_case(native: bool) {
     let dir = tempdir().unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let db = Database::open(backend(dir.path(), native)).await.unwrap();
     let (_, key) = db.provision_tenant("one".into()).await.unwrap();
     let (_, partition_key) = db
         .provision_partition("one".into(), "other".into(), "actor".into())
@@ -130,7 +142,7 @@ async fn memory_search_is_scoped_and_fts_tracks_atomic_batch_changes() {
         .is_empty()
     );
     db.close().await.unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let db = Database::open(backend(dir.path(), native)).await.unwrap();
     assert_eq!(
         ids(db
             .authenticate(&key)
@@ -461,8 +473,16 @@ async fn incomplete_tenant_purge_is_replayed_on_startup() {
     raw.execute("INSERT INTO tenant_purges VALUES ('tenant')", [])
         .unwrap();
     drop(raw);
+    let derived = dir.path().join("derived-vector-v1");
+    std::fs::create_dir(&derived).unwrap();
+    let artifact = derived.join(derived_path("tenant"));
+    let neighbor = derived.join(derived_path("neighbor"));
+    std::fs::write(&artifact, b"tenant artifact").unwrap();
+    std::fs::write(&neighbor, b"neighbor artifact").unwrap();
 
     let db = Database::open(options).await.unwrap();
+    assert!(!artifact.exists());
+    assert_eq!(std::fs::read(neighbor).unwrap(), b"neighbor artifact");
     assert!(matches!(
         db.authenticate(&key).await,
         Err(Error::Unauthorized)
@@ -478,6 +498,58 @@ async fn incomplete_tenant_purge_is_replayed_on_startup() {
             .unwrap())
         .is_empty()
     );
+    db.close().await.unwrap();
+}
+
+fn derived_path(tenant: &str) -> String {
+    use sha2::{Digest, Sha256};
+    format!(
+        "{}-{}.vq",
+        hex::encode(Sha256::digest(tenant)),
+        "0".repeat(64)
+    )
+}
+
+#[tokio::test]
+async fn tenant_purge_failure_revokes_live_access_and_same_tenant_retry_resumes() {
+    let dir = tempdir().unwrap();
+    let options = Options::new(dir.path());
+    let db = Database::open(options).await.unwrap();
+    let (_, key) = db.provision_tenant("tenant".into()).await.unwrap();
+    let cached = db.authenticate(&key).await.unwrap();
+    let (_, neighbor_key) = db.provision_tenant("neighbor".into()).await.unwrap();
+    // The grant table is present even when graph operations are feature-disabled.
+    let raw = rusqlite::Connection::open(dir.path().join("catalog.db")).unwrap();
+    raw.execute(
+        "INSERT INTO graph_read_grants VALUES ('tenant',?1,'default','graph')",
+        [cached.credential_id()],
+    )
+    .unwrap();
+    drop(raw);
+
+    let derived = dir.path().join("derived-vector-v1");
+    let obstructed = derived.join(derived_path("tenant"));
+    std::fs::create_dir_all(&obstructed).unwrap();
+    assert!(matches!(
+        db.purge_tenant("tenant".into()).await,
+        Err(Error::Io(_))
+    ));
+    assert!(matches!(cached.check_live(), Err(Error::Unauthorized)));
+    assert!(matches!(
+        db.authenticate(&key).await,
+        Err(Error::Unauthorized)
+    ));
+    assert!(db.authenticate(&neighbor_key).await.is_ok());
+
+    std::fs::remove_dir(&obstructed).unwrap();
+    std::fs::write(&obstructed, b"staged artifact").unwrap();
+    db.purge_tenant("tenant".into()).await.unwrap();
+    assert!(!obstructed.exists());
+    assert!(matches!(
+        db.authenticate(&key).await,
+        Err(Error::Unauthorized)
+    ));
+    assert!(db.provision_tenant("tenant".into()).await.is_ok());
     db.close().await.unwrap();
 }
 
@@ -513,6 +585,62 @@ async fn compatible_schema_change_applies_to_live_shards_and_is_retryable() {
     let db = Database::open(options).await.unwrap();
     assert!(db.migrate_online(migration).await.unwrap().is_empty());
     db.close().await.unwrap();
+}
+
+#[tokio::test]
+async fn broken_startup_migration_reports_shard_and_step_without_advancing_version() {
+    let dir = tempdir().unwrap();
+    let options = Options::new(dir.path());
+    let db = Database::open(options.clone()).await.unwrap();
+    let (shard, key) = db.provision_tenant("tenant".into()).await.unwrap();
+    db.authenticate(&key)
+        .await
+        .unwrap()
+        .memory(upsert(vec![entry(
+            "m",
+            "durable memory",
+            "test",
+            vec![1., 0.],
+        )]))
+        .await
+        .unwrap();
+    db.close().await.unwrap();
+
+    let path = dir.path().join(format!("shards/shard-{shard:06}/data.db"));
+    let raw = rusqlite::Connection::open(&path).unwrap();
+    // Leave the new column in place so the next startup's ALTER fails.
+    raw.execute_batch("PRAGMA user_version=10").unwrap();
+    drop(raw);
+    let Err(Error::Layout(diagnostic)) = Database::open(options.clone()).await else {
+        panic!("inconsistent migration must fail startup");
+    };
+    assert!(diagnostic.contains(&format!("shard-{shard:06}/data.db")));
+    assert!(diagnostic.contains("from schema 10 to 11 failed at schema step 11"));
+
+    let raw = rusqlite::Connection::open(&path).unwrap();
+    let version: u32 = raw
+        .pragma_query_value(None, "user_version", |row| row.get(0))
+        .unwrap();
+    assert_eq!(version, 10);
+    raw.execute_batch(
+        "DROP INDEX memory_agent_retention;
+         ALTER TABLE memory_entries DROP COLUMN agent_retention_until_ms;",
+    )
+    .unwrap();
+    drop(raw);
+
+    let reopened = Database::open(options).await.unwrap();
+    assert_eq!(
+        ids(reopened
+            .authenticate(&key)
+            .await
+            .unwrap()
+            .memory(search(Some("durable memory"), None, None))
+            .await
+            .unwrap()),
+        ["m"]
+    );
+    reopened.close().await.unwrap();
 }
 
 #[tokio::test]
@@ -577,4 +705,51 @@ async fn drain_timeout_reopens_admission_and_preserves_cumulative_metrics() {
         .close()
         .await
         .unwrap();
+}
+
+#[cfg(feature = "native-storage")]
+#[tokio::test]
+async fn native_and_sqlite_match_unicode_phrase_filters_and_all_distance_rankings() {
+    let root = tempdir().unwrap();
+    let mut outputs = Vec::new();
+    for native in [false, true] {
+        let options = backend(
+            &root.path().join(if native { "native" } else { "sqlite" }),
+            native,
+        );
+        let db = Database::open(options).await.unwrap();
+        let (_, token) = db.provision_tenant("search".into()).await.unwrap();
+        let tenant = db.authenticate(&token).await.unwrap();
+        tenant
+            .memory(upsert(vec![
+                entry("a", "Café-au lait", "food", vec![1., 1.]),
+                entry("b", "CAFÉ AU LAIT", "food", vec![1., 1.]),
+                entry("c", "café froid, au lait", "food", vec![2., 1.]),
+                entry("d", "au café lait", "other", vec![1., 2.]),
+            ]))
+            .await
+            .unwrap();
+        let mut cases = vec![];
+        for text in [
+            None,
+            Some("cafe AU"),
+            Some("AU \"lait\""),
+            Some("cafe lait"),
+        ] {
+            for distance in [Distance::Cosine, Distance::Dot, Distance::Euclidean] {
+                let request = MemoryRequest::Search {
+                    collection: "facts".into(),
+                    text: text.map(str::to_owned),
+                    embedding: Some(vec![0., 1.]),
+                    tag: Some("food".into()),
+                    distance,
+                    limit: 16,
+                };
+                cases.push(serde_json::to_value(tenant.memory(request).await.unwrap()).unwrap());
+            }
+        }
+        outputs.push(cases);
+        db.close().await.unwrap();
+    }
+    assert_eq!(outputs[0], outputs[1]);
 }

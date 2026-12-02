@@ -1,0 +1,49 @@
+{
+  "batch_rows": 128,
+  "center_seed": 15031536,
+  "centers_per_nonuniform_family": 64,
+  "corpus_seed": 15030001,
+  "corpus_sha256": "53209fe2cd0b1fcd19c1203dd06821f74fbddf8f40f3f3dbcfcac195d88c5acf",
+  "dimensions": 1536,
+  "holdout_seed": 15030002,
+  "holdout_sha256": "464ef216c1bf50a347f6b07fedd84af6e92c7584df9c927511bfa56ba56fd1ba",
+  "normalized_noise_l2_scales": {
+    "clustered": 0.4,
+    "near_duplicate": 0.002
+  },
+  "numpy": "2.5.5",
+  "queries": 24,
+  "query_modes": [
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate",
+    "clustered",
+    "uniform",
+    "near_duplicate"
+  ],
+  "row_counts": {
+    "clustered": 5000,
+    "near_duplicate": 2500,
+    "uniform": 2500
+  },
+  "rows": 10000,
+  "source_sha256": "7b433f7a504eb26ceef6e1b4b3573676c39e1e0dd90b17780ce721298251fd9c"
+}

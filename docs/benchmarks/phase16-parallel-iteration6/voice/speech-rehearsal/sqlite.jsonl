@@ -1,0 +1,2 @@
+{"backend": "sqlite", "relaydb_sha256": "b6f01cc3b7b21252636f22be557873db6122f7f6b8827e2f09ca5f841c45e963", "host_load": [6.46826171875, 6.04296875, 7.1435546875]}
+{"test": "relaydb_store_satisfies_the_contract", "capture": "relaydb_store_satisfies_the_contract", "binary_sha256": "5a7be5f1f35286f349d2b31231e7ee405dfe3a8afe9f3cff45ad9f90c221ac92", "exit": -6, "cpu_user_s": 0.000435, "cpu_system_s": 0.001219, "max_rss_bytes": 737280}

@@ -1,21 +1,35 @@
 # Runtime latency and admission
 
-The exact Phase 8.1 replay keeps one submitter per shard. A submitter waits
-for its write before taking the next one, so this workload cannot produce
-scheduler groups larger than one. The concurrent arm uses four write
-submitters per shard with the same arrival generator, bounded queue, seed,
-documents and retention. Both engines run each arm.
+The original four-shard fixture offers 1,300 requests/s, with 80% reads, 32 mutations per write, eight logical partitions per physical shard, per-request authentication and seed 7204. One write submitter per shard blocks waiting for its acknowledgement. The concurrent fixture uses four submitters per shard, retaining independent logical requests. A fixed 32-entry harness queue per lane reports refused arrivals, scheduler expiry, in-window completions and drain separately. The runtime continues to enforce priority lanes, byte admission, tenant fairness and its existing queue sizes.
 
-The benchmark retains scheduled-to-completion, harness queue and worker
-service histograms. It reports open-loop refusals separately from runtime
-errors and counts completions after the deadline as drain work. The native
-group counters also report scheduler groups, requests, kernel barriers
-and transactions, append and sync time. The current build adds native
-callback preparation, root publication and ambiguous-group counters.
-Data sync counters measure activity seen during grouped adapter calls.
-Asynchronous checkpoint work can fall between those samples.
+Each sampled native read travels through the authenticated worker and returns a correlated span. Fields include scheduled arrival, generator lag, harness queue, authentication, lease, reader dispatch and reply, snapshot acquisition and release, internal and leaf key search, cache locking, file reads/decoding and materialization. Samples identify dirty-cache hits and checkpoint overlap. The final build also records overlap with commit publication and the value allocation reservation. Dirty-page lookup selects the page image for an immutable snapshot; the point path does not scan the WAL. The unprofiled point path serves the other requests.
 
-These metrics do not establish where every read-tail sample spent its time.
-The existing native lookup profiler remains available at the kernel boundary.
-A joined per-request profile through reactor dispatch, pager and checkpoint
-interference, plus controlled read-only, overflow and checkpoint cases, is open.
+The benchmark samples every 64th arrival when it is a native read and retains up to eight slowest samples per shard. These are examples of slow sampled requests, distinct from percentiles over every accepted operation. Intervals such as materialization and cache I/O can nest. Per-shard WAL counters and checkpoint-inclusive data/WAL synchronization counts have separate fields. Request enqueue-to-reply histograms and the slowest single scheduler-group breakdown include their measurement scope.
+
+## First mixed-workload diagnosis
+
+In the matched single-submitter screening run, the slowest sampled native read took 50.65 ms end to end. Of that request, 49.66 ms elapsed in the harness queue. The kernel lookup took 13.6 µs, hit three cached pages and issued zero file reads. The checkpoint-overlap flag was true for this lookup. The result identifies the queue as the dominant interval for that particular read. In a separate read-only screen, a 62.73 ms sampled read spent 56.23 ms in the harness queue and 10.0 µs in the kernel. Host scheduling and prior requests can affect both intervals. [Single-submitter capture](../benchmarks/phase8-2-native/screen-exact.jsonl) · [Read-only capture](../benchmarks/phase8-2-native/capacity-read-only.jsonl)
+
+The dirty-page configuration writes the WAL and synchronizes it before publication. Consecutive data pages can be written together and repeated page IDs can coalesce between flushes. Pager reclamation advances through retired generations in order and tracks the pending count directly. The committer publishes its WAL statistics under a short metrics lock, so a metrics read can complete during checkpoint I/O. The measurements use the same scheduler admission settings as the original fixture.
+
+## Matched 60-second group and read traces
+
+At 1,300 offered requests/s the concurrent native run processed 15,578 accepted write requests with 10,725 successful barriers, or 1.45 requests per barrier. Its instrumented group intervals across the four workers totaled 204.47 s of wall time. WAL synchronization accounted for 138.43 worker-seconds, WAL append for 37.61 and preparation for 2.73. Workers ran concurrently. The slowest individual scheduler group took 345.53 ms and overlapped three data-file syncs totaling 238.37 ms. Its commit WAL sync took 17.47 ms. Checkpointing on the committer can delay a request that arrives while the data file is being synchronized. The run refused 22 writes in the harness, with another six writes finishing during drain.
+
+The slowest retained sampled read in that run took 52.80 ms, including 19.16 ms of generator delay and 33.60 ms in the harness queue. Its four-page lookup took 4.46 µs and performed zero file reads. Under the explicit checkpoint stress fixture, another sampled request took 27.99 ms, including 27.91 ms in one file read. These are two observed tail paths. The runtime captures also preserve the per-second outstanding operations and measurement-start scheduler counters for evaluating backlog and admission through drain. [Matched measurements](../benchmarks/phase8-2-native/final-sustained.jsonl) · [Reader stress traces](../benchmarks/phase8-2-native/capacity-reader-phases.jsonl)
+
+The updated 300-second native run formed 54,594 durable groups for 77,441 transactions. WAL sync consumed 701.88 of 1,000.49 measured worker-seconds in the group spans. Its write harness queue p99 was 637.53 ms and service p99 was 142.61 ms. These describe separate distributions. One completed sampled read took 48.21 ms, including 39.36 ms in the harness queue and 3.30 ms in reader dispatch. Its four cache hits completed in an 8.17 µs kernel span. This read overlapped a checkpoint and issued zero file reads. [Updated five-minute comparison](../benchmarks/phase8-2-native/final-audited-sustained.jsonl)
+
+## Comparison boundaries
+
+The exact replay keeps the original adaptive seed and warm adapter. To make repeated sustained trials practical, the concurrent fixture can copy a closed, freshly seeded database for each independent process. The seeded logical records, tenant routing, request generator and measured writes stay the same. Reopened fixtures start with cold application caches and can share warm OS pages. The raw records label which seed path ran.
+
+The production SQLite writer uses WAL and `synchronous=FULL`. With the tested Rust toolchain, Apple's implementation of `File::sync_all` uses `F_FULLFSYNC`. SQLite's production writer leaves Apple's `fullfsync` option at its default. The separate barrier-control fixture explicitly enables and reads back both `fullfsync` and `checkpoint_fullfsync` on every SQLite document writer. This controls a measurable durability difference without changing the production fixture. [SQLite writer](../../crates/relay-core/src/sqlite.rs) · [Native file I/O](../../crates/relay-storage-native/src/vfs.rs)
+
+## Phase 8.3 reader samples
+
+Global WAL recorded 4.19 ms read p99 across 311,998 successful reads in the 300-second test. The slowest retained sampled arrival took 108.95 ms end to end. It spent 85.93 ms before the generator enqueued it and 22.93 ms in the harness queue. Its kernel lookup took about 3 µs and touched no file. Another retained sample took 59.19 ms, including 55.26 ms in the harness queue and 3.87 ms in file I/O. Neither sample overlapped checkpoint or commit publication. These individual timings establish different delay paths. The complete latency histograms and separate forced-checkpoint, overflow, read-only and mixed model fixtures describe the measured populations. [Global qualification](../benchmarks/phase8-3-native/qualification.jsonl) · [Checkpoint and overflow](../benchmarks/phase8-3-native/checkpoint.jsonl) · [Voice and model interference](../benchmarks/phase8-3-native/VOICE_MODEL_INTERFERENCE.md)
+
+## Write tail follow-up
+
+The first instrumented four-shard, 30-second case used synchronous checkpoint barriers. Its write p99 reached 167.77 ms, while all 4,848 physical shared commit syncs completed within 50 ms. Fifty-three checkpoints averaged 76.32 ms in the data-file barrier alone. Background checkpoint barriers allowed the shard committer to acknowledge later WAL-backed writes while data and metadata syncs ran. The follow-up keeps generator lag, queue wait and worker service in separate distributions and counts successful writes at or above 50 ms exactly. It reports refused work and final drain alongside the success-only latency observations. [Instrumented comparator and follow-up](../benchmarks/phase8-3-native/followup/report.md)

@@ -1,0 +1,3 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase10-vector-durable-src/experiments/native-storage)
+    Finished `release` profile [optimized] target(s) in 35.89s

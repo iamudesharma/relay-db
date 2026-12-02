@@ -1,0 +1,189 @@
+{
+  "workspace": {
+    "format": {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:50:10.424147+00:00",
+      "ended": "2026-12-02T12:50:11.398735+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "ledger": "workspace-retry/summary.jsonl"
+    },
+    "research-format": {
+      "name": "research-format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "experiments/native-storage/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:40:43.960409+00:00",
+      "ended": "2026-12-02T12:40:45.593188+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "ledger": "workspace/summary.jsonl"
+    },
+    "clippy-default": {
+      "name": "clippy-default",
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:40:45.593306+00:00",
+      "ended": "2026-12-02T12:41:54.040226+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "ledger": "workspace/summary.jsonl"
+    },
+    "tests-default": {
+      "name": "tests-default",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--workspace",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:41:54.040472+00:00",
+      "ended": "2026-12-02T12:46:03.561062+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "passed": 232,
+      "failed": 0,
+      "ignored": 2,
+      "ledger": "workspace/summary.jsonl"
+    },
+    "clippy-all-features": {
+      "name": "clippy-all-features",
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:50:11.398872+00:00",
+      "ended": "2026-12-02T12:51:17.191094+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "ledger": "workspace-retry/summary.jsonl"
+    },
+    "tests-all-features": {
+      "name": "tests-all-features",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--workspace",
+        "--all-features",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:51:17.191447+00:00",
+      "ended": "2026-12-02T12:57:31.769367+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "passed": 429,
+      "failed": 0,
+      "ignored": 9,
+      "ledger": "workspace-retry/summary.jsonl"
+    },
+    "research-clippy": {
+      "name": "research-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--manifest-path",
+        "experiments/native-storage/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:49:37.578115+00:00",
+      "ended": "2026-12-02T12:49:54.799326+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "ledger": "workspace/summary.jsonl"
+    },
+    "research-tests": {
+      "name": "research-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "experiments/native-storage/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/Users/udesh/Documents/Code/relay-db",
+      "started": "2026-12-02T12:49:54.799726+00:00",
+      "ended": "2026-12-02T12:50:50.192483+00:00",
+      "status": 0,
+      "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-tests",
+      "passed": 23,
+      "failed": 0,
+      "ignored": 1,
+      "ledger": "workspace/summary.jsonl"
+    }
+  },
+  "native_only": {
+    "passed": 136,
+    "failed": 0,
+    "ignored": 5
+  },
+  "linux_enospc": {
+    "passed": 1,
+    "log": "linux-storage-enospc.log"
+  }
+}

@@ -1,0 +1,7 @@
+libsqlite3-sys v0.40.0
+└── rusqlite v0.42.0
+    └── relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+        ├── relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+        │   └── relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+        │       └── relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+        └── relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server) (*)

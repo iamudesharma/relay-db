@@ -1,0 +1,71 @@
+{
+  "previous": "docs/benchmarks/phase15-3-stabilization/memory-vector-integration/verification/native-only-final-summary.json",
+  "groups": {
+    "unit": {
+      "passed": 70,
+      "failed": 0,
+      "ignored": 1
+    },
+    "document_query": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "durable_jobs": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 1
+    },
+    "native_budget": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "native_indexes": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "native_purge": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 1
+    },
+    "native_shared_wal": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 1
+    },
+    "native_storage": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    "phase10_1_disk": {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "phase12_persistent_memory": {
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "storage_headroom": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "matched_established_eight": {
+    "previous": 93,
+    "current": 101
+  },
+  "matched_previous_nine": {
+    "previous": 105,
+    "current": 114
+  },
+  "passed": 119,
+  "failed": 0,
+  "ignored": 4
+}

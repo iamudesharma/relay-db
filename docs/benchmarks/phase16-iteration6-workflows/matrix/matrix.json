@@ -1,0 +1,1064 @@
+[
+  {
+    "case": "sqlite-automatic-1",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:29.119982+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.6279296875,
+        4.41845703125,
+        5.81787109375
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sqlite",
+      "automatic",
+      "32",
+      "1"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:30.149540+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.6279296875,
+        4.41845703125,
+        5.81787109375
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.09952799999999999,
+    "system_cpu_s": 0.097258,
+    "peak_rss_bytes": 10354688,
+    "completed_jobs": 128,
+    "jobs_per_second": 741.5772338523774,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 270,
+        "p50": 0.07175,
+        "p95": 0.158458,
+        "p99": 0.223375
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 0.8712080000000001,
+        "p95": 2.4329159999999996,
+        "p99": 3.651416
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 0.369542,
+        "p95": 1.105625,
+        "p99": 1.845667
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 4.963792,
+        "p95": 9.002834,
+        "p99": 9.901750000000002
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.056083,
+      "p95": 0.08508299999999999,
+      "p99": 0.102333
+    },
+    "foreground_mixed": {
+      "count": 43,
+      "p50": 0.040417,
+      "p95": 0.588708,
+      "p99": 1.175667
+    },
+    "overload_retries": 0,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 6.5425830000000005,
+    "native_delta": null
+  },
+  {
+    "case": "sqlite-batched-1",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:30.150024+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.6279296875,
+        4.41845703125,
+        5.81787109375
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sqlite",
+      "batched",
+      "32",
+      "1"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:30.528057+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.6279296875,
+        4.41845703125,
+        5.81787109375
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.09303199999999999,
+    "system_cpu_s": 0.079549,
+    "peak_rss_bytes": 10649600,
+    "completed_jobs": 128,
+    "jobs_per_second": 555.3991687453456,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 270,
+        "p50": 0.06899999999999999,
+        "p95": 0.129334,
+        "p99": 0.14704099999999998
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 0.747792,
+        "p95": 7.037458,
+        "p99": 14.152750000000001
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 0.353041,
+        "p95": 7.38425,
+        "p99": 8.628292
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 4.089167000000001,
+        "p95": 17.492957999999998,
+        "p99": 18.702958
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.043958000000000004,
+      "p95": 0.091917,
+      "p99": 0.09708399999999999
+    },
+    "foreground_mixed": {
+      "count": 51,
+      "p50": 0.036042,
+      "p95": 4.807958,
+      "p99": 11.668125
+    },
+    "overload_retries": 0,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 10.254292,
+    "native_delta": null
+  },
+  {
+    "case": "native-batched-1",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:30.528504+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.6279296875,
+        4.41845703125,
+        5.81787109375
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "native",
+      "batched",
+      "32",
+      "1"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:32.985761+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.23878,
+    "system_cpu_s": 0.190359,
+    "peak_rss_bytes": 8683520,
+    "completed_jobs": 128,
+    "jobs_per_second": 68.74605582931643,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 270,
+        "p50": 0.17720799999999998,
+        "p95": 0.371875,
+        "p99": 0.5855
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 10.585209,
+        "p95": 24.318708,
+        "p99": 28.792958
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 5.128875,
+        "p95": 12.2395,
+        "p99": 12.266291
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 51.011,
+        "p95": 103.492833,
+        "p99": 124.775042
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.034292,
+      "p95": 0.054375,
+      "p99": 0.078334
+    },
+    "foreground_mixed": {
+      "count": 448,
+      "p50": 0.036916,
+      "p95": 0.115375,
+      "p99": 0.37604099999999996
+    },
+    "overload_retries": 0,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 35.872167000000005,
+    "native_delta": {
+      "transactions": 288,
+      "barriers": 288,
+      "prep_ns": 0,
+      "busy_ns": 1601561998,
+      "queue_ns": 3399498,
+      "sync_ns": 1558790916,
+      "append_ns": 31376786,
+      "dwell_ns": 138459,
+      "checkpoint_ns": 0,
+      "appended_bytes": 6738168
+    }
+  },
+  {
+    "case": "native-automatic-1",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:32.986315+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "native",
+      "automatic",
+      "32",
+      "1"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:35.412038+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.230157,
+    "system_cpu_s": 0.219635,
+    "peak_rss_bytes": 8765440,
+    "completed_jobs": 128,
+    "jobs_per_second": 63.50588714234739,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 270,
+        "p50": 0.118167,
+        "p95": 0.315542,
+        "p99": 0.501334
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 14.699792,
+        "p95": 18.18675,
+        "p99": 20.001125000000002
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 4.514792,
+        "p95": 5.514583,
+        "p99": 5.637874999999999
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 63.018041999999994,
+        "p95": 70.900209,
+        "p99": 74.101917
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.042584,
+      "p95": 0.07054200000000001,
+      "p99": 0.12825
+    },
+    "foreground_mixed": {
+      "count": 485,
+      "p50": 0.031833,
+      "p95": 0.086375,
+      "p99": 0.23975
+    },
+    "overload_retries": 0,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 43.143459,
+    "native_delta": {
+      "transactions": 384,
+      "barriers": 384,
+      "prep_ns": 0,
+      "busy_ns": 1775907119,
+      "queue_ns": 5203258,
+      "sync_ns": 1719103833,
+      "append_ns": 43976513,
+      "dwell_ns": 169792,
+      "checkpoint_ns": 0,
+      "appended_bytes": 7878728
+    }
+  },
+  {
+    "case": "sqlite-batched-4",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:35.412586+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sqlite",
+      "batched",
+      "32",
+      "4"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:35.727483+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.12262899999999999,
+    "system_cpu_s": 0.135981,
+    "peak_rss_bytes": 13729792,
+    "completed_jobs": 128,
+    "jobs_per_second": 978.000400552289,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 108,
+        "p50": 0.068791,
+        "p95": 0.114042,
+        "p99": 0.130416
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 0.731583,
+        "p95": 1.439833,
+        "p99": 1.643208
+      },
+      "automatic_refused_tick": {
+        "count": 102,
+        "p50": 0.5909580000000001,
+        "p95": 0.901958,
+        "p99": 0.95375
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 0.360459,
+        "p95": 1.709209,
+        "p99": 1.728542
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 6.9607920000000005,
+        "p95": 44.2395,
+        "p99": 60.724458
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.04675,
+      "p95": 0.06995799999999999,
+      "p99": 0.078084
+    },
+    "foreground_mixed": {
+      "count": 40,
+      "p50": 0.033042,
+      "p95": 0.07200000000000001,
+      "p99": 0.102375
+    },
+    "overload_retries": 102,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 15.271708,
+    "native_delta": null
+  },
+  {
+    "case": "sqlite-automatic-4",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:35.728003+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sqlite",
+      "automatic",
+      "32",
+      "4"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:36.074214+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.13378199999999998,
+    "system_cpu_s": 0.156127,
+    "peak_rss_bytes": 13811712,
+    "completed_jobs": 128,
+    "jobs_per_second": 877.0352098803498,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 108,
+        "p50": 0.068167,
+        "p95": 0.11491599999999999,
+        "p99": 0.149875
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 0.985083,
+        "p95": 1.848417,
+        "p99": 3.286084
+      },
+      "automatic_refused_tick": {
+        "count": 116,
+        "p50": 0.5652079999999999,
+        "p95": 0.900667,
+        "p99": 1.132875
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 0.36783299999999997,
+        "p95": 1.818708,
+        "p99": 2.377791
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 13.943417,
+        "p95": 37.662833,
+        "p99": 53.7455
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.029249999999999998,
+      "p95": 0.06025,
+      "p99": 0.075041
+    },
+    "foreground_mixed": {
+      "count": 42,
+      "p50": 0.036792000000000005,
+      "p95": 0.063833,
+      "p99": 0.076541
+    },
+    "overload_retries": 116,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 18.564125,
+    "native_delta": null
+  },
+  {
+    "case": "native-automatic-4",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:36.074718+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.41748046875,
+        4.361328125,
+        5.78955078125
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "native",
+      "automatic",
+      "32",
+      "4"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:38.802457+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.583838,
+    "system_cpu_s": 0.336931,
+    "peak_rss_bytes": 10125312,
+    "completed_jobs": 128,
+    "jobs_per_second": 67.30200460072297,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 108,
+        "p50": 0.15770800000000001,
+        "p95": 0.6819999999999999,
+        "p99": 1.014
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 17.93825,
+        "p95": 24.428375,
+        "p99": 25.942415999999998
+      },
+      "automatic_refused_tick": {
+        "count": 1393,
+        "p50": 0.454625,
+        "p95": 1.338667,
+        "p99": 2.3770000000000002
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 9.483,
+        "p95": 12.310833,
+        "p99": 14.037291999999999
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 214.499459,
+        "p95": 378.574833,
+        "p99": 379.196875
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.011833,
+      "p95": 0.031583,
+      "p99": 0.066291
+    },
+    "foreground_mixed": {
+      "count": 543,
+      "p50": 0.06387499999999999,
+      "p95": 0.310083,
+      "p99": 0.6473749999999999
+    },
+    "overload_retries": 1393,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 58.071584,
+    "native_delta": {
+      "transactions": 384,
+      "barriers": 380,
+      "prep_ns": 0,
+      "busy_ns": 1754366788,
+      "queue_ns": 516692506,
+      "sync_ns": 1694533661,
+      "append_ns": 46650203,
+      "dwell_ns": 349215,
+      "checkpoint_ns": 0,
+      "appended_bytes": 7374144
+    }
+  },
+  {
+    "case": "native-batched-4",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:38.803155+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "native",
+      "batched",
+      "32",
+      "4"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:41.084912+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.49552399999999996,
+    "system_cpu_s": 0.306987,
+    "peak_rss_bytes": 10403840,
+    "completed_jobs": 128,
+    "jobs_per_second": 84.15997955522657,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 108,
+        "p50": 0.13941699999999999,
+        "p95": 0.554708,
+        "p99": 0.825416
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 11.119166,
+        "p95": 16.584917,
+        "p99": 17.887332999999998
+      },
+      "automatic_refused_tick": {
+        "count": 1192,
+        "p50": 0.320125,
+        "p95": 0.9538749999999999,
+        "p99": 1.611291
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 6.066667000000001,
+        "p95": 11.56625,
+        "p99": 12.164083
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 157.696709,
+        "p95": 316.011917,
+        "p99": 412.508125
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.03975,
+      "p95": 0.07045799999999999,
+      "p99": 0.08887500000000001
+    },
+    "foreground_mixed": {
+      "count": 440,
+      "p50": 0.048291999999999995,
+      "p95": 0.192208,
+      "p99": 0.428084
+    },
+    "overload_retries": 1192,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 65.505625,
+    "native_delta": {
+      "transactions": 288,
+      "barriers": 285,
+      "prep_ns": 0,
+      "busy_ns": 1336623912,
+      "queue_ns": 131797461,
+      "sync_ns": 1294589588,
+      "append_ns": 32744047,
+      "dwell_ns": 217293,
+      "checkpoint_ns": 0,
+      "appended_bytes": 6200496
+    }
+  },
+  {
+    "case": "sqlite-automatic-8",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:41.085804+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sqlite",
+      "automatic",
+      "32",
+      "8"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:41.485556+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.17829499999999998,
+    "system_cpu_s": 0.215882,
+    "peak_rss_bytes": 17825792,
+    "completed_jobs": 128,
+    "jobs_per_second": 901.1852677302095,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 112,
+        "p50": 0.06245800000000001,
+        "p95": 0.134208,
+        "p99": 0.159167
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 1.028,
+        "p95": 1.751916,
+        "p99": 2.324542
+      },
+      "automatic_refused_tick": {
+        "count": 309,
+        "p50": 0.29120799999999997,
+        "p95": 0.831333,
+        "p99": 1.09375
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 0.33325,
+        "p95": 4.529708,
+        "p99": 6.952083
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 30.435084,
+        "p95": 69.610375,
+        "p99": 69.80954200000001
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.03175,
+      "p95": 0.059292,
+      "p99": 0.06837499999999999
+    },
+    "foreground_mixed": {
+      "count": 44,
+      "p50": 0.029584,
+      "p95": 0.078542,
+      "p99": 0.091417
+    },
+    "overload_retries": 318,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 28.97775,
+    "native_delta": null
+  },
+  {
+    "case": "sqlite-batched-8",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:41.486131+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "sqlite",
+      "batched",
+      "32",
+      "8"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:41.863725+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.1533,
+    "system_cpu_s": 0.17482399999999998,
+    "peak_rss_bytes": 18038784,
+    "completed_jobs": 128,
+    "jobs_per_second": 996.6211584011139,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 112,
+        "p50": 0.059375,
+        "p95": 0.133709,
+        "p99": 0.169209
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 0.679,
+        "p95": 1.467959,
+        "p99": 1.8732090000000001
+      },
+      "automatic_refused_tick": {
+        "count": 232,
+        "p50": 0.37220800000000004,
+        "p95": 0.848834,
+        "p99": 0.973333
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 0.312666,
+        "p95": 3.9235420000000003,
+        "p99": 19.3305
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 15.613875,
+        "p95": 71.029,
+        "p99": 89.941084
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.032541,
+      "p95": 0.06025,
+      "p99": 0.075458
+    },
+    "foreground_mixed": {
+      "count": 39,
+      "p50": 0.033917,
+      "p95": 0.070417,
+      "p99": 0.072417
+    },
+    "overload_retries": 243,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 29.226374999999997,
+    "native_delta": null
+  },
+  {
+    "case": "native-batched-8",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:41.864349+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5439453125,
+        4.37158203125,
+        5.78466796875
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "native",
+      "batched",
+      "32",
+      "8"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:44.672259+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5,
+        4.3486328125,
+        5.76806640625
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 0.698271,
+    "system_cpu_s": 0.372953,
+    "peak_rss_bytes": 11075584,
+    "completed_jobs": 128,
+    "jobs_per_second": 84.08733195728092,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 112,
+        "p50": 0.17495799999999997,
+        "p95": 0.409708,
+        "p99": 0.693333
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 11.205916,
+        "p95": 15.912125,
+        "p99": 17.572457999999997
+      },
+      "automatic_refused_tick": {
+        "count": 3239,
+        "p50": 0.19512500000000002,
+        "p95": 0.940458,
+        "p99": 1.394083
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 8.54825,
+        "p95": 34.417375,
+        "p99": 34.451583
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 309.51095899999996,
+        "p95": 631.487583,
+        "p99": 875.058459
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.045791000000000005,
+      "p95": 0.071125,
+      "p99": 0.08970900000000001
+    },
+    "foreground_mixed": {
+      "count": 453,
+      "p50": 0.07183300000000001,
+      "p95": 0.293333,
+      "p99": 0.554166
+    },
+    "overload_retries": 3267,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 122.05466600000001,
+    "native_delta": {
+      "transactions": 288,
+      "barriers": 283,
+      "prep_ns": 0,
+      "busy_ns": 1292313921,
+      "queue_ns": 157180995,
+      "sync_ns": 1241798051,
+      "append_ns": 40261077,
+      "dwell_ns": 258037,
+      "checkpoint_ns": 0,
+      "appended_bytes": 5609048
+    }
+  },
+  {
+    "case": "native-automatic-8",
+    "binary": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+    "sha256": "5e02dfab086f6ef3b8fa379c844d89e63b10a65f6b673d306592650c898eeefa",
+    "cycles": 32,
+    "host_before": {
+      "utc": "2026-12-02T15:32:44.673532+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.5,
+        4.3486328125,
+        5.76806640625
+      ]
+    },
+    "command": [
+      "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-release/release/examples/phase16_workflow_runtime",
+      "native",
+      "automatic",
+      "32",
+      "8"
+    ],
+    "host_after": {
+      "utc": "2026-12-02T15:32:49.476283+00:00",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "load": [
+        3.4599609375,
+        4.326171875,
+        5.75146484375
+      ]
+    },
+    "exit": 0,
+    "user_cpu_s": 1.251489,
+    "system_cpu_s": 0.636841,
+    "peak_rss_bytes": 11386880,
+    "completed_jobs": 128,
+    "jobs_per_second": 40.304951038143756,
+    "latency_ms": {
+      "automatic_empty_tick": {
+        "count": 112,
+        "p50": 0.203458,
+        "p95": 0.766833,
+        "p99": 0.914292
+      },
+      "automatic_handled_tick": {
+        "count": 128,
+        "p50": 29.046334,
+        "p95": 59.228333,
+        "p99": 65.495125
+      },
+      "automatic_refused_tick": {
+        "count": 7427,
+        "p50": 0.000834,
+        "p95": 0.910833,
+        "p99": 1.3512089999999999
+      },
+      "enqueue": {
+        "count": 32,
+        "p50": 20.549917,
+        "p95": 42.348209,
+        "p99": 64.33104200000001
+      },
+      "workflow": {
+        "count": 32,
+        "p50": 627.336459,
+        "p95": 1597.449416,
+        "p99": 1617.292958
+      }
+    },
+    "foreground_quiet": {
+      "count": 40,
+      "p50": 0.022500000000000003,
+      "p95": 0.043665999999999996,
+      "p99": 0.052500000000000005
+    },
+    "foreground_mixed": {
+      "count": 953,
+      "p50": 0.07525,
+      "p95": 0.31395799999999996,
+      "p99": 0.69275
+    },
+    "overload_retries": 7473,
+    "conflict_retries": 0,
+    "reopen_verify_ms": 123.294916,
+    "native_delta": {
+      "transactions": 384,
+      "barriers": 375,
+      "prep_ns": 0,
+      "busy_ns": 3000671287,
+      "queue_ns": 1149924326,
+      "sync_ns": 2932814793,
+      "append_ns": 53157323,
+      "dwell_ns": 408961,
+      "checkpoint_ns": 0,
+      "appended_bytes": 6753744
+    }
+  }
+]

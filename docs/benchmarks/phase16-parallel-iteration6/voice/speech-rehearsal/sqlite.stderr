@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase16/voice_duplex_integration.py", line 252, in <module>
+    main()
+    ~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase16/voice_duplex_integration.py", line 203, in main
+    run_test(args.contract, case, args.app, env, args.output, case, ignored=True)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase16/voice_duplex_integration.py", line 51, in run_test
+    raise RuntimeError(f"test did not pass: {name}")
+RuntimeError: test did not pass: relaydb_store_satisfies_the_contract

@@ -1,0 +1,9 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0425]: cannot find function `field_statement` in this scope
+   --> crates/relay-core/src/document_query_sqlite.rs:467:35
+    |
+467 |         let (sql, mut bindings) = field_statement(
+    |                                   ^^^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `relay-core` (lib test) due to 1 previous error

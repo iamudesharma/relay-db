@@ -1,0 +1,15 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0425]: cannot find function `weight` in this scope
+   --> crates/relay-core/src/retrieval/mod.rs:142:23
+    |
+142 |     #[serde(default = "weight")]
+    |                       ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `weight` in this scope
+   --> crates/relay-core/src/retrieval/mod.rs:144:23
+    |
+144 |     #[serde(default = "weight")]
+    |                       ^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `relay-core` (lib) due to 2 previous errors

@@ -1,0 +1,6 @@
+1 sqlite 15 voice-only phase84 phase85-retrieval
+1 sqlite-fullfsync 15 voice-only phase84 phase85-retrieval
+1 global 15 voice-only phase84 phase85-retrieval compact-events coalesced-checkpoints wal-pipeline compact-wal
+2 global 15 voice-only phase84 phase85-retrieval compact-events coalesced-checkpoints wal-pipeline compact-wal
+2 sqlite-fullfsync 15 voice-only phase84 phase85-retrieval
+2 sqlite 15 voice-only phase84 phase85-retrieval

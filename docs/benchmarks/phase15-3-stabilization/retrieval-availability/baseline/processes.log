@@ -1,0 +1,8 @@
+2026-12-02T05:59:09Z native-1 started
+2026-12-02T05:59:36Z native-1 exited=0
+2026-12-02T05:59:36Z sqlite-1 started
+2026-12-02T05:59:43Z sqlite-1 exited=0
+2026-12-02T05:59:43Z sqlite-2 started
+2026-12-02T05:59:51Z sqlite-2 exited=0
+2026-12-02T05:59:51Z native-2 started
+2026-12-02T06:00:22Z native-2 exited=0

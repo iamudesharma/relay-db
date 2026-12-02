@@ -1,0 +1,2 @@
+{"window": "screen-60", "rate": 60, "offered": 1200, "completed": 1200, "pass": true}
+{"window": "sustained-60", "rate": 60, "offered": 10800, "completed": 10790, "pass": false}

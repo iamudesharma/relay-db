@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase15_2/verify_native_only.py", line 19, in <module>
+    from probe_native_runtime import check_document, check_document_queries, database, mixed, sha, Tenant
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase15_1/probe_native_runtime.py", line 13, in <module>
+    import mixed
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/mixed.py", line 14, in <module>
+    from hotpot_bench import percentile, write
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/hotpot_bench.py", line 11, in <module>
+    from runtime import Paced, database, sha, upload
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/runtime.py", line 18, in <module>
+    from relaydb import RelayClient
+  File "/Users/udesh/Documents/Code/relay-db/sdks/python/relaydb/__init__.py", line 12, in <module>
+    from websockets.asyncio.client import connect
+ModuleNotFoundError: No module named 'websockets'
