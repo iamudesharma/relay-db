@@ -1,0 +1,24 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: unexpected `cfg` condition value: `relayql`
+  --> crates/relay-core/src/document_query.rs:19:7
+   |
+19 | #[cfg(feature = "relayql")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `advanced-document-query`, `default`, `derived-vector-hw-sha`, `durable-jobs`, `durable-workflows`, `native-multimodel`, `native-shared-wal`, `native-storage`, `optimizer-statistics`, `reactive-subscriptions`, `sqlite-backend`, and `workflow-runtime`
+   = help: consider adding `relayql` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `relay-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.61s
+     Running tests/optimizer_statistics.rs (target/phase16-iteration3-tests/debug/deps/optimizer_statistics-61b72b214c0adcf4)
+
+running 1 test
+test optimizer_statistics_are_durable_scoped_and_advisory ... {"baseline_hydrated":112,"baseline_postings":121,"hint_hydrated":12,"hint_postings":21,"native":false,"rows":128,"source_generation":130}
+{"baseline_hydrated":112,"baseline_postings":121,"hint_hydrated":12,"hint_postings":21,"native":true,"rows":128,"source_generation":130}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+

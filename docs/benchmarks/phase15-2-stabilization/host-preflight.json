@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-02T01:57:34.797647+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpus": 10,
+  "dedicated_environment_keys": [],
+  "configured_matching_alias": false,
+  "authorized_dedicated_target_identified": false,
+  "scope": "Read-only check of local repository and configured environment. No dedicated workload host was identified or authorized."
+}

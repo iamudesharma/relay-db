@@ -1,0 +1,1 @@
+{"backend": "sqlite", "binary_sha256": "244e4bbf621320e4ca00de67ec3160d0a8c35e083e44a7de891f2729b68acbb6", "metrics": {"authorization_failures": 0, "completed_passes": 1, "configured_scopes": 1, "errors": 0, "pages": 1, "removed_revisions": 1, "retries": 0}, "untargeted_record_left_for_manual_cleanup": true, "server_stopped": true}

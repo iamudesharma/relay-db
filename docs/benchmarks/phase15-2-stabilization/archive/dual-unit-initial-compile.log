@@ -1,0 +1,40 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0308]: mismatched types
+   --> crates/relay-core/src/catalog/native/tests.rs:260:39
+    |
+260 |     let data = Arc::new(FileVfs::open(path).unwrap());
+    |                         ------------- ^^^^ expected `&Path`, found `PathBuf`
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> crates/relay-storage-native/src/vfs.rs:83:12
+    |
+ 83 |     pub fn open(path: &Path) -> io::Result<Self> {
+    |            ^^^^
+help: consider borrowing here
+    |
+260 |     let data = Arc::new(FileVfs::open(&path).unwrap());
+    |                                       +
+
+error[E0308]: mismatched types
+   --> crates/relay-core/src/catalog/native/tests.rs:261:61
+    |
+261 |     let wal = Arc::new(FaultVfs::new(Arc::new(FileVfs::open(wal).unwrap())));
+    |                                               ------------- ^^^ expected `&Path`, found `PathBuf`
+    |                                               |
+    |                                               arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> crates/relay-storage-native/src/vfs.rs:83:12
+    |
+ 83 |     pub fn open(path: &Path) -> io::Result<Self> {
+    |            ^^^^
+help: consider borrowing here
+    |
+261 |     let wal = Arc::new(FaultVfs::new(Arc::new(FileVfs::open(&wal).unwrap())));
+    |                                                             +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `relay-core` (lib test) due to 2 previous errors

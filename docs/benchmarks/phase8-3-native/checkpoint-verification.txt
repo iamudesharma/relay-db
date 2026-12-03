@@ -1,0 +1,61 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.64s
+     Running tests/checkpoint_pins.rs (target/debug/deps/checkpoint_pins-86ad6a7c9bb4ca6b)
+
+running 2 tests
+test a_single_retired_id_remains_accounted_as_freelist_metadata ... ok
+test checkpoint_retains_old_snapshots_and_recovers_all_pinned_ids ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/group.rs (target/debug/deps/group-afab3dad30e34450)
+
+running 8 tests
+test tentative_receipt_is_not_acknowledged_on_an_ambiguous_group_barrier ... ok
+test ambiguous_split_barrier_keeps_prior_ack_and_stops_later_preparation ... ok
+test same_lane_tenant_quota_never_reorders_an_approved_group ... ok
+test one_conditional_writer_wins_and_failures_do_not_leak ... ok
+test a_rejected_batch_does_not_abort_its_group ... ok
+test mixed_priority_members_observe_preceding_tenants_across_barriers ... ok
+test scheduler_group_can_span_multiple_kernel_barriers_in_request_order ... ok
+test checkpoint_keeps_an_active_snapshot_readable ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests/power_model.rs (target/debug/deps/power_model-9ed6709c2d5bce4d)
+
+running 8 tests
+test local_wal_limit_backpressures_before_append_and_checkpoint_allows_retry ... ok
+test idle_writeback_is_bounded_and_acknowledged_values_replay_if_it_is_lost ... ok
+test acknowledged_data_survives_when_unsynchronized_bytes_are_lost ... ok
+test checkpoint_covers_data_and_freelist_before_metadata_and_wal_reset ... ok
+test wal_backed_pages_remain_pinned_and_recover_after_interrupted_flush ... ok
+test a_soft_checkpoint_yields_to_queued_work_then_serves_the_frontier ... ok
+test recovery_under_original_budget_streams_a_log_larger_than_that_budget ... ok
+test crash_at_each_checkpoint_barrier_preserves_acknowledged_state ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/recovery.rs (target/debug/deps/recovery-34616f0c587ef1ca)
+
+running 15 tests
+test file_ownership_stays_with_a_surviving_snapshot ... ok
+test failed_sync_poisons_the_engine ... ok
+test corrupt_data_page_is_detected ... ok
+test complete_corrupt_wal_frame_is_preserved_on_failed_open ... ok
+test one_corrupt_metadata_copy_falls_back_to_the_other ... ok
+
+running 1 test
+test disk_full_write_failure_does_not_corrupt ... ok
+test complete_images_without_a_commit_do_not_consume_new_page_ids ... ok
+test torn_page_is_repaired_from_wal ... ok
+test rejected_write_does_not_reclaim_pages_pinned_by_a_snapshot ... ok
+test interrupted_checkpoint_keeps_the_wal ... ok
+test torn_wal_tail_is_truncated ... ok
+test free_pages_are_reused_after_checkpoint ... ok
+test concurrent_readers_see_stable_snapshots ... ok
+test wal_replays_after_unclean_process_drop ... ok
+test process_termination_keeps_acknowledged_commits ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.15s
+

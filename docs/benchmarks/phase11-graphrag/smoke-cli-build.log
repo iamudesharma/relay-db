@@ -1,0 +1,40 @@
+   Compiling subtle v2.6.1
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-agent-install v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-agent-install)
+   Compiling hybrid-array v0.4.15
+   Compiling ctutils v0.4.8
+   Compiling ff v0.14.0
+   Compiling group v0.14.0
+   Compiling rustls v0.23.46
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling crypto-bigint v0.7.11
+   Compiling digest v0.11.3
+   Compiling signature v3.0.0
+   Compiling sha2 v0.11.2
+   Compiling hmac v0.13.0
+   Compiling sec1 v0.8.1
+   Compiling primefield v0.14.0
+   Compiling elliptic-curve v0.14.3
+   Compiling wnaf v0.14.1
+   Compiling rfc6979 v0.6.0
+   Compiling ecdsa v0.17.0
+   Compiling primeorder v0.14.0
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling crypto-primes v0.7.2
+   Compiling ed25519 v3.0.0
+   Compiling curve25519-dalek v5.1.0
+   Compiling rsa v0.10.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling reqwest v0.12.28
+   Compiling p256 v0.14.0
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling p384 v0.14.0
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling rmcp v3.12.0
+   Compiling jsonwebtoken v12.0.0
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Finished `release` profile [optimized] target(s) in 2m 14s

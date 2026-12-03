@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-02T05:50:02Z",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "logical_cpus": 10,
+  "compiler_processes": 0,
+  "load": [
+    3.779296875,
+    3.71923828125,
+    4.44091796875
+  ],
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    46907.\nPages active:                                 181889.\nPages inactive:                               180142.\nPages speculative:                               296.\nPages throttled:                                   0.\nPages wired down:                             169606.\nPages purgeable:                                 827.\n\"Translation faults\":                     6953112473.\nPages copy-on-write:                       113075635.\nPages zero filled:                        1171888967.\nPages reactivated:                        2832589953.\nPages purged:                               43661908.\nFile-backed pages:                            101904.\nAnonymous pages:                              260423.\nPages stored in compressor:                   826178.\nPages occupied by compressor:                 417544.\nDecompressions:                           3046399153.\nCompressions:                             3221159063.\nPageins:                                    98369682.\nPageouts:                                    7256927.\nSwapins:                                    58972537.\nSwapouts:                                   64018302.",
+  "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s1   926Gi   870Gi    13Gi    99%    8.3M  140M    6%   /System/Volumes/Data",
+  "swap": "total = 19456.00M  used = 17851.75M  free = 1604.25M  (encrypted)"
+}

@@ -1,0 +1,209 @@
+{
+  "esci-holdout-projected.json": {
+    "source": "public Amazon ESCI product judgments and Qdrant-published vectors",
+    "split": "holdout",
+    "dimensions": 384,
+    "seed": null,
+    "query_ids": [
+      55667,
+      108075,
+      113640,
+      68528,
+      28303,
+      48986,
+      88964,
+      31882,
+      57152,
+      87376,
+      42164,
+      9270,
+      98474,
+      105383,
+      28981,
+      16251,
+      88099,
+      52149,
+      38603,
+      2792,
+      13411,
+      111778,
+      57894,
+      39476
+    ],
+    "input_sha256": {
+      "esci-products.f32": "ecc4d566974c503e093cb3750aac2aa882f33d8f7f10bfe7bd195b1fbc3b4afe",
+      "esci-product-ids.txt": "073e537aa49e99d4ac2dc79d22dd507f014e746104e3119ca5f886e382ee1844",
+      "judgments.parquet": "d30c7a6be9a1f9414c6cf382b04e9bfc5b0497a69fa74fab391c6a010e73e42a",
+      "products.parquet": "ed264bd7e101428dfcd405f9e13739657402ee4be8957d23c661ffc41e927c83",
+      "e5-model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+      "e5-tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "corpus.json": "5dfa5f8e52c49339e6ca42241d69297c96f80267bf5d5c1dde9bcf8c092d63d3"
+    },
+    "coverage": [
+      {
+        "rows": 10000,
+        "family": "esci",
+        "queries": 24,
+        "projected_recall": 0.016666666666666666,
+        "reachable": 0.12916666666666668,
+        "admitted": 0.016666666666666666
+      },
+      {
+        "rows": 100000,
+        "family": "esci",
+        "queries": 24,
+        "projected_recall": 0.004166666666666667,
+        "reachable": 0.19583333333333333,
+        "admitted": 0.004166666666666667
+      }
+    ]
+  },
+  "synthetic-development-projected.json": {
+    "source": "independently seeded authored synthetic memory",
+    "split": "development",
+    "dimensions": 64,
+    "seed": 1513258004,
+    "query_ids": null,
+    "input_sha256": null,
+    "coverage": [
+      {
+        "rows": 10000,
+        "family": "aligned",
+        "queries": 6,
+        "projected_recall": 0.25,
+        "reachable": 0.3833333333333333,
+        "admitted": 0.25
+      },
+      {
+        "rows": 10000,
+        "family": "changed_dominant",
+        "queries": 6,
+        "projected_recall": 0.11666666666666667,
+        "reachable": 0.3,
+        "admitted": 0.11666666666666667
+      },
+      {
+        "rows": 10000,
+        "family": "clustered",
+        "queries": 6,
+        "projected_recall": 0.08333333333333334,
+        "reachable": 0.9833333333333334,
+        "admitted": 0.08333333333333334
+      },
+      {
+        "rows": 10000,
+        "family": "uniform",
+        "queries": 6,
+        "projected_recall": 0.11666666666666667,
+        "reachable": 0.4,
+        "admitted": 0.11666666666666667
+      },
+      {
+        "rows": 100000,
+        "family": "aligned",
+        "queries": 6,
+        "projected_recall": 0.13333333333333333,
+        "reachable": 0.5833333333333334,
+        "admitted": 0.13333333333333333
+      },
+      {
+        "rows": 100000,
+        "family": "changed_dominant",
+        "queries": 6,
+        "projected_recall": 0.05,
+        "reachable": 0.38333333333333336,
+        "admitted": 0.05
+      },
+      {
+        "rows": 100000,
+        "family": "clustered",
+        "queries": 6,
+        "projected_recall": 0.0,
+        "reachable": 1.0,
+        "admitted": 0.0
+      },
+      {
+        "rows": 100000,
+        "family": "uniform",
+        "queries": 6,
+        "projected_recall": 0.06666666666666667,
+        "reachable": 0.4,
+        "admitted": 0.06666666666666667
+      }
+    ]
+  },
+  "synthetic-holdout-projected.json": {
+    "source": "independently seeded authored synthetic memory",
+    "split": "holdout",
+    "dimensions": 64,
+    "seed": 1531729043,
+    "query_ids": null,
+    "input_sha256": null,
+    "coverage": [
+      {
+        "rows": 10000,
+        "family": "aligned",
+        "queries": 6,
+        "projected_recall": 0.2833333333333333,
+        "reachable": 0.55,
+        "admitted": 0.2833333333333333
+      },
+      {
+        "rows": 10000,
+        "family": "changed_dominant",
+        "queries": 6,
+        "projected_recall": 0.08333333333333334,
+        "reachable": 0.16666666666666669,
+        "admitted": 0.08333333333333334
+      },
+      {
+        "rows": 10000,
+        "family": "clustered",
+        "queries": 6,
+        "projected_recall": 0.13333333333333333,
+        "reachable": 1.0,
+        "admitted": 0.13333333333333333
+      },
+      {
+        "rows": 10000,
+        "family": "uniform",
+        "queries": 6,
+        "projected_recall": 0.15,
+        "reachable": 0.35,
+        "admitted": 0.15
+      },
+      {
+        "rows": 100000,
+        "family": "aligned",
+        "queries": 6,
+        "projected_recall": 0.15000000000000002,
+        "reachable": 0.6,
+        "admitted": 0.15000000000000002
+      },
+      {
+        "rows": 100000,
+        "family": "changed_dominant",
+        "queries": 6,
+        "projected_recall": 0.016666666666666666,
+        "reachable": 0.4,
+        "admitted": 0.016666666666666666
+      },
+      {
+        "rows": 100000,
+        "family": "clustered",
+        "queries": 6,
+        "projected_recall": 0.0,
+        "reachable": 1.0,
+        "admitted": 0.0
+      },
+      {
+        "rows": 100000,
+        "family": "uniform",
+        "queries": 6,
+        "projected_recall": 0.03333333333333333,
+        "reachable": 0.38333333333333336,
+        "admitted": 0.03333333333333333
+      }
+    ]
+  }
+}

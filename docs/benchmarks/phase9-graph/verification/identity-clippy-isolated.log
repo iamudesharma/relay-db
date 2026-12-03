@@ -1,0 +1,37 @@
+    Blocking waiting for file lock on build directory
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-storage-native)
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core)
+error: unused import: `unix_seconds`
+  --> crates/relay-core/src/database.rs:27:26
+   |
+27 |     credentials::{Grant, unix_seconds},
+   |                          ^^^^^^^^^^^^
+   |
+   = note: `-D unused-imports` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: large size difference between variants
+  --> crates/relay-core/src/write_worker.rs:36:1
+   |
+36 | /  enum Job {
+37 | |/     Transact(
+38 | ||         GroupEntry,
+39 | ||         Option<GrantLifetime>,
+40 | ||         oneshot::Sender<Result<CommitReceipt>>,
+41 | ||     ),
+   | ||_____- the largest variant contains at least 224 bytes
+42 | |      Other(Other),
+   | |      ------------ the second-largest variant contains at least 16 bytes
+43 | |  }
+   | |__^ the entire enum is at least 224 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+   = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+38 -         GroupEntry,
+38 +         Box<GroupEntry>,
+   |
+
+error: could not compile `relay-core` (lib) due to 2 previous errors

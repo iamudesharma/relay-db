@@ -1,0 +1,12 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.19s
+     Running tests/document_query.rs (target/phase16-query-check/debug/deps/document_query-8fae3bd5f42be55d)
+
+running 4 tests
+test native_field_index_and_full_aggregate ... ok
+test native_full_aggregate_uses_one_snapshot ... ok
+test native_shared_wal_structured_numeric_ranges ... ok
+test native_structured_document_query ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+

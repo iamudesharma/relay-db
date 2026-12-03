@@ -1,0 +1,21 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0583]: file not found for module `execute`
+  --> crates/relay-core/src/document_query.rs:10:1
+   |
+10 | mod execute;
+   | ^^^^^^^^^^^^
+   |
+   = help: to create the module `execute`, create file "crates/relay-core/src/execute.rs" or "crates/relay-core/src/execute/mod.rs"
+   = note: if there is a `mod execute` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `plan`
+  --> crates/relay-core/src/document_query.rs:11:1
+   |
+11 | mod plan;
+   | ^^^^^^^^^
+   |
+   = help: to create the module `plan`, create file "crates/relay-core/src/plan.rs" or "crates/relay-core/src/plan/mod.rs"
+   = note: if there is a `mod plan` elsewhere in the crate already, import it with `use crate::...` instead
+
+For more information about this error, try `rustc --explain E0583`.
+error: could not compile `relay-core` (lib) due to 2 previous errors

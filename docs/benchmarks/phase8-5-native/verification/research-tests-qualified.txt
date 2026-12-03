@@ -1,0 +1,86 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/crates/relay-storage-native)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/experiments/native-storage)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.08s
+     Running unittests src/lib.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/deps/relay_native_storage_research-da09405a45cd57c2)
+
+running 4 tests
+test tests::writer_child ... ignored, spawned and killed by the recovery test
+test tests::concurrent_compare_and_swap_has_one_winner ... ok
+test tests::killed_writer_recovers_last_commit_and_discards_uncommitted_state ... ok
+test tests::reader_snapshot_stays_stable_and_separate_shards_write_independently ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/parity.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/deps/parity-014384e4f278a597)
+
+running 1 test
+test scoped_transactions_and_replay_match_sqlite_after_reopen_and_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+     Running unittests examples/compare.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/compare-5341947a19a714d6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/native_lab.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/native_lab-5b62a9256a42cd9d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase83_mixed_models.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/phase83_mixed_models-dd30449c516a4604)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase83_wal_delta.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/phase83_wal_delta-7a2c23ed0e2b3117)
+
+running 2 tests
+test tests::run_rejects_out_of_bounds_and_record_requires_same_segment_anchor ... ok
+test tests::corrupted_delta_is_rejected_at_segment_record_and_base_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests examples/phase84_snapshot_retention.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/phase84_snapshot_retention-fd4dcf582d2cce06)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase85_compression.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/phase85_compression-ccda9de2b3237238)
+
+running 2 tests
+test tests::embedding_fixtures_are_dense_finite_float32_at_requested_dimensions ... ok
+test tests::compressed_fixture_contains_independent_zlib_streams ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests examples/scale.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/scale-755fb8564472665c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/storage_lab/main.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/storage_lab-e4a0cf2305c4c820)
+
+running 7 tests
+test queue::tests::diagnostic_log_keeps_a_bounded_number_of_samples ... ok
+test runtime::tests::ready_bulk_never_waits_to_fill ... ok
+test queue::tests::read_queue_depth_is_explicitly_bounded ... ok
+test queue::tests::full_read_queue_trace_records_the_attempt_and_reader_activity ... ok
+test queue::tests::write_diagnostics_count_the_same_late_completions_as_the_existing_threshold ... ok
+test queue::tests::read_diagnostics_preserve_typed_worker_outcomes_and_slow_stage_timestamps ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests examples/sync_contract.rs (/Users/udesh/Documents/Code/relay-db/experiments/native-storage/target/debug/examples/sync_contract-2263a74876dbf268)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

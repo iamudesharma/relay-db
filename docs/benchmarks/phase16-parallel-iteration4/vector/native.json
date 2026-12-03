@@ -1,0 +1,80 @@
+{
+  "command": [
+    "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration4-dual/release/examples/phase10_1_disk_vectors",
+    "native",
+    "638",
+    "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration4-passage/corpus.f32",
+    "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration4-passage/holdout.f32",
+    "64",
+    "384",
+    "hotpotqa-multilingual-e5-small",
+    "ivf-only"
+  ],
+  "started": "2026-12-02T13:01:56.036278+00:00",
+  "finished": "2026-12-02T13:01:57.698711+00:00",
+  "binary_sha256": "170b7c3dcc31116860df9527e8d96c8663565001e485b5d77ed4543ba7aeba4b",
+  "input_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+  "corpus_sha256": "ec6ae3a1599efab00a0d0c662d7e1e8bb8df70eb4853fc1d8814dfffca4ac41a",
+  "holdout_sha256": "bcabb4f6638bed4f785d22d0de479ae3cb27522766300989e1c992d1ee20fe17",
+  "exit": 0,
+  "peak_rss_bytes": 14598144,
+  "rows": 638,
+  "queries": 64,
+  "exact_gold_source_recall_at_10": 0.9765625,
+  "probes": {
+    "1": {
+      "offered": 64,
+      "assigned_route": 64,
+      "errors": 0,
+      "fallbacks": 0,
+      "exact_neighbor_recall_at_10": 0.5640625,
+      "gold_source_recall_at_10": 0.6484375,
+      "p95_ms": 1.178708
+    },
+    "4": {
+      "offered": 64,
+      "assigned_route": 64,
+      "errors": 0,
+      "fallbacks": 0,
+      "exact_neighbor_recall_at_10": 0.85,
+      "gold_source_recall_at_10": 0.9140625,
+      "p95_ms": 2.950125
+    },
+    "8": {
+      "offered": 64,
+      "assigned_route": 64,
+      "errors": 0,
+      "fallbacks": 0,
+      "exact_neighbor_recall_at_10": 0.9296875,
+      "gold_source_recall_at_10": 0.953125,
+      "p95_ms": 3.868709
+    },
+    "16": {
+      "offered": 64,
+      "assigned_route": 64,
+      "errors": 0,
+      "fallbacks": 0,
+      "exact_neighbor_recall_at_10": 0.9703125,
+      "gold_source_recall_at_10": 0.96875,
+      "p95_ms": 3.9149579999999995
+    },
+    "32": {
+      "offered": 64,
+      "assigned_route": 64,
+      "errors": 0,
+      "fallbacks": 0,
+      "exact_neighbor_recall_at_10": 0.990625,
+      "gold_source_recall_at_10": 0.9765625,
+      "p95_ms": 6.318125
+    },
+    "64": {
+      "offered": 64,
+      "assigned_route": 64,
+      "errors": 0,
+      "fallbacks": 0,
+      "exact_neighbor_recall_at_10": 1.0,
+      "gold_source_recall_at_10": 0.9765625,
+      "p95_ms": 4.996458
+    }
+  }
+}

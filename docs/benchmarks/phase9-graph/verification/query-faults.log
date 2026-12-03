@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.22s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-1c5350dc65e1b337)
+
+running 3 tests
+test graph_query::execute::tests::cancellation_and_revocation_mid_query_never_release_partial_results ... ok
+test graph_query::execute::tests::expired_grants_and_expired_worker_deadlines_stop_before_storage ... ok
+test graph_query::execute::tests::inconsistent_primary_or_materialized_index_returns_no_rows ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.01s
+

@@ -1,0 +1,32 @@
+2026-12-02T13:00:15.251563+00:00
+logical CPUs: 10
+Darwin 27.2.0 arm64
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+18:30  1 user, load averages: 3.55 5.87 12.49
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4990.
+Pages active:                                 212458.
+Pages inactive:                               210268.
+Pages speculative:                              1247.
+Pages throttled:                                   0.
+Pages wired down:                             162595.
+Pages purgeable:                                  26.
+"Translation faults":                     8024290107.
+Pages copy-on-write:                       129697187.
+Pages zero filled:                        1393672508.
+Pages reactivated:                        3240967968.
+Pages purged:                               57652002.
+File-backed pages:                            140323.
+Anonymous pages:                              283650.
+Pages stored in compressor:                   893689.
+Pages occupied by compressor:                 404822.
+Decompressions:                           3472149889.
+Compressions:                             3673864815.
+Pageins:                                   121689274.
+Pageouts:                                    7583918.
+Swapins:                                    63653778.
+Swapouts:                                   68769256.
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   835Gi    54Gi    94%    8.4M  565M    1%   /System/Volumes/Data

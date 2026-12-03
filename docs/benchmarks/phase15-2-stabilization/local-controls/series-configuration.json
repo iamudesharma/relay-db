@@ -1,0 +1,12 @@
+{
+  "binary_sha256": {
+    "/Users/udesh/Documents/Code/relay-db/target/phase15-2-dual/release/relaydb": "8e53521e8263b6d7e831f3666afd0d7609b55cf838e4a02ffaaf21a33928cdb5",
+    "/Users/udesh/Documents/Code/relay-db/target/phase15-2-native-only/release/relaydb": "f0d5d5c3fff8cf1cbec7f422540c6b22a43be76658e3704000224901decbe1cc"
+  },
+  "driver_sha256": "14ec5d7cd3c6d8b4e201a1bd6dfc9eae15df3c00a31cb89b61fe7aadc9151824",
+  "host_class": "shared",
+  "repeats": 1,
+  "seconds": 180,
+  "warmup_seconds": 20,
+  "wrapper_sha256": "5430f06963116536caecf2b9f002836e585d8cfeb1ae70fecb2c7d9ddc9d38af"
+}

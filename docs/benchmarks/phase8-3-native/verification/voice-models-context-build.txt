@@ -1,0 +1,5 @@
+cargo build --offline --locked --release --manifest-path experiments/native-storage/Cargo.toml --example phase83_mixed_models
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase83-run/voice-context-source/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase83-run/voice-context-source/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase83-run/voice-context-source/experiments/native-storage)
+    Finished `release` profile [optimized] target(s) in 10.20s

@@ -1,0 +1,14 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.51s
+     Running unittests src/lib.rs (target/iter3-context-check/debug/deps/relay_core-7149e4b561586044)
+
+running 5 tests
+test database::graph_memory::tests::concurrent_graph_deletion_requires_resynchronization ... ok
+test database::graph_memory::tests::intelligent_context_requires_resync_when_the_selected_graph_changes ... ok
+test database::graph_memory::tests::intelligent_sources_share_bounded_authority_and_preserve_graph_results ... 
+thread 'database::graph_memory::tests::intelligent_sources_share_bounded_authority_and_preserve_graph_results' (5981040) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+error: test failed, to rerun pass `-p relay-core --lib`
+
+Caused by:
+  process didn't exit successfully: `/Users/udesh/Documents/Code/relay-db/target/iter3-context-check/debug/deps/relay_core-7149e4b561586044 'graph_memory::tests::' --test-threads=1` (signal: 6, SIGABRT: process abort signal)

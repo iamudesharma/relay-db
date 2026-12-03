@@ -1,0 +1,17 @@
+{
+  "credential_authenticate": {
+    "p50_ns": 666,
+    "p95_ns": 1458,
+    "samples": 300
+  },
+  "direct_rust_versioned_get": {
+    "p50_ns": 11459,
+    "p95_ns": 32166,
+    "samples": 300
+  },
+  "record_json_serialization": {
+    "p50_ns": 84,
+    "p95_ns": 375,
+    "samples": 300
+  }
+}

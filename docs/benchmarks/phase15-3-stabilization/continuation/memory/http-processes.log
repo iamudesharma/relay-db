@@ -1,0 +1,4 @@
+2026-12-02T05:26:51Z sqlite started
+2026-12-02T05:29:38Z sqlite exited=0 inferred from finalized raw capture and summary; original zsh wrapper stopped after success because status is read-only
+2026-12-02T05:29:38Z native started
+2026-12-02T05:32:03Z native exit=0

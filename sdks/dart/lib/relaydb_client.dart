@@ -11,8 +11,9 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 typedef JsonObject = Map<String, dynamic>;
 
 class ProtocolException implements Exception {
-  const ProtocolException(this.code);
+  const ProtocolException(this.code, [this.reason]);
   final String code;
+  final String? reason;
   @override
   String toString() => 'RelayDB: $code';
 }
@@ -41,6 +42,77 @@ class RelayClient {
     final message = await _post('/v1/command', _request(command, 'request'));
     return message['result'];
   }
+
+  String _agentPath(String path) {
+    final host = endpoint.host;
+    if (endpoint.scheme != 'https' && host != 'localhost' && host != '::1' &&
+        !RegExp(r'^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$').hasMatch(host)) {
+      throw const ProtocolException('INVALID_ENDPOINT');
+    }
+    return '/v1/agent/$path';
+  }
+
+  Future<JsonObject> capabilities() =>
+      _httpRequest('GET', _agentPath('capabilities'), null).timeout(const Duration(seconds: 12));
+
+  Future<JsonObject> callTool(String name, JsonObject arguments) {
+    if (!RegExp(r'^relaydb_v1_[a-z0-9_]{1,90}$').hasMatch(name)) {
+      throw const ProtocolException('INVALID_ARGUMENTS');
+    }
+    return _post(_agentPath('tools/$name'), arguments).timeout(const Duration(seconds: 12));
+  }
+
+  Future<JsonObject> search(String collection, JsonObject request) async {
+    final op = {'op': 'search', 'collection': collection, 'request': request};
+    final budget = request['timeout_ms'] ?? 60000;
+    if (request['op'] == 'rebuild' && budget is int && budget >= 1 && budget <= 300000) {
+      final timeout = Duration(milliseconds: (budget + 2000).clamp(12000, 302000).toInt());
+      final message = await _httpRequest('POST', '/v1/command', _request(op, 'request'), timeout);
+      return message['result'] as JsonObject;
+    }
+    return (await command(op)) as JsonObject;
+  }
+
+  Future<JsonObject> graphRag(String collection, JsonObject request) async =>
+      (await command({'op': 'graph_rag', 'collection': collection, 'request': request})) as JsonObject;
+
+  Future<JsonObject> persistentMemory(String collection, JsonObject request, {String scope = 'private'}) async {
+    final op = {'op': 'persistent_memory', 'collection': collection, 'scope': scope, 'request': request};
+    if (request['op'] == 'reindex_embedding') {
+      final message = await _httpRequest('POST', '/v1/command', _request(op, 'request'), const Duration(seconds: 62));
+      return message['result'] as JsonObject;
+    }
+    return (await command(op)) as JsonObject;
+  }
+
+  Future<JsonObject> queryDocuments(String collection, JsonObject query) async =>
+      (await command({'op': 'query_documents', 'collection': collection, 'query': query})) as JsonObject;
+
+  Future<JsonObject> graphQuery(String collection, JsonObject query) async =>
+      (await command({
+        'op': 'graph_query',
+        'collection': collection,
+        'query': query,
+      })) as JsonObject;
+
+  Future<JsonObject> graphMemoryContext(JsonObject query) async =>
+      (await command({'op': 'graph_memory_context', 'query': query})) as JsonObject;
+
+  Future<JsonObject> intelligentContext(JsonObject query) async =>
+      (await command({'op': 'intelligent_context', 'query': query})) as JsonObject;
+
+  Future<JsonObject> graphTransact(
+    String collection,
+    List<JsonObject> mutations, {
+    String? idempotencyKey,
+    String priority = 'realtime',
+  }) async => (await command({
+    'op': 'graph_transact',
+    'collection': collection,
+    'mutations': mutations,
+    'idempotency_key': idempotencyKey,
+    'priority': priority,
+  })) as JsonObject;
 
   Future<JsonObject> subscribe(
     FutureOr<bool> Function(JsonObject page) handler, {
@@ -107,14 +179,22 @@ class RelayClient {
     }
   }
 
-  Future<JsonObject> _post(String path, JsonObject body) async {
-    final request = http.Request('POST', endpoint.resolve(path))
+  Future<JsonObject> _post(String path, JsonObject body) => _httpRequest('POST', path, body);
+
+  Future<JsonObject> _httpRequest(String method, String path, JsonObject? body,
+      [Duration timeout = const Duration(seconds: 12)]) async {
+    final request = http.Request(method, endpoint.resolve(path))
       ..followRedirects = false
       ..headers['authorization'] = 'Bearer $_credential'
-      ..headers['content-type'] = 'application/json'
-      ..body = jsonEncode(body);
+      ..headers['content-type'] = 'application/json';
+    if (body != null) {
+      request.body = jsonEncode(body);
+      if (request.bodyBytes.length > 512 * 1024) {
+        throw const ProtocolException('FRAME_TOO_LARGE');
+      }
+    }
     final response =
-        await _http.send(request).timeout(const Duration(seconds: 12));
+        await _http.send(request).timeout(timeout);
     final data = BytesBuilder(copy: false);
     await for (final chunk
         in response.stream.timeout(const Duration(seconds: 12))) {
@@ -126,7 +206,8 @@ class RelayClient {
     final message = _decode(utf8.decode(data.takeBytes()));
     if (response.statusCode >= 400) {
       final error = message['error'] as JsonObject?;
-      throw ProtocolException((error?['code'] as String?) ?? 'HTTP_ERROR');
+      throw ProtocolException((error?['code'] as String?) ?? 'HTTP_ERROR',
+          error?['reason'] is String ? error!['reason'] as String : null);
     }
     return message;
   }
@@ -142,7 +223,9 @@ JsonObject _decode(dynamic frame) {
   if (frame is! String) throw const ProtocolException('INVALID_FRAME');
   final message = jsonDecode(frame) as JsonObject;
   if (message['type'] == 'error' || message['type'] == 'subscription_error') {
-    throw ProtocolException((message['error'] as JsonObject)['code'] as String);
+    final error = message['error'] as JsonObject;
+    throw ProtocolException(error['code'] as String,
+        error['reason'] is String ? error['reason'] as String : null);
   }
   return message;
 }

@@ -2,10 +2,11 @@ const version = 1;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class ProtocolError extends Error {
-  constructor(code) {
+  constructor(code, reason) {
     super(code);
     this.name = "ProtocolError";
     this.code = code;
+    this.reason = typeof reason === "string" ? reason : undefined;
   }
 }
 
@@ -104,14 +105,107 @@ export class RelayClient {
   }
 
   async post(path, body, signal) {
-    const response = await fetch(new URL(path, this.#endpoint), {
-      method: "POST", redirect: "error", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(16000)]) : AbortSignal.timeout(16000),
+    return this.#request(path, "POST", body, signal);
+  }
+
+  async #request(path, method, body, signal, timeoutMs = 16000) {
+    const url = new URL(path, this.#endpoint);
+    if (url.origin !== this.#endpoint.origin) throw new ProtocolError("INVALID_ENDPOINT");
+    const data = body === undefined ? undefined : JSON.stringify(body);
+    if (data !== undefined && new TextEncoder().encode(data).length > 512 * 1024) {
+      throw new ProtocolError("FRAME_TOO_LARGE");
+    }
+    const response = await fetch(url, {
+      method, redirect: "error", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
       headers: { authorization: `Bearer ${this.#credential}`, "content-type": "application/json" },
-      body: JSON.stringify(body),
+      body: data,
     });
-    const message = await response.json();
-    if (!response.ok || message.type === "error") throw new ProtocolError(message.error?.code ?? "HTTP_ERROR");
+    const reader = response.body?.getReader();
+    if (!reader) throw new ProtocolError("INVALID_RESPONSE");
+    const decoder = new TextDecoder();
+    let size = 0;
+    let text = "";
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 512 * 1024) {
+        await reader.cancel();
+        throw new ProtocolError("FRAME_TOO_LARGE");
+      }
+      text += decoder.decode(value, {stream: true});
+    }
+    let message;
+    try { message = JSON.parse(text + decoder.decode()); }
+    catch { throw new ProtocolError(response.ok ? "INVALID_RESPONSE" : "HTTP_ERROR"); }
+    if (!message || typeof message !== "object" || Array.isArray(message)) {
+      throw new ProtocolError(response.ok ? "INVALID_RESPONSE" : "HTTP_ERROR");
+    }
+    if (!response.ok || message.type === "error") throw new ProtocolError(message.error?.code ?? "HTTP_ERROR", message.error?.reason);
     return message;
+  }
+
+  #agentPath(path) {
+    const host = this.#endpoint.hostname;
+    if (this.#endpoint.protocol !== "https:" && host !== "localhost" && host !== "[::1]" && !/^127\.\d+\.\d+\.\d+$/.test(host)) {
+      throw new ProtocolError("INVALID_ENDPOINT");
+    }
+    return "/v1/agent/" + path;
+  }
+
+  async capabilities(signal) {
+    return this.#request(this.#agentPath("capabilities"), "GET", undefined, signal);
+  }
+
+  async callTool(name, args, signal) {
+    if (!/^relaydb_v1_[a-z0-9_]{1,90}$/.test(name) || !args || typeof args !== "object" || Array.isArray(args)) {
+      throw new ProtocolError("INVALID_ARGUMENTS");
+    }
+    return this.post(this.#agentPath("tools/" + name), args, signal);
+  }
+
+  async search(collection, request, signal) {
+    const command = {op: "search", collection, request};
+    const budget = request.timeout_ms ?? 60000;
+    if (request.op === "rebuild" && Number.isInteger(budget) && budget >= 1 && budget <= 300000) {
+      const message = await this.#request("/v1/command", "POST", {version, request_id: "request", command},
+        signal, Math.max(16000, budget + 2000));
+      return message.result;
+    }
+    return this.command(command, signal);
+  }
+
+  graphRag(collection, request, signal) {
+    return this.command({op: "graph_rag", collection, request}, signal);
+  }
+
+  persistentMemory(collection, request, {scope = "private", signal} = {}) {
+    const command = {op: "persistent_memory", collection, scope, request};
+    if (request.op === "reindex_embedding") {
+      return this.#request("/v1/command", "POST", {version, request_id: "request", command},
+        signal, 62000).then(message => message.result);
+    }
+    return this.command(command, signal);
+  }
+
+  queryDocuments(collection, query, signal) {
+    return this.command({op: "query_documents", collection, query}, signal);
+  }
+
+  graphQuery(collection, query, signal) {
+    return this.command({op: "graph_query", collection, query}, signal);
+  }
+
+  graphMemoryContext(query, signal) {
+    return this.command({op: "graph_memory_context", query}, signal);
+  }
+
+  intelligentContext(query, signal) {
+    return this.command({op: "intelligent_context", query}, signal);
+  }
+
+  graphTransact(collection, mutations, {idempotencyKey, priority = "realtime", signal} = {}) {
+    return this.command({op: "graph_transact", collection, mutations, idempotency_key: idempotencyKey, priority}, signal);
   }
 
   async command(command, signal) {
@@ -173,7 +267,7 @@ export class RelayClient {
         while (!signal?.aborted) {
           const message = await wire.recv();
           if (message.type === "error" || message.type === "subscription_error") {
-            throw new ProtocolError(message.error.code);
+            throw new ProtocolError(message.error.code, message.error.reason);
           }
           if (message.type === "events") {
             try { await handler(message.page); }

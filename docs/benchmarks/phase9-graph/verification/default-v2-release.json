@@ -1,0 +1,17 @@
+{
+  "source_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "kind": "default release workspace CLI",
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--jobs",
+    "1",
+    "--workspace"
+  ],
+  "sha256": "e3b952e4ffcff838142cd575c6f7a625cbce4f2a805c6f30258efe2c14e0021e",
+  "paths": [],
+  "recorded_utc": "2026-12-01T09:34:16.232439+00:00"
+}

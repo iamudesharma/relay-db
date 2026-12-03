@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "target/phase10-vector-screen-build/release/examples/phase10_vector",
+    "target/phase10-vector-data",
+    "docs/benchmarks/phase10-vector-fulltext/vector/matrix"
+  ],
+  "sha256": "c9c1442b059330e9630eb82e610520f4ca1bf043abb24395f187b31e3dbf601a",
+  "source": {
+    "crates/relay-core/src/retrieval_vector/mod.rs": "c1d2f3fcf0b888210b90131cf73b87094eae1e38de8371d793c2314d2a8cf7c2",
+    "crates/relay-core/src/retrieval_vector/snapshot.rs": "94f1de89227aa4c140660b9d4eba2a482e7e487a2da98c4ce716fdbaa60c07d1",
+    "crates/relay-core/src/retrieval_vector/tests.rs": "df43712ac76b1037e39cd61939d061176b6c583f36bc15d980316252988d2384",
+    "experiments/native-storage/examples/phase10_vector.rs": "25f17aa917c5eae0938321780c7f82e2b7e5814ccc1e363f76a33eda59cde5e3",
+    "/Users/udesh/Documents/Code/relay-db/scripts/phase10/vector_matrix.py": "71860a5fef9846568cedbb67a50870825c59e7cee789850445a728223468b93a"
+  },
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu": "Apple M1 Pro",
+  "physical_memory": 17179869184,
+  "budget_mib": 256,
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+}

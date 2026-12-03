@@ -1,0 +1,335 @@
+{
+  "sqlite": {
+    "tests_passed": 38,
+    "relaydb_sha256": "b6f01cc3b7b21252636f22be557873db6122f7f6b8827e2f09ca5f841c45e963",
+    "mock": {
+      "fresh": {
+        "session_create": {
+          "samples": 10,
+          "median_ms": 12.329,
+          "min_ms": 8.731,
+          "max_ms": 1018.306
+        },
+        "session_ready": {
+          "samples": 10,
+          "median_ms": 23.5675,
+          "min_ms": 17.027,
+          "max_ms": 1028.72
+        },
+        "barge_to_clear": {
+          "samples": 10,
+          "median_ms": 0.1695,
+          "min_ms": 0.146,
+          "max_ms": 0.242
+        }
+      },
+      "reuse": {
+        "session_create": {
+          "samples": 10,
+          "median_ms": 8.0955,
+          "min_ms": 6.325,
+          "max_ms": 9.381
+        },
+        "session_ready": {
+          "samples": 10,
+          "median_ms": 13.694,
+          "min_ms": 11.218,
+          "max_ms": 1018.616
+        },
+        "barge_to_clear": {
+          "samples": 10,
+          "median_ms": 0.1855,
+          "min_ms": 0.172,
+          "max_ms": 0.309
+        }
+      }
+    },
+    "speech": {
+      "speech-1": {
+        "audio_bytes": 376320,
+        "first_audio_ms": 212,
+        "response_done_ms": 355,
+        "turn": 1,
+        "cpu_user_s": 1.281932,
+        "cpu_system_s": 0.106375,
+        "max_rss_bytes": 157286400,
+        "context_seconds_sum": 0.01901,
+        "llm_seconds_sum": 0.168354,
+        "stt_seconds_sum": 6.457465,
+        "tts_seconds_sum": 0.145673,
+        "tts_seconds_count": 4.0,
+        "contexts_attached_total": 1.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      },
+      "speech-2": {
+        "audio_bytes": 1791360,
+        "first_audio_ms": 361,
+        "response_done_ms": 1005,
+        "turn": 1,
+        "cpu_user_s": 1.29818,
+        "cpu_system_s": 0.09385099999999999,
+        "max_rss_bytes": 166903808,
+        "context_seconds_sum": 0.051652,
+        "llm_seconds_sum": 0.271808,
+        "stt_seconds_sum": 6.461194,
+        "tts_seconds_sum": 0.648257,
+        "tts_seconds_count": 19.0,
+        "contexts_attached_total": 1.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      },
+      "speech-mixed": {
+        "audio_bytes": 357120,
+        "first_audio_ms": 260,
+        "response_done_ms": 386,
+        "turn": 1,
+        "cpu_user_s": 1.23789,
+        "cpu_system_s": 0.076307,
+        "max_rss_bytes": 163938304,
+        "context_seconds_sum": 0.048041,
+        "llm_seconds_sum": 0.188874,
+        "stt_seconds_sum": 6.469152,
+        "tts_seconds_sum": 0.13198,
+        "tts_seconds_count": 4.0,
+        "contexts_attached_total": 1.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      },
+      "speech-after-forget": {
+        "audio_bytes": 337920,
+        "first_audio_ms": 126,
+        "response_done_ms": 291,
+        "turn": 1,
+        "cpu_user_s": 1.222326,
+        "cpu_system_s": 0.10538299999999999,
+        "max_rss_bytes": 155451392,
+        "context_seconds_sum": 0.048624,
+        "llm_seconds_sum": 0.052853,
+        "stt_seconds_sum": 6.523753,
+        "tts_seconds_sum": 0.169715,
+        "tts_seconds_count": 4.0,
+        "contexts_attached_total": 0.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      }
+    },
+    "mixed_cycles": 15,
+    "single_slot_controls": [
+      {
+        "capacity_refusals": 1,
+        "real_session_target": 2,
+        "running": 1
+      },
+      {
+        "capacity_refusals": 3,
+        "real_session_target": 4,
+        "running": 1
+      }
+    ],
+    "durable": {
+      "final_transcript_persist": {
+        "samples": 12,
+        "median_ms": 0.5375,
+        "min_ms": 0.336,
+        "max_ms": 1003.821
+      },
+      "tool_claim_and_complete": {
+        "samples": 12,
+        "median_ms": 1.2085,
+        "min_ms": 0.74,
+        "max_ms": 2.341
+      }
+    },
+    "memory_and_transcript": {
+      "transcript_roles": {
+        "user": 4,
+        "assistant": 4
+      },
+      "transcript_sessions": 4,
+      "partial_rows": 0,
+      "cross_session_context": 2,
+      "context_after_forgetting": 0
+    },
+    "postcall": {
+      "postcall_jobs_completed": 3,
+      "duplicate_completions": 0,
+      "ordered_status_sequences": [
+        235,
+        237,
+        239
+      ],
+      "reader_worker_denied": true,
+      "unverified_artifacts": 2
+    }
+  },
+  "native": {
+    "tests_passed": 38,
+    "relaydb_sha256": "c37eb856e3f962ddc0885e7401c02e40935db9a94c6ff8612250298bc6198fc3",
+    "mock": {
+      "fresh": {
+        "session_create": {
+          "samples": 10,
+          "median_ms": 21.417,
+          "min_ms": 15.817,
+          "max_ms": 1025.362
+        },
+        "session_ready": {
+          "samples": 10,
+          "median_ms": 52.5555,
+          "min_ms": 47.106,
+          "max_ms": 1057.698
+        },
+        "barge_to_clear": {
+          "samples": 10,
+          "median_ms": 0.272,
+          "min_ms": 0.236,
+          "max_ms": 1.093
+        }
+      },
+      "reuse": {
+        "session_create": {
+          "samples": 10,
+          "median_ms": 15.783,
+          "min_ms": 14.5,
+          "max_ms": 17.989
+        },
+        "session_ready": {
+          "samples": 10,
+          "median_ms": 44.3115,
+          "min_ms": 41.845,
+          "max_ms": 1050.163
+        },
+        "barge_to_clear": {
+          "samples": 10,
+          "median_ms": 0.2305,
+          "min_ms": 0.15,
+          "max_ms": 0.842
+        }
+      }
+    },
+    "speech": {
+      "speech-1": {
+        "audio_bytes": 376320,
+        "first_audio_ms": 293,
+        "response_done_ms": 441,
+        "turn": 1,
+        "cpu_user_s": 1.24224,
+        "cpu_system_s": 0.099799,
+        "max_rss_bytes": 168476672,
+        "context_seconds_sum": 0.050112,
+        "llm_seconds_sum": 0.172685,
+        "stt_seconds_sum": 6.462591,
+        "tts_seconds_sum": 0.165487,
+        "tts_seconds_count": 4.0,
+        "contexts_attached_total": 1.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      },
+      "speech-2": {
+        "audio_bytes": 2872320,
+        "first_audio_ms": 193,
+        "response_done_ms": 1243,
+        "turn": 1,
+        "cpu_user_s": 1.327912,
+        "cpu_system_s": 0.099467,
+        "max_rss_bytes": 172392448,
+        "context_seconds_sum": 0.047745,
+        "llm_seconds_sum": 0.123877,
+        "stt_seconds_sum": 6.459787,
+        "tts_seconds_sum": 1.0298,
+        "tts_seconds_count": 30.0,
+        "contexts_attached_total": 1.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      },
+      "speech-mixed": {
+        "audio_bytes": 1501440,
+        "first_audio_ms": 224,
+        "response_done_ms": 781,
+        "turn": 1,
+        "cpu_user_s": 1.304067,
+        "cpu_system_s": 0.087796,
+        "max_rss_bytes": 160874496,
+        "context_seconds_sum": 0.048018,
+        "llm_seconds_sum": 0.151109,
+        "stt_seconds_sum": 6.457029,
+        "tts_seconds_sum": 0.547802,
+        "tts_seconds_count": 16.0,
+        "contexts_attached_total": 1.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      },
+      "speech-after-forget": {
+        "audio_bytes": 1261440,
+        "first_audio_ms": 179,
+        "response_done_ms": 663,
+        "turn": 1,
+        "cpu_user_s": 1.319995,
+        "cpu_system_s": 0.14697,
+        "max_rss_bytes": 145866752,
+        "context_seconds_sum": 0.049057,
+        "llm_seconds_sum": 0.081249,
+        "stt_seconds_sum": 6.470838,
+        "tts_seconds_sum": 0.494853,
+        "tts_seconds_count": 13.0,
+        "contexts_attached_total": 0.0,
+        "dropped_input_frames_total": 0.0,
+        "dropped_output_frames_total": 0.0
+      }
+    },
+    "mixed_cycles": 15,
+    "single_slot_controls": [
+      {
+        "capacity_refusals": 1,
+        "real_session_target": 2,
+        "running": 1
+      },
+      {
+        "capacity_refusals": 3,
+        "real_session_target": 4,
+        "running": 1
+      }
+    ],
+    "durable": {
+      "final_transcript_persist": {
+        "samples": 12,
+        "median_ms": 4.9685,
+        "min_ms": 4.186,
+        "max_ms": 1008.277
+      },
+      "tool_claim_and_complete": {
+        "samples": 12,
+        "median_ms": 10.22,
+        "min_ms": 9.321,
+        "max_ms": 16.219
+      }
+    },
+    "memory_and_transcript": {
+      "transcript_roles": {
+        "assistant": 4,
+        "user": 4
+      },
+      "transcript_sessions": 4,
+      "partial_rows": 0,
+      "cross_session_context": 2,
+      "context_after_forgetting": 0
+    },
+    "postcall": {
+      "postcall_jobs_completed": 3,
+      "duplicate_completions": 0,
+      "ordered_status_sequences": [
+        234,
+        236,
+        238
+      ],
+      "reader_worker_denied": true,
+      "unverified_artifacts": 2
+    }
+  },
+  "launcher_bookkeeping": {
+    "outer_shell_exit": 1,
+    "error": "zsh:12: read-only variable: status",
+    "case_check": "Both backend logs reached the final revoked-credential check. Every captured test records exit 0 and each backend stderr is empty."
+  }
+}

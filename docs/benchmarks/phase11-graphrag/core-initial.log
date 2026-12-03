@@ -1,0 +1,31 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 20.96s
+     Running tests/phase11_graphrag.rs (target/phase10-runtime-qa/debug/deps/phase11_graphrag-a478ac55523af68d)
+
+running 2 tests
+test provider_is_optional_and_never_changes_source_bytes ... FAILED
+test staged_jobs_resume_and_only_current_published_sources_supply_evidence ... FAILED
+
+failures:
+
+---- provider_is_optional_and_never_changes_source_bytes stdout ----
+
+thread 'provider_is_optional_and_never_changes_source_bytes' (3787773) panicked at crates/relay-core/tests/phase11_graphrag.rs:328:40:
+called `Result::unwrap()` on an `Err` value: Invalid("source exceeds the per-job chunk limit")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- staged_jobs_resume_and_only_current_published_sources_supply_evidence stdout ----
+
+thread 'staged_jobs_resume_and_only_current_published_sources_supply_evidence' (3787774) panicked at crates/relay-core/tests/phase11_graphrag.rs:193:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+
+failures:
+    provider_is_optional_and_never_changes_source_bytes
+    staged_jobs_resume_and_only_current_published_sources_supply_evidence
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+error: test failed, to rerun pass `-p relay-core --test phase11_graphrag`

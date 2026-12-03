@@ -1,0 +1,6 @@
+   Compiling rustix v1.1.6
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/crates/relay-storage-native)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/experiments/native-storage)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/crates/relay-core)
+   Compiling tempfile v3.27.0
+    Finished `release` profile [optimized] target(s) in 17.90s

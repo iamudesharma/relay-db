@@ -1,0 +1,8 @@
+{
+  "protocol": "2025-11-25",
+  "tools": [
+    "relaydb_v1_health",
+    "relaydb_v1_info"
+  ],
+  "version": "3.27.14"
+}

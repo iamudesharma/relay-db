@@ -1,0 +1,3 @@
+Outer zsh exit 1 after the Bash workload returned.
+zsh:12: read-only variable: status
+The child return code was not retained. summary.json validates complete fixture outcomes directly.

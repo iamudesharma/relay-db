@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "cargo",
+    "tree",
+    "--locked",
+    "--offline",
+    "--package",
+    "relay-cli",
+    "--edges",
+    "normal,build",
+    "--prefix",
+    "none",
+    "--format",
+    "{p}",
+    "--no-default-features",
+    "--features",
+    "durable-jobs,graph,native-shared-wal,native-storage,studio"
+  ],
+  "exit_code": 0
+}

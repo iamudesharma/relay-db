@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 19s
+     Running tests/reactive_documents.rs (target/phase16-iteration3-tests/debug/deps/reactive_documents-0ed1c1507430ba7b)
+
+running 1 test
+test disabled_build_says_unsupported_over_existing_websocket ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

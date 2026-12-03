@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.35s
+     Running tests/phase5.rs (target/phase10-runtime-qa/debug/deps/phase5-548a6188e33e7cef)
+
+running 9 tests
+test broken_startup_migration_reports_shard_and_step_without_advancing_version ... ok
+test compatible_schema_change_applies_to_live_shards_and_is_retryable ... ok
+test drain_timeout_reopens_admission_and_preserves_cumulative_metrics ... ok
+test incomplete_tenant_purge_is_replayed_on_startup ... ok
+test lazy_reload_preserves_fences_and_live_backup_can_restore_search ... ok
+test memory_search_is_scoped_and_fts_tracks_atomic_batch_changes ... ok
+test owner_can_enforce_retention_and_purge_cross_shard_data ... ok
+test relocating_a_partition_preserves_history_and_rejects_old_cursors_on_return ... ok
+test tenant_purge_failure_revokes_live_access_and_same_tenant_retry_resumes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+

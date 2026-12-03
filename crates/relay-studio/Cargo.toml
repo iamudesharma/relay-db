@@ -1,0 +1,22 @@
+[package]
+name = "relay-studio"
+description = "Native AppKit dashboard for RelayDB on macOS"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "relaydb-studio"
+path = "src/main.rs"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.4"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSButton", "NSButtonCell", "NSCell", "NSColor", "NSControl", "NSFont", "NSFontDescriptor", "NSMenu", "NSMenuItem", "NSPasteboard", "NSResponder", "NSRunningApplication", "NSScrollView", "NSSecureTextField", "NSText", "NSTextField", "NSTextView", "NSView", "NSWindow", "NSGraphics", "NSBox", "objc2-core-foundation"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSGeometry", "NSNotification", "NSObject", "NSString", "NSTimer", "NSDate"] }
+relay-client = { path = "../relay-client" }
+reqwest = { version = "0.12.28", default-features = false, features = ["json"] }
+serde_json.workspace = true
+tokio.workspace = true
+zeroize = "1.9"

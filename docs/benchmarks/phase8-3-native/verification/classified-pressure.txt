@@ -1,0 +1,17 @@
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.09s
+     Running tests/phase81.rs (target/debug/deps/phase81-5219e86a681ad654)
+
+running 9 tests
+test shared_barrier_covers_tagged_frames_and_ambiguous_reopen ... ok
+test shared_cache_reservation_follows_snapshot_lifetime_and_denies_overcommit ... ok
+test v1_inline_pages_reopen_and_checkpoint_as_v2 ... ok
+test streaming_overflow_preserves_snapshot_and_propagates_sink_errors ... ok
+test checkpoint_memory_pressure_is_retryable_with_a_pinned_snapshot ... ok
+test oversized_capacity_and_read_results_cannot_escape_shared_admission ... ok
+test overflow_values_survive_replace_range_and_reopen ... ok
+test backup_restores_overflow_and_detects_truncated_archives ... ok
+test missing_deletes_do_not_write_or_retire_tree_pages ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+

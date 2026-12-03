@@ -1,0 +1,82 @@
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling cc v1.12.0
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling libsqlite3-sys v0.40.0
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+   Compiling adler2 v2.0.1
+   Compiling serde v1.0.229
+   Compiling getrandom v0.3.4
+   Compiling crc-catalog v2.5.0
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling crc v3.4.0
+   Compiling miniz_oxide v0.8.9
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling cpufeatures v0.2.17
+   Compiling errno v0.3.15
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.16.6
+   Compiling pin-project-lite v0.2.18
+   Compiling fallible-iterator v0.3.0
+   Compiling itoa v1.0.19
+   Compiling rusqlite v0.42.0
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling hex v0.4.3
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.55s
+     Running tests/phase12_persistent_memory.rs (target/phase16-foundation-tests/debug/deps/phase12_persistent_memory-58dc54167ceb0337)
+
+running 13 tests
+test broad_memory_recovers_late_vectors_and_historical_revisions ... ok
+test compact_semantic_scan_recovers_shifted_vectors_with_bounded_authority_reads ... ok
+test context_deduplicates_exact_facts_and_preserves_distinct_evidence ... ok
+test finalized_conversation_is_verified_and_voice_join_is_fenced ... ok
+test graph_memory_references_are_applied_before_same_source_deduplication ... ok
+test indexed_recall_reaches_late_records_and_rechecks_authority ... ok
+test interrupted_purge_clears_memory_files_without_affecting_neighbor ... ok
+test knowledge_references_require_scope_and_exact_active_version ... ok
+test list_cursors_cover_large_scopes_and_recall_reports_bounded_results ... ok
+test memory_int8_reuse_recovery_and_invalidation ... ok
+test private_memory_follows_identity_and_shared_memory_stays_inside_partition ... ok
+test recall_preserves_explicit_conflicts_and_retention_purges_history ... ok
+test versioned_memory_replays_recovers_and_forgets ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.47s
+
+     Running tests/storage_headroom.rs (target/phase16-foundation-tests/debug/deps/storage_headroom-951957cda759d1fb)
+
+running 1 test
+test disk_floor_preserves_receipts_and_allows_retry_after_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+

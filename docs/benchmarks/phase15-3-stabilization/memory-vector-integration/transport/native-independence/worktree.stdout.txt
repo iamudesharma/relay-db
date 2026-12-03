@@ -1,0 +1,352 @@
+ M .github/workflows/validate.yml
+ M Cargo.lock
+ M Cargo.toml
+ M IMPLEMENTATION_STATUS.md
+ M README.md
+ M TODO.md
+ M crates/relay-cli/Cargo.toml
+ M crates/relay-cli/src/main.rs
+ M crates/relay-client/Cargo.toml
+ M crates/relay-client/src/lib.rs
+ M crates/relay-core/Cargo.toml
+ M crates/relay-core/src/backup.rs
+ M crates/relay-core/src/catalog.rs
+ M crates/relay-core/src/credentials.rs
+ M crates/relay-core/src/database.rs
+ M crates/relay-core/src/ephemeral.rs
+ M crates/relay-core/src/events.rs
+ M crates/relay-core/src/lib.rs
+ M crates/relay-core/src/lifecycle.rs
+ M crates/relay-core/src/maintenance.rs
+ M crates/relay-core/src/memory.rs
+ M crates/relay-core/src/metrics.rs
+ M crates/relay-core/src/native_adapter.rs
+ M crates/relay-core/src/rebalance.rs
+ M crates/relay-core/src/sqlite.rs
+ M crates/relay-core/src/storage.rs
+ M crates/relay-core/src/voice.rs
+ M crates/relay-core/src/voice_runtime.rs
+ M crates/relay-core/src/worker.rs
+ M crates/relay-core/src/write_worker.rs
+ M crates/relay-core/tests/backup.rs
+ M crates/relay-core/tests/events.rs
+ M crates/relay-core/tests/native_storage.rs
+ M crates/relay-core/tests/phase5.rs
+ M crates/relay-core/tests/voice.rs
+ M crates/relay-protocol/Cargo.toml
+ M crates/relay-protocol/src/lib.rs
+ M crates/relay-server/Cargo.toml
+ M crates/relay-server/src/browser.rs
+ M crates/relay-server/src/lib.rs
+ M crates/relay-server/src/tokens.rs
+ M crates/relay-server/tests/network.rs
+ M crates/relay-server/tests/transports.rs
+ M crates/relay-storage-native/Cargo.toml
+ M crates/relay-storage-native/src/backup.rs
+ M crates/relay-storage-native/src/btree.rs
+ M crates/relay-storage-native/src/budget.rs
+ M crates/relay-storage-native/src/engine.rs
+ M crates/relay-storage-native/src/lib.rs
+ M crates/relay-storage-native/src/page.rs
+ M crates/relay-storage-native/src/pager.rs
+ M crates/relay-storage-native/src/secondary.rs
+ M crates/relay-storage-native/src/shared_wal.rs
+ M crates/relay-storage-native/src/vfs.rs
+ M crates/relay-storage-native/src/wal.rs
+ M crates/relay-storage-native/tests/group.rs
+ M crates/relay-storage-native/tests/phase81.rs
+ M crates/relay-storage-native/tests/power_model.rs
+ M crates/relay-storage-native/tests/recovery.rs
+ M docs/PHASE8_2.md
+ M docs/ROADMAP.md
+ M docs/SECURITY.md
+ M docs/TRANSACTIONS.md
+ M docs/VOICE.md
+ M docs/native/BACKUP_RESTORE.md
+ M docs/native/BENCHMARKS.md
+ M docs/native/CHECKPOINTS.md
+ M docs/native/GLOBAL_MEMORY_BUDGET.md
+ M docs/native/KNOWN_LIMITATIONS.md
+ M docs/native/MULTIMODEL_READINESS.md
+ M docs/native/OVERFLOW_STORAGE.md
+ M docs/native/PRODUCTION_READINESS.md
+ M docs/native/RECOVERY.md
+ M docs/native/RUNTIME_GROUP_COMMIT.md
+ M docs/native/RUNTIME_LATENCY.md
+ M docs/native/RUNTIME_PARITY.md
+ M docs/native/SECONDARY_INDEXES.md
+ M docs/native/SHARED_WAL_RESEARCH.md
+ M docs/native/VOICE_PARITY.md
+ M experiments/native-storage/Cargo.lock
+ M experiments/native-storage/Cargo.toml
+ M experiments/native-storage/examples/scale.rs
+ M experiments/native-storage/examples/storage_lab/main.rs
+ M experiments/native-storage/examples/storage_lab/phase72.rs
+ M experiments/native-storage/examples/storage_lab/queue.rs
+ M experiments/native-storage/examples/storage_lab/runtime.rs
+ M experiments/native-storage/examples/storage_lab/voice.rs
+ M scripts/benchmark_phase82.py
+ M scripts/package_release.py
+ M scripts/verify_release.py
+ M sdks/dart/lib/relaydb_client.dart
+ M sdks/javascript/index.d.ts
+ M sdks/javascript/index.js
+ M sdks/javascript/package.json
+ M sdks/javascript/test/types.mts
+ M sdks/python/pyproject.toml
+ M sdks/python/relaydb/__init__.py
+?? AGENTS.md
+?? crates/relay-agent-install/
+?? crates/relay-cli/src/agent_cli.rs
+?? crates/relay-cli/src/identity_cli.rs
+?? crates/relay-cli/tests/
+?? crates/relay-client-native/
+?? crates/relay-client/examples/agent_latency.rs
+?? crates/relay-client/examples/native_binding_probe.rs
+?? crates/relay-client/examples/phase10_search.rs
+?? crates/relay-client/examples/phase11_graphrag.rs
+?? crates/relay-client/examples/phase12_memory.rs
+?? crates/relay-client/src/agent.rs
+?? crates/relay-core/examples/
+?? crates/relay-core/src/agent_identity.rs
+?? crates/relay-core/src/agent_retention.rs
+?? crates/relay-core/src/catalog/
+?? crates/relay-core/src/database_agent.rs
+?? crates/relay-core/src/derived_vector_files.rs
+?? crates/relay-core/src/derived_vector_files/
+?? crates/relay-core/src/document_query.rs
+?? crates/relay-core/src/document_query/
+?? crates/relay-core/src/document_query_sqlite.rs
+?? crates/relay-core/src/graph_query.rs
+?? crates/relay-core/src/graph_query/
+?? crates/relay-core/src/graph_queued_tests.rs
+?? crates/relay-core/src/graph_references.rs
+?? crates/relay-core/src/graph_store.rs
+?? crates/relay-core/src/graph_store/
+?? crates/relay-core/src/graph_tenant.rs
+?? crates/relay-core/src/graphrag/
+?? crates/relay-core/src/layout_migration.rs
+?? crates/relay-core/src/native_adapter/
+?? crates/relay-core/src/native_durability.rs
+?? crates/relay-core/src/native_indexes.rs
+?? crates/relay-core/src/native_models.rs
+?? crates/relay-core/src/native_resources.rs
+?? crates/relay-core/src/native_tenant.rs
+?? crates/relay-core/src/permit_timing.rs
+?? crates/relay-core/src/persistent_memory/
+?? crates/relay-core/src/request_deadline.rs
+?? crates/relay-core/src/request_deadline_tests.rs
+?? crates/relay-core/src/retrieval/
+?? crates/relay-core/src/retrieval_tenant.rs
+?? crates/relay-core/src/retrieval_text.rs
+?? crates/relay-core/src/retrieval_text/
+?? crates/relay-core/src/retrieval_vector/
+?? crates/relay-core/src/sqlite_graph.rs
+?? crates/relay-core/tests/agent_identity.rs
+?? crates/relay-core/tests/document_query.rs
+?? crates/relay-core/tests/graph_merged_preferences.rs
+?? crates/relay-core/tests/graph_scope_voice.rs
+?? crates/relay-core/tests/layout_conversion.rs
+?? crates/relay-core/tests/native_budget.rs
+?? crates/relay-core/tests/native_compact_events.rs
+?? crates/relay-core/tests/native_indexes.rs
+?? crates/relay-core/tests/native_models.rs
+?? crates/relay-core/tests/native_purge.rs
+?? crates/relay-core/tests/native_shared_wal.rs
+?? crates/relay-core/tests/phase10_1_disk.rs
+?? crates/relay-core/tests/phase10_1_planner.rs
+?? crates/relay-core/tests/phase10_recovery.rs
+?? crates/relay-core/tests/phase10_search.rs
+?? crates/relay-core/tests/phase10_vector_properties.rs
+?? crates/relay-core/tests/phase11_graphrag.rs
+?? crates/relay-core/tests/phase12_persistent_memory.rs
+?? crates/relay-core/tests/phase9_history_budget.rs
+?? crates/relay-core/tests/phase9_query.rs
+?? crates/relay-core/tests/phase9_storage.rs
+?? crates/relay-mcp/
+?? crates/relay-server/src/agent/
+?? crates/relay-server/src/permit_trace_tests.rs
+?? crates/relay-server/src/persistent_expiry.rs
+?? crates/relay-server/src/studio.rs
+?? crates/relay-server/src/studio/
+?? crates/relay-server/studio/
+?? crates/relay-server/tests/agent_api.rs
+?? crates/relay-server/tests/studio_operator.rs
+?? crates/relay-storage-native/examples/
+?? crates/relay-storage-native/src/shared_wal/
+?? crates/relay-storage-native/tests/checkpoint_pins.rs
+?? crates/relay-studio/
+?? docs/AGENT_ECOSYSTEM.md
+?? docs/AGENT_GRAPH.md
+?? docs/AGENT_INSTALLATION.md
+?? docs/AGENT_MEMORY.md
+?? docs/AGENT_SKILLS.md
+?? docs/APPLICATION_RUNTIME_DEVELOPMENT.md
+?? docs/CLI.md
+?? docs/DISTRIBUTION.md
+?? docs/MCP.md
+?? docs/PHASE10_1_SCALABLE_RETRIEVAL.md
+?? docs/PHASE10_2_RETRIEVAL_PERFORMANCE.md
+?? docs/PHASE10_VECTOR_FULLTEXT.md
+?? docs/PHASE11_GRAPHRAG.md
+?? docs/PHASE12_INTELLIGENT_MEMORY.md
+?? docs/PHASE15_3_FEATURE_STABILIZATION.md
+?? docs/PHASE15_STABILIZATION.md
+?? docs/PHASE8_3.md
+?? docs/PHASE8_4.md
+?? docs/PHASE8_5.md
+?? docs/PHASE8_6.md
+?? docs/PHASE9_GRAPH.md
+?? docs/PRODUCTION_READINESS.md
+?? docs/README.md
+?? docs/SDK.md
+?? docs/STRUCTURED_QUERIES.md
+?? docs/STUDIO.md
+?? docs/VECTOR_SEARCH.md
+?? docs/VOICE_AGENT.md
+?? docs/benchmarks/agent-ecosystem/
+?? docs/benchmarks/phase10-1-scalable-retrieval/
+?? docs/benchmarks/phase10-2-retrieval-performance/
+?? docs/benchmarks/phase10-vector-fulltext/
+?? docs/benchmarks/phase11-graphrag/
+?? docs/benchmarks/phase12-memory/
+?? docs/benchmarks/phase15-1-stabilization/
+?? docs/benchmarks/phase15-2-stabilization/
+?? docs/benchmarks/phase15-3-stabilization/
+?? docs/benchmarks/phase15-stabilization/
+?? docs/benchmarks/phase8-2-native/REPORT.md
+?? docs/benchmarks/phase8-2-native/capacity-fixed-shard.jsonl
+?? docs/benchmarks/phase8-2-native/capacity-fixed-total.jsonl
+?? docs/benchmarks/phase8-2-native/capacity-rates.jsonl
+?? docs/benchmarks/phase8-2-native/capacity-read-only.jsonl
+?? docs/benchmarks/phase8-2-native/capacity-reader-phases.jsonl
+?? docs/benchmarks/phase8-2-native/capacity-shards.jsonl
+?? docs/benchmarks/phase8-2-native/capacity.svg
+?? docs/benchmarks/phase8-2-native/checkout-baseline-exact.jsonl
+?? docs/benchmarks/phase8-2-native/durability/
+?? docs/benchmarks/phase8-2-native/final-audited-runtime.jsonl
+?? docs/benchmarks/phase8-2-native/final-audited-sustained.jsonl
+?? docs/benchmarks/phase8-2-native/final-barrier-control.jsonl
+?? docs/benchmarks/phase8-2-native/final-best-shard.jsonl
+?? docs/benchmarks/phase8-2-native/final-exact.jsonl
+?? docs/benchmarks/phase8-2-native/final-qualification.jsonl
+?? docs/benchmarks/phase8-2-native/final-refine.jsonl
+?? docs/benchmarks/phase8-2-native/final-soak.jsonl
+?? docs/benchmarks/phase8-2-native/final-sustained-rates.jsonl
+?? docs/benchmarks/phase8-2-native/final-sustained.jsonl
+?? docs/benchmarks/phase8-2-native/host.json
+?? docs/benchmarks/phase8-2-native/models-final/
+?? docs/benchmarks/phase8-2-native/models/
+?? docs/benchmarks/phase8-2-native/screen-exact.jsonl
+?? docs/benchmarks/phase8-2-native/source/
+?? docs/benchmarks/phase8-2-native/sqlite-sync/
+?? docs/benchmarks/phase8-2-native/verification/
+?? docs/benchmarks/phase8-2-native/voice/
+?? docs/benchmarks/phase8-3-native/
+?? docs/benchmarks/phase8-4-native/
+?? docs/benchmarks/phase8-5-native/
+?? docs/benchmarks/phase8-6-native/
+?? docs/benchmarks/phase9-graph/
+?? docs/fulltext/
+?? docs/graph/
+?? docs/graphrag/
+?? docs/memory/
+?? docs/native/CHECKPOINT_AMPLIFICATION.md
+?? docs/native/CHECKPOINT_SCHEDULING.md
+?? docs/native/COMPRESSION_WORKLOADS.md
+?? docs/native/COORDINATOR_CAPACITY.md
+?? docs/native/DURABILITY_CONTRACTS.md
+?? docs/native/DURABILITY_GROUPS.md
+?? docs/native/DURABILITY_PIPELINING.md
+?? docs/native/EVENT_STORAGE_OPTIMIZATION.md
+?? docs/native/MEMORY_PLATEAU.md
+?? docs/native/MULTIMODEL_BENCHMARKS.md
+?? docs/native/NATIVE_INDEPENDENCE.md
+?? docs/native/RUNTIME_MEMORY_PROFILE.md
+?? docs/native/SHARED_WAL_ARCHITECTURE.md
+?? docs/native/WAL_AMPLIFICATION.md
+?? docs/native/WAL_DELTA_DESIGN.md
+?? docs/native/WAL_FORMAT_DECISION.md
+?? docs/native/WAL_SEGMENTS.md
+?? docs/native/WRITE_AMPLIFICATION_ANALYSIS.md
+?? docs/vector/
+?? examples/deployment/server.json.example
+?? experiments/native-storage/examples/phase10_1_lexical_runtime.rs
+?? experiments/native-storage/examples/phase10_1_planner.rs
+?? experiments/native-storage/examples/phase10_distance.rs
+?? experiments/native-storage/examples/phase10_durable_vectors.rs
+?? experiments/native-storage/examples/phase10_vector.rs
+?? experiments/native-storage/examples/phase83_mixed_models.rs
+?? experiments/native-storage/examples/phase83_wal_delta.rs
+?? experiments/native-storage/examples/phase84_snapshot_retention.rs
+?? experiments/native-storage/examples/phase85_compression.rs
+?? experiments/native-storage/examples/phase9_graph/
+?? experiments/native-storage/examples/phase9_semantic_runtime.rs
+?? experiments/native-storage/examples/storage_lab/http.rs
+?? experiments/native-storage/examples/storage_lab/phase83.rs
+?? experiments/native-storage/examples/storage_lab/sqlite_sync.rs
+?? experiments/native-storage/examples/sync_contract.rs
+?? experiments/native-storage/sync_trace/
+?? llms-full.txt
+?? llms.txt
+?? scripts/benchmark_agent_ecosystem.py
+?? scripts/benchmark_agent_sustained.py
+?? scripts/benchmark_phase82_models.py
+?? scripts/benchmark_phase83.py
+?? scripts/benchmark_phase83_mixed.py
+?? scripts/benchmark_phase84.py
+?? scripts/benchmark_phase85_compression.py
+?? scripts/benchmark_phase9_graph.py
+?? scripts/package_macos_sdks.py
+?? scripts/package_studio_macos.py
+?? scripts/phase10/
+?? scripts/phase10_1/
+?? scripts/phase10_2/
+?? scripts/phase10_quality.py
+?? scripts/phase11/
+?? scripts/phase12/
+?? scripts/phase15/
+?? scripts/phase15_1/
+?? scripts/phase15_2/
+?? scripts/phase15_3/
+?? scripts/relaydb_qa_oauth.py
+?? scripts/report_phase82.py
+?? scripts/report_phase83.py
+?? scripts/report_phase84.py
+?? scripts/report_phase9_graph.py
+?? scripts/studio_macos_accessibility.swift
+?? scripts/summarize_phase9_graph.py
+?? scripts/test_verify_deployed_mcp.py
+?? scripts/test_verify_release_archive.py
+?? scripts/verify_agent_sdks.py
+?? scripts/verify_deployed_mcp.py
+?? scripts/verify_mcp_clients.py
+?? scripts/verify_mcp_cursor.py
+?? scripts/verify_native_binding_probe.py
+?? scripts/verify_packaged_macos_sdks.py
+?? scripts/verify_phase9.py
+?? scripts/verify_phase9_sdks.py
+?? scripts/verify_portable_agent.py
+?? scripts/verify_release_archive.py
+?? scripts/verify_remote_mcp.py
+?? scripts/verify_studio_macos.py
+?? sdks/dart/test/agent.dart
+?? sdks/dart/test/graph.dart
+?? sdks/dart/test/graphrag.dart
+?? sdks/dart/test/memory_embedding_reindex.dart
+?? sdks/dart/test/persistent_memory.dart
+?? sdks/dart/test/phase15_structured.dart
+?? sdks/dart/test/search.dart
+?? sdks/dart/tool/
+?? sdks/dart_native/
+?? sdks/javascript/test/agent.js
+?? sdks/javascript/test/graph.js
+?? sdks/javascript/test/graphrag.js
+?? sdks/javascript/test/persistent_memory.js
+?? sdks/javascript/test/search.js
+?? sdks/python/hatch_build.py
+?? sdks/python/relaydb/native.py
+?? sdks/python/tests/agent.py
+?? sdks/python/tests/graph.py
+?? sdks/python/tests/native.py
+?? sdks/python/tests/search.py

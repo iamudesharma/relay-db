@@ -1,0 +1,8 @@
+
+running 1 test
+2026-12-02T15:58:46.582187Z  WARN voice_duplex::store::relaydb: RelayDB rate limit reached before execution operation="transact" retry_ms=1000 refusal="relaydb_tenant_admission"
+2026-12-02T15:58:46.613227Z  WARN voice_duplex::store::relaydb: RelayDB rate limit reached before execution operation="voice_advance" retry_ms=1000 refusal="relaydb_tenant_admission"
+test concurrent_mock_sessions_are_isolated ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 1.10s
+

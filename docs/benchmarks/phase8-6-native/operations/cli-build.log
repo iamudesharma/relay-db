@@ -1,0 +1,8 @@
+    Blocking waiting for file lock on build directory
+   Compiling bitflags v2.13.2
+   Compiling rusqlite v0.42.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 42.57s

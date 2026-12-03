@@ -1,0 +1,22 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "candidate": "target/phase10-runtime-qa/release/examples/phase10_fulltext",
+  "binary_sha256": "da7a2d92786370c103923a5418ae3774e9731cb2f54267438ad2f3bf7229febf",
+  "phase10_control_sha256": "795be63921aee5d6f3748fbacb3bcf0bbd15290d8aad259e467d14f73299effd",
+  "inputs": {
+    "target/phase10-text/datasets/scifact/corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+    "target/phase10-text/datasets/scifact/queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+    "target/phase10-text/datasets/scifact/qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+  },
+  "source_sha256": {
+    "Cargo.lock": "e061637c3b5b81d5ef92f226ff72efbd9e97e93b45467aca1de44de81bfa5884",
+    "/Users/udesh/Documents/Code/relay-db/scripts/phase10_1/lexical.py": "226e82016ebcd9183baec8d8f11d8db4fcd18223b3ffa8bf167993861ab855eb",
+    "crates/relay-core/examples/phase10_fulltext.rs": "d6d9ae2d5ec6386ee8da650cd4c83fe0960ee53d560d1b1973824c4fccc6641d",
+    "crates/relay-core/src/retrieval_text.rs": "b544f85b0b34ad85fe6d41226b2f8f60dd9192fe312f6c2e7418ab1c3f2c90a9",
+    "crates/relay-core/src/retrieval_text/posting.rs": "0bb5cecceef34f518696d1c856032e1c6e87e1afda5fc9fa4739cacfba1641ef",
+    "crates/relay-core/src/retrieval_text/search.rs": "87e1e1180d248cbd3cc4bab8decae51e6c1c4fa8859a2599133137cab0039d61",
+    "crates/relay-core/src/retrieval_text/tests.rs": "a8faeef609405b1f8a3f5e412a824d2c4b9429c2aa5b518596daf0acc3b22270",
+    "crates/relay-core/src/retrieval_text/tokenizer.rs": "44a1fa714e16dee4fefaad66b50fe6ef6f960c73c81fc430192bd8082fe6e146"
+  }
+}

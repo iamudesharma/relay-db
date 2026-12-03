@@ -1,0 +1,26 @@
+{
+  "sha256": {
+    "wal-pressure.jsonl": "af570de58389c3457bc85bbfd6bb6629666fc3c2db4393df183cefec3d592509",
+    "wal-faults.log": "3ba836c6af7e662420259f70b57cda05c4863aa9abc792a103276bbb914be346",
+    "wal-build.log": "42042080412e104dade015ccfd7c2df14eb00c69fec9bcfaf26adb6fa3e8628f",
+    "graph-wire-test.log": "1623619ff8fe6d3b9aaf6dbea575306250447289c90b8cf33735114636ecea8b",
+    "graph-regressions.log": "cc6323358aeae2ef69e97459324995878dcde4efea2737a25c10d98e886b8986"
+  },
+  "executable_sha256": "a2e585a6955ea2bdbd5ed4b21532ad9ffa0f9bf6d3855ec9a8724c282697dd7c",
+  "executable": "target/phase10-hardening-wal/release/examples/retention_pressure",
+  "cargo_command": [
+    "cargo",
+    "run",
+    "--locked",
+    "--offline",
+    "--release",
+    "-p",
+    "relay-storage-native",
+    "--features",
+    "shared-wal-research",
+    "--example",
+    "retention_pressure"
+  ],
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "format": "Initial at-limit/proactive/proactive/at-limit captures. Current phase sources and the reproduction example are archived in ../runtime/candidate."
+}

@@ -1,0 +1,10 @@
+{
+  "backend": "sqlite",
+  "commit_visible_without_reading_response": true,
+  "different_mutation_retry": "IDEMPOTENCY_CONFLICT",
+  "executable_sha256": "42ac90434752d948681be4b312bb1672d5c91df57fd97002fa1dcf8fe535d988",
+  "original_mutation_retry": "committed",
+  "process_exit": "SIGKILL",
+  "recovered_documents": 2,
+  "recovered_events_after_retry": 2
+}

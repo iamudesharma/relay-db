@@ -1,0 +1,25 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0596]: cannot borrow `*db` as mutable, as it is behind a `&` reference
+   --> crates/relay-core/src/document_query.rs:220:5
+    |
+220 |     db.progress_handler(512, Some(move || signal.check().is_err()))?;
+    |     ^^ `db` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+209 |     db: &mut Connection,
+    |          +++
+
+error[E0596]: cannot borrow `*db` as mutable, as it is behind a `&` reference
+   --> crates/relay-core/src/document_query.rs:222:5
+    |
+222 |     db.progress_handler(0, None::<fn() -> bool>)?;
+    |     ^^ `db` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+209 |     db: &mut Connection,
+    |          +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `relay-core` (lib) due to 2 previous errors

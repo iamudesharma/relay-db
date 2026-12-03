@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 824594,
+    "distribution": "uniform",
+    "result": {
+      "coordinate4": 0.04375,
+      "coordinate8": 0.03125,
+      "scalarInt8": 1
+    }
+  },
+  {
+    "seed": 824594,
+    "distribution": "clusters",
+    "result": {
+      "coordinate4": 0.13125,
+      "coordinate8": 0.07500000000000001,
+      "scalarInt8": 1
+    }
+  },
+  {
+    "seed": 2265731,
+    "distribution": "uniform",
+    "result": {
+      "coordinate4": 0.04375,
+      "coordinate8": 0.06249999999999999,
+      "scalarInt8": 1
+    }
+  },
+  {
+    "seed": 2265731,
+    "distribution": "clusters",
+    "result": {
+      "coordinate4": 0.08125000000000002,
+      "coordinate8": 0.05625,
+      "scalarInt8": 1
+    }
+  }
+]

@@ -7,7 +7,7 @@ use std::{
     collections::BTreeMap,
     sync::{
         Arc,
-        atomic::{AtomicBool, AtomicU64, Ordering},
+        atomic::{AtomicBool, Ordering},
     },
     time::{Duration, Instant},
 };
@@ -75,6 +75,7 @@ async fn provision(db: &Database, shards: usize) -> Result<Vec<String>> {
 
 /// Closed-loop concurrency case. `read_pct` of requests read one document;
 /// the rest commit `BATCH` upserts. Tasks authenticate on every request.
+#[allow(clippy::too_many_arguments)]
 pub fn concurrency(
     shards: usize,
     clients: usize,
@@ -83,6 +84,7 @@ pub fn concurrency(
     readers_per_shard: usize,
     queue_capacity: usize,
     tenants_per_shard: usize,
+    native: bool,
 ) -> Result<Value> {
     ensure!((1..=64).contains(&shards) && clients > 0 && seconds > 0 && read_pct <= 100);
     ensure!((1..=64).contains(&tenants_per_shard));
@@ -93,6 +95,7 @@ pub fn concurrency(
         options.initial_shards = shards.try_into()?;
         options.readers_per_shard = readers_per_shard;
         options.queue_capacity = queue_capacity;
+        options.native_storage = native;
         Ok::<_, anyhow::Error>(Database::open_with_idle_unload(options, None).await?)
     })?);
     let tokens = executor.block_on(async {
@@ -162,6 +165,7 @@ pub fn concurrency(
                             }
                         }
                         Ok(()) => {}
+                        Err(_) if !measuring.load(Ordering::Relaxed) => {}
                         Err(relay_core::Error::Overloaded) => {
                             if read {
                                 read_refused += 1;
@@ -178,6 +182,7 @@ pub fn concurrency(
     });
     executor.block_on(async {
         tokio::time::sleep(warmup).await;
+        let before = db.write_queue_metrics();
         measuring.store(true, Ordering::Relaxed);
         let began = Instant::now();
         tokio::time::sleep(Duration::from_secs(seconds)).await;
@@ -199,7 +204,13 @@ pub fn concurrency(
             }
         }
         let result = json!({
-            "type":"phase72_concurrency","engine":"sqlite","shards":shards,
+            "type":"phase72_concurrency","engine":if native {"native"} else {"sqlite"},"shards":shards,
+            "groups_and_barriers_including_drain":db.write_queue_metrics().into_iter().zip(before).map(|((id, a), (_, b))| json!({
+                "shard": id, "groups":a.document_groups.scheduler_groups-b.document_groups.scheduler_groups,
+                "requests":a.document_groups.scheduler_requests-b.document_groups.scheduler_requests,
+                "barriers":a.document_groups.native_barriers-b.document_groups.native_barriers,
+                "transactions":a.document_groups.native_transactions-b.document_groups.native_transactions,
+            })).collect::<Vec<_>>(),
             "clients":clients,"read_pct":read_pct,"seconds":elapsed,
             "readers_per_shard":readers_per_shard,"queue_capacity":queue_capacity,
             "tenants_per_shard":tenants_per_shard,
@@ -224,12 +235,14 @@ pub fn isolation(
     bulk_clients: usize,
     realtime_clients: usize,
     seconds: u64,
+    native: bool,
 ) -> Result<Value> {
     ensure!(shards >= 1 && voice_clients > 0 && seconds > 0);
     let root = tempfile::tempdir()?;
     let executor = Arc::new(runtime::executor()?);
     let db = Arc::new(executor.block_on(async {
         let mut options = Options::new(root.path());
+        options.native_storage = native;
         options.initial_shards = shards.try_into()?;
         options.readers_per_shard = 2;
         options.queue_capacity = 64;
@@ -252,7 +265,6 @@ pub fn isolation(
     let fences = Arc::new(fences);
     let measuring = Arc::new(AtomicBool::new(false));
     let stop = Arc::new(AtomicBool::new(false));
-    let voice_requests = Arc::new(AtomicU64::new(0));
     let mut tasks = JoinSet::new();
     executor.block_on(async {
         for client in 0..voice_clients {
@@ -261,7 +273,6 @@ pub fn isolation(
             let mut fence = fences[client].clone();
             let measuring = measuring.clone();
             let stop = stop.clone();
-            let voice_requests = voice_requests.clone();
             tasks.spawn(async move {
                 let mut commits = Vec::new();
                 let mut advances = Vec::new();
@@ -297,7 +308,6 @@ pub fn isolation(
                     let commit_ns = began.elapsed().as_nanos() as u64;
                     match commit {
                         Ok(()) => {
-                            voice_requests.fetch_add(1, Ordering::Relaxed);
                             if measuring.load(Ordering::Relaxed) {
                                 advances.push(advance_ns);
                                 commits.push(commit_ns);
@@ -378,12 +388,12 @@ pub fn isolation(
                 *errors.entry(error).or_default() += count;
             }
         }
-        let completed = voice_requests.load(Ordering::Relaxed);
+        let completed = commits.len();
         let result = json!({
-            "type":"phase72_isolation","engine":"sqlite","shards":shards,
+            "type":"phase72_isolation","engine":if native {"native"} else {"sqlite"},"shards":shards,
             "voice_clients":voice_clients,"bulk_clients":bulk_clients,
             "realtime_clients":realtime_clients,"seconds":elapsed,
-            "voice_turns_per_second":completed as f64/elapsed,"errors":errors,
+            "in_window_turns":completed,"voice_turns_per_second":completed as f64/elapsed,"errors":errors,
             "voice_advance":latency(&mut advances),"voice_commit":latency(&mut commits),
         });
         Arc::try_unwrap(db)

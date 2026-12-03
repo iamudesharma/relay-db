@@ -1,0 +1,265 @@
+{
+  "missed_slots_with_no_http": 16,
+  "groups": [
+    {
+      "first_sequence": 1580,
+      "last_sequence": 1581,
+      "missed": 2,
+      "first_scheduled_s": 6.333333333,
+      "last_scheduled_s": 6.35,
+      "max_lateness_ms": 81.436834,
+      "pending_at_missed_offers": [
+        2
+      ],
+      "nearby_window_ms": 300,
+      "nearby_http_requests": 48,
+      "nearby_max_writer_service_ms": 16.921,
+      "nearby_max_writer_queue_ms": 0.556,
+      "neighboring_host_samples": [
+        {
+          "at_s": 6.067995084,
+          "load_avg": [
+            3.8427734375,
+            6.37548828125,
+            7.51171875
+          ],
+          "server_io": {
+            "read_bytes": 446464,
+            "written_bytes": 124186624
+          }
+        },
+        {
+          "at_s": 7.068739875,
+          "load_avg": [
+            5.05615234375,
+            6.5849609375,
+            7.57861328125
+          ],
+          "server_io": {
+            "read_bytes": 458752,
+            "written_bytes": 124973056
+          }
+        }
+      ]
+    },
+    {
+      "first_sequence": 1714,
+      "last_sequence": 1715,
+      "missed": 2,
+      "first_scheduled_s": 8.566666666,
+      "last_scheduled_s": 8.583333333,
+      "max_lateness_ms": 86.492084,
+      "pending_at_missed_offers": [
+        2
+      ],
+      "nearby_window_ms": 300,
+      "nearby_http_requests": 48,
+      "nearby_max_writer_service_ms": 18.303,
+      "nearby_max_writer_queue_ms": 0.095,
+      "neighboring_host_samples": [
+        {
+          "at_s": 8.070879459,
+          "load_avg": [
+            5.05615234375,
+            6.5849609375,
+            7.57861328125
+          ],
+          "server_io": {
+            "read_bytes": 458752,
+            "written_bytes": 125841408
+          }
+        },
+        {
+          "at_s": 9.071967459,
+          "load_avg": [
+            5.05615234375,
+            6.5849609375,
+            7.57861328125
+          ],
+          "server_io": {
+            "read_bytes": 466944,
+            "written_bytes": 126709760
+          }
+        }
+      ]
+    },
+    {
+      "first_sequence": 1815,
+      "last_sequence": 1816,
+      "missed": 2,
+      "first_scheduled_s": 10.25,
+      "last_scheduled_s": 10.266666666,
+      "max_lateness_ms": 89.660459,
+      "pending_at_missed_offers": [
+        1
+      ],
+      "nearby_window_ms": 300,
+      "nearby_http_requests": 45,
+      "nearby_max_writer_service_ms": 13.143,
+      "nearby_max_writer_queue_ms": 0.067,
+      "neighboring_host_samples": [
+        {
+          "at_s": 10.078759792,
+          "load_avg": [
+            5.05615234375,
+            6.5849609375,
+            7.57861328125
+          ],
+          "server_io": {
+            "read_bytes": 475136,
+            "written_bytes": 127971328
+          }
+        },
+        {
+          "at_s": 11.083466959,
+          "load_avg": [
+            5.05615234375,
+            6.5849609375,
+            7.57861328125
+          ],
+          "server_io": {
+            "read_bytes": 475136,
+            "written_bytes": 128839680
+          }
+        }
+      ]
+    },
+    {
+      "first_sequence": 8780,
+      "last_sequence": 8789,
+      "missed": 10,
+      "first_scheduled_s": 126.333333333,
+      "last_scheduled_s": 126.483333333,
+      "max_lateness_ms": 202.748209,
+      "pending_at_missed_offers": [
+        0,
+        1
+      ],
+      "nearby_window_ms": 300,
+      "nearby_http_requests": 45,
+      "nearby_max_writer_service_ms": 67.169,
+      "nearby_max_writer_queue_ms": 3.653,
+      "neighboring_host_samples": [
+        {
+          "at_s": 125.614323084,
+          "load_avg": [
+            9.8388671875,
+            8.1669921875,
+            8.09814453125
+          ],
+          "server_io": {
+            "read_bytes": 20086784,
+            "written_bytes": 248737792
+          }
+        },
+        {
+          "at_s": 126.615656667,
+          "load_avg": [
+            9.8388671875,
+            8.1669921875,
+            8.09814453125
+          ],
+          "server_io": {
+            "read_bytes": 20500480,
+            "written_bytes": 249442304
+          }
+        }
+      ]
+    }
+  ],
+  "refusal_workflows": [
+    {
+      "lane": "memory_read",
+      "sequence": 1586,
+      "at_s": 6.433333333,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "lexical",
+      "sequence": 1982,
+      "at_s": 13.033333333,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "ann",
+      "sequence": 2863,
+      "at_s": 27.716666666,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "ann",
+      "sequence": 2852,
+      "at_s": 27.533333333,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "lexical",
+      "sequence": 2855,
+      "at_s": 27.583333333,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "ann",
+      "sequence": 2860,
+      "at_s": 27.666666666,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "graph",
+      "sequence": 2858,
+      "at_s": 27.633333333,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "memory_read",
+      "sequence": 2856,
+      "at_s": 27.6,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "memory_read",
+      "sequence": 2859,
+      "at_s": 27.65,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "context",
+      "sequence": 2857,
+      "at_s": 27.616666666,
+      "reason": "context_slots",
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "memory_write",
+      "sequence": 2862,
+      "at_s": 27.7,
+      "reason": null,
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "graph",
+      "sequence": 8777,
+      "at_s": 126.283333333,
+      "reason": "context_slots",
+      "pending_outcome": "OVERLOADED"
+    },
+    {
+      "lane": "lexical",
+      "sequence": 8774,
+      "at_s": 126.233333333,
+      "reason": "context_slots",
+      "pending_outcome": "OVERLOADED"
+    }
+  ],
+  "catalog_calls_in_measured_http": 0,
+  "server_events_are_same_host_observations": true
+}

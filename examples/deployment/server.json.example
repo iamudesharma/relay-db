@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iamudesharma/relaydb",
+  "title": "RelayDB",
+  "description": "Discover and use scoped RelayDB database, graph, vector and agent memory tools.",
+  "repository": {
+    "url": "https://github.com/iamudesharma/relay-db",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://relaydb.example.com/mcp"
+    }
+  ]
+}

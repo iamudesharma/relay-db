@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "2dd2952eb151d58f0a47b7b57417667c6a858931fda512d3492a5de2b1072621",
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "executables": {
+    "phase12_memory": "d94542e9d89d051b90c292ae34a4adfb365f8a3242d2858d61e84666c77c3dc9",
+    "relaydb": "54d614a778dc1fc52bdc9d6d27b9fa503cfe5526aa2a42194a5bed18e7fbda0b",
+    "relaydb-studio": "d7b4b51484584fe6d54046ee92f51dc9a5dddef0afe1df45a55e383583409429"
+  },
+  "drivers": {
+    "scripts/phase12/verify_memory.py": "ca3b78eb89e3941511ba2aca72d8337d915bea5844729bc17b293e4f42074c82",
+    "scripts/phase12/memory_quality.py": "3e131b4b0d1edb9ebdc527326e7f6142b7fcffb57101d2d7b7a814decdad0b7d",
+    "scripts/phase12/mixed_memory.py": "0bc09c3ae97d8c3fcc2d228905bfd576f937f40aef1dab85fb3670c52b621c22",
+    "scripts/verify_studio_macos.py": "5917b1276d798824dcf2bc347b1fa1ff27c6921330e2cc23431594cb281900ad",
+    "scripts/studio_macos_accessibility.swift": "16998159365a278ccae825852f83c58d46d9e28527a95ad6c6d77948b3c80a1a"
+  },
+  "command": "cargo build --release --locked --offline -j 4 -p relay-cli -p relay-client -p relay-studio --features relay-cli/graph,relay-cli/native-shared-wal,relay-cli/studio,relay-client/graph --bin relaydb --bin relaydb-studio --example phase12_memory"
+}

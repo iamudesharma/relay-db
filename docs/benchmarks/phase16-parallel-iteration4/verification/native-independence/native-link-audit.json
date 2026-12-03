@@ -1,0 +1,29 @@
+{
+  "binary_sha256": "0339b5ee0dc5cff94352ad05b7aa68f57bcefddfc06b7d32023da1f5a81020d8",
+  "cargo_fingerprint": "release/.fingerprint/relay-cli-16c83324ef6f0ae4/bin-relaydb.json",
+  "dependency_matches": [],
+  "dynamic_library_matches": [],
+  "features": [
+    "advanced-document-query",
+    "derived-vector-hw-sha",
+    "durable-jobs",
+    "durable-workflows",
+    "graph",
+    "native-shared-wal",
+    "native-storage",
+    "reactive-subscriptions",
+    "studio"
+  ],
+  "release_artifact_matches": [],
+  "requested_features": [
+    "advanced-document-query",
+    "derived-vector-hw-sha",
+    "durable-workflows",
+    "graph",
+    "native-shared-wal",
+    "reactive-subscriptions",
+    "studio"
+  ],
+  "symbol_matches": [],
+  "target_directory": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration4-native"
+}

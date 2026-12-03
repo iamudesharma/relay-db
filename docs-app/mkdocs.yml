@@ -1,0 +1,65 @@
+site_name: RelayDB Docs
+site_description: Guides and references for building with RelayDB.
+docs_dir: ../docs
+site_dir: ../target/docs-web
+theme:
+  name: material
+  font: false
+  icon:
+    logo: material/database-outline
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Use dark theme
+    - scheme: slate
+      primary: black
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Use light theme
+plugins:
+  - search
+hooks:
+  - portal.py
+markdown_extensions:
+  - tables
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+nav:
+  - Overview: README.md
+  - Getting started:
+      - Quickstart: quickstart.md
+      - Client SDKs: SDK.md
+      - CLI: CLI.md
+      - Studio: STUDIO.md
+  - Application development:
+      - Runtime: APPLICATION_RUNTIME_DEVELOPMENT.md
+      - Queries: STRUCTURED_QUERIES.md
+      - Transactions: TRANSACTIONS.md
+      - Subscriptions: REACTIVE_SUBSCRIPTIONS.md
+      - Search: VECTOR_SEARCH.md
+      - Voice: VOICE.md
+  - Agents:
+      - Installation: AGENT_INSTALLATION.md
+      - MCP: MCP.md
+      - Memory: AGENT_MEMORY.md
+      - Graph: AGENT_GRAPH.md
+  - Operations:
+      - Deployment: DISTRIBUTION.md
+      - Security: SECURITY.md
+      - Readiness: PRODUCTION_READINESS.md
+      - Implementation status: status.md
+  - Reference library: library.md
+validation:
+  links:
+    absolute_links: relative_to_docs

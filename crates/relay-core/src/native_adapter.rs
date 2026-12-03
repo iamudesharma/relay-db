@@ -3,13 +3,28 @@
 //! The adapter stores documents, revision counters, idempotency receipts and
 //! durable change events in one native B+tree. All writes for a partition
 //! transaction, including its outbox records, are one native batch commit.
-//! Voice, memory and SQL methods return an explicit unsupported error; the
+//! Durable voice and memory share the runtime coordinator and admission. The
 //! runtime keeps using SQLite unless a caller selects this adapter.
+
+mod document_query;
+mod event_codec;
+#[cfg(feature = "native-multimodel")]
+mod graph;
+mod memory_store;
+pub(crate) mod purge;
+#[cfg(feature = "sqlite-backend")]
+pub(crate) mod transfer;
+mod voice_store;
+use self::{
+    event_codec::Operation,
+    voice_store::{VOICE_SCRATCH, View},
+};
 
 use std::{collections::HashMap, fs::OpenOptions, path::Path, sync::Arc};
 
 use relay_storage_native::{
-    CommitOptions, Engine, Error as NativeError, PreparedTransaction, Priority, WriteBatch,
+    CommitOptions, Engine, Error as NativeError, MemoryClass, PreparedTransaction, Priority,
+    Snapshot, WriteBatch,
 };
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -19,10 +34,19 @@ use crate::{
     MemoryRequest, MemoryResult, Mutation, Result, SessionFence, ShardId, SqlRows, SqlValue,
     StreamCursor, VersionedDocument, VoiceAction, VoiceResult, VoiceSession, VoiceTurn,
     credentials::unix_seconds,
-    storage::{GroupEntry, Idempotency, Scope, ShardReader, ShardWriter},
+    storage::{
+        DocumentSnapshot, GroupEntry, Idempotency, MemoryDiscovery, ReadReply, Scope, ShardReader,
+        ShardWriter,
+    },
     voice::Gate,
     voice::SessionCoordinator,
 };
+
+#[path = "native_indexes.rs"]
+pub(crate) mod indexes;
+#[cfg(feature = "native-multimodel")]
+#[path = "native_models.rs"]
+pub(crate) mod models;
 
 const TAG_DOCUMENT: u8 = 1;
 const TAG_EVENT: u8 = 2;
@@ -31,19 +55,70 @@ const TAG_FLOOR: u8 = 4;
 const TAG_REVISION: u8 = 5;
 const TAG_IDEMPOTENCY: u8 = 6;
 const TAG_GENERATION: u8 = 7;
+const TAG_SHARD_ID: u8 = 0xf1;
 const TAG_RETENTION: u8 = 8;
 const DEFAULT_RETENTION: u64 = 4096;
+const MAX_DOCUMENT_MUTATIONS: usize = 32;
+const RANDOM_ID_BYTES: usize = 16;
+
+/// Encoded key and value bytes submitted by acknowledged document batches.
+/// A delete counts its key. The pager and WAL have separate physical counters.
+#[derive(Clone, Copy, Debug, Default, serde::Serialize)]
+pub struct NativeDocumentBytes {
+    pub primary: u64,
+    pub secondary_index: u64,
+    pub event_outbox: u64,
+    pub idempotency: u64,
+    pub revision: u64,
+}
+
+struct PreparedDocuments {
+    batch: Option<WriteBatch>,
+    receipt: CommitReceipt,
+    bytes: NativeDocumentBytes,
+    space: Option<crate::disk_headroom::Reservation>,
+}
+
+impl NativeDocumentBytes {
+    fn add(&mut self, delta: Self) {
+        self.primary += delta.primary;
+        self.secondary_index += delta.secondary_index;
+        self.event_outbox += delta.event_outbox;
+        self.idempotency += delta.idempotency;
+        self.revision += delta.revision;
+    }
+}
 
 /// One native engine acting as a physical RelayDB shard.
 #[derive(Clone)]
 pub struct NativeShard {
     shard: ShardId,
     engine: Arc<Engine>,
-    _lock: Arc<std::fs::File>,
+    indexes_defined: Arc<std::sync::atomic::AtomicBool>,
+    document_bytes: Arc<std::sync::Mutex<NativeDocumentBytes>>,
+    compact_events: bool,
+    _lock: Option<Arc<std::fs::File>>,
+    #[cfg(feature = "native-shared-wal")]
+    _domain: Option<Arc<relay_storage_native::shared_wal::SharedDomain>>,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) enum RestoredCursorIdentity {
+    Rotate,
+    #[cfg(feature = "sqlite-backend")]
+    Preserve,
 }
 
 impl NativeShard {
     pub fn open(path: &Path, shard: ShardId) -> Result<Self> {
+        Self::open_with_config(path, shard, relay_storage_native::Config::default())
+    }
+
+    pub(crate) fn open_with_config(
+        path: &Path,
+        shard: ShardId,
+        config: relay_storage_native::Config,
+    ) -> Result<Self> {
         // Keep the adapter's sibling lock for compatibility with earlier
         // experimental adapters. The kernel also locks the live data handle.
         let mut lock_path = path.as_os_str().to_os_string();
@@ -61,61 +136,190 @@ impl NativeShard {
                 Error::Io(error)
             }
         })?;
-        let engine = Arc::new(Engine::open(path).map_err(|error| match error {
-            NativeError::Io(ref io) if io.kind() == std::io::ErrorKind::WouldBlock => {
-                Error::DataDirInUse
-            }
-            _ => map_native(error),
-        })?);
-        let native = Self {
+        let engine = Arc::new(Engine::open_with_config(path, config).map_err(
+            |error| match error {
+                NativeError::Io(ref io) if io.kind() == std::io::ErrorKind::WouldBlock => {
+                    Error::DataDirInUse
+                }
+                _ => map_native(error),
+            },
+        )?);
+        let native = Self::with_engine(shard, engine, Some(Arc::new(lock)))?;
+        native.validate_identity(true)?;
+        Ok(native)
+    }
+
+    fn with_engine(
+        shard: ShardId,
+        engine: Arc<Engine>,
+        lock: Option<Arc<std::fs::File>>,
+    ) -> Result<Self> {
+        let indexes_defined = !engine
+            .scan_prefix(&[indexes::SCHEMA_TAG], 1)
+            .map_err(map_native)?
+            .is_empty();
+        Ok(Self {
+            indexes_defined: Arc::new(std::sync::atomic::AtomicBool::new(indexes_defined)),
+            document_bytes: Arc::default(),
+            compact_events: false,
             shard,
             engine,
-            _lock: Arc::new(lock),
-        };
-        if native.generation()?.is_none() {
-            let key = generation_key();
-            let mut value = [0u8; 16];
-            getrandom::fill(&mut value).map_err(|_| Error::Random)?;
-            let mut batch = WriteBatch::new();
-            batch.expect(key.clone(), None);
-            batch.put(key, hex::encode(value).into_bytes());
-            match native
-                .engine
-                .commit(batch, CommitOptions::new(Priority::Bulk, "system"))
-            {
-                Ok(_) | Err(NativeError::Conflict) => {}
-                Err(error) => return Err(map_native(error)),
-            }
-        }
+            _lock: lock,
+            #[cfg(feature = "native-shared-wal")]
+            _domain: None,
+        })
+    }
+
+    #[cfg(feature = "native-shared-wal")]
+    pub(crate) fn from_shared(
+        shard: ShardId,
+        engine: Arc<Engine>,
+        domain: Arc<relay_storage_native::shared_wal::SharedDomain>,
+        initialize: bool,
+    ) -> Result<Self> {
+        let mut native = Self::with_engine(shard, engine, None)?;
+        native._domain = Some(domain);
+        native.validate_identity(initialize)?;
         Ok(native)
+    }
+
+    fn validate_identity(&self, initialize: bool) -> Result<()> {
+        let mut identity = WriteBatch::new();
+        let id = self.shard.to_be_bytes();
+        match self.engine.get(&[TAG_SHARD_ID]).map_err(map_native)? {
+            Some(stored) if stored != id => {
+                return Err(Error::Layout("native shard identity mismatch".into()));
+            }
+            None if initialize => {
+                // Older native catalog layouts predate the persisted physical ID.
+                identity.expect([TAG_SHARD_ID], None);
+                identity.put([TAG_SHARD_ID], id);
+            }
+            None => return Err(Error::Layout("native shard identity is missing".into())),
+            _ => {}
+        }
+        if self.generation()?.is_none() {
+            if !initialize {
+                return Err(Error::Layout("native shard generation is missing".into()));
+            }
+            let key = generation_key();
+            identity.expect(key.clone(), None);
+            identity.put(key, random_hex()?.into_bytes());
+        }
+        if !identity.is_empty() {
+            self.engine
+                .commit(identity, CommitOptions::new(Priority::Bulk, "system"))
+                .map_err(map_native)?;
+        }
+        #[cfg(feature = "native-multimodel")]
+        graph::upgrade(self)?;
+        Ok(())
     }
 
     pub fn engine(&self) -> &Arc<Engine> {
         &self.engine
     }
 
+    pub(crate) fn with_compact_events(mut self, enabled: bool) -> Self {
+        self.compact_events = enabled;
+        self
+    }
+
     pub fn shard_id(&self) -> ShardId {
         self.shard
     }
 
-    fn generation(&self) -> Result<Option<String>> {
-        match self.engine.get(&generation_key()).map_err(map_native)? {
-            Some(bytes) => {
-                Ok(Some(String::from_utf8(bytes).map_err(|_| {
-                    Error::Layout("native generation is not UTF-8".into())
-                })?))
-            }
-            None => Ok(None),
-        }
+    pub(crate) fn generation(&self) -> Result<Option<String>> {
+        self.engine
+            .get(&generation_key())
+            .map_err(map_native)?
+            .map(Self::decode_generation)
+            .transpose()
     }
 
-    fn stream_id(&self, scope: &Scope, generation: &str) -> String {
+    fn decode_generation(bytes: Vec<u8>) -> Result<String> {
+        if bytes.len() != 32 || !bytes.iter().all(u8::is_ascii_hexdigit) {
+            return Err(Error::Layout("invalid native storage generation".into()));
+        }
+        String::from_utf8(bytes)
+            .map_err(|_| Error::Layout("invalid native storage generation".into()))
+    }
+
+    /// The restored private staging shard must already carry the manifest identity.
+    pub(crate) fn finish_restore(
+        path: &Path,
+        shard: ShardId,
+        generation: &str,
+        config: relay_storage_native::Config,
+        identity: RestoredCursorIdentity,
+    ) -> Result<()> {
+        let engine = Engine::open_with_config(path, config).map_err(map_native)?;
+        Self::finish_restore_engine(&engine, shard, generation, identity)
+    }
+
+    pub(crate) fn finish_restore_engine(
+        engine: &Engine,
+        shard: ShardId,
+        generation: &str,
+        identity: RestoredCursorIdentity,
+    ) -> Result<()> {
+        match identity {
+            RestoredCursorIdentity::Rotate => {}
+            #[cfg(feature = "sqlite-backend")]
+            RestoredCursorIdentity::Preserve => {
+                let snapshot = engine.snapshot();
+                if generation.len() != 32
+                    || !generation.as_bytes().iter().all(u8::is_ascii_hexdigit)
+                    || snapshot
+                        .get(&[TAG_SHARD_ID])
+                        .map_err(map_native)?
+                        .as_deref()
+                        != Some(shard.to_be_bytes().as_slice())
+                    || snapshot
+                        .get(&generation_key())
+                        .map_err(map_native)?
+                        .as_deref()
+                        != Some(generation.as_bytes())
+                {
+                    return Err(Error::Layout(
+                        "native archive identity or generation mismatch".into(),
+                    ));
+                }
+                // The archive restore has already checkpointed these exact identities.
+                return Ok(());
+            }
+        }
+        let mut batch = WriteBatch::new();
+        batch.expect([TAG_SHARD_ID], Some(shard.to_be_bytes().to_vec()));
+        batch.expect(generation_key(), Some(generation.as_bytes().to_vec()));
+        batch.put(generation_key(), random_hex()?.into_bytes());
+        match engine.commit(batch, CommitOptions::default()) {
+            Err(NativeError::Conflict) => {
+                return Err(Error::Layout(
+                    "native archive identity or generation mismatch".into(),
+                ));
+            }
+            result => result.map_err(map_native)?,
+        };
+        engine.checkpoint().map_err(map_native)
+    }
+
+    fn stream_id(&self, scope: &Scope, generation: &str, snapshot: &Snapshot) -> Result<String> {
         let mut digest = Sha256::new();
         digest.update(generation.as_bytes());
         digest.update(scope.tenant.as_bytes());
         digest.update([0]);
         digest.update(scope.partition.as_bytes());
-        hex::encode(digest.finalize())
+        if let Some(fence) = snapshot.get(&purge::fence_key(scope)).map_err(map_native)? {
+            if fence.len() != purge::FENCE_BYTES {
+                return Err(Error::Layout("invalid native purge cursor fence".into()));
+            }
+            // Length framing is unnecessary for the persisted fixed-width fence,
+            // but a NUL separator keeps it outside the legacy partition name.
+            digest.update([0]);
+            digest.update(fence);
+        }
+        Ok(hex::encode(digest.finalize()))
     }
 
     pub fn get(
@@ -126,7 +330,7 @@ impl NativeShard {
         id: &str,
     ) -> Result<Option<Document>> {
         Ok(self
-            .read_versioned(&scope(tenant, partition), collection, id)?
+            .get_versioned(tenant, partition, collection, id)?
             .map(|record| record.document))
     }
 
@@ -137,7 +341,11 @@ impl NativeShard {
         collection: &str,
         id: &str,
     ) -> Result<Option<VersionedDocument>> {
+        if collection.contains('\0') {
+            return Err(Error::Invalid("reserved collection"));
+        }
         self.read_versioned(&scope(tenant, partition), collection, id)
+            .map(ReadReply::take)
     }
 
     pub fn checkpoint(&self) -> Result<()> {
@@ -149,8 +357,8 @@ impl NativeShard {
         let generation = self
             .generation()?
             .ok_or_else(|| Error::Layout("native shard has no generation".into()))?;
-        let stream_id = self.stream_id(&scope, &generation);
         let snapshot = self.engine.snapshot();
+        let stream_id = self.stream_id(&scope, &generation, &snapshot)?;
         let head = decode_counter(
             snapshot
                 .get(&counter_key(TAG_HEAD, &scope))
@@ -173,8 +381,12 @@ impl NativeShard {
         after: Option<&str>,
         limit: u32,
     ) -> Result<Vec<Document>> {
+        if collection.contains('\0') {
+            return Err(Error::Invalid("reserved collection"));
+        }
         Ok(self
             .list_versioned(&scope(tenant, partition), collection, after, limit)?
+            .take()
             .into_iter()
             .map(|record| record.document)
             .collect())
@@ -187,17 +399,34 @@ impl NativeShard {
         mutations: Vec<Mutation>,
         idempotency_key: Option<&str>,
     ) -> Result<CommitReceipt> {
-        let idempotency = idempotency_key.map(|key| {
+        let retained = crate::native_resources::retained_transaction(&mutations, None)?;
+        let payload = crate::native_resources::valid_direct_request(&mutations)?;
+        let [request, fingerprint] = crate::native_resources::transaction_charges(
+            retained,
+            payload,
+            idempotency_key.is_some(),
+        );
+        let _request = self
+            .engine
+            .reserve_memory_class(MemoryClass::Request, request)
+            .map_err(map_native)?;
+        let idempotency = if let Some(key) = idempotency_key {
+            let _fingerprint = self
+                .engine
+                .reserve_memory_class(MemoryClass::Idempotency, fingerprint)
+                .map_err(map_native)?;
             let mut canonical = serde_json::to_value(&mutations).expect("mutations serialize");
             canonical.sort_all_objects();
             let mut digest = Sha256::new();
             digest.update(b"relaydb:transaction:v1\0");
             digest.update(serde_json::to_vec(&canonical).expect("canonical JSON"));
-            Idempotency {
+            Some(Idempotency {
                 key: key.to_string(),
                 fingerprint: digest.finalize().into(),
-            }
-        });
+            })
+        } else {
+            None
+        };
         self.transact_core(&scope(tenant, partition), &mutations, idempotency.as_ref())
     }
 
@@ -216,22 +445,58 @@ impl NativeShard {
             limit,
             false,
         )
+        .map(ReadReply::take)
     }
 
-    fn read_document(
+    fn decode_reply(
+        &self,
+        bytes: Option<Vec<u8>>,
+        id: &str,
+    ) -> Result<ReadReply<Option<VersionedDocument>>> {
+        let Some(bytes) = bytes else {
+            return Ok(ReadReply::unmetered(None));
+        };
+        let mut charge = self
+            .engine
+            .reserve_memory_class(
+                MemoryClass::DocumentDecode,
+                crate::native_resources::decoded_json(bytes.get(8..).unwrap_or_default())
+                    + id.len(),
+            )
+            .map_err(map_native)?;
+        let (version, body) = decode_document(&bytes)?;
+        if let Some(charge) = &mut charge {
+            charge.reclassify(MemoryClass::Response);
+        }
+        Ok(ReadReply {
+            value: Some(VersionedDocument {
+                document: Document {
+                    id: id.into(),
+                    body,
+                },
+                version,
+            }),
+            charge,
+        })
+    }
+
+    pub(crate) fn profiled_document(
         &self,
         scope: &Scope,
         collection: &str,
         id: &str,
-    ) -> Result<Option<(i64, Value)>> {
-        let snapshot = self.engine.snapshot();
-        let Some(bytes) = snapshot
-            .get(&document_key(scope, collection, id))
-            .map_err(map_native)?
-        else {
-            return Ok(None);
-        };
-        decode_document(&bytes).map(Some)
+    ) -> Result<(
+        ReadReply<Option<VersionedDocument>>,
+        relay_storage_native::ReadProfile,
+        std::time::Duration,
+    )> {
+        let (bytes, profile) = self
+            .engine
+            .get_profiled(&document_key(scope, collection, id))
+            .map_err(map_native)?;
+        let began = std::time::Instant::now();
+        let doc = self.decode_reply(bytes, id)?;
+        Ok((doc, profile, began.elapsed()))
     }
 
     fn read_versioned(
@@ -239,16 +504,12 @@ impl NativeShard {
         scope: &Scope,
         collection: &str,
         id: &str,
-    ) -> Result<Option<VersionedDocument>> {
-        Ok(self
-            .read_document(scope, collection, id)?
-            .map(|(version, body)| VersionedDocument {
-                document: Document {
-                    id: id.to_string(),
-                    body,
-                },
-                version,
-            }))
+    ) -> Result<ReadReply<Option<VersionedDocument>>> {
+        let bytes = self
+            .engine
+            .get(&document_key(scope, collection, id))
+            .map_err(map_native)?;
+        self.decode_reply(bytes, id)
     }
 
     fn list_versioned(
@@ -257,11 +518,21 @@ impl NativeShard {
         collection: &str,
         after: Option<&str>,
         limit: u32,
-    ) -> Result<Vec<VersionedDocument>> {
+    ) -> Result<ReadReply<Vec<VersionedDocument>>> {
+        self.list_versioned_at(&self.engine.snapshot(), scope, collection, after, limit)
+    }
+
+    fn list_versioned_at(
+        &self,
+        snapshot: &Snapshot,
+        scope: &Scope,
+        collection: &str,
+        after: Option<&str>,
+        limit: u32,
+    ) -> Result<ReadReply<Vec<VersionedDocument>>> {
         if !(1..=crate::storage::MAX_PAGE_ROWS).contains(&limit) {
             return Err(Error::Invalid("page limit must be 1–100"));
         }
-        let snapshot = self.engine.snapshot();
         let prefix = document_prefix(scope, collection);
         let start = match after {
             Some(id) => {
@@ -273,11 +544,23 @@ impl NativeShard {
             None => prefix,
         };
         let end = prefix_end(&document_prefix(scope, collection));
-        let rows = snapshot
-            .range(Some(&start), end.as_deref(), limit as usize)
+        let (rows, _raw) = snapshot
+            .range_charged(Some(&start), end.as_deref(), limit as usize)
             .map_err(map_native)?;
         let mut output = Vec::with_capacity(rows.len());
+        let mut decoded = self
+            .engine
+            .reserve_memory_class(MemoryClass::DocumentDecode, 0)
+            .map_err(map_native)?;
         for (key, value) in rows {
+            if let Some(charge) = &mut decoded {
+                charge
+                    .grow(
+                        crate::native_resources::decoded_json(value.get(8..).unwrap_or_default())
+                            + key.len(),
+                    )
+                    .map_err(map_native)?;
+            }
             let id = key[document_prefix(scope, collection).len()..].to_vec();
             let id = String::from_utf8(id)
                 .map_err(|_| Error::Layout("stored document id is not UTF-8".into()))?;
@@ -287,7 +570,13 @@ impl NativeShard {
                 version,
             });
         }
-        Ok(output)
+        if let Some(charge) = &mut decoded {
+            charge.reclassify(MemoryClass::Response);
+        }
+        Ok(ReadReply {
+            value: output,
+            charge: decoded,
+        })
     }
 
     fn transact_core(
@@ -296,12 +585,22 @@ impl NativeShard {
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
     ) -> Result<CommitReceipt> {
-        if mutations.is_empty() || mutations.len() > 32 {
+        self.transact_core_with_space(scope, mutations, idempotency, None)
+    }
+
+    fn transact_core_with_space(
+        &self,
+        scope: &Scope,
+        mutations: &[Mutation],
+        idempotency: Option<&Idempotency>,
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
+    ) -> Result<CommitReceipt> {
+        if mutations.is_empty() || mutations.len() > MAX_DOCUMENT_MUTATIONS {
             return Err(Error::Invalid("transaction must contain 1–32 mutations"));
         }
         let mut last = Error::Conflict;
         for _ in 0..8 {
-            match self.transact_once(scope, mutations, idempotency) {
+            match self.transact_once(scope, mutations, idempotency, disk) {
                 Ok(receipt) => return Ok(receipt),
                 Err(error @ Error::Conflict) => last = error,
                 Err(error) => return Err(error),
@@ -315,14 +614,29 @@ impl NativeShard {
         scope: &Scope,
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
     ) -> Result<CommitReceipt> {
+        #[cfg(feature = "native-multimodel")]
+        let _graph_work = match crate::graph_store::preparation_bytes(mutations) {
+            0 => None,
+            bytes => self
+                .engine
+                .reserve_memory_class(MemoryClass::GraphWork, bytes)
+                .map_err(map_native)?,
+        };
         let snapshot = self.engine.snapshot();
-        let (batch, receipt) = self.prepare(
+        let PreparedDocuments {
+            batch,
+            receipt,
+            bytes,
+            space: _space,
+        } = self.prepare(
             scope,
             mutations,
             idempotency,
             |key| snapshot.get(key).map_err(map_native),
             true,
+            disk,
         )?;
         if let Some(batch) = batch {
             self.engine
@@ -331,8 +645,20 @@ impl NativeShard {
                     CommitOptions::new(Priority::Realtime, scope.tenant.clone()),
                 )
                 .map_err(map_native)?;
+            self.record_document_bytes(bytes);
         }
         Ok(receipt)
+    }
+
+    fn record_document_bytes(&self, bytes: NativeDocumentBytes) {
+        self.document_bytes
+            .lock()
+            .expect("document counters")
+            .add(bytes);
+    }
+
+    pub(crate) fn document_bytes(&self) -> NativeDocumentBytes {
+        *self.document_bytes.lock().expect("document counters")
     }
 
     fn prepare(
@@ -342,8 +668,9 @@ impl NativeShard {
         idempotency: Option<&Idempotency>,
         get: impl Fn(&[u8]) -> Result<Option<Vec<u8>>>,
         check_snapshot: bool,
-    ) -> Result<(Option<WriteBatch>, CommitReceipt)> {
-        if mutations.is_empty() || mutations.len() > 32 {
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
+    ) -> Result<PreparedDocuments> {
+        if mutations.is_empty() || mutations.len() > MAX_DOCUMENT_MUTATIONS {
             return Err(Error::Invalid("transaction must contain 1–32 mutations"));
         }
         let idem_key = idempotency.map(|request| idempotency_key(scope, &request.key));
@@ -354,9 +681,17 @@ impl NativeShard {
             if fingerprint != request.fingerprint {
                 return Err(Error::IdempotencyConflict);
             }
-            return Ok((None, receipt));
+            return Ok(PreparedDocuments {
+                batch: None,
+                receipt,
+                bytes: NativeDocumentBytes::default(),
+                space: None,
+            });
         }
 
+        let space = disk
+            .map(crate::disk_headroom::WriteGrowth::reserve)
+            .transpose()?;
         let revision_key = counter_key(TAG_REVISION, scope);
         let revision_bytes = get(&revision_key)?;
         let revision = revision_bytes
@@ -376,6 +711,7 @@ impl NativeShard {
             .unwrap_or(DEFAULT_RETENTION as u32) as u64;
 
         let mut batch = WriteBatch::new();
+        let mut written = NativeDocumentBytes::default();
         if check_snapshot {
             batch.expect(revision_key.clone(), revision_bytes);
             batch.expect(head_key.clone(), head_bytes);
@@ -386,47 +722,107 @@ impl NativeShard {
 
         let mut version = revision;
         let mut events = Vec::with_capacity(mutations.len());
-        let transaction_id = random_hex()?;
+        // Outbox records and their transaction have separate secure IDs. Fill
+        // the bounded buffer once to amortize operating-system entropy calls.
+        let mut random_ids = [[0u8; RANDOM_ID_BYTES]; MAX_DOCUMENT_MUTATIONS + 1];
+        let random_ids = &mut random_ids[..mutations.len() + 1];
+        getrandom::fill(random_ids.as_flattened_mut()).map_err(|_| Error::Random)?;
+        let (transaction_id, event_ids) = random_ids.split_first().expect("transaction ID");
         let occurred_at_ms = unix_seconds()? as i64 * 1000;
         let mut head_next = head;
-        let mut working: HashMap<Vec<u8>, Option<(i64, crate::events::Labels)>> = HashMap::new();
-        for mutation in mutations {
+        let mut working = HashMap::new();
+        let check_indexes = check_snapshot
+            || self
+                .indexes_defined
+                .load(std::sync::atomic::Ordering::Acquire);
+        let mut schemas = HashMap::new();
+        let mut index_changes = indexes::Changes::new();
+        #[cfg(feature = "native-multimodel")]
+        let mut graph_changes = crate::graph_store::Changes::new();
+        for (mutation, event_id) in mutations.iter().zip(event_ids) {
             let (collection, id, operation, body) = match mutation {
                 Mutation::Insert {
                     collection,
                     document,
-                } => (collection, &document.id, "insert", Some(&document.body)),
+                } => (
+                    collection,
+                    &document.id,
+                    Operation::Insert,
+                    Some(&document.body),
+                ),
                 Mutation::Update {
                     collection,
                     document,
-                } => (collection, &document.id, "update", Some(&document.body)),
+                } => (
+                    collection,
+                    &document.id,
+                    Operation::Update,
+                    Some(&document.body),
+                ),
                 Mutation::Upsert {
                     collection,
                     document,
-                } => (collection, &document.id, "upsert", Some(&document.body)),
+                } => (
+                    collection,
+                    &document.id,
+                    Operation::Upsert,
+                    Some(&document.body),
+                ),
                 Mutation::CompareAndSwap {
                     collection,
                     document,
                     ..
-                } => (collection, &document.id, "update", Some(&document.body)),
-                Mutation::Delete { collection, id } => (collection, id, "delete", None),
+                } => (
+                    collection,
+                    &document.id,
+                    Operation::Update,
+                    Some(&document.body),
+                ),
+                Mutation::Delete { collection, id } => (collection, id, Operation::Delete, None),
             };
             let key = document_key(scope, collection, id);
-            let current =
-                match working.remove(&key) {
-                    Some(value) => value,
-                    None if matches!(mutation, Mutation::Upsert { .. }) => None,
-                    None => {
-                        let saved = get(&key)?;
-                        let current = saved.as_deref().map(decode_document).transpose()?.map(
-                            |(version, doc)| (version, crate::events::Labels::from_body(&doc)),
-                        );
-                        if check_snapshot {
-                            batch.expect(key.clone(), saved);
-                        }
-                        current
+            let schema = if check_indexes {
+                Some(match schemas.entry(collection.as_str()) {
+                    std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
+                    std::collections::hash_map::Entry::Vacant(entry) => entry.insert(
+                        indexes::Schema::load(scope, collection, &get, &mut batch, check_snapshot)?,
+                    ),
+                })
+            } else {
+                None
+            };
+            let needs_old =
+                schema.as_ref().is_some_and(|s| s.has_indexes()) || collection.starts_with('\0');
+            let _prior_decode;
+            let current = match working.remove(&key) {
+                Some(value) => value,
+                None if matches!(mutation, Mutation::Upsert { .. }) && !needs_old => None,
+                None => {
+                    let saved = get(&key)?;
+                    _prior_decode = saved
+                        .as_ref()
+                        .map(|value| {
+                            self.engine
+                                .reserve_memory_class(
+                                    MemoryClass::DocumentDecode,
+                                    crate::native_resources::decoded_json(
+                                        value.get(8..).unwrap_or_default(),
+                                    ),
+                                )
+                                .map_err(map_native)
+                        })
+                        .transpose()?;
+                    let current = saved
+                        .as_deref()
+                        .map(decode_document)
+                        .transpose()?
+                        .map(|(version, body)| (version, std::borrow::Cow::Owned(body)));
+                    if check_snapshot {
+                        batch.expect(key.clone(), saved);
                     }
-                };
+                    current
+                }
+            };
             match mutation {
                 Mutation::Insert { .. } if current.is_some() => return Err(Error::Conflict),
                 Mutation::Update { .. } | Mutation::Delete { .. } if current.is_none() => {
@@ -439,41 +835,108 @@ impl NativeShard {
                 }
                 _ => {}
             }
-            let labels = if let Some(body) = body {
+            let before = current
+                .as_ref()
+                .map(|(_, doc): &(i64, std::borrow::Cow<'_, Value>)| doc.as_ref());
+            if let Some(schema) = schema {
+                schema.stage(
+                    scope,
+                    collection,
+                    id,
+                    before,
+                    body,
+                    &get,
+                    &mut index_changes,
+                )?;
+            }
+            #[cfg(feature = "native-multimodel")]
+            {
+                let public = models::public_collection(collection);
+                crate::graph_store::stage(
+                    scope,
+                    crate::graph_store::Change {
+                        namespace: collection,
+                        id,
+                        prior: current.as_ref().map(|(v, b)| (*v, b.as_ref())),
+                        next: body,
+                    },
+                    &mut graph_changes,
+                    &get,
+                    |kind, id| {
+                        let key = document_key(scope, &format!("{kind}{public}"), id);
+                        match working.get(&key) {
+                            Some(value) => Ok(value.is_some()),
+                            None => Ok(get(&key)?.is_some()),
+                        }
+                    },
+                )?;
+            }
+            let mut labels = if let Some(body) = body {
                 version += 1;
-                batch.put(key.clone(), encode_document(version, body)?);
-                let labels = crate::events::Labels::from_body(body);
-                working.insert(key, Some((version, labels.clone())));
-                labels
+                #[cfg(feature = "native-multimodel")]
+                let encoded = models::encode_record(collection, version, body)?;
+                #[cfg(not(feature = "native-multimodel"))]
+                let encoded = encode_document(version, body)?;
+                written.primary += (key.len() + encoded.len()) as u64;
+                batch.put(key.clone(), encoded);
+                working.insert(key, Some((version, std::borrow::Cow::Borrowed(body))));
+                crate::events::Labels::from_body(body)
             } else {
+                let labels = before
+                    .map(crate::events::Labels::from_body)
+                    .unwrap_or_default();
+                written.primary += key.len() as u64;
                 batch.delete(key.clone());
                 working.insert(key, None);
-                current.map(|(_, labels)| labels).unwrap_or_default()
+                labels
             };
-            head_next += 1;
-            let event = ChangeEvent {
-                event_id: random_hex()?,
-                tenant_id: scope.tenant.clone(),
-                partition_id: scope.partition.clone(),
-                shard_id: self.shard,
+            if crate::events::silent_collection(collection) {
+                continue;
+            }
+            let workflow_status = crate::events::workflow_status_collection(collection);
+            if workflow_status.is_some() {
+                labels.topic = Some(crate::events::WORKFLOW_STATUS_TOPIC.into());
+            }
+            head_next = head_next.checked_add(1).ok_or(Error::VersionConflict)?;
+            let sequence = i64::try_from(head_next).map_err(|_| Error::VersionConflict)?;
+            let event = event_codec::Event {
+                event_id,
                 occurred_at_ms,
-                schema_version: 2,
-                transaction_id: transaction_id.clone(),
-                sequence: head_next as i64,
-                collection: collection.clone(),
-                record_id: id.clone(),
-                operation: operation.into(),
-                conversation_id: labels.conversation_id,
-                topic: labels.topic,
+                transaction_id,
+                #[cfg(feature = "native-multimodel")]
+                collection: workflow_status
+                    .unwrap_or_else(|| models::public_collection(collection)),
+                #[cfg(not(feature = "native-multimodel"))]
+                collection: workflow_status.unwrap_or(collection),
+                record_id: id,
+                operation: if workflow_status.is_some() {
+                    Operation::WorkflowStatus
+                } else {
+                    operation
+                },
+                conversation_id: labels.conversation_id.as_deref(),
+                topic: labels.topic.as_deref(),
             };
-            events.push(event);
+            let key = event_key(scope, head_next);
+            let value = event.encode(self.compact_events, scope, self.shard, sequence)?;
+            written.event_outbox += (key.len() + value.len()) as u64;
+            events.push((key, value));
         }
-        for event in &events {
-            batch.put(
-                event_key(scope, event.sequence as u64),
-                serde_json::to_vec(event)?,
-            );
+        #[cfg(feature = "native-multimodel")]
+        let index_changes = index_changes.into_iter().chain(graph_changes);
+        for (key, owner) in index_changes {
+            written.secondary_index += (key.len() + owner.as_ref().map_or(0, Vec::len)) as u64;
+            if let Some(owner) = owner {
+                batch.put(key, owner);
+            } else {
+                batch.delete(key);
+            }
         }
+        for (key, value) in events {
+            batch.put(key, value);
+        }
+        written.event_outbox += (head_key.len() + 8) as u64;
+        written.revision += (revision_key.len() + 8) as u64;
         batch.put(head_key, head_next.to_be_bytes().to_vec());
         batch.put(revision_key, version.to_le_bytes().to_vec());
 
@@ -485,8 +948,11 @@ impl NativeShard {
         }
         if new_floor > floor {
             for sequence in (floor + 1)..=new_floor {
-                batch.delete(event_key(scope, sequence));
+                let key = event_key(scope, sequence);
+                written.event_outbox += key.len() as u64;
+                batch.delete(key);
             }
+            written.event_outbox += (floor_key.len() + 8) as u64;
             batch.put(floor_key, new_floor.to_be_bytes().to_vec());
         }
 
@@ -494,27 +960,25 @@ impl NativeShard {
         if let (Some(key), Some(request)) = (idem_key, idempotency) {
             let mut value = request.fingerprint.to_vec();
             value.extend_from_slice(serde_json::to_vec(&receipt)?.as_slice());
+            written.idempotency += (key.len() + value.len()) as u64;
             batch.put(key, value);
         }
-        Ok((Some(batch), receipt))
+        Ok(PreparedDocuments {
+            batch: Some(batch),
+            receipt,
+            bytes: written,
+            space,
+        })
     }
 
-    fn replay_core(
-        &self,
-        scope: &Scope,
-        after: Option<&StreamCursor>,
-        filter: &EventFilter,
-        limit: u32,
-        tail: bool,
-    ) -> Result<EventPage> {
-        if !(1..=crate::storage::MAX_PAGE_ROWS).contains(&limit) {
-            return Err(Error::Invalid("page limit must be 1–100"));
-        }
-        let generation = self
-            .generation()?
-            .ok_or_else(|| Error::Layout("native shard has no generation".into()))?;
-        let stream_id = self.stream_id(scope, &generation);
-        let snapshot = self.engine.snapshot();
+    fn event_position(&self, scope: &Scope, snapshot: &Snapshot) -> Result<(StreamCursor, u64)> {
+        let generation = Self::decode_generation(
+            snapshot
+                .get(&generation_key())
+                .map_err(map_native)?
+                .ok_or_else(|| Error::Layout("native shard has no generation".into()))?,
+        )?;
+        let stream_id = self.stream_id(scope, &generation, snapshot)?;
         let head = decode_counter(
             snapshot
                 .get(&counter_key(TAG_HEAD, scope))
@@ -527,18 +991,35 @@ impl NativeShard {
                 .map_err(map_native)?
                 .as_deref(),
         )?;
-        let mut cursor = StreamCursor {
+        let cursor = StreamCursor {
             shard_id: self.shard,
             generation,
             stream_id,
             sequence: head as i64,
         };
+        Ok((cursor, floor))
+    }
+
+    fn replay_core(
+        &self,
+        scope: &Scope,
+        after: Option<&StreamCursor>,
+        filter: &EventFilter,
+        limit: u32,
+        tail: bool,
+    ) -> Result<ReadReply<EventPage>> {
+        if !(1..=crate::storage::MAX_PAGE_ROWS).contains(&limit) {
+            return Err(Error::Invalid("page limit must be 1–100"));
+        }
+        let snapshot = self.engine.snapshot();
+        let (mut cursor, floor) = self.event_position(scope, &snapshot)?;
+        let head = cursor.sequence as u64;
         if tail {
-            return Ok(EventPage {
+            return Ok(ReadReply::unmetered(EventPage {
                 events: Vec::new(),
                 cursor,
                 has_more: false,
-            });
+            }));
         }
         let sequence = match after {
             Some(after) => {
@@ -556,67 +1037,214 @@ impl NativeShard {
             None => return Err(Error::ResyncRequired),
         };
         if sequence >= head {
-            return Ok(EventPage {
+            return Ok(ReadReply::unmetered(EventPage {
                 events: Vec::new(),
                 cursor,
                 has_more: false,
-            });
+            }));
         }
         let prefix = event_prefix(scope);
         let mut start = prefix.clone();
         start.extend_from_slice(&(sequence + 1).to_be_bytes());
         let end = prefix_end(&prefix);
-        let rows = snapshot
-            .range(Some(&start), end.as_deref(), 4096)
+        let mut charge = self
+            .engine
+            .reserve_memory_class(
+                MemoryClass::EventReplay,
+                (limit as usize + 1) * size_of::<ChangeEvent>() + 512,
+            )
             .map_err(map_native)?;
-        let mut events = Vec::new();
+        let mut events = Vec::with_capacity(limit as usize);
         let mut has_more = false;
-        for (_, value) in rows {
-            let event: ChangeEvent = serde_json::from_slice(&value)?;
-            if filter
-                .collection
-                .as_ref()
-                .is_some_and(|value| *value != event.collection)
-                || filter
-                    .record_id
+        'scan: loop {
+            let (rows, _raw) = snapshot
+                .range_charged(Some(&start), end.as_deref(), 32)
+                .map_err(map_native)?;
+            let full = rows.len() == 32;
+            for (key, value) in rows {
+                // A typed event has a fixed field count. Captured strings and
+                // scratch are bounded by the encoded value and scoped key lengths.
+                let bytes = value
+                    .len()
+                    .saturating_mul(3)
+                    .saturating_add(key.len())
+                    .saturating_add(512);
+                let scratch = self
+                    .engine
+                    .reserve_memory_class(MemoryClass::EventReplay, bytes)
+                    .map_err(map_native)?;
+                let event = event_codec::decode(scope, self.shard, &prefix, &key, &value)?;
+                start = key;
+                start.push(0);
+                if filter
+                    .collection
                     .as_ref()
-                    .is_some_and(|value| *value != event.record_id)
-                || filter
-                    .conversation_id
-                    .as_ref()
-                    .is_some_and(|value| Some(value) != event.conversation_id.as_ref())
-                || filter
-                    .topic
-                    .as_ref()
-                    .is_some_and(|value| Some(value) != event.topic.as_ref())
-            {
-                continue;
+                    .is_some_and(|v| *v != event.collection)
+                    || filter
+                        .record_id
+                        .as_ref()
+                        .is_some_and(|v| *v != event.record_id)
+                    || filter
+                        .conversation_id
+                        .as_ref()
+                        .is_some_and(|v| Some(v) != event.conversation_id.as_ref())
+                    || filter
+                        .topic
+                        .as_ref()
+                        .is_some_and(|v| Some(v) != event.topic.as_ref())
+                {
+                    continue;
+                }
+                if events.len() == limit as usize {
+                    has_more = true;
+                    break 'scan;
+                }
+                if let Some(charge) = &mut charge {
+                    charge.grow(bytes).map_err(map_native)?;
+                }
+                drop(scratch);
+                events.push(event);
             }
-            if events.len() == limit as usize {
-                has_more = true;
+            if !full {
                 break;
             }
-            events.push(event);
         }
         if has_more {
             cursor.sequence = events.last().map_or(head as i64, |event| event.sequence);
         }
-        Ok(EventPage {
-            events,
-            cursor,
-            has_more,
+        if let Some(charge) = &mut charge {
+            charge.reclassify(MemoryClass::Response);
+        }
+        Ok(ReadReply {
+            value: EventPage {
+                events,
+                cursor,
+                has_more,
+            },
+            charge,
         })
     }
 }
 
-impl ShardReader for NativeShard {
-    fn search_memory(&self, _: &Scope, _: MemoryRequest) -> Result<MemoryResult> {
-        Err(Error::Invalid(
-            "memory is not implemented by the experimental native adapter",
-        ))
+struct NativeDocumentView<'a> {
+    store: &'a NativeShard,
+    snapshot: Snapshot,
+    scope: &'a Scope,
+}
+
+impl DocumentSnapshot for NativeDocumentView<'_> {
+    fn get(&self, collection: &str, id: &str) -> Result<Option<VersionedDocument>> {
+        let key = document_key(self.scope, collection, id);
+        let raw = self.snapshot.get(&key).map_err(map_native)?;
+        self.store.decode_reply(raw, id).map(ReadReply::take)
     }
 
-    fn get(&self, scope: &Scope, collection: &str, id: &str) -> Result<Option<VersionedDocument>> {
+    fn list(&self, collection: &str, after: &str, limit: u32) -> Result<Vec<VersionedDocument>> {
+        self.store
+            .list_versioned_at(&self.snapshot, self.scope, collection, Some(after), limit)
+            .map(ReadReply::take)
+    }
+}
+
+impl ShardReader for NativeShard {
+    #[cfg(feature = "advanced-document-query")]
+    fn join_documents(
+        &mut self,
+        scope: &Scope,
+        query: &crate::document_query::join::DocumentJoin,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<ReadReply<crate::document_query::join::DocumentJoinResult>> {
+        // Bounded batches may retain up to eight decoded 32 KiB documents
+        // while the join builds its scalar projection.
+        let _scratch = self
+            .engine
+            .reserve_memory_class(MemoryClass::DocumentDecode, 16 << 20)
+            .map_err(map_native)?;
+        let charge = self
+            .engine
+            .reserve_memory_class(MemoryClass::Response, 128 << 10)
+            .map_err(map_native)?;
+        let view = NativeDocumentView {
+            store: self,
+            snapshot: self.engine.snapshot(),
+            scope,
+        };
+        let value = query.execute(&view, deadline.as_ref())?;
+        Ok(ReadReply { value, charge })
+    }
+
+    fn memory_snapshot(
+        &mut self,
+        scope: &Scope,
+        discover: MemoryDiscovery<'_>,
+    ) -> Result<(Vec<VersionedDocument>, bool)> {
+        discover(&NativeDocumentView {
+            store: self,
+            snapshot: self.engine.snapshot(),
+            scope,
+        })
+    }
+
+    #[cfg(feature = "native-multimodel")]
+    fn retrieval(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        registry: &crate::retrieval::Registry,
+        request: &crate::retrieval::SearchRequest,
+        ctl: &crate::graph_query::GraphControl,
+    ) -> Result<ReadReply<crate::retrieval::SearchResult>> {
+        ctl.check()?;
+        let charge = self
+            .engine
+            .reserve_memory_class(MemoryClass::VectorWork, 4 << 20)
+            .map_err(map_native)?;
+        let snapshot = self.engine.snapshot();
+        let mut view = graph::view(scope, collection, &snapshot);
+        view.store.scratch = Some(crate::graph_query::ReadScratch::new(ctl));
+        let value = crate::retrieval::handle(&view, registry, request, ctl)?;
+        Ok(ReadReply { value, charge })
+    }
+
+    #[cfg(feature = "native-multimodel")]
+    fn graph_query(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        query: &crate::GraphQuery,
+        control: &crate::graph_query::GraphControl,
+    ) -> Result<ReadReply<crate::GraphResult>> {
+        let charge = self
+            .engine
+            .reserve_memory_class(MemoryClass::GraphWork, query.limits.max_memory_bytes)
+            .map_err(|err| {
+                crate::GraphOverloadReason::GraphReservation.classify(map_native(err))
+            })?;
+        let snapshot = self.engine.snapshot();
+        let mut view = graph::view(scope, collection, &snapshot);
+        view.store.scratch = Some(crate::graph_query::ReadScratch::new(control));
+        let value = crate::graph_query::execute(&view, query, control)
+            .map_err(|err| crate::GraphOverloadReason::StorageReadReservation.classify(err))?;
+        Ok(ReadReply { value, charge })
+    }
+    fn native(&self) -> Result<&NativeShard> {
+        Ok(self)
+    }
+
+    fn search_memory(
+        &self,
+        scope: &Scope,
+        request: MemoryRequest,
+    ) -> Result<ReadReply<MemoryResult>> {
+        memory_store::read(self, scope, request)
+    }
+
+    fn get(
+        &self,
+        scope: &Scope,
+        collection: &str,
+        id: &str,
+    ) -> Result<ReadReply<Option<VersionedDocument>>> {
         self.read_versioned(scope, collection, id)
     }
 
@@ -626,13 +1254,147 @@ impl ShardReader for NativeShard {
         collection: &str,
         after_id: &str,
         limit: u32,
-    ) -> Result<Vec<VersionedDocument>> {
+    ) -> Result<ReadReply<Vec<VersionedDocument>>> {
         self.list_versioned(
             scope,
             collection,
             (!after_id.is_empty()).then_some(after_id),
             limit,
         )
+    }
+
+    fn query_documents(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        plan: &crate::document_query::DocumentPlan,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+        #[cfg(feature = "relayql")] schema: Option<crate::document_query::relayql::SchemaStamp>,
+    ) -> Result<ReadReply<crate::document_query::DocumentQueryResult>> {
+        #[cfg(feature = "relayql")]
+        if let Some(expected) = schema {
+            let snapshot = self.engine.snapshot();
+            if self.relayql_index_stamp(&snapshot, scope, collection)? != expected {
+                return Err(Error::PreparedQueryStale);
+            }
+            return self.query_document_page_at(
+                scope,
+                collection,
+                plan,
+                deadline.as_ref(),
+                Some(&snapshot),
+            );
+        }
+        self.query_document_page(scope, collection, plan, deadline.as_ref())
+    }
+
+    #[cfg(feature = "relayql")]
+    fn relayql_schema_stamp(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<crate::document_query::relayql::SchemaStamp> {
+        deadline
+            .as_ref()
+            .map_or(Ok(()), crate::request_deadline::RequestDeadline::check)?;
+        self.relayql_index_stamp(&self.engine.snapshot(), scope, collection)
+    }
+
+    #[cfg(feature = "optimizer-statistics")]
+    fn optimizer_statistics_sample(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<ReadReply<crate::document_query::optimizer_stats::Sample>> {
+        let _scratch = self
+            .engine
+            .reserve_memory_class(MemoryClass::IndexWork, 3 << 20)
+            .map_err(map_native)?;
+        let snapshot = self.engine.snapshot();
+        let (source, _) = self.event_position(scope, &snapshot)?;
+        let declarations = self.optimizer_declarations_at(&snapshot, scope, collection)?;
+        let view = NativeDocumentView {
+            store: self,
+            snapshot,
+            scope,
+        };
+        crate::document_query::optimizer_stats::collect(
+            &view,
+            collection,
+            source,
+            declarations,
+            deadline.as_ref(),
+        )
+        .map(ReadReply::unmetered)
+    }
+
+    #[cfg(feature = "reactive-subscriptions")]
+    fn reactive_snapshot(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        target: &crate::reactive_documents::TargetPlan,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<ReadReply<crate::reactive_documents::ReactiveSnapshot>> {
+        use crate::reactive_documents::{ReactiveSnapshot, ReactiveSnapshotData, TargetPlan};
+
+        if let Some(deadline) = &deadline {
+            deadline.check()?;
+        }
+        let snapshot = self.engine.snapshot();
+        let (cursor, _) = self.event_position(scope, &snapshot)?;
+        #[cfg(test)]
+        crate::reactive_documents::snapshot_checkpoint(scope);
+        let (data, charge) = match target {
+            TargetPlan::Key(id) => {
+                let bytes = snapshot
+                    .get(&document_key(scope, collection, id))
+                    .map_err(map_native)?;
+                let ReadReply { value, charge } = self.decode_reply(bytes, id)?;
+                (ReactiveSnapshotData::Record { record: value }, charge)
+            }
+            TargetPlan::Query(plan) => {
+                let ReadReply { value, charge } = self.query_document_page_at(
+                    scope,
+                    collection,
+                    plan,
+                    deadline.as_ref(),
+                    Some(&snapshot),
+                )?;
+                (
+                    ReactiveSnapshotData::Page {
+                        page: Box::new(value),
+                    },
+                    charge,
+                )
+            }
+            TargetPlan::Members {
+                predicate,
+                cursor: expected,
+                ids,
+            } => {
+                let versions = (cursor == *expected)
+                    .then(|| {
+                        predicate.read_members(ids, deadline.as_ref(), |id| {
+                            let raw = snapshot
+                                .get(&document_key(scope, collection, id))
+                                .map_err(map_native)?;
+                            self.decode_reply(raw, id)
+                        })
+                    })
+                    .transpose()?;
+                (ReactiveSnapshotData::Members { versions }, None)
+            }
+        };
+        if let Some(deadline) = deadline {
+            deadline.check()?;
+        }
+        Ok(ReadReply {
+            value: ReactiveSnapshot { cursor, data },
+            charge,
+        })
     }
 
     fn replay(
@@ -642,44 +1404,40 @@ impl ShardReader for NativeShard {
         filter: &EventFilter,
         limit: u32,
         tail: bool,
-    ) -> Result<EventPage> {
+    ) -> Result<ReadReply<EventPage>> {
         self.replay_core(scope, after, filter, limit, tail)
     }
 
-    fn voice_read(&self, _: &Scope, _: VoiceAction) -> Result<VoiceResult> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+    fn voice_read(&self, scope: &Scope, action: VoiceAction) -> Result<ReadReply<VoiceResult>> {
+        View::new(self, scope, VOICE_SCRATCH)?.read(action)
     }
-
-    fn voice_lease(&self, _: &Scope, _: &SessionFence, _: Option<&str>) -> Result<Option<u64>> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+    fn voice_lease(
+        &self,
+        scope: &Scope,
+        fence: &SessionFence,
+        lease: Option<&str>,
+    ) -> Result<Option<u64>> {
+        View::new(self, scope, 8192)?.lease(fence, lease)
     }
-
-    fn voice_session(&self, _: &Scope, _: &str) -> Result<VoiceSession> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+    fn voice_session(&self, scope: &Scope, id: &str) -> Result<VoiceSession> {
+        View::new(self, scope, 8192)?.session(id)
     }
-
     fn voice_check_transition(
         &self,
-        _: &Scope,
-        _: &SessionFence,
-        _: &str,
-        _: Option<u32>,
+        scope: &Scope,
+        fence: &SessionFence,
+        request: &str,
+        played_ms: Option<u32>,
     ) -> Result<Option<SessionFence>> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+        View::new(self, scope, VOICE_SCRATCH)?.check_transition(fence, request, played_ms)
     }
-
-    fn voice_turn(&self, _: &Scope, _: &SessionFence) -> Result<Option<VoiceTurn>> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+    fn voice_turn(
+        &self,
+        scope: &Scope,
+        fence: &SessionFence,
+    ) -> Result<ReadReply<Option<VoiceTurn>>> {
+        let view = View::new(self, scope, VOICE_SCRATCH)?;
+        Ok(view.reply(view.turn(fence)?))
     }
 
     fn query(&mut self, _: &str, _: &[SqlValue], _: u32) -> Result<SqlRows> {
@@ -690,66 +1448,81 @@ impl ShardReader for NativeShard {
 }
 
 impl ShardWriter for NativeShard {
-    fn write_memory(&mut self, _: &Scope, _: MemoryRequest) -> Result<MemoryResult> {
-        Err(Error::Invalid(
-            "memory is not implemented by the experimental native adapter",
-        ))
+    #[cfg(feature = "native-multimodel")]
+    fn check_finalized_turn(&self, scope: &Scope, fence: &SessionFence) -> Result<()> {
+        let view = View::new(self, scope, VOICE_SCRATCH)?;
+        if view.session(&fence.session_id)?.fence != *fence {
+            return Err(Error::StaleFence);
+        }
+        if view.turn(fence)?.is_none() {
+            return Err(Error::NotFound);
+        }
+        Ok(())
     }
 
+    fn native(&self) -> Result<&NativeShard> {
+        Ok(self)
+    }
+
+    fn write_memory(&mut self, scope: &Scope, request: MemoryRequest) -> Result<MemoryResult> {
+        memory_store::write(self, scope, request)
+    }
     fn voice_action(
         &mut self,
-        _: &Scope,
-        _: VoiceAction,
-        _: &SessionCoordinator,
-    ) -> Result<VoiceResult> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+        scope: &Scope,
+        action: VoiceAction,
+        coordinator: &SessionCoordinator,
+    ) -> Result<ReadReply<VoiceResult>> {
+        View::new(self, scope, VOICE_SCRATCH)?.action(action, coordinator)
     }
-
-    fn voice_open(&mut self, _: &Scope, _: &str, _: &str, _: u64) -> Result<VoiceSession> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+    fn voice_open(
+        &mut self,
+        scope: &Scope,
+        id: &str,
+        conversation: &str,
+        ttl: u64,
+    ) -> Result<VoiceSession> {
+        View::new(self, scope, 65536)?.open(id, conversation, ttl)
     }
-
     fn voice_advance(
         &mut self,
-        _: &Scope,
-        _: &SessionFence,
-        _: &str,
-        _: bool,
-        _: Option<&str>,
-        _: Option<u32>,
+        scope: &Scope,
+        fence: &SessionFence,
+        request_id: &str,
+        interrupted: bool,
+        lease: Option<&str>,
+        played_ms: Option<u32>,
     ) -> Result<SessionFence> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+        View::new(self, scope, VOICE_SCRATCH)?.advance(
+            fence,
+            request_id,
+            interrupted,
+            lease,
+            played_ms,
+        )
     }
-
     fn voice_commit(
         &mut self,
-        _: &Scope,
-        _: &SessionFence,
-        _: &VoiceTurn,
-        _: &Gate,
-        _: Option<&str>,
-        _: Option<&[AlignmentPoint]>,
+        scope: &Scope,
+        fence: &SessionFence,
+        turn: &VoiceTurn,
+        gate: &Gate,
+        lease: Option<&str>,
+        alignment: Option<&[AlignmentPoint]>,
     ) -> Result<()> {
-        Err(Error::Invalid(
-            "voice is not implemented by the experimental native adapter",
-        ))
+        View::new(self, scope, VOICE_SCRATCH)?.finalize(fence, turn, gate, lease, alignment)
     }
 
-    fn transact(
+    fn transact_with_space(
         &mut self,
         scope: &Scope,
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
     ) -> Result<CommitReceipt> {
-        self.transact_core(scope, mutations, idempotency)
+        self.transact_core_with_space(scope, mutations, idempotency, disk)
     }
-    fn native_group_counters(&self) -> [u64; 10] {
+    fn native_group_counters(&self) -> [u64; 11] {
         let wal = self.engine.wal_commit_stats();
         let (data, log) = self.engine.file_io_stats();
         let coordination = self.engine.group_execution_stats();
@@ -764,6 +1537,7 @@ impl ShardWriter for NativeShard {
             coordination.prepare_ns,
             coordination.publish_ns,
             coordination.ambiguous_groups,
+            coordination.preparation_rejections,
         ]
     }
 
@@ -776,11 +1550,20 @@ impl ShardWriter for NativeShard {
             let scope = entry.scope.clone();
             let mutations = std::mem::take(&mut entry.mutations);
             let idempotency = entry.idempotency.take();
+            let disk = entry.disk.take();
             let estimate = entry
                 .admitted_bytes
                 .saturating_mul(2)
                 .saturating_add(24 * 1024);
-            let options = CommitOptions::new(Priority::Realtime, scope.tenant.clone());
+            #[cfg(feature = "native-multimodel")]
+            let estimate =
+                estimate.saturating_add(crate::graph_store::preparation_bytes(&mutations));
+            let priority = match entry.priority {
+                crate::WritePriority::Voice => Priority::Voice,
+                crate::WritePriority::Realtime => Priority::Realtime,
+                crate::WritePriority::Bulk => Priority::Bulk,
+            };
+            let options = CommitOptions::new(priority, scope.tenant.clone());
             requests.push(PreparedTransaction::new(
                 options,
                 estimate,
@@ -790,9 +1573,15 @@ impl ShardWriter for NativeShard {
                     idempotency.as_ref(),
                     |key| view.get(key).map_err(map_native),
                     false,
+                    disk.as_deref(),
                 ) {
-                    Ok((batch, receipt)) => {
-                        let _ = send.send(Ok(receipt));
+                    Ok(PreparedDocuments {
+                        batch,
+                        receipt,
+                        bytes,
+                        space,
+                    }) => {
+                        let _ = send.send(Ok((receipt, bytes, space)));
                         Ok(batch)
                     }
                     Err(error) => {
@@ -809,7 +1598,13 @@ impl ShardWriter for NativeShard {
             entry.result = Some(match (prepared, outcome) {
                 (Some(Err(error)), Err(NativeError::Conflict)) => Err(error),
                 (_, Err(error)) => Err(map_native(error)),
-                (Some(result), Ok(_)) => result,
+                (Some(Ok((receipt, bytes, _space))), Ok(result)) => {
+                    if result.is_some() {
+                        self.record_document_bytes(bytes);
+                    }
+                    Ok(receipt)
+                }
+                (Some(Err(error)), Ok(_)) => Err(error),
                 (None, Ok(_)) => Err(Error::WorkerStopped),
             });
         }
@@ -823,12 +1618,21 @@ fn scope(tenant: &str, partition: &str) -> Scope {
     }
 }
 
-fn push_text(buffer: &mut Vec<u8>, text: &str) {
+fn take_text<'a>(bytes: &mut &'a [u8]) -> Result<&'a str> {
+    let corrupt = || Error::Layout("inconsistent native key encoding".into());
+    let (size, rest) = bytes.split_at_checked(2).ok_or_else(corrupt)?;
+    let size = u16::from_le_bytes(size.try_into().expect("two bytes")) as usize;
+    let (text, rest) = rest.split_at_checked(size).ok_or_else(corrupt)?;
+    *bytes = rest;
+    std::str::from_utf8(text).map_err(|_| corrupt())
+}
+
+pub(crate) fn push_text(buffer: &mut Vec<u8>, text: &str) {
     buffer.extend_from_slice(&(text.len() as u16).to_le_bytes());
     buffer.extend_from_slice(text.as_bytes());
 }
 
-fn scoped(tag: u8, scope: &Scope) -> Vec<u8> {
+pub(crate) fn scoped(tag: u8, scope: &Scope) -> Vec<u8> {
     let mut key = vec![tag];
     push_text(&mut key, &scope.tenant);
     push_text(&mut key, &scope.partition);
@@ -841,7 +1645,7 @@ fn document_prefix(scope: &Scope, collection: &str) -> Vec<u8> {
     key
 }
 
-fn document_key(scope: &Scope, collection: &str, id: &str) -> Vec<u8> {
+pub(crate) fn document_key(scope: &Scope, collection: &str, id: &str) -> Vec<u8> {
     let mut key = document_prefix(scope, collection);
     key.extend_from_slice(id.as_bytes());
     key
@@ -871,7 +1675,7 @@ fn idempotency_key(scope: &Scope, key: &str) -> Vec<u8> {
     output
 }
 
-fn prefix_end(prefix: &[u8]) -> Option<Vec<u8>> {
+pub(crate) fn prefix_end(prefix: &[u8]) -> Option<Vec<u8>> {
     let mut end = prefix.to_vec();
     while let Some(last) = end.last_mut() {
         if *last == 0xFF {
@@ -891,6 +1695,11 @@ fn encode_document(version: i64, body: &Value) -> Result<Vec<u8>> {
 }
 
 fn decode_document(bytes: &[u8]) -> Result<(i64, Value)> {
+    #[cfg(feature = "native-multimodel")]
+    if bytes.get(8) == Some(&0xff) {
+        return models::decode_vector_document(bytes);
+    }
+
     if bytes.len() < 8 {
         return Err(Error::Layout("native document value is too short".into()));
     }
@@ -939,14 +1748,14 @@ fn decode_counter(bytes: Option<&[u8]>) -> Result<u64> {
 }
 
 fn random_hex() -> Result<String> {
-    let mut bytes = [0u8; 16];
+    let mut bytes = [0u8; RANDOM_ID_BYTES];
     getrandom::fill(&mut bytes).map_err(|_| Error::Random)?;
     Ok(hex::encode(bytes))
 }
 
-fn map_native(error: NativeError) -> Error {
+pub(crate) fn map_native(error: NativeError) -> Error {
     match error {
-        NativeError::Io(error) => Error::Io(error),
+        NativeError::Io(error) => crate::disk_headroom::storage_full(Error::Io(error)),
         NativeError::Corrupt(_) => Error::Layout("native storage corruption detected".into()),
         NativeError::Unsupported(detail) => Error::Layout(format!("native storage: {detail}")),
         NativeError::KeyTooLarge | NativeError::ValueTooLarge => {
@@ -961,6 +1770,184 @@ fn map_native(error: NativeError) -> Error {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn full_document_batch_preserves_distinct_durable_event_ids() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("shard");
+        let shard = NativeShard::open(&path, 1).unwrap();
+        let mutations = (0..MAX_DOCUMENT_MUTATIONS)
+            .map(|index| Mutation::Insert {
+                collection: "notes".into(),
+                document: Document {
+                    id: format!("row-{index}"),
+                    body: serde_json::json!({"index": index}),
+                },
+            })
+            .collect::<Vec<_>>();
+        shard
+            .transact_core(&scope("tenant", "partition"), &mutations, None)
+            .unwrap();
+        drop(shard);
+
+        let shard = NativeShard::open(&path, 1).unwrap();
+        let page = shard
+            .replay("tenant", "partition", None, EventFilter::default(), 64)
+            .unwrap();
+        assert_eq!(page.events.len(), MAX_DOCUMENT_MUTATIONS);
+        let transaction = &page.events[0].transaction_id;
+        let mut ids = std::collections::HashSet::from([transaction]);
+        for (index, event) in page.events.iter().enumerate() {
+            assert_eq!(event.record_id, format!("row-{index}"));
+            assert_eq!(&event.transaction_id, transaction);
+            assert!(ids.insert(&event.event_id));
+        }
+        for id in ids {
+            assert!(hex::decode(id).is_ok_and(|bytes| bytes.len() == RANDOM_ID_BYTES));
+        }
+    }
+
+    #[test]
+    fn mixed_outbox_retains_historical_delete_labels_and_idempotency_across_reopen() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("shard");
+        let scope = scope("tenant", "partition");
+        let put = |topic: &str| Mutation::Upsert {
+            collection: "notes".into(),
+            document: Document {
+                id: "row".into(),
+                body: serde_json::json!({"topic": topic, "conversation_id": "conversation"}),
+            },
+        };
+        let delete = || Mutation::Delete {
+            collection: "notes".into(),
+            id: "row".into(),
+        };
+        let shard = NativeShard::open(&path, 1).unwrap();
+        let mut retention = WriteBatch::new();
+        retention.put(counter_key(TAG_RETENTION, &scope), 2u32.to_le_bytes());
+        shard
+            .engine
+            .commit(retention, CommitOptions::default())
+            .unwrap();
+        shard
+            .transact("tenant", "partition", vec![put("first")], None)
+            .unwrap();
+        let first = shard.event_head("tenant", "partition").unwrap();
+        shard
+            .transact("tenant", "partition", vec![put("second")], None)
+            .unwrap();
+        let legacy = shard.engine.get(&event_key(&scope, 2)).unwrap().unwrap();
+        assert_eq!(legacy[0], b'{');
+        drop(shard);
+
+        let shard = NativeShard::open(&path, 1)
+            .unwrap()
+            .with_compact_events(true);
+        shard
+            .transact("tenant", "partition", vec![delete()], Some("delete"))
+            .unwrap();
+        let compact = shard.engine.get(&event_key(&scope, 3)).unwrap().unwrap();
+        assert_eq!(compact[0], 0);
+        assert!(compact.len() * 2 < legacy.len());
+        assert!(shard.engine.get(&event_key(&scope, 1)).unwrap().is_none());
+        drop(shard);
+
+        let shard = NativeShard::open(&path, 1).unwrap();
+        shard
+            .transact("tenant", "partition", vec![delete()], Some("delete"))
+            .unwrap();
+        let page = shard
+            .replay(
+                "tenant",
+                "partition",
+                Some(first.clone()),
+                EventFilter::default(),
+                1,
+            )
+            .unwrap();
+        assert!(page.has_more);
+        assert_eq!(page.events[0].operation, "upsert");
+        let filter = EventFilter {
+            topic: Some("second".into()),
+            conversation_id: Some("conversation".into()),
+            ..Default::default()
+        };
+        let page = shard
+            .replay("tenant", "partition", Some(page.cursor), filter, 8)
+            .unwrap();
+        assert_eq!(page.events.len(), 1);
+        assert_eq!(page.events[0].operation, "delete");
+        assert_eq!(page.events[0].sequence, 3);
+        assert!(matches!(
+            shard.replay(
+                "tenant",
+                "other-partition",
+                Some(first),
+                EventFilter::default(),
+                4
+            ),
+            Err(Error::ResyncRequired)
+        ));
+        assert!(matches!(
+            shard.replay("tenant", "partition", None, EventFilter::default(), 4),
+            Err(Error::ResyncRequired)
+        ));
+    }
+
+    #[test]
+    fn page_image_reuse_preserves_pinned_outbox_across_rolling_retention() {
+        let root = tempfile::tempdir().unwrap();
+        let shard = NativeShard::open_with_config(
+            &root.path().join("shard"),
+            1,
+            relay_storage_native::Config {
+                cache_pages: 16,
+                ..Default::default()
+            },
+        )
+        .unwrap()
+        .with_compact_events(true);
+        let scope = scope("tenant", "partition");
+        let mut retention = WriteBatch::new();
+        retention.put(counter_key(TAG_RETENTION, &scope), 64u32.to_le_bytes());
+        shard
+            .engine
+            .commit(retention, CommitOptions::default())
+            .unwrap();
+        let mutations = |round| {
+            (0..MAX_DOCUMENT_MUTATIONS)
+                .map(|row| Mutation::Upsert {
+                    collection: "notes".into(),
+                    document: Document {
+                        id: format!("row-{row}"),
+                        body: serde_json::json!({"round": round, "topic": format!("round-{round}"), "text": "t".repeat(128)}),
+                    },
+                })
+                .collect::<Vec<_>>()
+        };
+        shard.transact_core(&scope, &mutations(0), None).unwrap();
+        let pinned = shard.engine.snapshot();
+        let event = event_key(&scope, 1);
+        let old_event = pinned.get(&event).unwrap().unwrap();
+        let before = shard.engine.working_set().page_image_reuses;
+        for round in 1..=8 {
+            shard
+                .transact_core(&scope, &mutations(round), None)
+                .unwrap();
+        }
+        shard.checkpoint().unwrap();
+        assert!(shard.engine.get(&event).unwrap().is_none());
+        assert_eq!(pinned.get(&event).unwrap(), Some(old_event));
+        let page = shard
+            .engine
+            .scan_prefix(&event_prefix(&scope), 100)
+            .unwrap();
+        assert_eq!(page.len(), 64);
+        assert!(shard.engine.working_set().page_image_reuses > before);
+        drop(pinned);
+        assert_eq!(shard.engine.working_set().active_snapshots, 0);
+    }
 
     #[test]
     fn scheduler_group_reads_preceding_same_partition_state_and_syncs_once() {
@@ -1009,7 +1996,10 @@ mod tests {
         ]
         .map(|(mutation, idempotency)| GroupEntry {
             scope: scope.clone(),
+            priority: crate::WritePriority::Realtime,
             admitted_bytes: 1024,
+            disk: None,
+            _payload_charge: None,
             idempotency,
             mutations: vec![mutation],
             result: None,

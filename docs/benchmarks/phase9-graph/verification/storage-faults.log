@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 38.30s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-1c5350dc65e1b337)
+
+running 3 tests
+test native_adapter::graph::tests::phase9_graph_ambiguous_barrier_recovers_a_whole_mutation_with_both_indexes ... ok
+test sqlite::graph::tests::phase9_graph_sqlite_index_fault_rolls_back_primary_reverse_index_receipt_and_event ... ok
+test native_adapter::graph::tests::phase9_graph_backfills_legacy_primary_and_resumes_after_partial_metadata ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.21s
+

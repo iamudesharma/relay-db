@@ -1,0 +1,4 @@
+error: failed to parse manifest at `/private/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relay-semantic-build-0u69qv2b/crates/relay-core/Cargo.toml`
+
+Caused by:
+  can't find `phase82_models` example at `examples/phase82_models.rs` or `examples/phase82_models/main.rs`. Please specify example.path if you want to use a non-default path.

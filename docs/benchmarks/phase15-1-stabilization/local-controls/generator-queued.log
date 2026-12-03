@@ -1,0 +1,1 @@
+{"completed_in_window": 3600, "decisions": {"submitted": 3600}, "drain": 0, "finished_ns": 114599828654791, "kind": "window_end", "offered": 3600, "outcomes": {"ok": 3600}, "rate": 60, "window": "measured"}

@@ -1,0 +1,14 @@
+{
+  "corpus_seed": 202612017681,
+  "dimensions": 768,
+  "distribution": "independent approximately uniform directions on the unit sphere",
+  "generator": "NumPy PCG64 with distinct corpus and query seeds",
+  "numpy": "2.5.5",
+  "queries": 24,
+  "query_seed": 202612017682,
+  "rows": 100000,
+  "sha256": {
+    "corpus.f32": "b286e271b91fdbbd47e13db9e3ad960b49df88f1f19cf42a0b4c2a47c9a683ea",
+    "heldout.f32": "137f14261460616bd2d637b46ac578f3ea82a90bc991b708a9a3bd002dcf02ad"
+  }
+}

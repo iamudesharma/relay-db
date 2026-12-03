@@ -1,0 +1,1733 @@
+{
+  "native": {
+    "cases": {
+      "delete-1": {
+        "ack_p95_ms": 9.901791,
+        "ack_total_ms": 9.901791,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "delete-1",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 21.490791,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100002",
+                  "journal_entries": 1,
+                  "touched_records": 1
+                },
+                "rows_scanned": 8754,
+                "rows_total": 100000
+              },
+              "estimated_score_components": 3557376,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 157.70958299999998,
+            "query_end_ms": 21.500166,
+            "query_start_ms": 0.009375,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100003"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "delete-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.051334,
+            "publication_end_ms": 4252.278625,
+            "query_end_ms": 2000.059042,
+            "query_start_ms": 0.007708
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 440,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776835,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 157.70958299999998,
+          "query_p50_ms": 28.117521000000004,
+          "query_p95_ms": 36.576583,
+          "query_p99_ms": 37.301792,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43012844,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 4252.278625,
+          "query_p50_ms": 27.533979000000002,
+          "query_p95_ms": 36.378791,
+          "query_p99_ms": 38.486209,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "insert-1": {
+        "ack_p95_ms": 10.133875,
+        "ack_total_ms": 10.133875,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "insert-1",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 21.908792,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100000",
+                  "journal_entries": 1,
+                  "touched_records": 1
+                },
+                "rows_scanned": 8754,
+                "rows_total": 100001
+              },
+              "estimated_score_components": 3557376,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 157.115875,
+            "query_end_ms": 21.915667,
+            "query_start_ms": 0.006875,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100001"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "insert-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.04925,
+            "publication_end_ms": 4408.379833,
+            "query_end_ms": 2000.0592080000001,
+            "query_start_ms": 0.009958
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 434,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776406,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 157.115875,
+          "query_p50_ms": 29.878083500000002,
+          "query_p95_ms": 36.760834,
+          "query_p99_ms": 37.981042,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 4408.379833,
+          "query_p50_ms": 27.847292,
+          "query_p95_ms": 34.887292,
+          "query_p99_ms": 35.488875,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "metadata-only": {
+        "ack_p95_ms": 8.568709,
+        "ack_total_ms": 8.568709,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "metadata-only",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 24.534334,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4490368,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101113",
+                  "journal_entries": 1,
+                  "touched_records": 91
+                },
+                "rows_scanned": 9426,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3795456,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 153.304125,
+            "query_end_ms": 24.538584,
+            "query_start_ms": 0.00425,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101204"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4099,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8890940,
+          "p95_scanned_candidates": 19806,
+          "publication_ms": 153.304125,
+          "query_p50_ms": 34.962083500000006,
+          "query_p95_ms": 42.005792,
+          "query_p99_ms": 42.728958,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-10": {
+        "ack_p95_ms": 10.879084,
+        "ack_total_ms": 10.879084,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "mixed-10",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 21.768,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100003",
+                  "journal_entries": 10,
+                  "touched_records": 10
+                },
+                "rows_scanned": 8763,
+                "rows_total": 100001
+              },
+              "estimated_score_components": 3560832,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 155.552875,
+            "query_end_ms": 21.772583,
+            "query_start_ms": 0.004583,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100013"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-10",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.043334,
+            "publication_end_ms": 4246.231417,
+            "query_end_ms": 2000.052584,
+            "query_start_ms": 0.00925
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 808,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7777203,
+          "p95_scanned_candidates": 16911,
+          "publication_ms": 155.552875,
+          "query_p50_ms": 28.4205835,
+          "query_p95_ms": 38.687,
+          "query_p99_ms": 38.974542,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42998759,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8040698,
+          "p95_scanned_candidates": 17558,
+          "publication_ms": 4246.231417,
+          "query_p50_ms": 29.232625,
+          "query_p95_ms": 36.539584,
+          "query_p99_ms": 37.045833,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-100": {
+        "ack_p95_ms": 9.96175,
+        "ack_total_ms": 49.623125,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "mixed-100",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 22.636499999999998,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4109435,
+                "lists_scanned": 32,
+                "lists_total": 373,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100013",
+                  "journal_entries": 100,
+                  "touched_records": 100
+                },
+                "rows_scanned": 8385,
+                "rows_total": 100002
+              },
+              "estimated_score_components": 3412224,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 155.81625,
+            "query_end_ms": 22.6435,
+            "query_start_ms": 0.007,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100113"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-100",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0499160000002,
+            "publication_end_ms": 4245.554542,
+            "query_end_ms": 2000.0576250000001,
+            "query_start_ms": 0.007709000000000001
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4458,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8045156,
+          "p95_scanned_candidates": 17658,
+          "publication_ms": 155.81625,
+          "query_p50_ms": 33.4017505,
+          "query_p95_ms": 40.281208,
+          "query_p99_ms": 43.577584,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42970454,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8022194,
+          "p95_scanned_candidates": 17582,
+          "publication_ms": 4245.554542,
+          "query_p50_ms": 32.592687500000004,
+          "query_p95_ms": 39.456042,
+          "query_p99_ms": 49.613417,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 7
+      },
+      "mixed-1000": {
+        "ack_p95_ms": 6.327208,
+        "ack_total_ms": 367.912042,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0735000000002,
+            "publication_end_ms": 4556.497542,
+            "query_end_ms": 2000.079083,
+            "query_start_ms": 0.005582999999999999
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.033792,
+            "publication_end_ms": 4659.494000000001,
+            "query_end_ms": 2000.04325,
+            "query_start_ms": 0.009458
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 4556.497542,
+          "query_p50_ms": 35.081125,
+          "query_p95_ms": 38.951041,
+          "query_p99_ms": 50.646584000000004,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 4659.494000000001,
+          "query_p50_ms": 32.777479,
+          "query_p95_ms": 40.128458,
+          "query_p99_ms": 48.291374999999995,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 63
+      },
+      "successive-30-a": {
+        "ack_p95_ms": 13.185,
+        "ack_total_ms": 23.498583,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "successive-30-a",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 23.246042,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4486309,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101113",
+                  "journal_entries": 30,
+                  "touched_records": 30
+                },
+                "rows_scanned": 9365,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3772032,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 160.201125,
+            "query_end_ms": 23.251082999999998,
+            "query_start_ms": 0.0050409999999999995,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101143"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 1619,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8888460,
+          "p95_scanned_candidates": 19745,
+          "publication_ms": 160.201125,
+          "query_p50_ms": 33.717334,
+          "query_p95_ms": 41.36325,
+          "query_p99_ms": 41.943875,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-b": {
+        "ack_p95_ms": 6.944541999999999,
+        "ack_total_ms": 12.788041999999999,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "successive-30-b",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 23.027791,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4487928,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101113",
+                  "journal_entries": 30,
+                  "touched_records": 60
+                },
+                "rows_scanned": 9395,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3783552,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 151.732166,
+            "query_end_ms": 23.032666,
+            "query_start_ms": 0.004875,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101173"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 2839,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8889680,
+          "p95_scanned_candidates": 19775,
+          "publication_ms": 151.732166,
+          "query_p50_ms": 35.0953745,
+          "query_p95_ms": 43.343084,
+          "query_p99_ms": 49.471916,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-c": {
+        "ack_p95_ms": 7.054416,
+        "ack_total_ms": 13.959166,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "successive-30-c",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 24.320458,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4489148,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101113",
+                  "journal_entries": 30,
+                  "touched_records": 90
+                },
+                "rows_scanned": 9425,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3795072,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 154.232292,
+            "query_end_ms": 24.326542,
+            "query_start_ms": 0.006084,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101203"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4059,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8890900,
+          "p95_scanned_candidates": 19805,
+          "publication_ms": 154.232292,
+          "query_p50_ms": 35.55422900000001,
+          "query_p95_ms": 42.922125,
+          "query_p99_ms": 49.399041999999994,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "update-1": {
+        "ack_p95_ms": 10.115582999999999,
+        "ack_total_ms": 10.115582999999999,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "update-1",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 21.359917,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100001",
+                  "journal_entries": 1,
+                  "touched_records": 1
+                },
+                "rows_scanned": 8754,
+                "rows_total": 100001
+              },
+              "estimated_score_components": 3557376,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 154.23245799999998,
+            "query_end_ms": 21.364708,
+            "query_start_ms": 0.004791,
+            "recall_at_10": 1.0,
+            "watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-100002"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "update-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0425,
+            "publication_end_ms": 4342.5043749999995,
+            "query_end_ms": 2000.051834,
+            "query_start_ms": 0.009334
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 437,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776832,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 154.23245799999998,
+          "query_p50_ms": 29.044249999999998,
+          "query_p95_ms": 35.724042,
+          "query_p99_ms": 36.314708,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 4342.5043749999995,
+          "query_p50_ms": 29.477500499999998,
+          "query_p95_ms": 40.655958,
+          "query_p99_ms": 71.513958,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      }
+    },
+    "concurrent": {
+      "base_released": {
+        "complete": 0,
+        "errors": {
+          "GraphOverload(Deadline)": 6
+        },
+        "incomplete": 0,
+        "journal_overlay_results": 0,
+        "mean_recall_at_10": null,
+        "offered": 6,
+        "query_p50_ms": null,
+        "query_p95_ms": null,
+        "query_p99_ms": null,
+        "returned": 0,
+        "returned_before_publication_completed": 0
+      },
+      "covered": {
+        "complete": 0,
+        "errors": {},
+        "incomplete": 8,
+        "journal_overlay_results": 8,
+        "mean_recall_at_10": 1.0,
+        "offered": 8,
+        "query_p50_ms": 21.908792,
+        "query_p95_ms": 24.320458,
+        "query_p99_ms": 24.320458,
+        "returned": 8,
+        "returned_before_publication_completed": 8
+      },
+      "journal_exhausted": {
+        "complete": 0,
+        "errors": {
+          "GraphOverload(Deadline)": 1
+        },
+        "incomplete": 0,
+        "journal_overlay_results": 0,
+        "mean_recall_at_10": null,
+        "offered": 1,
+        "query_p50_ms": null,
+        "query_p95_ms": null,
+        "query_p99_ms": null,
+        "returned": 0,
+        "returned_before_publication_completed": 0
+      },
+      "metadata_control": {
+        "complete": 0,
+        "errors": {},
+        "incomplete": 1,
+        "journal_overlay_results": 1,
+        "mean_recall_at_10": 1.0,
+        "offered": 1,
+        "query_p50_ms": 24.534334,
+        "query_p95_ms": 24.534334,
+        "query_p99_ms": 24.534334,
+        "returned": 1,
+        "returned_before_publication_completed": 1
+      }
+    },
+    "native_reservations": {
+      "codec": "disk_ivf_int8",
+      "event": "native_reservations",
+      "index_work_current_bytes": 0,
+      "index_work_peak_bytes": 29460992,
+      "peak_bytes": 70127144
+    },
+    "reopen": {
+      "event": "mutation_reopen",
+      "ready_ms": 52.510833,
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 67108864,
+          "max_records": 101000,
+          "metric": "cosine",
+          "model": "esci-multilingual-e5-small",
+          "model_version": "1",
+          "source": "vectors",
+          "vector_storage": "disk_ivf_int8"
+        },
+        "indexed_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101204",
+        "persistent_bytes": 42934484,
+        "ready": true,
+        "records": 100003,
+        "retained_bytes": 0,
+        "source_watermark": "d4083b8a47d7fd0ac39d41ec634fdf6e-101204",
+        "vectors": 100003
+      },
+      "verify_ms": 136.192792
+    },
+    "unchanged_expected_rankings": 144,
+    "unchanged_ordered_rankings": 144,
+    "unchanged_recall_32_probes": 0.95
+  },
+  "sqlite": {
+    "cases": {
+      "delete-1": {
+        "ack_p95_ms": 0.991542,
+        "ack_total_ms": 0.991542,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "delete-1",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 23.323042,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-100002",
+                  "journal_entries": 1,
+                  "touched_records": 1
+                },
+                "rows_scanned": 8754,
+                "rows_total": 100000
+              },
+              "estimated_score_components": 3557376,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 152.4155,
+            "query_end_ms": 23.330459,
+            "query_start_ms": 0.007417,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-100003"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "delete-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0599170000003,
+            "publication_end_ms": 5806.1001670000005,
+            "query_end_ms": 2000.0664170000002,
+            "query_start_ms": 0.0065
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 438,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776833,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 152.4155,
+          "query_p50_ms": 30.1716455,
+          "query_p95_ms": 36.21875,
+          "query_p99_ms": 38.581959,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43012844,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 5806.1001670000005,
+          "query_p50_ms": 29.6038335,
+          "query_p95_ms": 35.833417,
+          "query_p99_ms": 37.641417000000004,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "insert-1": {
+        "ack_p95_ms": 0.929458,
+        "ack_total_ms": 0.929458,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "insert-1",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 23.43575,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-100000",
+                  "journal_entries": 1,
+                  "touched_records": 1
+                },
+                "rows_scanned": 8754,
+                "rows_total": 100001
+              },
+              "estimated_score_components": 3557376,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 170.132125,
+            "query_end_ms": 23.441,
+            "query_start_ms": 0.0052499999999999995,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-100001"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "insert-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.068917,
+            "publication_end_ms": 5851.173209,
+            "query_end_ms": 2000.078792,
+            "query_start_ms": 0.009875
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 432,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776404,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 170.132125,
+          "query_p50_ms": 32.908854000000005,
+          "query_p95_ms": 46.413916,
+          "query_p99_ms": 47.509667,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 5851.173209,
+          "query_p50_ms": 30.0049585,
+          "query_p95_ms": 36.447792,
+          "query_p99_ms": 39.218458,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "metadata-only": {
+        "ack_p95_ms": 0.543667,
+        "ack_total_ms": 0.543667,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "metadata-only",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 26.253333,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4490366,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-101113",
+                  "journal_entries": 1,
+                  "touched_records": 91
+                },
+                "rows_scanned": 9426,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3795456,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 152.07375000000002,
+            "query_end_ms": 26.261042,
+            "query_start_ms": 0.007709000000000001,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-101204"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4097,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8890938,
+          "p95_scanned_candidates": 19806,
+          "publication_ms": 152.07375000000002,
+          "query_p50_ms": 39.8201875,
+          "query_p95_ms": 45.544374999999995,
+          "query_p99_ms": 46.191834,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-10": {
+        "ack_p95_ms": 1.477417,
+        "ack_total_ms": 1.477417,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "mixed-10",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 23.418959,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-100003",
+                  "journal_entries": 10,
+                  "touched_records": 10
+                },
+                "rows_scanned": 8763,
+                "rows_total": 100001
+              },
+              "estimated_score_components": 3560832,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 152.385834,
+            "query_end_ms": 23.423459,
+            "query_start_ms": 0.0045000000000000005,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-100013"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-10",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0504999999998,
+            "publication_end_ms": 5632.875333,
+            "query_end_ms": 2000.0607499999999,
+            "query_start_ms": 0.01025
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 806,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7777201,
+          "p95_scanned_candidates": 16911,
+          "publication_ms": 152.385834,
+          "query_p50_ms": 32.1313335,
+          "query_p95_ms": 38.928417,
+          "query_p99_ms": 39.015584,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42998759,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8040698,
+          "p95_scanned_candidates": 17558,
+          "publication_ms": 5632.875333,
+          "query_p50_ms": 31.462479000000002,
+          "query_p95_ms": 37.437208,
+          "query_p99_ms": 39.555125,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-100": {
+        "ack_p95_ms": 2.520833,
+        "ack_total_ms": 8.861417,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "mixed-100",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 25.206999999999997,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4109435,
+                "lists_scanned": 32,
+                "lists_total": 373,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-100013",
+                  "journal_entries": 100,
+                  "touched_records": 100
+                },
+                "rows_scanned": 8385,
+                "rows_total": 100002
+              },
+              "estimated_score_components": 3412224,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 155.9865,
+            "query_end_ms": 25.211667,
+            "query_start_ms": 0.004667,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-100113"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-100",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0856670000003,
+            "publication_end_ms": 6040.027249999999,
+            "query_end_ms": 2000.0968750000002,
+            "query_start_ms": 0.011208000000000001
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4456,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8045154,
+          "p95_scanned_candidates": 17658,
+          "publication_ms": 155.9865,
+          "query_p50_ms": 34.1420005,
+          "query_p95_ms": 44.728542000000004,
+          "query_p99_ms": 45.200083,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42970454,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8022194,
+          "p95_scanned_candidates": 17582,
+          "publication_ms": 6040.027249999999,
+          "query_p50_ms": 33.9902295,
+          "query_p95_ms": 40.934417,
+          "query_p99_ms": 41.660250000000005,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 7
+      },
+      "mixed-1000": {
+        "ack_p95_ms": 1.867208,
+        "ack_total_ms": 76.706039,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.058958,
+            "publication_end_ms": 6021.974375,
+            "query_end_ms": 2000.0635,
+            "query_start_ms": 0.004542
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0743340000001,
+            "publication_end_ms": 5908.755292000001,
+            "query_end_ms": 2000.0849170000001,
+            "query_start_ms": 0.010583
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 6021.974375,
+          "query_p50_ms": 36.821229,
+          "query_p95_ms": 46.119375,
+          "query_p99_ms": 46.202792,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 5908.755292000001,
+          "query_p50_ms": 34.878354,
+          "query_p95_ms": 40.320958,
+          "query_p99_ms": 42.579541,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 63
+      },
+      "successive-30-a": {
+        "ack_p95_ms": 5.061458,
+        "ack_total_ms": 6.959916,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "successive-30-a",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 24.764208000000004,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4486309,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-101113",
+                  "journal_entries": 30,
+                  "touched_records": 30
+                },
+                "rows_scanned": 9365,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3772032,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 160.213416,
+            "query_end_ms": 24.769958000000003,
+            "query_start_ms": 0.00575,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-101143"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 1617,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8888458,
+          "p95_scanned_candidates": 19745,
+          "publication_ms": 160.213416,
+          "query_p50_ms": 36.9796875,
+          "query_p95_ms": 45.617375,
+          "query_p99_ms": 47.35375,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-b": {
+        "ack_p95_ms": 1.9567500000000002,
+        "ack_total_ms": 2.962416,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "successive-30-b",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 29.672666,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4487926,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-101113",
+                  "journal_entries": 30,
+                  "touched_records": 60
+                },
+                "rows_scanned": 9395,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3783552,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 160.70862499999998,
+            "query_end_ms": 29.678041,
+            "query_start_ms": 0.0053750000000000004,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-101173"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 2837,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8889678,
+          "p95_scanned_candidates": 19775,
+          "publication_ms": 160.70862499999998,
+          "query_p50_ms": 37.1215,
+          "query_p95_ms": 44.993292,
+          "query_p99_ms": 45.113958000000004,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-c": {
+        "ack_p95_ms": 1.798583,
+        "ack_total_ms": 2.90375,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "successive-30-c",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 27.036208000000002,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4489146,
+                "lists_scanned": 32,
+                "lists_total": 330,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-101113",
+                  "journal_entries": 30,
+                  "touched_records": 90
+                },
+                "rows_scanned": 9425,
+                "rows_total": 100003
+              },
+              "estimated_score_components": 3795072,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 154.806041,
+            "query_end_ms": 27.040333,
+            "query_start_ms": 0.004125,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-101203"
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4057,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8890898,
+          "p95_scanned_candidates": 19805,
+          "publication_ms": 154.806041,
+          "query_p50_ms": 38.4575835,
+          "query_p95_ms": 45.225625,
+          "query_p99_ms": 46.241958,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "update-1": {
+        "ack_p95_ms": 0.9952500000000001,
+        "ack_total_ms": 0.9952500000000001,
+        "concurrent": {
+          "normal": {
+            "approximate": true,
+            "arm": "normal",
+            "case": "update-1",
+            "event": "mutation_concurrent_query",
+            "hits": 10,
+            "ids": [
+              "v0071736",
+              "v0050301",
+              "v0089141",
+              "v0073017",
+              "v0028905",
+              "v0097829",
+              "v0039922",
+              "v0016492",
+              "v0009833",
+              "v0002352"
+            ],
+            "incomplete": true,
+            "ms": 23.359750000000002,
+            "plan": "disk_ivf_int8_rerank",
+            "plan_details": {
+              "candidates": "collection",
+              "disk": {
+                "bytes_read": 4322123,
+                "lists_scanned": 32,
+                "lists_total": 382,
+                "overlay": {
+                  "base_watermark": "c873c12d49c627bb55cff64083e0eef2-100001",
+                  "journal_entries": 1,
+                  "touched_records": 1
+                },
+                "rows_scanned": 8754,
+                "rows_total": 100001
+              },
+              "estimated_score_components": 3557376,
+              "reason": "disk_candidates",
+              "vector_candidates": 128
+            },
+            "publication_end_ms": 154.51441699999998,
+            "query_end_ms": 23.365458,
+            "query_start_ms": 0.005708,
+            "recall_at_10": 1.0,
+            "watermark": "c873c12d49c627bb55cff64083e0eef2-100002"
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "update-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.046,
+            "publication_end_ms": 5524.094958,
+            "query_end_ms": 2000.052417,
+            "query_start_ms": 0.006417
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 435,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776830,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 154.51441699999998,
+          "query_p50_ms": 31.174,
+          "query_p95_ms": 37.253125,
+          "query_p99_ms": 38.275458,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 5524.094958,
+          "query_p50_ms": 29.365604499999996,
+          "query_p95_ms": 36.257958,
+          "query_p99_ms": 37.633917000000004,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      }
+    },
+    "concurrent": {
+      "base_released": {
+        "complete": 0,
+        "errors": {
+          "GraphOverload(Deadline)": 6
+        },
+        "incomplete": 0,
+        "journal_overlay_results": 0,
+        "mean_recall_at_10": null,
+        "offered": 6,
+        "query_p50_ms": null,
+        "query_p95_ms": null,
+        "query_p99_ms": null,
+        "returned": 0,
+        "returned_before_publication_completed": 0
+      },
+      "covered": {
+        "complete": 0,
+        "errors": {},
+        "incomplete": 8,
+        "journal_overlay_results": 8,
+        "mean_recall_at_10": 1.0,
+        "offered": 8,
+        "query_p50_ms": 23.43575,
+        "query_p95_ms": 29.672666,
+        "query_p99_ms": 29.672666,
+        "returned": 8,
+        "returned_before_publication_completed": 8
+      },
+      "journal_exhausted": {
+        "complete": 0,
+        "errors": {
+          "GraphOverload(Deadline)": 1
+        },
+        "incomplete": 0,
+        "journal_overlay_results": 0,
+        "mean_recall_at_10": null,
+        "offered": 1,
+        "query_p50_ms": null,
+        "query_p95_ms": null,
+        "query_p99_ms": null,
+        "returned": 0,
+        "returned_before_publication_completed": 0
+      },
+      "metadata_control": {
+        "complete": 0,
+        "errors": {},
+        "incomplete": 1,
+        "journal_overlay_results": 1,
+        "mean_recall_at_10": 1.0,
+        "offered": 1,
+        "query_p50_ms": 26.253333,
+        "query_p95_ms": 26.253333,
+        "query_p99_ms": 26.253333,
+        "returned": 1,
+        "returned_before_publication_completed": 1
+      }
+    },
+    "reopen": {
+      "event": "mutation_reopen",
+      "ready_ms": 9.418125,
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 67108864,
+          "max_records": 101000,
+          "metric": "cosine",
+          "model": "esci-multilingual-e5-small",
+          "model_version": "1",
+          "source": "vectors",
+          "vector_storage": "disk_ivf_int8"
+        },
+        "indexed_watermark": "c873c12d49c627bb55cff64083e0eef2-101204",
+        "persistent_bytes": 42934482,
+        "ready": true,
+        "records": 100003,
+        "retained_bytes": 0,
+        "source_watermark": "c873c12d49c627bb55cff64083e0eef2-101204",
+        "vectors": 100003
+      },
+      "verify_ms": 136.53275000000002
+    },
+    "unchanged_expected_rankings": 144,
+    "unchanged_ordered_rankings": 144,
+    "unchanged_recall_32_probes": 0.95
+  }
+}

@@ -1,0 +1,1 @@
+The waiting queue was stopped before any timed operation to correct restart between Native engine initialization and the first catalog commit.

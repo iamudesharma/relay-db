@@ -1,0 +1,1 @@
+{"kind": "configuration", "backend": "sqlite", "binary_sha256": "11453d0b64c055f4d77baf255752fcccf215b1da767e721f3437370a27aad5a5", "driver_sha256": "0186094789ec64d4dbde3fa61194615107816feb89fdcc27db93aaf4e4988de6", "cases": 9, "seed": 982027, "limit": 3}

@@ -1,0 +1,37 @@
+# Parallel development iteration 4
+
+SQLite WAL/FULL remains the production default. Native is experimental. Durable jobs, workflows, reactive subscriptions, advanced document queries, IVF and Linear Int8 memory retain their opt-in boundaries. Dedicated sustained performance, dedicated Linux, physical power-loss recovery, hosted Windows, signed provenance, public-CA deployment and explicit promotion and publication approvals remain separate gates.
+
+| Track | Implemented scope and evidence | Remaining requirement |
+| --- | --- | --- |
+| A · Stabilization | Linux headroom tracks separate devices and reserves shard and shared-WAL estimates together. The isolated 4 MiB tmpfs control reached real `ENOSPC`, refused further growth and admitted a retry after capacity was released. [Linux fault test](verification/linux-storage-enospc.log) | Production mount and quota qualification, terminal receipt retention, backup retention and sustained maintenance isolation. |
+| B · Query execution | Experimental two-field access, grouped COUNT/SUM/MIN/MAX/AVG and versioned snapshot statistics use the typed planner and transactional backend indexes. Focused coverage verifies pagination, sparse coverage, scope, bounds, update, deletion and reopen. [Query contract](../../STRUCTURED_QUERIES.md#experimental-grouping-and-snapshot-statistics) · [100,000-document benchmark](query/README.md) | Persistent optimizer statistics, broader composites, cardinality estimation and production scale. |
+| C · Workflows | Versioned bounded DAGs with ready-job activation, explicit durable reconciliation, failure propagation, cancellation and an optional atomic same-collection document mutation. The existing job queue handles leasing, fencing and retries. [Workflow evidence](../phase16-iteration4-workflows/README.md) | Automatic scheduling, terminal retention and workflow-status replay. |
+| D · Reactive | The explicit predicate target emits exact entry, exit and update deltas for bounded reconstructable replay. If the retained event sequence cannot be evaluated safely, it sends invalidation and requires requery. [Reactive evidence](../phase16-iteration4-reactive/README.md) | Exact longer replay using historical before/after images and deployed connection qualification. |
+| E · Intelligent context | Adaptive execution shares authoritative hydrations when one scoped posting interval proves coverage. The optional token estimate includes evidence. Fixed plans, conflict handling and watermark checks remain available. [Adaptive evidence](../phase16-iteration4-context/README.md) | Independent relevance, broad workloads and sustained concurrency. |
+| F · Retrieval | A separate HotpotQA passage control compares approximate neighbor recall with independently labeled source relevance. Wider Native arms check 768- and 1536-dimensional geometry. Frozen GloVe controls retain their original scope. [Retrieval evidence](vector/README.md) | The representative million-passage, wider-model and concurrent-mutation objectives remain open. |
+| G · Capacity | Generator and lightweight HTTP controls separate dispatch and transport from authenticated durable database requests. Docker CPU and memory limits apply to the diagnostic only. [Capacity evidence](capacity/README.md) | Dedicated hardware, matched PostgreSQL application behavior and sustained capacity acceptance. |
+
+The mixed recovery test combines an attached document write and workflow creation with fenced voice, index publication and adaptive context. It finishes two roots in a durable job batch, reopens the database, activates the cleanup dependency and verifies the completed workflow and authorized document replay. The built-in cleanup handler is deterministic and the fixture includes no external inference. [Mixed logs](mixed/)
+
+## Local runtime and context results
+
+All four manual and workflow arms completed 256 simulated jobs each. The ten-transition workflow includes one extra durable transaction per cycle. SQLite measured 1,569.11 workflow jobs/s against 1,663.92 manual jobs/s. Native measured 72.30 against 82.16 jobs/s. Each arm verified terminal state after reopen. [Workflow measurements](../phase16-iteration4-workflows/README.md)
+
+The ten reactive arms reconciled 200 writes, 720 frames and 400 foreground GETs with zero socket errors. One watch per backend delivered exact predicate changes and advanced only the cursor on eight of 20 writes. At four watches, two watches per backend fell back after exhausting the existing foreground permits. At eight Native watches, six fell back. Capacity for exact fan-out remains open. [Reactive measurements](../phase16-iteration4-reactive/README.md)
+
+Adaptive context preserved all 120 labeled fact instances per strategy and engine across 40 matched requests. P95 indexed hydration fell from 21 keys to nine. Native p95 fell from 5.51 to 4.75 ms. SQLite p95 moved from 6.43 to 6.35 ms and p99 rose from 9.53 to 13.05 ms. These runs use a small scoped fixture and leave broader relevance and tail latency open. [Adaptive measurements](../phase16-iteration4-context/README.md)
+
+In the 100,000-document fixture, the composite path hydrated 16 records in place of an 8,192-record bounded scan with identical grouped values. P95 moved from 8.81 to 0.287 ms on SQLite and from 16.19 to 0.093 ms on Native. [Query measurements](query/README.md)
+
+At 64 probes on the 638-passage HotpotQA screen, both backends reproduced every exact top-ten neighbor set and recovered 0.9766 mean gold-source Recall@10. SQLite p95 was 4.83 ms and Native 5.00 ms. The larger synthetic Native controls reached 0.4083 Recall@10 at 768 dimensions and 0.9000 at 1536 dimensions. Both missed 0.95 recall. [Retrieval measurements](vector/README.md)
+
+In the 4,800/s Linux control, the generator missed 32 offers without opening a socket. The 64-connection transport arm missed 293 and had zero queue drops. SQLite and Native failed the local workload screen with 624 and 1,319 scheduling misses respectively. They also recorded driver queue drops, refusals and write p99 above 100 ms. The diagnostics leave dedicated sustained acceptance and prior macOS stall causation open. [Capacity measurements](capacity/README.md)
+
+The integrated checkpoint passed 232 default, 429 all-feature, 136 Native-only and 23 standalone research tests. Both locked releases, both backend archive profiles, the SQLite-free Native linkage and file audit, legacy conversion and the rebuilt Studio passed locally. [Exact commands and checks](verification/README.md)
+
+## Reproduction boundaries
+
+Release feature set `graph,native-shared-wal,studio,durable-workflows,reactive-subscriptions,advanced-document-query,derived-vector-hw-sha`. Build `relay-cli` with `cargo build --locked --offline --release` and add `--no-default-features` to the Native-only arm. The capacity fixture adds `benchmark-rate-policy` only to the `relay-server` example. All timing arms run serially after integration builds. Embedded, authenticated HTTP, loopback response and Linux container measurements retain their individual boundaries.
+
+The frozen source and executable hashes anchor comparison results. The verification overlay records fixture corrections and diagnostic-driver updates. The native storage crate, catalog and lockfile fingerprint comparisons are retained separately. [Frozen source](source/source.json) · [Verification source](source-verification/source.json) · [Protected boundary](source/protected-boundary.json)

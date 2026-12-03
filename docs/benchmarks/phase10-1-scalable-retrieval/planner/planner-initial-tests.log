@@ -1,0 +1,40 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0063]: missing fields `min_recall` and `require_complete` in initializer of `retrieval::SearchQuery`
+   --> crates/relay-core/src/graphrag/context.rs:209:33
+    |
+209 |                 query: Box::new(SearchQuery {
+    |                                 ^^^^^^^^^^^ missing `min_recall` and `require_complete`
+
+error[E0599]: no method named `read_allowance` found for reference `&graph_store::View<'_, S>` in the current scope
+   --> crates/relay-core/src/retrieval/disk.rs:248:14
+    |
+248 |         view.read_allowance(SCRATCH);
+    |              ^^^^^^^^^^^^^^ method not found in `&graph_store::View<'_, S>`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `GraphSnapshot` which provides `read_allowance` is implemented but not in scope; perhaps you want to import it
+    |
+  3 + use crate::graph_store::GraphSnapshot;
+    |
+
+error[E0382]: borrow of moved value: `bytes`
+   --> crates/relay-core/src/retrieval/disk.rs:402:29
+    |
+395 |             let bytes = &mut block[..count];
+    |                 ----- move occurs because `bytes` has type `&mut [u8]`, which does not implement the `Copy` trait
+396 |             self.file.read_exact(bytes)?;
+397 |             if Sha256::digest(bytes)[..] != head[4..] {
+    |                               ----- value moved here
+...
+402 |             let mut data = &bytes[..];
+    |                             ^^^^^ value borrowed here after move
+    |
+help: consider creating a fresh reborrow of `bytes` here
+    |
+397 |             if Sha256::digest(&mut *bytes)[..] != head[4..] {
+    |                               ++++++
+
+Some errors have detailed explanations: E0063, E0382, E0599.
+For more information about an error, try `rustc --explain E0063`.
+error: could not compile `relay-core` (lib) due to 3 previous errors

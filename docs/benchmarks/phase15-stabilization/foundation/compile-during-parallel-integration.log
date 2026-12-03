@@ -1,0 +1,48 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0599]: no variant, associated function, or constant named `Maintenance` found for enum `database::SearchWork` in the current scope
+   --> crates/relay-core/src/persistent_memory/index.rs:186:62
+    |
+186 |         let _slot = self.tenant.db.search_permit(SearchWork::Maintenance)?;
+    |                                                              ^^^^^^^^^^^ variant, associated function, or constant not found in `database::SearchWork`
+    |
+   ::: crates/relay-core/src/database.rs:327:1
+    |
+327 | enum SearchWork {
+    | --------------- variant, associated function, or constant `Maintenance` not found for this enum
+
+error[E0599]: no variant, associated function, or constant named `Maintenance` found for enum `database::SearchWork` in the current scope
+   --> crates/relay-core/src/persistent_memory/store.rs:709:62
+    |
+709 |         let _slot = self.tenant.db.search_permit(SearchWork::Maintenance)?;
+    |                                                              ^^^^^^^^^^^ variant, associated function, or constant not found in `database::SearchWork`
+    |
+   ::: crates/relay-core/src/database.rs:327:1
+    |
+327 | enum SearchWork {
+    | --------------- variant, associated function, or constant `Maintenance` not found for this enum
+
+error[E0596]: cannot borrow `*db` as mutable, as it is behind a `&` reference
+   --> crates/relay-core/src/document_query.rs:214:5
+    |
+214 |     db.progress_handler(512, Some(move || signal.check().is_err()))?;
+    |     ^^ `db` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+203 |     db: &mut Connection,
+    |          +++
+
+error[E0596]: cannot borrow `*db` as mutable, as it is behind a `&` reference
+   --> crates/relay-core/src/document_query.rs:216:5
+    |
+216 |     db.progress_handler(0, None::<fn() -> bool>)?;
+    |     ^^ `db` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+203 |     db: &mut Connection,
+    |          +++
+
+Some errors have detailed explanations: E0596, E0599.
+For more information about an error, try `rustc --explain E0596`.
+error: could not compile `relay-core` (lib test) due to 4 previous errors

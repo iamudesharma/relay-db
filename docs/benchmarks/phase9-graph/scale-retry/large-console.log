@@ -1,0 +1,3 @@
+    Finished `release` profile [optimized] target(s) in 0.26s
+2026-12-01T07:48:03.122565+00:00 native/scale/1000000/1000000 exit 0
+2026-12-01T07:50:54.892149+00:00 sqlite/scale/1000000/1000000 exit 0

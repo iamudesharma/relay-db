@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-02T05:13:18.571398+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M1 Pro",
+  "ram_bytes": 17179869184,
+  "logical_cpus": 10,
+  "free_bytes": 12738560000,
+  "matching_environment_key_count": 0,
+  "ssh_config_files_checked": 1,
+  "matching_ssh_aliases": 0,
+  "repo_self_hosted_workflows": [],
+  "authorized_dedicated_target_identified": false,
+  "scope": "Read-only local configuration and environment inventory. No remote host contacted and no dedicated hardware or deployment authorization supplied. The self-hosted check found only a command-line flag that rejects self-hosted release runners.",
+  "hardware_verified_at_utc": "2026-12-02T05:25:59Z"
+}

@@ -1,0 +1,42 @@
+{
+  "source_revision": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "source_files_sha256": {
+    "Cargo.lock": "68ce5e0eb289b558cb70ebec955f445325f10829f71659f15a92ffbf0cc03574",
+    "Cargo.toml": "9a00890be0bb38b34714e29a01180f0dd45c9e08506c5feca5f7fe339ecf15b2",
+    "experiments/native-storage/Cargo.toml": "200d043c240f5363d944f11a54c1094a271149acf6f2fc80a564dcfc47d72bff",
+    "experiments/native-storage/Cargo.lock": "b3c65b6352febe2aa9289018a152fd1732432b0c31ca1b306d66e6aa2cc53545",
+    "experiments/native-storage/examples/phase83_wal_delta.rs": "79b7492b75183d8452fbbd5b02c52768c2b4e9b238084f3e2d619e12b4cb3a69",
+    "crates/relay-storage-native/Cargo.toml": "0535174f39ea10372c1e9f811569cba905e7c32031cc99fc51006b7273834c44",
+    "crates/relay-storage-native/src/backup.rs": "bfb50619bcdb788f8a7788f486d89d9e57e09c3b19d2e0d7230d8db8165a67d6",
+    "crates/relay-storage-native/src/btree.rs": "88413408a83d731bcb50a6bf8dfa354551c9c9f681dedff987587f4502e50be5",
+    "crates/relay-storage-native/src/budget.rs": "9ea79dd5d24f0be59376a9f70cac5b03118110d75f46a3d99df72d1b7d4e9789",
+    "crates/relay-storage-native/src/crc.rs": "031db807d898a83de5b679214acd563904180aef6d082c682b933c56a35e1e00",
+    "crates/relay-storage-native/src/engine.rs": "3e784effce33fa52028e6ff6ebd3b0d6e2f9f1a899c3c3e681e65dcd34538540",
+    "crates/relay-storage-native/src/error.rs": "1eaac3f4253255b0e0c5f60731ee9157a9e172b328626931206864b7e6618bb2",
+    "crates/relay-storage-native/src/lib.rs": "d42a20c76f5d86dbedb2ed475d61a60e0cfa2e67b32716b1b268fdd3afaccbf7",
+    "crates/relay-storage-native/src/page.rs": "4e9ca087cfea58fe3d1deb0b64a274fcd98b4366dddf6ff30c13bc107f42d492",
+    "crates/relay-storage-native/src/pager.rs": "d8b9bde43023bc15f77dd2519be12a9a43ea1f39a9b719f965e2eb11d4d28753",
+    "crates/relay-storage-native/src/secondary.rs": "cb1dc1347e25dc96016cfb60fe74233fbb917f1bc1f1cb20e941523dfeb54be9",
+    "crates/relay-storage-native/src/shared_wal/domain.rs": "ef4325aa347a3a7820a06698f1c36b055e6b446a14d1f8b1ff66a21e42501e43",
+    "crates/relay-storage-native/src/shared_wal.rs": "82a7b3d0101e03760dca0e81a3b94fd272cc9aee4e86ea0f1d861587e12b66e8",
+    "crates/relay-storage-native/src/vfs.rs": "4abf64899566c971704fe4525692f2204f55f08fcfd12eae16a5b2570540aaea",
+    "crates/relay-storage-native/src/wal.rs": "b567b5b7d8b930a482e6033363b803b16414aa1e7373ae5237a5f603d8b90445"
+  },
+  "runtime_source_archive_sha256": "c2ee4fedbc6e9cd06261233b56021cfa85465a8c066354ec5ceeca73063ea3cb",
+  "compared_runtime_input_files": 19,
+  "differing_runtime_inputs": [],
+  "binary_sha256": "7423a538bfe4a1074d9c4cc0a914f448cc8fa8f9d55087eba7a7af7e0bc4be10",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "command": [
+    "experiments/native-storage/target/release/examples/phase83_wal_delta"
+  ],
+  "utc": "2026-11-30T06:44:34.442982+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "source_fixture_seed": 83,
+  "vfs": "memory, sync a no-op",
+  "starting_load_averages": [
+    10.5205078125,
+    10.74755859375,
+    7.7041015625
+  ]
+}

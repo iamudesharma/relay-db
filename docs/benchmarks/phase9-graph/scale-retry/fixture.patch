@@ -1,0 +1,60 @@
+--- a/experiments/native-storage/examples/phase9_graph/scale.rs
++++ b/experiments/native-storage/examples/phase9_graph/scale.rs
+@@ -16,6 +16,43 @@
+         target: Default::default(),
+         edge_properties: Default::default(),
+     }
++}
++
++async fn commit_batch(
++    db: &Database,
++    tenant: &Tenant<'_>,
++    rows: Vec<ModelMutation>,
++    key: String,
++) -> Result<()> {
++    let start = Instant::now();
++    for attempt in 1usize..=16 {
++        match commit(tenant, rows.clone(), Some(key.clone())).await {
++            Ok(()) => return Ok(()),
++            Err(Error::Overloaded) => {
++                let mut observation = json!({"type":"ingest_refusal","key":key,"attempt":attempt,
++                    "batch_rows":rows.len(),"elapsed_ns":start.elapsed().as_nanos()});
++                if let Some(domain) = db.native_durability_stats().first() {
++                    let shard = db.native_shard_diagnostics(tenant.shard_id()).await?;
++                    observation["native"] = json!({"shared_rejected_groups":domain.stats.rejected_groups,
++                        "shared_failed_groups":domain.stats.failed_groups,"retained_wal_bytes":domain.stats.retained_bytes,
++                        "peak_retained_wal_bytes":domain.stats.peak_retained_bytes,"rotations":domain.stats.segment_rotations,
++                        "reclaimed_segments":domain.stats.reclaimed_segments,"pending_submissions":domain.stats.pending_submissions,
++                        "recovery_required":domain.stats.recovery_required,"local_wal_bytes":shard.working_set.local_wal_bytes,
++                        "checkpoint_frontier":shard.working_set.checkpoint_frontier,"published_sequence":shard.working_set.published_sequence,
++                        "checkpoint_write_refusals":shard.checkpoints.write_refusals,"checkpoints":shard.checkpoints.completed,
++                        "checkpoint_failures":shard.checkpoints.failed,"preparation_rejections":shard.execution.preparation_rejections,
++                        "global_memory":db.native_memory_usage()});
++                }
++                println!("{observation}");
++                if attempt == 16 || start.elapsed() >= Duration::from_secs(2) {
++                    return Err(Error::Overloaded);
++                }
++                tokio::time::sleep(Duration::from_millis((1 << (attempt - 1)).min(128))).await;
++            }
++            Err(e) => return Err(e),
++        }
++    }
++    unreachable!("the final attempt must return")
+ }
+ 
+ pub(super) async fn run(
+@@ -41,10 +78,11 @@
+                 batch.push(op);
+             }
+             let start = Instant::now();
+-            commit(
++            commit_batch(
++                db,
+                 t,
+                 batch,
+-                Some(format!("load-{}-{first}", if is_node { "n" } else { "e" })),
++                format!("load-{}-{first}", if is_node { "n" } else { "e" }),
+             )
+             .await?;
+             timer.add(start);

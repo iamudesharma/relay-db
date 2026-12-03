@@ -1,0 +1,52 @@
+{
+  "offered_writes": 5,
+  "completed_writes": 5,
+  "expected_frames": 80,
+  "received_frames": 80,
+  "invalidated_watches": 11,
+  "retained_events": 5,
+  "errors": {},
+  "ops": {
+    "enter": 7,
+    "invalidate": 49,
+    "cursor_only": 12,
+    "update": 6,
+    "exit": 6
+  },
+  "peak_sampled_server_rss": 19382272,
+  "search_admission": {
+    "graph_refused": 0,
+    "knowledge_context_refused": 0,
+    "maintenance_refused": 0,
+    "memory_refused": 11,
+    "retrieval_refused": 0
+  },
+  "reactive_sharing": {},
+  "dispatch_lateness_ms": {
+    "p50": 1.406292023602873,
+    "p95": 2.185292018111795,
+    "p99": 2.185292018111795
+  },
+  "write_ms": {
+    "p50": 7.547542016254738,
+    "p95": 23.942291998537257,
+    "p99": 23.942291998537257
+  },
+  "notification_ms": {
+    "p50": 10.05537502351217,
+    "p95": 26.000791986007243,
+    "p99": 26.506541995331645
+  },
+  "foreground_quiet_ms": {
+    "p50": 1.3285420136526227,
+    "p95": 2.216124994447455,
+    "p99": 2.216124994447455
+  },
+  "foreground_mixed_ms": {
+    "p50": 1.2796669907402247,
+    "p95": 3.927207988454029,
+    "p99": 3.927207988454029
+  },
+  "foreground_quiet_refusals": {},
+  "foreground_mixed_refusals": {}
+}

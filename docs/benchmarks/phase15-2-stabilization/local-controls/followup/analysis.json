@@ -1,0 +1,505 @@
+{
+  "sqlite": {
+    "sha256": {
+      "operations.jsonl": "8aa6d0facf50e25608c5f31f05d8af61a5d2053e885f49e340cd8ec1f434116d",
+      "http.jsonl": "6c261129cbc9058ce2e43c5c52d545028099c1da5893292dc2bb5eafa4a639ae",
+      "summary.json": "93c88ceaa05e0c79d20cb166e8d68bca0cd840992b6eaf2a5f73dc75bd71fb37"
+    },
+    "missed_arrival_clusters": [],
+    "admission_bursts": [],
+    "catalog_calls": 0,
+    "max_one_minute_load": 6.5078125,
+    "vm_stat_swap_delta": {
+      "swapins": 3358,
+      "swapouts": 0
+    }
+  },
+  "native": {
+    "sha256": {
+      "operations.jsonl": "7e5a882507ea569866530614827167c38b8db0f5f1f4a06d76a88e3f6b7c6592",
+      "http.jsonl": "435f71ec2fba1604e848929a9ba6ead98c5b511d3c92bf48ed064a11e4452241",
+      "summary.json": "b1065a2ac7ba2892d24b3a40dfe74f2cf3d9df3395b28404439ee0bafd9f3fcc"
+    },
+    "missed_arrival_clusters": [
+      {
+        "first_sequence": 1580,
+        "scheduled_offset_s": 6.333333333,
+        "consecutive_misses": 2,
+        "peak_pending_at_skipped_slots": 2,
+        "wake_gap_ms": 93.8705,
+        "first_wake_lateness_ms": 81.436834,
+        "host_samples_overlapping": 0,
+        "maintenance_workflows_overlapping": 0,
+        "bodies_read_during_gap_client_resume_ms": [
+          {
+            "workflow": [
+              "graph",
+              1577
+            ],
+            "operation": "graph_rag",
+            "delay_ms": 16.962208
+          },
+          {
+            "workflow": [
+              "memory_read",
+              1578
+            ],
+            "operation": "persistent_memory",
+            "delay_ms": 7.075917
+          }
+        ],
+        "longest_http_worker_wait_ending_during_gap": {
+          "workflow": [
+            "ann",
+            1579
+          ],
+          "wait_ms": 7.830917
+        },
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            6.067995084,
+            7.068739875
+          ],
+          "one_minute_load": [
+            3.8427734375,
+            5.05615234375
+          ],
+          "driver_cpu_delta_ms": 98.88000000000031,
+          "server_pageins_delta": 0,
+          "server_read_bytes_delta": 12288
+        },
+        "enclosing_vm_stat": {
+          "sample_offsets_s": [
+            0.000412125,
+            30.197876875
+          ],
+          "swapins_delta": 24834,
+          "swapouts_delta": 53588
+        }
+      },
+      {
+        "first_sequence": 1714,
+        "scheduled_offset_s": 8.566666666,
+        "consecutive_misses": 2,
+        "peak_pending_at_skipped_slots": 2,
+        "wake_gap_ms": 97.820541,
+        "first_wake_lateness_ms": 86.492084,
+        "host_samples_overlapping": 0,
+        "maintenance_workflows_overlapping": 0,
+        "bodies_read_during_gap_client_resume_ms": [
+          {
+            "workflow": [
+              "memory_read",
+              1713
+            ],
+            "operation": "persistent_memory",
+            "delay_ms": 65.365292
+          }
+        ],
+        "longest_http_worker_wait_ending_during_gap": {
+          "workflow": [
+            "memory_read",
+            1713
+          ],
+          "wait_ms": 0.572334
+        },
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            8.070879459,
+            9.071967459
+          ],
+          "one_minute_load": [
+            5.05615234375,
+            5.05615234375
+          ],
+          "driver_cpu_delta_ms": 70.46100000000033,
+          "server_pageins_delta": 0,
+          "server_read_bytes_delta": 8192
+        },
+        "enclosing_vm_stat": {
+          "sample_offsets_s": [
+            0.000412125,
+            30.197876875
+          ],
+          "swapins_delta": 24834,
+          "swapouts_delta": 53588
+        }
+      },
+      {
+        "first_sequence": 1815,
+        "scheduled_offset_s": 10.25,
+        "consecutive_misses": 2,
+        "peak_pending_at_skipped_slots": 1,
+        "wake_gap_ms": 105.540917,
+        "first_wake_lateness_ms": 89.660459,
+        "host_samples_overlapping": 0,
+        "maintenance_workflows_overlapping": 0,
+        "bodies_read_during_gap_client_resume_ms": [
+          {
+            "workflow": [
+              "ann",
+              1814
+            ],
+            "operation": "search",
+            "delay_ms": 94.097791
+          }
+        ],
+        "longest_http_worker_wait_ending_during_gap": {
+          "workflow": [
+            "ann",
+            1814
+          ],
+          "wait_ms": 0.1295
+        },
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            10.078759792,
+            11.083466959
+          ],
+          "one_minute_load": [
+            5.05615234375,
+            5.05615234375
+          ],
+          "driver_cpu_delta_ms": 76.0559999999999,
+          "server_pageins_delta": 0,
+          "server_read_bytes_delta": 0
+        },
+        "enclosing_vm_stat": {
+          "sample_offsets_s": [
+            0.000412125,
+            30.197876875
+          ],
+          "swapins_delta": 24834,
+          "swapouts_delta": 53588
+        }
+      },
+      {
+        "first_sequence": 8780,
+        "scheduled_offset_s": 126.333333333,
+        "consecutive_misses": 10,
+        "peak_pending_at_skipped_slots": 1,
+        "wake_gap_ms": 216.983792,
+        "first_wake_lateness_ms": 202.748209,
+        "host_samples_overlapping": 0,
+        "maintenance_workflows_overlapping": 0,
+        "bodies_read_during_gap_client_resume_ms": [
+          {
+            "workflow": [
+              "context",
+              8776
+            ],
+            "operation": "graph_rag",
+            "delay_ms": 12.799958
+          },
+          {
+            "workflow": [
+              "graph",
+              8777
+            ],
+            "operation": "graph_rag",
+            "delay_ms": 6.598083
+          },
+          {
+            "workflow": [
+              "context",
+              8773
+            ],
+            "operation": "graph_rag",
+            "delay_ms": 6.288292
+          },
+          {
+            "workflow": [
+              "memory_read",
+              8775
+            ],
+            "operation": "persistent_memory",
+            "delay_ms": 6.025417
+          },
+          {
+            "workflow": [
+              "memory_read",
+              8778
+            ],
+            "operation": "persistent_memory",
+            "delay_ms": 5.87675
+          },
+          {
+            "workflow": [
+              "lexical",
+              8774
+            ],
+            "operation": "graph_rag",
+            "delay_ms": 5.794792
+          },
+          {
+            "workflow": [
+              "ann",
+              8779
+            ],
+            "operation": "search",
+            "delay_ms": 2.979875
+          }
+        ],
+        "longest_http_worker_wait_ending_during_gap": {
+          "workflow": [
+            "ann",
+            8779
+          ],
+          "wait_ms": 206.658291
+        },
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            125.614323084,
+            126.615656667
+          ],
+          "one_minute_load": [
+            9.8388671875,
+            9.8388671875
+          ],
+          "driver_cpu_delta_ms": 92.00600000000136,
+          "server_pageins_delta": 1,
+          "server_read_bytes_delta": 413696
+        },
+        "enclosing_vm_stat": {
+          "sample_offsets_s": [
+            120.536186875,
+            150.6615805
+          ],
+          "swapins_delta": 69120,
+          "swapouts_delta": 134484
+        }
+      }
+    ],
+    "admission_bursts": [
+      {
+        "first_server_arrival_s": 6.437763125,
+        "server_arrival_span_ms": 0.0,
+        "scheduled_span_ms": 0.0,
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            6.067995084,
+            7.068739875
+          ],
+          "one_minute_load": [
+            3.8427734375,
+            5.05615234375
+          ],
+          "driver_cpu_delta_ms": 98.88000000000031,
+          "server_pageins_delta": 0,
+          "server_read_bytes_delta": 12288
+        },
+        "refusals": [
+          {
+            "workflow": [
+              "memory_read",
+              1586
+            ],
+            "operation": "persistent_memory",
+            "suboperation": "recall",
+            "wire_reason": null,
+            "permit_attribution": "memory_refused",
+            "send_to_handler_ms": 0.106625
+          }
+        ]
+      },
+      {
+        "first_server_arrival_s": 13.066260625,
+        "server_arrival_span_ms": 0.0,
+        "scheduled_span_ms": 0.0,
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            12.1218755,
+            13.172713125
+          ],
+          "one_minute_load": [
+            4.97119140625,
+            4.97119140625
+          ],
+          "driver_cpu_delta_ms": 78.06000000000024,
+          "server_pageins_delta": 116,
+          "server_read_bytes_delta": 2654208
+        },
+        "refusals": [
+          {
+            "workflow": [
+              "lexical",
+              1982
+            ],
+            "operation": "graph_rag",
+            "suboperation": "context",
+            "wire_reason": null,
+            "permit_attribution": "retrieval_refused",
+            "send_to_handler_ms": 31.419416
+          }
+        ]
+      },
+      {
+        "first_server_arrival_s": 27.737230125,
+        "server_arrival_span_ms": 13.582417,
+        "scheduled_span_ms": 183.333333,
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            27.193403042,
+            28.1941285
+          ],
+          "one_minute_load": [
+            7.17431640625,
+            7.17431640625
+          ],
+          "driver_cpu_delta_ms": 78.6579999999999,
+          "server_pageins_delta": 436,
+          "server_read_bytes_delta": 8282112
+        },
+        "refusals": [
+          {
+            "workflow": [
+              "ann",
+              2852
+            ],
+            "operation": "search",
+            "suboperation": "query",
+            "wire_reason": null,
+            "permit_attribution": "retrieval_refused",
+            "send_to_handler_ms": 152.1165
+          },
+          {
+            "workflow": [
+              "lexical",
+              2855
+            ],
+            "operation": "graph_rag",
+            "suboperation": "context",
+            "wire_reason": null,
+            "permit_attribution": "retrieval_refused",
+            "send_to_handler_ms": 129.252667
+          },
+          {
+            "workflow": [
+              "memory_read",
+              2856
+            ],
+            "operation": "persistent_memory",
+            "suboperation": "recall",
+            "wire_reason": null,
+            "permit_attribution": "memory_refused",
+            "send_to_handler_ms": 125.69525
+          },
+          {
+            "workflow": [
+              "context",
+              2857
+            ],
+            "operation": "graph_rag",
+            "suboperation": "context",
+            "wire_reason": "context_slots",
+            "permit_attribution": "knowledge_context_refused",
+            "send_to_handler_ms": 124.084875
+          },
+          {
+            "workflow": [
+              "graph",
+              2858
+            ],
+            "operation": "graph_rag",
+            "suboperation": "context",
+            "wire_reason": null,
+            "permit_attribution": "retrieval_refused",
+            "send_to_handler_ms": 94.330958
+          },
+          {
+            "workflow": [
+              "memory_read",
+              2859
+            ],
+            "operation": "persistent_memory",
+            "suboperation": "recall",
+            "wire_reason": null,
+            "permit_attribution": "memory_refused",
+            "send_to_handler_ms": 72.765958
+          },
+          {
+            "workflow": [
+              "ann",
+              2860
+            ],
+            "operation": "search",
+            "suboperation": "query",
+            "wire_reason": null,
+            "permit_attribution": "retrieval_refused",
+            "send_to_handler_ms": 73.2965
+          },
+          {
+            "workflow": [
+              "ann",
+              2863
+            ],
+            "operation": "search",
+            "suboperation": "query",
+            "wire_reason": null,
+            "permit_attribution": "retrieval_refused",
+            "send_to_handler_ms": 28.304333
+          },
+          {
+            "workflow": [
+              "memory_write",
+              2862
+            ],
+            "operation": "persistent_memory",
+            "suboperation": "inspect",
+            "wire_reason": null,
+            "permit_attribution": "memory_refused",
+            "send_to_handler_ms": 48.006667
+          }
+        ]
+      },
+      {
+        "first_server_arrival_s": 126.31414375,
+        "server_arrival_span_ms": 4.890542,
+        "scheduled_span_ms": 50.0,
+        "enclosing_host_samples": {
+          "sample_offsets_s": [
+            125.614323084,
+            126.615656667
+          ],
+          "one_minute_load": [
+            9.8388671875,
+            9.8388671875
+          ],
+          "driver_cpu_delta_ms": 92.00600000000136,
+          "server_pageins_delta": 1,
+          "server_read_bytes_delta": 413696
+        },
+        "refusals": [
+          {
+            "workflow": [
+              "lexical",
+              8774
+            ],
+            "operation": "graph_rag",
+            "suboperation": "context",
+            "wire_reason": "context_slots",
+            "permit_attribution": "knowledge_context_refused",
+            "send_to_handler_ms": -3.513792
+          },
+          {
+            "workflow": [
+              "graph",
+              8777
+            ],
+            "operation": "graph_rag",
+            "suboperation": "context",
+            "wire_reason": "context_slots",
+            "permit_attribution": "knowledge_context_refused",
+            "send_to_handler_ms": -0.186417
+          }
+        ]
+      }
+    ],
+    "catalog_calls": 0,
+    "max_one_minute_load": 15.216796875,
+    "vm_stat_swap_delta": {
+      "swapins": 109584,
+      "swapouts": 188072
+    }
+  }
+}

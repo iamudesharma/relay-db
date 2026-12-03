@@ -1,0 +1,30 @@
+{
+  "requests_per_candidate_and_backend": 384,
+  "exact_ordered_source_and_chunk_parity": true,
+  "identical_metrics": true,
+  "source_cases": 64,
+  "quotes_verified_per_arm": 854,
+  "unsupported_quotes_per_arm": 0,
+  "arms": {
+    "v2-sqlite": {
+      "binary_sha256": "6deb59e3b53c29f862eede7ddc707d28c2296af4e4f32cbcfaf7829d8dc676dd",
+      "fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+      "raw_sha256": "a2944ecf5372940144acdbb3f8700df36ceb4289723d2361593ff9e47957e5b0"
+    },
+    "v2-native": {
+      "binary_sha256": "6deb59e3b53c29f862eede7ddc707d28c2296af4e4f32cbcfaf7829d8dc676dd",
+      "fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+      "raw_sha256": "8b9893419613e611e29a01507325385c72ec8b1abdba0a96e0021bbbcb27f004"
+    },
+    "v3-sqlite": {
+      "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88",
+      "fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+      "raw_sha256": "c2c8b91eb0147d2eb07b942f2cf380b3ddb6904ea2a1ee1b8dbd0e959fb5485f"
+    },
+    "v3-native": {
+      "binary_sha256": "91af5f9054d31ccd4018b7ea016916039297efdbf524b3e9b728553f86096e88",
+      "fixture_sha256": "a7cd51d6dcd25f9186f5b9271e609c8e160fd45efaa860727cef4e4d7666dfac",
+      "raw_sha256": "bd9fbf501f0d5c08f8784abbf76acc3278bfb57a0053bd024cb6fdd824842f21"
+    }
+  }
+}

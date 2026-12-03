@@ -1,0 +1,1312 @@
+{
+  "version": 1,
+  "profile": "authored retail holdout; deterministic feature vectors",
+  "products": [
+    {
+      "id": "key-quiet",
+      "name": "Orion Keys",
+      "sku": "KB-Q/01",
+      "category": "keyboard",
+      "price_minor": 7900,
+      "available": true,
+      "brand": "aurora",
+      "features": [
+        "quiet",
+        "wireless"
+      ],
+      "compatible_with": [
+        "mac",
+        "win"
+      ],
+      "text": "Quiet wireless low profile keyboard with silent switches and multi-device pairing. Clavier silencieux, teclado silencioso.",
+      "valid_until": null
+    },
+    {
+      "id": "key-click",
+      "name": "Orion Keys",
+      "sku": "KB-Q/01X",
+      "category": "keyboard",
+      "price_minor": 6900,
+      "available": true,
+      "brand": "oriole",
+      "features": [
+        "clicky",
+        "wired"
+      ],
+      "compatible_with": [
+        "win"
+      ],
+      "text": "Mechanical gaming keyboard with clicky blue switches and bright lighting.",
+      "valid_until": null
+    },
+    {
+      "id": "key-split",
+      "name": "Cedar Ergo",
+      "sku": "ER-G2",
+      "category": "keyboard",
+      "price_minor": 11900,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "quiet",
+        "split",
+        "wired"
+      ],
+      "compatible_with": [
+        "mac",
+        "win"
+      ],
+      "text": "Split ergonomic quiet keyboard with tenting and adjustable wrist support.",
+      "valid_until": null
+    },
+    {
+      "id": "key-fold",
+      "name": "Fold Nomad",
+      "sku": "FD-88",
+      "category": "keyboard",
+      "price_minor": 5500,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "fold",
+        "wireless",
+        "travel"
+      ],
+      "compatible_with": [
+        "ios",
+        "android"
+      ],
+      "text": "Folding travel keyboard for tablets. Clavier de voyage pliable, teclado plegable.",
+      "valid_until": null
+    },
+    {
+      "id": "key-backorder",
+      "name": "Fold Nomad Pro",
+      "sku": "FD-88P",
+      "category": "keyboard",
+      "price_minor": 6500,
+      "available": false,
+      "brand": "aurora",
+      "features": [
+        "fold",
+        "quiet",
+        "wireless",
+        "travel"
+      ],
+      "compatible_with": [
+        "ios",
+        "mac"
+      ],
+      "text": "Silent folding travel keyboard for commuters, pocket travel design.",
+      "valid_until": null
+    },
+    {
+      "id": "ear-commute",
+      "name": "Metro Cabin",
+      "sku": "NC/700-A",
+      "category": "headphones",
+      "price_minor": 9900,
+      "available": true,
+      "brand": "aurora",
+      "features": [
+        "anc",
+        "wireless",
+        "vegan",
+        "fold"
+      ],
+      "compatible_with": [
+        "android",
+        "ios"
+      ],
+      "text": "Wireless noise cancelling headphones, foldable vegan ear pads for trains.",
+      "valid_until": null
+    },
+    {
+      "id": "ear-studio",
+      "name": "Studio Open",
+      "sku": "OP-500",
+      "category": "headphones",
+      "price_minor": 12900,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "open",
+        "wired",
+        "vegan"
+      ],
+      "compatible_with": [
+        "studio",
+        "win"
+      ],
+      "text": "Open back reference studio headphones, breathable fabric ear pads for mixing.",
+      "valid_until": null
+    },
+    {
+      "id": "ear-hide",
+      "name": "Metro Cabin",
+      "sku": "NC/700-B",
+      "category": "headphones",
+      "price_minor": 8500,
+      "available": true,
+      "brand": "oriole",
+      "features": [
+        "anc",
+        "wireless",
+        "leather"
+      ],
+      "compatible_with": [
+        "android",
+        "ios"
+      ],
+      "text": "Wireless noise cancelling commuter headphones with genuine leather cushions.",
+      "valid_until": null
+    },
+    {
+      "id": "ear-budget",
+      "name": "Commuter Lite",
+      "sku": "CL-30",
+      "category": "headphones",
+      "price_minor": 3500,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "wired",
+        "vegan",
+        "travel"
+      ],
+      "compatible_with": [
+        "studio",
+        "win"
+      ],
+      "text": "Lightweight wired fabric headphones for travel and podcast listening.",
+      "valid_until": null
+    },
+    {
+      "id": "ear-old",
+      "name": "Metro Legacy",
+      "sku": "NC/600",
+      "category": "headphones",
+      "price_minor": 5900,
+      "available": true,
+      "brand": "aurora",
+      "features": [
+        "anc",
+        "wireless",
+        "vegan"
+      ],
+      "compatible_with": [
+        "android"
+      ],
+      "text": "Discontinued legacy noise cancellation headset for commuters.",
+      "valid_until": 10
+    },
+    {
+      "id": "usb-mini",
+      "name": "Pocket 30",
+      "sku": "PD-30/US",
+      "category": "charger",
+      "price_minor": 2900,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "pd",
+        "gan",
+        "travel"
+      ],
+      "compatible_with": [
+        "ios",
+        "android"
+      ],
+      "text": "Compact USB C 30 watt GaN phone charger for travel, chargeur compact.",
+      "valid_until": null
+    },
+    {
+      "id": "usb-dual",
+      "name": "Twin 65",
+      "sku": "PD-65/2",
+      "category": "charger",
+      "price_minor": 5900,
+      "available": true,
+      "brand": "aurora",
+      "features": [
+        "pd",
+        "dual",
+        "gan",
+        "travel"
+      ],
+      "compatible_with": [
+        "mac",
+        "win",
+        "ios",
+        "android"
+      ],
+      "text": "Dual port USB C 65 watt GaN notebook power adapter, cargador de viaje.",
+      "valid_until": null
+    },
+    {
+      "id": "usb-max",
+      "name": "Desk 140",
+      "sku": "PD-140",
+      "category": "charger",
+      "price_minor": 9900,
+      "available": true,
+      "brand": "aurora",
+      "features": [
+        "pd",
+        "multi",
+        "gan"
+      ],
+      "compatible_with": [
+        "mac",
+        "win"
+      ],
+      "text": "Desktop 140 watt USB C multiport workstation charging station.",
+      "valid_until": null
+    },
+    {
+      "id": "usb-car",
+      "name": "Road Twin",
+      "sku": "PD-CAR/2",
+      "category": "charger",
+      "price_minor": 2600,
+      "available": true,
+      "brand": "oriole",
+      "features": [
+        "car",
+        "dual"
+      ],
+      "compatible_with": [
+        "android",
+        "ios"
+      ],
+      "text": "Dual port 12V vehicle power adapter for phones.",
+      "valid_until": null
+    },
+    {
+      "id": "usb-stock",
+      "name": "Twin 65 Plus",
+      "sku": "PD-65/2P",
+      "category": "charger",
+      "price_minor": 4900,
+      "available": false,
+      "brand": "cedar",
+      "features": [
+        "pd",
+        "dual",
+        "gan",
+        "travel"
+      ],
+      "compatible_with": [
+        "mac",
+        "win"
+      ],
+      "text": "Portable dual port 65 watt GaN travel charger.",
+      "valid_until": null
+    },
+    {
+      "id": "mouse-left",
+      "name": "Ada Left",
+      "sku": "MX-L/02",
+      "category": "mouse",
+      "price_minor": 6900,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "left",
+        "vertical",
+        "wireless",
+        "quiet"
+      ],
+      "compatible_with": [
+        "mac",
+        "win"
+      ],
+      "text": "Left handed vertical ergonomic mouse with quiet wireless clicks.",
+      "valid_until": null
+    },
+    {
+      "id": "mouse-right",
+      "name": "Ada Right",
+      "sku": "MX-R/02",
+      "category": "mouse",
+      "price_minor": 5900,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "right",
+        "vertical",
+        "wireless",
+        "quiet"
+      ],
+      "compatible_with": [
+        "mac",
+        "win"
+      ],
+      "text": "Right handed ergonomic vertical mouse, quiet wireless buttons.",
+      "valid_until": null
+    },
+    {
+      "id": "mouse-travel",
+      "name": "Pebble",
+      "sku": "PB-10",
+      "category": "mouse",
+      "price_minor": 2900,
+      "available": true,
+      "brand": "aurora",
+      "features": [
+        "ambidextrous",
+        "travel",
+        "wireless",
+        "quiet"
+      ],
+      "compatible_with": [
+        "ios",
+        "mac",
+        "win"
+      ],
+      "text": "Compact travel mouse, ambidextrous shape, clicks silencieux; ratón portátil.",
+      "valid_until": null
+    },
+    {
+      "id": "mouse-race",
+      "name": "Race Line",
+      "sku": "RS-9",
+      "category": "mouse",
+      "price_minor": 7900,
+      "available": true,
+      "brand": "oriole",
+      "features": [
+        "right",
+        "wired",
+        "gaming"
+      ],
+      "compatible_with": [
+        "win"
+      ],
+      "text": "Wired gaming mouse with high polling for fast esports.",
+      "valid_until": null
+    },
+    {
+      "id": "mouse-left-old",
+      "name": "Ada Left Legacy",
+      "sku": "MX-L/01",
+      "category": "mouse",
+      "price_minor": 4900,
+      "available": true,
+      "brand": "cedar",
+      "features": [
+        "left",
+        "vertical",
+        "wireless"
+      ],
+      "compatible_with": [
+        "win"
+      ],
+      "text": "Legacy left handed vertical wireless mouse for Windows.",
+      "valid_until": 10
+    }
+  ],
+  "preferences": [
+    {
+      "id": "prior-clicks",
+      "customer": "click-sensitive",
+      "rel": "LIKES",
+      "target": "clicky",
+      "valid_from": 0,
+      "valid_until": null,
+      "inferred": true
+    },
+    {
+      "id": "click-correction",
+      "customer": "click-sensitive",
+      "rel": "DISLIKES",
+      "target": "clicky",
+      "valid_from": 10,
+      "valid_until": null,
+      "inferred": false
+    },
+    {
+      "id": "former-leather",
+      "customer": "vegan-after",
+      "rel": "LIKES",
+      "target": "leather",
+      "valid_from": 0,
+      "valid_until": 10,
+      "inferred": false
+    },
+    {
+      "id": "leather-correction",
+      "customer": "vegan-after",
+      "rel": "AVOIDS",
+      "target": "leather",
+      "valid_from": 10,
+      "valid_until": null,
+      "inferred": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "k01",
+      "category": "keyboard",
+      "text": "a silent multi device board",
+      "judgments": {
+        "key-quiet": 3,
+        "key-split": 1
+      },
+      "eligible": [
+        "key-quiet",
+        "key-split"
+      ],
+      "topics": [
+        "quiet",
+        "wireless"
+      ],
+      "customer": "click-sensitive",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "quiet"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k02",
+      "category": "keyboard",
+      "text": "clavier de voyage pliable",
+      "judgments": {
+        "key-fold": 3
+      },
+      "eligible": [
+        "key-fold"
+      ],
+      "topics": [
+        "travel",
+        "fold"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "fold"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k03",
+      "category": "keyboard",
+      "text": "blue switches for gaming",
+      "judgments": {
+        "key-click": 3
+      },
+      "eligible": [
+        "key-quiet",
+        "key-click",
+        "key-fold"
+      ],
+      "topics": [
+        "gaming",
+        "clicky"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": 8000,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k04",
+      "category": "keyboard",
+      "text": "adjustable tenting and wrist support",
+      "judgments": {
+        "key-split": 3
+      },
+      "eligible": [
+        "key-split"
+      ],
+      "topics": [
+        "split",
+        "quiet"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "split"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k05",
+      "category": "keyboard",
+      "text": "Orion Keys",
+      "judgments": {
+        "key-quiet": 3
+      },
+      "eligible": [
+        "key-quiet"
+      ],
+      "topics": [
+        "wireless",
+        "quiet"
+      ],
+      "customer": "click-sensitive",
+      "at": 20,
+      "max_price_minor": 8000,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [
+        "mac"
+      ],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k06",
+      "category": "keyboard",
+      "text": "KB-Q/01X",
+      "judgments": {
+        "key-click": 3
+      },
+      "eligible": [
+        "key-quiet",
+        "key-click",
+        "key-split",
+        "key-fold"
+      ],
+      "topics": [
+        "clicky"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "identifier",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k07",
+      "category": "keyboard",
+      "text": "teclado silencioso",
+      "judgments": {
+        "key-quiet": 3,
+        "key-split": 2
+      },
+      "eligible": [
+        "key-quiet",
+        "key-split"
+      ],
+      "topics": [
+        "quiet"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "quiet"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "k08",
+      "category": "keyboard",
+      "text": "folding keyboard for iPad",
+      "judgments": {
+        "key-fold": 3
+      },
+      "eligible": [
+        "key-fold"
+      ],
+      "topics": [
+        "fold",
+        "travel"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": 6000,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [
+        "ios"
+      ],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h01",
+      "category": "headphones",
+      "text": "train noise cancellation without animal hides",
+      "judgments": {
+        "ear-commute": 3
+      },
+      "eligible": [
+        "ear-commute"
+      ],
+      "topics": [
+        "anc",
+        "wireless"
+      ],
+      "customer": "vegan-after",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "anc"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h02",
+      "category": "headphones",
+      "text": "open back mixing monitors",
+      "judgments": {
+        "ear-studio": 3
+      },
+      "eligible": [
+        "ear-studio"
+      ],
+      "topics": [
+        "open",
+        "wired"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "open"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h03",
+      "category": "headphones",
+      "text": "NC/700-B",
+      "judgments": {
+        "ear-hide": 3
+      },
+      "eligible": [
+        "ear-commute",
+        "ear-studio",
+        "ear-hide",
+        "ear-budget"
+      ],
+      "topics": [
+        "anc"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "identifier",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h04",
+      "category": "headphones",
+      "text": "Metro Cabin",
+      "judgments": {
+        "ear-commute": 3
+      },
+      "eligible": [
+        "ear-commute"
+      ],
+      "topics": [
+        "anc"
+      ],
+      "customer": "vegan-after",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [
+        "ios"
+      ],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h05",
+      "category": "headphones",
+      "text": "lightweight headphones under forty for podcasts",
+      "judgments": {
+        "ear-budget": 3
+      },
+      "eligible": [
+        "ear-budget"
+      ],
+      "topics": [
+        "travel",
+        "wired"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": 4000,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h06",
+      "category": "headphones",
+      "text": "commuter noise cancelling leather",
+      "judgments": {
+        "ear-hide": 3,
+        "ear-commute": 1
+      },
+      "eligible": [
+        "ear-commute",
+        "ear-hide",
+        "ear-old"
+      ],
+      "topics": [
+        "anc",
+        "leather"
+      ],
+      "customer": "vegan-after",
+      "at": 4,
+      "max_price_minor": null,
+      "required_features": [
+        "anc"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h07",
+      "category": "headphones",
+      "text": "legacy noise cancellation for commuters",
+      "judgments": {
+        "ear-old": 3,
+        "ear-hide": 1
+      },
+      "eligible": [
+        "ear-commute",
+        "ear-hide",
+        "ear-old"
+      ],
+      "topics": [
+        "anc",
+        "wireless"
+      ],
+      "customer": "plain",
+      "at": 4,
+      "max_price_minor": null,
+      "required_features": [
+        "anc"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "h08",
+      "category": "headphones",
+      "text": "legacy noise cancellation for commuters",
+      "judgments": {
+        "ear-commute": 3,
+        "ear-hide": 2
+      },
+      "eligible": [
+        "ear-commute",
+        "ear-hide"
+      ],
+      "topics": [
+        "anc",
+        "wireless"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "anc"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": [
+        "ear-old"
+      ]
+    },
+    {
+      "id": "c01",
+      "category": "charger",
+      "text": "dual port travel charger for my laptop",
+      "judgments": {
+        "usb-dual": 3
+      },
+      "eligible": [
+        "usb-dual"
+      ],
+      "topics": [
+        "dual",
+        "travel"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "dual"
+      ],
+      "excluded_features": [],
+      "compatible_with": [
+        "mac"
+      ],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c02",
+      "category": "charger",
+      "text": "pocket charger below thirty dollars",
+      "judgments": {
+        "usb-mini": 3
+      },
+      "eligible": [
+        "usb-mini",
+        "usb-car"
+      ],
+      "topics": [
+        "travel",
+        "gan"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": 3000,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c03",
+      "category": "charger",
+      "text": "12V vehicle adapter",
+      "judgments": {
+        "usb-car": 3
+      },
+      "eligible": [
+        "usb-car"
+      ],
+      "topics": [
+        "car",
+        "dual"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "car"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c04",
+      "category": "charger",
+      "text": "cargador de viaje",
+      "judgments": {
+        "usb-dual": 3,
+        "usb-mini": 2
+      },
+      "eligible": [
+        "usb-mini",
+        "usb-dual"
+      ],
+      "topics": [
+        "travel",
+        "gan"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "travel"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c05",
+      "category": "charger",
+      "text": "PD-65/2",
+      "judgments": {
+        "usb-dual": 3
+      },
+      "eligible": [
+        "usb-mini",
+        "usb-dual",
+        "usb-max",
+        "usb-car"
+      ],
+      "topics": [
+        "pd",
+        "dual"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "identifier",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c06",
+      "category": "charger",
+      "text": "multiport workstation power",
+      "judgments": {
+        "usb-max": 3
+      },
+      "eligible": [
+        "usb-dual",
+        "usb-max"
+      ],
+      "topics": [
+        "multi",
+        "pd"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [
+        "win"
+      ],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c07",
+      "category": "charger",
+      "text": "chargeur compact",
+      "judgments": {
+        "usb-mini": 3,
+        "usb-dual": 1
+      },
+      "eligible": [
+        "usb-mini",
+        "usb-dual"
+      ],
+      "topics": [
+        "travel"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": 6000,
+      "required_features": [
+        "gan"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "c08",
+      "category": "charger",
+      "text": "dual port portable 65 watt",
+      "judgments": {
+        "usb-stock": 3,
+        "usb-dual": 2
+      },
+      "eligible": [
+        "usb-dual",
+        "usb-stock"
+      ],
+      "topics": [
+        "dual",
+        "pd"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "dual",
+        "pd"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": false,
+      "stale": []
+    },
+    {
+      "id": "m01",
+      "category": "mouse",
+      "text": "vertical quiet mouse for left handed designer",
+      "judgments": {
+        "mouse-left": 3
+      },
+      "eligible": [
+        "mouse-left"
+      ],
+      "topics": [
+        "left",
+        "vertical",
+        "quiet"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "left"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "m02",
+      "category": "mouse",
+      "text": "ratón portátil",
+      "judgments": {
+        "mouse-travel": 3
+      },
+      "eligible": [
+        "mouse-travel"
+      ],
+      "topics": [
+        "travel",
+        "wireless"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [
+        "ios"
+      ],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "m03",
+      "category": "mouse",
+      "text": "MX-R/02",
+      "judgments": {
+        "mouse-right": 3
+      },
+      "eligible": [
+        "mouse-left",
+        "mouse-right",
+        "mouse-travel",
+        "mouse-race"
+      ],
+      "topics": [
+        "right",
+        "vertical"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "identifier",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "m04",
+      "category": "mouse",
+      "text": "tournament esports polling",
+      "judgments": {
+        "mouse-race": 3
+      },
+      "eligible": [
+        "mouse-race"
+      ],
+      "topics": [
+        "gaming",
+        "wired"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "gaming"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "m05",
+      "category": "mouse",
+      "text": "compact silent travel clicks",
+      "judgments": {
+        "mouse-travel": 3,
+        "mouse-right": 1
+      },
+      "eligible": [
+        "mouse-right",
+        "mouse-travel"
+      ],
+      "topics": [
+        "quiet",
+        "travel"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": 6000,
+      "required_features": [
+        "quiet"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "m06",
+      "category": "mouse",
+      "text": "left handed classic ergonomic",
+      "judgments": {
+        "mouse-left-old": 3,
+        "mouse-left": 2
+      },
+      "eligible": [
+        "mouse-left",
+        "mouse-left-old"
+      ],
+      "topics": [
+        "left",
+        "vertical"
+      ],
+      "customer": "plain",
+      "at": 4,
+      "max_price_minor": null,
+      "required_features": [
+        "left"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    },
+    {
+      "id": "m07",
+      "category": "mouse",
+      "text": "left handed classic ergonomic",
+      "judgments": {
+        "mouse-left": 3
+      },
+      "eligible": [
+        "mouse-left"
+      ],
+      "topics": [
+        "left",
+        "vertical"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "left"
+      ],
+      "excluded_features": [],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": [
+        "mouse-left-old"
+      ]
+    },
+    {
+      "id": "m08",
+      "category": "mouse",
+      "text": "quiet buttons without a right only shape",
+      "judgments": {
+        "mouse-left": 3,
+        "mouse-travel": 2
+      },
+      "eligible": [
+        "mouse-left",
+        "mouse-travel"
+      ],
+      "topics": [
+        "quiet",
+        "wireless"
+      ],
+      "customer": "plain",
+      "at": 20,
+      "max_price_minor": null,
+      "required_features": [
+        "quiet"
+      ],
+      "excluded_features": [
+        "right"
+      ],
+      "compatible_with": [],
+      "mode": "terms",
+      "require_available": true,
+      "stale": []
+    }
+  ]
+}

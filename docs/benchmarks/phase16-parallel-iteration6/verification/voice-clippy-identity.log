@@ -1,0 +1,578 @@
+    Checking voice-duplex v0.1.0 (/Users/udesh/Documents/Code/voice-duplex)
+error: this `if` statement can be collapsed
+   --> src/config.rs:966:9
+    |
+966 | /         if let Some(haru) = &self.haru {
+967 | |             if !haru.library.is_file()
+968 | |                 || !std::fs::metadata(&haru.model).is_ok_and(|model| {
+969 | |                     model.is_file() && model.len() == crate::model::HARU_Q4_K_BYTES
+...   |
+978 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+966 ~         if let Some(haru) = &self.haru
+967 ~             && (!haru.library.is_file()
+968 |                 || !std::fs::metadata(&haru.model).is_ok_and(|model| {
+...
+971 |                 || haru.device.trim().is_empty()
+972 ~                 || haru.connect_timeout.is_zero())
+973 |             {
+...
+976 |                 ));
+977 ~             }
+    |
+
+error: this `if` statement can be collapsed
+    --> src/config.rs:1066:9
+     |
+1066 | /         if let Some(url) = self.store.database_url.as_deref() {
+1067 | |             if !(url.starts_with("sqlite:")
+1068 | |                 || url.starts_with("postgres://")
+1069 | |                 || url.starts_with("postgresql://")
+...    |
+1077 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1066 ~         if let Some(url) = self.store.database_url.as_deref()
+1067 ~             && !(url.starts_with("sqlite:")
+1068 |                 || url.starts_with("postgres://")
+ ...
+1075 |                 ));
+1076 ~             }
+     |
+
+error: this `if` statement can be collapsed
+    --> src/config.rs:1189:9
+     |
+1189 | /         if let Some(instructions) = &spec.instructions {
+1190 | |             if instructions.len() > 16 * 1024 {
+1191 | |                 return Err(AppError::BadRequest(
+1192 | |                     "session instructions exceed 16 KiB".to_owned(),
+...    |
+1195 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1189 ~         if let Some(instructions) = &spec.instructions
+1190 ~             && instructions.len() > 16 * 1024 {
+1191 |                 return Err(AppError::BadRequest(
+1192 |                     "session instructions exceed 16 KiB".to_owned(),
+1193 |                 ));
+1194 ~             }
+     |
+
+error: this `if` statement can be collapsed
+    --> src/config.rs:1196:9
+     |
+1196 | /         if let Some(greeting) = &spec.greeting {
+1197 | |             if greeting.len() > 2_000 {
+1198 | |                 return Err(AppError::BadRequest(
+1199 | |                     "session greeting exceeds 2000 bytes".to_owned(),
+...    |
+1202 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1196 ~         if let Some(greeting) = &spec.greeting
+1197 ~             && greeting.len() > 2_000 {
+1198 |                 return Err(AppError::BadRequest(
+1199 |                     "session greeting exceeds 2000 bytes".to_owned(),
+1200 |                 ));
+1201 ~             }
+     |
+
+error: this `if` statement can be collapsed
+    --> src/config.rs:1203:9
+     |
+1203 | /         if let Some(voice) = &spec.voice {
+1204 | |             if voice.len() > 64 {
+1205 | |                 return Err(AppError::BadRequest(
+1206 | |                     "voice name exceeds 64 characters".to_owned(),
+...    |
+1209 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1203 ~         if let Some(voice) = &spec.voice
+1204 ~             && voice.len() > 64 {
+1205 |                 return Err(AppError::BadRequest(
+1206 |                     "voice name exceeds 64 characters".to_owned(),
+1207 |                 ));
+1208 ~             }
+     |
+
+error: this `if` statement can be collapsed
+    --> src/config.rs:1210:9
+     |
+1210 | /         if let Some(language) = &spec.language {
+1211 | |             if language.len() > 35
+1212 | |                 || !language
+1213 | |                     .chars()
+...    |
+1220 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1210 ~         if let Some(language) = &spec.language
+1211 ~             && (language.len() > 35
+1212 |                 || !language
+1213 |                     .chars()
+1214 ~                     .all(|character| character.is_ascii_alphanumeric() || character == '-'))
+1215 |             {
+ ...
+1218 |                 ));
+1219 ~             }
+     |
+
+error: this `if` statement can be collapsed
+    --> src/config.rs:1388:9
+     |
+1388 | /         if let Some(voice) = &spec.voice {
+1389 | |             if !allowed.iter().any(|value| value == voice) {
+1390 | |                 return Err(AppError::BadRequest(
+1391 | |                     "the requested voice is not allowed".to_owned(),
+...    |
+1394 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1388 ~         if let Some(voice) = &spec.voice
+1389 ~             && !allowed.iter().any(|value| value == voice) {
+1390 |                 return Err(AppError::BadRequest(
+1391 |                     "the requested voice is not allowed".to_owned(),
+1392 |                 ));
+1393 ~             }
+     |
+
+error: this `if` statement can be collapsed
+   --> src/model/gemini_live.rs:579:25
+    |
+579 | /                         if let Some(response_id) = &response_id {
+580 | |                             if !GeminiBudget::note(
+581 | |                                 &mut budget.audio_bytes,
+582 | |                                 response_id,
+...   |
+594 | |                         }
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+579 ~                         if let Some(response_id) = &response_id
+580 ~                             && !GeminiBudget::note(
+581 |                                 &mut budget.audio_bytes,
+...
+592 |                                 continue;
+593 ~                             }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/model/gemini_live.rs:603:13
+    |
+603 | /             if let Some(text) = part.get("text").and_then(Value::as_str) {
+604 | |                 if !text.is_empty() {
+605 | |                     let bounded = if let Some(response_id) = &response_id {
+606 | |                         GeminiBudget::note(
+...   |
+631 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+603 ~             if let Some(text) = part.get("text").and_then(Value::as_str)
+604 ~                 && !text.is_empty() {
+605 |                     let bounded = if let Some(response_id) = &response_id {
+...
+629 |                     }
+630 ~                 }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/model/gemini_live.rs:673:9
+    |
+673 | /         if let Some(response_id) = &state.current_response_id {
+674 | |             if GeminiBudget::note(
+675 | |                 &mut budget.text_bytes,
+676 | |                 response_id,
+...   |
+687 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+673 ~         if let Some(response_id) = &state.current_response_id
+674 ~             && GeminiBudget::note(
+675 |                 &mut budget.text_bytes,
+...
+685 |                 });
+686 ~             }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/model/local_models.rs:424:25
+    |
+424 | /                         if let Some(id) = stream_id {
+425 | |                             if !engine.push(id, samples) {
+426 | |                                 let _ = send_event(&events, ModelEvent::Error {
+427 | |                                     code: "local_stt_backpressure".to_owned(),
+...   |
+432 | |                         }
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+424 ~                         if let Some(id) = stream_id
+425 ~                             && !engine.push(id, samples) {
+426 |                                 let _ = send_event(&events, ModelEvent::Error {
+...
+430 |                                 }).await;
+431 ~                             }
+    |
+
+error: manual implementation of `.is_multiple_of()`
+   --> src/model/local_models.rs:899:12
+    |
+899 |         if pcm_pending.len() % 2 != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `!pcm_pending.len().is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#manual_is_multiple_of
+    = note: `-D clippy::manual-is-multiple-of` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::manual_is_multiple_of)]`
+
+error: this `if` statement can be collapsed
+   --> src/model/mock.rs:114:25
+    |
+114 | /                         if let Some(interrupted) = response.take() {
+115 | |                             if events
+116 | |                                 .send(ModelEvent::ResponseDone {
+117 | |                                     response_id: interrupted.response_id,
+...   |
+125 | |                         }
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+114 ~                         if let Some(interrupted) = response.take()
+115 ~                             && events
+116 |                                 .send(ModelEvent::ResponseDone {
+...
+123 |                                 break;
+124 ~                             }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/model/openai_realtime.rs:529:13
+    |
+529 | /             if let Some(response_id) = &response_id {
+530 | |                 if !budget.note_audio(response_id, pcm.len(), limits.max_response_audio_bytes) {
+531 | |                     events.push(ModelEvent::Error {
+532 | |                         code: "provider_response_limit".to_owned(),
+...   |
+538 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+529 ~             if let Some(response_id) = &response_id
+530 ~                 && !budget.note_audio(response_id, pcm.len(), limits.max_response_audio_bytes) {
+531 |                     events.push(ModelEvent::Error {
+...
+536 |                     return events;
+537 ~                 }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/model/openai_realtime.rs:557:13
+    |
+557 | /             if let Some(response_id) = &response_id {
+558 | |                 if !budget.note_text(response_id, text.len(), limits.max_response_text_bytes) {
+559 | |                     events.push(ModelEvent::Error {
+560 | |                         code: "provider_response_limit".to_owned(),
+...   |
+566 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+557 ~             if let Some(response_id) = &response_id
+558 ~                 && !budget.note_text(response_id, text.len(), limits.max_response_text_bytes) {
+559 |                     events.push(ModelEvent::Error {
+...
+564 |                     return events;
+565 ~                 }
+    |
+
+error: manual implementation of `.is_multiple_of()`
+  --> src/protocol/audio.rs:57:8
+   |
+57 |     if payload_len % 2 != 0 {
+   |        ^^^^^^^^^^^^^^^^^^^^ help: replace with: `!payload_len.is_multiple_of(2)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#manual_is_multiple_of
+
+error: manual implementation of `.is_multiple_of()`
+   --> src/protocol/audio.rs:121:8
+    |
+121 |     if pcm.len() % 2 != 0 {
+    |        ^^^^^^^^^^^^^^^^^^ help: replace with: `!pcm.len().is_multiple_of(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#manual_is_multiple_of
+
+error: manual implementation of `.is_multiple_of()`
+  --> src/security/replay.rs:43:12
+   |
+43 |         if call % 256 == 0 || consumed.len() > 100_000 {
+   |            ^^^^^^^^^^^^^^^ help: replace with: `call.is_multiple_of(256)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#manual_is_multiple_of
+
+error: manual implementation of `.is_multiple_of()`
+   --> src/security/replay.rs:107:20
+    |
+107 |                 if call % 1024 == 0 {
+    |                    ^^^^^^^^^^^^^^^^ help: replace with: `call.is_multiple_of(1024)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#manual_is_multiple_of
+
+error: this `if` statement can be collapsed
+   --> src/session/runtime.rs:379:33
+    |
+379 | / ...                   if provider_ready {
+380 | | ...                       if let Err(err) = on_ready(
+381 | | ...                           &outbound_tx,
+382 | | ...                           &model,
+...   |
+390 | | ...                   }
+    | |_______________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+379 ~                                 if provider_ready
+380 ~                                     && let Err(err) = on_ready(
+381 |                                         &outbound_tx,
+...
+388 |                                         break Err(err);
+389 ~                                     }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/session/runtime.rs:465:33
+    |
+465 | / ...                   if cancel_matches(&state, generation, response_id.as_deref()) {
+466 | | ...                       if let Err(err) = interrupt_active(
+467 | | ...                           &mut state,
+468 | | ...                       &turns,
+...   |
+475 | | ...                   }
+    | |_______________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+465 ~                                 if cancel_matches(&state, generation, response_id.as_deref())
+466 ~                                     && let Err(err) = interrupt_active(
+467 |                                         &mut state,
+...
+473 |                                         break Err(err);
+474 ~                                     }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/session/runtime.rs:642:25
+    |
+642 | /                         if started && first_ready {
+643 | |                             if let Err(err) = on_ready(
+644 | |                                 &outbound_tx,
+645 | |                                 &model,
+...   |
+653 | |                         }
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+642 ~                         if started && first_ready
+643 ~                             && let Err(err) = on_ready(
+644 |                                 &outbound_tx,
+...
+651 |                                 break Err(err);
+652 ~                             }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/session/runtime.rs:690:25
+    |
+690 | /                         if started {
+691 | |                             if let Err(err) = interrupt_active(
+692 | |                                 &mut state,
+693 | |                                     &turns,
+...   |
+700 | |                         }
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+690 ~                         if started
+691 ~                             && let Err(err) = interrupt_active(
+692 |                                 &mut state,
+...
+698 |                                 break Err(err);
+699 ~                             }
+    |
+
+error: this `if` statement can be collapsed
+  --> src/session/state.rs:33:9
+   |
+33 | /         if let Some(active) = &self.active_response {
+34 | |             if active.response_id == response_id {
+35 | |                 return (active.generation, None);
+36 | |             }
+37 | |         }
+   | |_________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+   |
+33 ~         if let Some(active) = &self.active_response
+34 ~             && active.response_id == response_id {
+35 |                 return (active.generation, None);
+36 ~             }
+   |
+
+error: this `if` statement can be collapsed
+   --> src/textnorm.rs:88:17
+    |
+ 88 | /                 if let Some((whole, cents)) = number.split_once('.') {
+ 89 | |                     if cents.len() == 2 {
+ 90 | |                         output.push_str(whole);
+ 91 | |                         output.push_str(if whole == "1" {
+...   |
+101 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+ 88 ~                 if let Some((whole, cents)) = number.split_once('.')
+ 89 ~                     && cents.len() == 2 {
+ 90 |                         output.push_str(whole);
+...
+ 99 |                         continue;
+100 ~                     }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/textnorm.rs:152:9
+    |
+152 | /         if is_index_context {
+153 | |             if let Ok(value) = trimmed.parse::<u32>() {
+154 | |                 if value < 100 {
+155 | |                     output.push_str(&number_word(value));
+...   |
+163 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+152 ~         if is_index_context
+153 ~             && let Ok(value) = trimmed.parse::<u32>() {
+154 |                 if value < 100 {
+...
+161 |                 }
+162 ~             }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/textnorm.rs:153:13
+    |
+153 | /             if let Ok(value) = trimmed.parse::<u32>() {
+154 | |                 if value < 100 {
+155 | |                     output.push_str(&number_word(value));
+156 | |                     if word.ends_with(char::is_whitespace) {
+...   |
+162 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+153 ~             if let Ok(value) = trimmed.parse::<u32>()
+154 ~                 && value < 100 {
+155 |                     output.push_str(&number_word(value));
+...
+160 |                     continue;
+161 ~                 }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/tools.rs:230:5
+    |
+230 | /     if let Some(enum_values) = object.get("enum").and_then(Value::as_array) {
+231 | |         if !enum_values.iter().any(|allowed| allowed == value) {
+232 | |             return Err(ToolError::InvalidArguments(format!(
+233 | |                 "{path} is not one of the allowed values"
+...   |
+236 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+230 ~     if let Some(enum_values) = object.get("enum").and_then(Value::as_array)
+231 ~         && !enum_values.iter().any(|allowed| allowed == value) {
+232 |             return Err(ToolError::InvalidArguments(format!(
+233 |                 "{path} is not one of the allowed values"
+234 |             )));
+235 ~         }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/tools.rs:237:5
+    |
+237 | /     if let Some(required) = object.get("required").and_then(Value::as_array) {
+238 | |         if let Some(value) = value.as_object() {
+239 | |             for name in required.iter().filter_map(Value::as_str) {
+240 | |                 if !value.contains_key(name) {
+...   |
+247 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+237 ~     if let Some(required) = object.get("required").and_then(Value::as_array)
+238 ~         && let Some(value) = value.as_object() {
+239 |             for name in required.iter().filter_map(Value::as_str) {
+...
+245 |             }
+246 ~         }
+    |
+
+error: could not compile `voice-duplex` (lib) due to 29 previous errors

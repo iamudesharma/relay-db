@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 11.69s
+     Running tests/phase11_graphrag.rs (target/phase10-runtime-qa/debug/deps/phase11_graphrag-a478ac55523af68d)
+
+running 2 tests
+test provider_is_optional_and_never_changes_source_bytes ... ok
+test staged_jobs_resume_and_only_current_published_sources_supply_evidence ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+

@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-30T04:32:14.906436+00:00",
+  "binary_sha256": "422fdd0a7229e5de567170254fe1b8be6320954af16307cb8baa8878cdaefafb",
+  "source_sha256": {
+    "Cargo.lock": "68ce5e0eb289b558cb70ebec955f445325f10829f71659f15a92ffbf0cc03574",
+    "crates/relay-storage-native/Cargo.toml": "0535174f39ea10372c1e9f811569cba905e7c32031cc99fc51006b7273834c44",
+    "crates/relay-storage-native/examples/shared_domain.rs": "eb22eb736a3f9b3ef8470598a789185c5430a25eb4da5b03189253a70206efdc",
+    "crates/relay-storage-native/src/backup.rs": "522ed62358c9340c6c0447a3d235daab316cc0682af15750df9fd64e0017010b",
+    "crates/relay-storage-native/src/btree.rs": "88413408a83d731bcb50a6bf8dfa354551c9c9f681dedff987587f4502e50be5",
+    "crates/relay-storage-native/src/budget.rs": "9ea79dd5d24f0be59376a9f70cac5b03118110d75f46a3d99df72d1b7d4e9789",
+    "crates/relay-storage-native/src/crc.rs": "031db807d898a83de5b679214acd563904180aef6d082c682b933c56a35e1e00",
+    "crates/relay-storage-native/src/engine.rs": "9075b13fbcfa85cc295b82a7fe42f313e985eafab42044fd1a966b74c321d8f9",
+    "crates/relay-storage-native/src/error.rs": "1eaac3f4253255b0e0c5f60731ee9157a9e172b328626931206864b7e6618bb2",
+    "crates/relay-storage-native/src/lib.rs": "9702fb42d0f7e43036e7b603681ee24997c88486830f269652284f2281dada0e",
+    "crates/relay-storage-native/src/page.rs": "31765abf055f8204b13fbd49a373fc5c72347edc7209eaaccb40c117948d1227",
+    "crates/relay-storage-native/src/pager.rs": "2380eeac3c12fa7b20c224e38868b1876708c2d527320c347f9a2da48983b8af",
+    "crates/relay-storage-native/src/secondary.rs": "cb1dc1347e25dc96016cfb60fe74233fbb917f1bc1f1cb20e941523dfeb54be9",
+    "crates/relay-storage-native/src/shared_wal/domain.rs": "c9964589ad1c68adf9250b2049df4f70f2c1a2b83e546184eee1adf80ed2b767",
+    "crates/relay-storage-native/src/shared_wal.rs": "beda1d96158e89a705a69fe0a717af8fb2c4ca57d5c4f65bc7228432922f928e",
+    "crates/relay-storage-native/src/vfs.rs": "ec923e281cb849625f376c63f74533528c344eec8b26699a3d6c50b518d5dfb4",
+    "crates/relay-storage-native/src/wal.rs": "91355331c48ad7e6180bd6f04de15e97614d28505296a838efb433130b7f3dd2"
+  },
+  "condition": "Concurrent beyond-RAM seeding and workspace validation",
+  "finish_utc": "2026-11-30T04:33:20.946121+00:00"
+}

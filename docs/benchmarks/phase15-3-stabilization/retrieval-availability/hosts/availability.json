@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-02T06:21:43.924786+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "logical_cpus": 10,
+  "free_bytes": 14827520000,
+  "benchmark_environment_key_count": 0,
+  "ssh_files_checked": 1,
+  "matching_ssh_aliases": 0,
+  "dedicated_runners": [],
+  "authorized_target_identified": false,
+  "scope": "Read-only local configuration review. No remote access attempted or benchmark host provisioned."
+}

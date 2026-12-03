@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "otool",
+    "-L",
+    "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration3-native/release/relaydb"
+  ],
+  "exit_code": 0
+}

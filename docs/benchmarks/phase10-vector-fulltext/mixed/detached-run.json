@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-01T10:47:50.712028+00:00",
+  "supervisor_pid": 16321,
+  "sid": 16321,
+  "launching_pid": 16320,
+  "command": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase10-vector-fulltext/mixed/observe.py",
+    "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase10-vector-fulltext/mixed/sustained-complete.jsonl",
+    "/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase10-vector-fulltext/mixed/host-complete.jsonl",
+    "sqlite/search_mixed/64/1200",
+    "native/search_mixed/64/1200"
+  ],
+  "binary_sha256": "ed0887b556ee7ce9497831e6b60c19c5a4a8821baa388562e2b21dda9e35918a",
+  "process_observation": {
+    "utc": "2026-12-01T10:48:03+00:00",
+    "pid": 16321,
+    "ppid": 1,
+    "pgid": 16321,
+    "source": "ps -o pid,ppid,pgid,etime,comm -p 16321"
+  },
+  "source_archive_sha256": "d24ba21562119ce48170dc84c56fc7186102cd6f1e68f69e619fb072ecad6a21",
+  "source_inventory_sha256": "5e3f4b03d2793470addaa77032ffae2f157bf2b9324b7dfb9563787d58ba8abd",
+  "source_archive_path": "../runtime/candidate/source.tar.gz"
+}

@@ -1,0 +1,76 @@
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling syn v3.0.10
+   Compiling generic-array v0.14.7
+   Compiling shlex v2.0.1
+   Compiling typenum v1.20.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling cc v1.12.0
+   Compiling serde_core v1.0.229
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling libsqlite3-sys v0.40.0
+   Compiling zmij v1.0.23
+   Compiling bitflags v2.13.2
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.2
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling rustix v1.1.6
+   Compiling serde_json v1.0.154
+   Compiling getrandom v0.3.4
+   Compiling thiserror v2.0.21
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.2.17
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.18
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.16.6
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling rusqlite v0.42.0
+   Compiling fs2 v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling hex v0.4.3
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0277]: the trait bound `usize: FromSql` is not satisfied
+   --> crates/relay-core/examples/phase10_fulltext.rs:99:28
+    |
+ 99 |             |r| r.get::<_, usize>(0),
+    |                   ---      ^^^^^ the trait `FromSql` is not implemented for `usize`
+    |                   |
+    |                   required by a bound introduced by this call
+    |
+    = help: the following other types implement trait `FromSql`:
+              f32
+              f64
+              i16
+              i32
+              i64
+              i8
+              isize
+              u16
+            and 2 others
+note: required by a bound in `Row::<'_>::get`
+   --> /Users/udesh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.42.0/src/row.rs:285:32
+    |
+285 |     pub fn get<I: RowIndex, T: FromSql>(&self, idx: I) -> Result<T> {
+    |                                ^^^^^^^ required by this bound in `Row::<'_>::get`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `relay-core` (example "phase10_fulltext") due to 1 previous error

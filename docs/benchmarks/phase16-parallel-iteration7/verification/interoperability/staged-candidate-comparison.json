@@ -1,0 +1,16 @@
+{
+  "dual": {
+    "staged_archive": "target/phase16-iteration7-packages/dual/relaydb-0.1.0-aarch64-apple-darwin.zip",
+    "release": "target/phase16-iteration7-release/release/relaydb",
+    "staged_executable_sha256": "42ac90434752d948681be4b312bb1672d5c91df57fd97002fa1dcf8fe535d988",
+    "release_sha256": "42ac90434752d948681be4b312bb1672d5c91df57fd97002fa1dcf8fe535d988",
+    "matches": true
+  },
+  "native": {
+    "staged_archive": "target/phase16-iteration7-packages/native/relaydb-0.1.0-aarch64-apple-darwin.zip",
+    "release": "target/phase16-iteration7-native/release/relaydb",
+    "staged_executable_sha256": "a4276d799b5118b38de80c0b2f79ffc8903994acb9c319f8449c9951f3bb77cd",
+    "release_sha256": "a4276d799b5118b38de80c0b2f79ffc8903994acb9c319f8449c9951f3bb77cd",
+    "matches": true
+  }
+}

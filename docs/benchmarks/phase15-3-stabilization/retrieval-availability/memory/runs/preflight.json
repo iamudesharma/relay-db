@@ -1,0 +1,45 @@
+{
+  "host_class": "shared local developer environment",
+  "logical_cpus": 10,
+  "free_bytes": 13611819008,
+  "samples": [
+    {
+      "utc": "2026-12-02T06:37:41.066071+00:00",
+      "load": [
+        3.431640625,
+        4.04736328125,
+        5.15087890625
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                     4230.",
+          "Pages occupied by compressor:                 410122.",
+          "Pageouts:                                    7258659.",
+          "Swapins:                                    59175089.",
+          "Swapouts:                                   64206351."
+        ],
+        "compiler_processes": 0
+      }
+    },
+    {
+      "utc": "2026-12-02T06:37:49.128341+00:00",
+      "load": [
+        3.12451171875,
+        3.96240234375,
+        5.10791015625
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                     3969.",
+          "Pages occupied by compressor:                 395138.",
+          "Pageouts:                                    7258659.",
+          "Swapins:                                    59175141.",
+          "Swapouts:                                   64206351."
+        ],
+        "compiler_processes": 0
+      }
+    }
+  ]
+}

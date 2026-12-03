@@ -1,0 +1,8 @@
+
+running 1 test
+{"capacity_refusals":1,"real_session_target":2,"running":1}
+{"capacity_refusals":3,"real_session_target":4,"running":1}
+test local_models_end_to_end_smoke ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.02s
+

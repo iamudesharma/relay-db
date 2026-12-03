@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-12-01T05:54:25.906545+00:00",
+  "completed_utc": "2026-12-01T05:58:35.590512+00:00",
+  "archive_sha256": "fa5e8903648cb9fcafcbc265042b40f4e2da871f27a2fe345d15333b5c16feb3",
+  "source_file_count": 193,
+  "source_manifest": "../../phase9-graph/qualified-source.json",
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "-j1",
+    "--release",
+    "--manifest-path",
+    "experiments/native-storage/Cargo.toml",
+    "--features",
+    "http-qualification",
+    "--example",
+    "storage_lab"
+  ],
+  "root": "/Users/udesh/Documents/Code/relay-db/target/phase9-validation",
+  "target_dir": "/Users/udesh/Documents/Code/relay-db/target/phase86-http-build",
+  "private_executable": "/Users/udesh/Documents/Code/relay-db/target/phase86-http-private-yq9dii0s/storage_lab",
+  "private_binary_sha256": "a3306e217a1d1b6c56a03517677f43b9f73f5b230b412407583cb787e459c9d0",
+  "build_binary_sha256": "a3306e217a1d1b6c56a03517677f43b9f73f5b230b412407583cb787e459c9d0",
+  "machine_clock_ns_per_mach_tick": [
+    125,
+    3
+  ]
+}

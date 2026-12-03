@@ -1,0 +1,12 @@
+--- scripts/phase11/mixed.py
++++ scripts/phase11/mixed.py
+@@ -278,7 +278,8 @@
+                     'rates':a.rates, 'screen_seconds':a.seconds, 'sustained_seconds':a.sustained})
+         with db.running(operator=True):
+             tenants = [TenantLoad(n, db.clients[n]) for n in TENANTS]
+-            await asyncio.gather(*(tenant.seed() for tenant in tenants))
++            for tenant in tenants:
++                await tenant.seed()
+             best = None
+             serial = 0
+             for rate in a.rates:

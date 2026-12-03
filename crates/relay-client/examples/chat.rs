@@ -67,6 +67,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     Message::EphemeralUpdate { .. }
                     | Message::TenantEvents { .. }
                     | Message::VoiceCancelled { .. }
+                    | Message::ReactiveChanges { .. }
                     | Message::VoiceFrame { .. } => {}
                 }
             }

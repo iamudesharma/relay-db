@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-01T12:29:54.409600+00:00",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "binary": "target/phase10-runtime-qa/release/examples/phase10_1_planner",
+  "binary_sha256": "15e12c75057dcf52c378dc71381ef02c0dd1fe698da3ac5a5edee267b49837da",
+  "sources": {
+    "/Users/udesh/Documents/Code/relay-db/scripts/phase10_1/ann.py": "0685eb1421557c91a868716e8f165172cf1f10c32b75f69a446fd4724cb3d588",
+    "experiments/native-storage/examples/phase10_1_planner.rs": "5e962883d3643ff420bab74d3c7c654eaaf9db5c0cbd0118d43546689883d877",
+    "crates/relay-core/src/retrieval_vector/quantized.rs": "d138d88c5244d4fdf3f191bf132ad84bc5146026c89ccd853e3cd084402f714e",
+    "crates/relay-core/src/retrieval_vector/mod.rs": "1de3ca2786210966875bcecd8a12d241d7cf2c52c7614ce3951ebdbb463649c9",
+    "crates/relay-core/src/retrieval_vector/snapshot.rs": "94f1de89227aa4c140660b9d4eba2a482e7e487a2da98c4ce716fdbaa60c07d1",
+    "crates/relay-core/src/retrieval_vector/tests.rs": "543fce596a3e56903aa32d63dbcae2d976fc2cc3a61d1cca41958e529883023d",
+    "experiments/native-storage/Cargo.lock": "b51c7b74fa258d67eaabf4736a0632cc0cb6ce64dd75296875f24efded4c8469"
+  },
+  "source_data": {
+    "target/phase10-vector-data/esci-products.f32": "ecc4d566974c503e093cb3750aac2aa882f33d8f7f10bfe7bd195b1fbc3b4afe",
+    "target/phase10-vector-data/esci-heldout.f32": "ca0df8a571a0bd29504a58545ed9567058985298b24cdf332c05491ebef07c6f"
+  },
+  "splits": {
+    "uniform": {
+      "historical_replay": [
+        0,
+        16
+      ],
+      "development": [
+        16,
+        32
+      ],
+      "heldout": [
+        32,
+        64
+      ]
+    },
+    "esci": {
+      "heldout": [
+        32,
+        64
+      ]
+    }
+  },
+  "basis_points": [
+    1,
+    10,
+    100,
+    500,
+    1000,
+    2500,
+    5000,
+    10000
+  ]
+}

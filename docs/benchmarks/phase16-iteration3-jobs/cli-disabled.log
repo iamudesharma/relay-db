@@ -1,0 +1,14 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.70s
+     Running tests/durable_jobs.rs (target/iteration2-jobs/debug/deps/durable_jobs-b551c1c8377ca71e)
+
+running 1 test
+test local_capabilities_follow_the_jobs_build_flag ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+

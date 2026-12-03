@@ -1,11 +1,13 @@
+#[cfg(feature = "sqlite-backend")]
+use crate::{credentials::unix_seconds, storage::Scope, voice};
+#[cfg(feature = "sqlite-backend")]
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::{
-    Error, Result, SessionFence, VoiceTurn, credentials::unix_seconds, storage::Scope, voice,
-};
+use crate::{Error, Result, SessionFence, VoiceTurn};
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const MIGRATION: &str = "
 ALTER TABLE voice_transitions ADD COLUMN played_ms INTEGER;
 ALTER TABLE voice_sessions ADD COLUMN lease_token TEXT;
@@ -130,6 +132,11 @@ pub enum VoiceAction {
     SnapshotRead {
         session_id: String,
     },
+    MemoryDelete {
+        fence: SessionFence,
+        lease: Option<String>,
+        id: String,
+    },
     MemoryPut {
         fence: SessionFence,
         lease: Option<String>,
@@ -190,12 +197,95 @@ impl std::fmt::Debug for VoiceAction {
 impl VoiceAction {
     pub(crate) fn provider_fence(&self) -> Option<&SessionFence> {
         match self {
-            Self::MemoryPut { fence, .. }
+            Self::MemoryDelete { fence, .. }
+            | Self::MemoryPut { fence, .. }
             | Self::SnapshotPut { fence, .. }
             | Self::ToolReconcile { fence, .. }
             | Self::ToolBegin { fence, .. } => Some(fence),
             _ => None,
         }
+    }
+
+    pub(crate) fn retained_bytes(&self) -> Result<usize> {
+        let optional = |s: &Option<String>| s.as_ref().map_or(0, String::capacity);
+        let json = |v: &Value| crate::native_resources::retained_json(v, 0);
+        let owned = match self {
+            Self::Acquire {
+                fence, previous, ..
+            } => fence.retained_bytes() + optional(previous),
+            Self::Release { fence, lease } => fence.retained_bytes() + lease.capacity(),
+            Self::PlaybackAck { fence, lease, .. } => fence.retained_bytes() + optional(lease),
+            Self::PlaybackRead { fence } => fence.retained_bytes(),
+            Self::SnapshotPut {
+                fence,
+                lease,
+                value,
+                ..
+            } => fence.retained_bytes() + optional(lease) + json(value)?,
+            Self::SnapshotRead { session_id } => session_id.capacity(),
+            Self::MemoryDelete { fence, lease, id } => {
+                fence.retained_bytes() + optional(lease) + id.capacity()
+            }
+            Self::MemoryPut {
+                fence,
+                lease,
+                id,
+                text,
+                embedding,
+            } => {
+                fence.retained_bytes()
+                    + optional(lease)
+                    + id.capacity()
+                    + text.capacity()
+                    + embedding.capacity() * size_of::<f64>()
+            }
+            Self::Context {
+                session_id,
+                query_embedding,
+                ..
+            } => {
+                session_id.capacity()
+                    + query_embedding
+                        .as_ref()
+                        .map_or(0, |v| v.capacity() * size_of::<f64>())
+            }
+            Self::ToolBegin {
+                fence,
+                lease,
+                id,
+                tool,
+                arguments,
+            } => {
+                fence.retained_bytes()
+                    + optional(lease)
+                    + id.capacity()
+                    + tool.capacity()
+                    + json(arguments)?
+            }
+            Self::ToolFinish {
+                session_id,
+                id,
+                claim,
+                result,
+                ..
+            } => session_id.capacity() + id.capacity() + claim.capacity() + json(result)?,
+            Self::ToolReconcile {
+                fence,
+                lease,
+                id,
+                external_id,
+                result,
+                ..
+            } => {
+                fence.retained_bytes()
+                    + lease.capacity()
+                    + id.capacity()
+                    + external_id.capacity()
+                    + json(result)?
+            }
+            Self::ToolRead { session_id, id } => session_id.capacity() + id.capacity(),
+        };
+        Ok(size_of::<Self>() + owned)
     }
 
     pub(crate) fn is_read(&self) -> bool {
@@ -215,6 +305,7 @@ impl VoiceAction {
             | Self::PlaybackAck { fence, .. }
             | Self::PlaybackRead { fence }
             | Self::SnapshotPut { fence, .. }
+            | Self::MemoryDelete { fence, .. }
             | Self::MemoryPut { fence, .. }
             | Self::ToolBegin { fence, .. }
             | Self::ToolReconcile { fence, .. } => &fence.session_id,
@@ -226,6 +317,7 @@ impl VoiceAction {
     }
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn lease_check(
     db: &Connection,
     scope: &Scope,
@@ -248,6 +340,7 @@ pub(crate) fn lease_check(
     }
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn bump(db: &Connection, scope: &Scope) -> Result<i64> {
     Ok(db.query_row(
         "INSERT INTO voice_context_versions VALUES (?1,?2,1)
@@ -282,13 +375,14 @@ pub(crate) fn validate_alignment(text: &str, alignment: &[AlignmentPoint]) -> Re
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn random_id() -> Result<String> {
     let mut bytes = [0; 16];
     getrandom::fill(&mut bytes).map_err(|_| Error::Random)?;
     Ok(hex::encode(bytes))
 }
 
-fn name(value: &str) -> Result<()> {
+pub(crate) fn name(value: &str) -> Result<()> {
     if value.is_empty() || value.len() > 128 || value.contains('\0') {
         return Err(Error::Invalid(
             "identifiers must be 1–128 bytes without NUL",
@@ -297,6 +391,7 @@ fn name(value: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn aligned(
     db: &Connection,
     scope: &Scope,
@@ -312,7 +407,7 @@ fn aligned(
     Ok((turn, serde_json::from_str(&alignment)?, played))
 }
 
-fn playback(
+pub(crate) fn playback(
     turn: VoiceTurn,
     alignment: &[AlignmentPoint],
     played_ms: u32,
@@ -339,6 +434,7 @@ fn playback(
     })
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn validate_playback(
     db: &Connection,
     scope: &Scope,
@@ -352,6 +448,7 @@ pub(crate) fn validate_playback(
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn confirm_playback(
     db: &Connection,
     scope: &Scope,
@@ -381,7 +478,7 @@ pub(crate) fn confirm_playback(
     Ok(report)
 }
 
-fn encode_value(mut value: Value) -> Result<String> {
+pub(crate) fn encode_value(mut value: Value) -> Result<String> {
     value.sort_all_objects();
     let encoded = serde_json::to_string(&value)?;
     if encoded.len() > 16 * 1024 {
@@ -390,6 +487,7 @@ fn encode_value(mut value: Value) -> Result<String> {
     Ok(encoded)
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn snapshot(db: &Connection, scope: &Scope, id: &str) -> Result<Option<VoiceSnapshot>> {
     let row = db.query_row(
         "SELECT version,body FROM voice_snapshots WHERE tenant_id=?1 AND partition_id=?2 AND session_id=?3",
@@ -404,6 +502,7 @@ fn snapshot(db: &Connection, scope: &Scope, id: &str) -> Result<Option<VoiceSnap
     .transpose()
 }
 
+#[cfg(feature = "sqlite-backend")]
 struct StoredTool {
     tool: String,
     args: String,
@@ -413,6 +512,7 @@ struct StoredTool {
     result: Option<String>,
 }
 
+#[cfg(feature = "sqlite-backend")]
 impl StoredTool {
     fn public(self, claimed: bool) -> Result<ToolCall> {
         Ok(ToolCall {
@@ -427,6 +527,7 @@ impl StoredTool {
     }
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn tool_call(
     db: &Connection,
     scope: &Scope,
@@ -453,6 +554,7 @@ fn tool_call(
         .optional()?)
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn finalize_tool(
     db: &Connection,
     scope: &Scope,
@@ -479,7 +581,7 @@ fn finalize_tool(
     Ok(VoiceResult::Tool(call.public(false)?))
 }
 
-fn unit(mut vector: Vec<f64>) -> Result<Vec<f64>> {
+pub(crate) fn unit(mut vector: Vec<f64>) -> Result<Vec<f64>> {
     if vector.is_empty() || vector.len() > 256 || vector.iter().any(|n| !n.is_finite()) {
         return Err(Error::Invalid("embeddings need 1 to 256 finite components"));
     }
@@ -498,6 +600,7 @@ fn unit(mut vector: Vec<f64>) -> Result<Vec<f64>> {
     Ok(vector)
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn context(
     db: &Connection,
     scope: &Scope,
@@ -622,6 +725,7 @@ fn context(
 }
 
 /// Returns the old fence to cancel after committing a lease takeover/release.
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn run(
     db: &Connection,
     scope: &Scope,
@@ -728,6 +832,19 @@ pub(crate) fn run(
                 version,
                 value: serde_json::from_str(&encoded)?,
             }))
+        }
+        VoiceAction::MemoryDelete { fence, lease, id } => {
+            lease_check(db, scope, &fence, lease.as_deref())?;
+            name(&id)?;
+            let conversation = voice::session(db, scope, &fence.session_id)?.conversation_id;
+            let changed = db.execute(
+                "DELETE FROM voice_memories WHERE tenant_id=?1 AND partition_id=?2 AND conversation_id=?3 AND id=?4",
+                params![scope.tenant,scope.partition,conversation,id],
+            )?;
+            if changed > 0 {
+                bump(db, scope)?;
+            }
+            VoiceResult::Applied
         }
         VoiceAction::MemoryPut {
             fence,

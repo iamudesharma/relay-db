@@ -1,0 +1,4 @@
+2026-12-01T02:28:28.293290+00:00 cargo clippy --locked --offline -j1 -p relay-core --all-features --all-targets -- -D warnings
+    Blocking waiting for file lock on build directory
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5m 02s

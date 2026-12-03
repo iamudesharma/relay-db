@@ -1,0 +1,44 @@
+--- a/crates/relay-core/examples/phase10_fulltext.rs
++++ b/crates/relay-core/examples/phase10_fulltext.rs
+@@ -27,7 +27,7 @@
+ fn main() -> Outcome<()> {
+     let args: Vec<_> = std::env::args().collect();
+     if args.len() != 3 {
+-        return Err("usage: phase10_fulltext relay|fts5|fts5-rank BEIR_DIRECTORY".into());
++        return Err("usage: phase10_fulltext relay|fts5 BEIR_DIRECTORY".into());
+     }
+     let root = Path::new(&args[2]);
+     let mut judged = BTreeSet::new();
+@@ -58,7 +58,7 @@
+     }
+     let relay = match args[1].as_str() {
+         "relay" => true,
+-        "fts5" | "fts5-rank" => false,
++        "fts5" => false,
+         _ => return Err("unknown backend".into()),
+     };
+     let start = Instant::now();
+@@ -121,11 +121,7 @@
+                 .map(|s| format!("\"{}\"", s.replace('"', "\"\"")))
+                 .collect::<Vec<_>>()
+                 .join(" OR ");
+-            db.prepare_cached(if args[1] == "fts5-rank" {
+-                "SELECT CAST(rowid AS TEXT) FROM docs WHERE docs MATCH ?1 ORDER BY rank LIMIT 10"
+-            } else {
+-                "SELECT CAST(rowid AS TEXT) AS id FROM docs WHERE docs MATCH ?1 ORDER BY rank,id LIMIT 10"
+-            })?
++            db.prepare_cached("SELECT CAST(rowid AS TEXT) AS id FROM docs WHERE docs MATCH ?1 ORDER BY rank,id LIMIT 10")?
+                 .query_map([query],|r|r.get(0))?.collect::<rusqlite::Result<_>>()?
+         };
+         let elapsed = search_start.elapsed().as_nanos();
+--- a/docs/benchmarks/phase10-vector-fulltext/text/bench.py
++++ b/docs/benchmarks/phase10-vector-fulltext/text/bench.py
+@@ -62,7 +62,7 @@
+                 "machine":platform.uname()._asdict(),"rustc":subprocess.check_output(["rustc","-Vv"],text=True),
+                 "binary":str(args.example),"binary_sha256":sha(args.example),
+                 "source_sha256":{str(p):sha(p) for p in source},"corpus_sha256":{p.name:sha(p) for p in [args.corpus/"corpus.jsonl",args.corpus/"queries.jsonl",qrels]},
+-                "order":["relay","fts5","fts5-rank","tantivy","tantivy","fts5-rank","fts5","relay"],"k":10}
++                "order":["relay","fts5","tantivy","tantivy","fts5","relay"],"k":10}
+     (output/"configuration.json").write_text(json.dumps(manifest,indent=2)+"\n")
+     with (output/"summary.jsonl").open("x",buffering=1) as summary:
+         for i, backend in enumerate(manifest["order"],1):

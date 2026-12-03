@@ -1,0 +1,460 @@
+{
+  "configuration": {
+    "event": "configuration",
+    "binary_sha256": "fff7afae33b5364db3bf9bc0bf9239da4a691b48555ab536a5b41d5abb0692ef",
+    "driver_sha256": "0013966f416db77074815e91d7ae14d03cd180aec57d0f30a472712242782f83",
+    "backend": "sqlite",
+    "seed": 522031,
+    "shards": 4,
+    "readers_per_shard": 1,
+    "max_distractors": 10000,
+    "holdouts": 8,
+    "request_spacing_ms": 12.5,
+    "graph_identity_filter": true,
+    "transport": "authenticated_loopback_http",
+    "sqlite_durability": "wal_full",
+    "native_durability": null,
+    "corpus_id_order": "runtime-random 128-bit cursor measured for each corpus"
+  },
+  "population": [
+    {
+      "event": "population",
+      "rows": 1041,
+      "distractor_rows": 1000,
+      "new_distractor_rows": 1000,
+      "seconds": 13.34127079200698
+    },
+    {
+      "event": "population",
+      "rows": 10041,
+      "distractor_rows": 10000,
+      "new_distractor_rows": 9000,
+      "seconds": 125.29559783299919
+    }
+  ],
+  "host": [
+    {
+      "event": "host",
+      "position": "before",
+      "machine": {
+        "cpu": "Apple M1 Pro",
+        "model": "MacBookPro18,3",
+        "architecture": "arm64",
+        "logical_cpus": 10,
+        "physical_ram_bytes": "17179869184",
+        "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+        "os_version": "27.2.1",
+        "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1826135496  29355648    99%    /System/Volumes/Data",
+        "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+        "host_load_1_5_15": [
+          3.82861328125,
+          7.7294921875,
+          7.6572265625
+        ],
+        "power": "Now drawing from 'AC Power'",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "storage": {
+          "FileSystemPersonality": null,
+          "FilesystemType": "apfs",
+          "BusProtocol": "Apple Fabric",
+          "MediaName": "",
+          "SolidState": true,
+          "Internal": true,
+          "TotalSize": 994662584320
+        }
+      },
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                     4344.",
+          "Pages occupied by compressor:                 346473.",
+          "Pageouts:                                    7252730.",
+          "Swapins:                                    58804976.",
+          "Swapouts:                                   63827074."
+        ],
+        "compiler_processes": 0
+      }
+    },
+    {
+      "event": "host",
+      "position": "after",
+      "load": [
+        3.9296875,
+        6.11572265625,
+        6.99560546875
+      ],
+      "pressure": {
+        "vm_stat": [
+          "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+          "Pages free:                                     8422.",
+          "Pages occupied by compressor:                 364983.",
+          "Pageouts:                                    7252737.",
+          "Swapins:                                    58808150.",
+          "Swapouts:                                   63827074."
+        ],
+        "compiler_processes": 0
+      }
+    }
+  ],
+  "process_samples": [
+    {
+      "event": "process_sample",
+      "rows": 1041,
+      "server": {
+        "virtual_bytes": 500577665024,
+        "resident_bytes": 17694720,
+        "total_user": 28253751,
+        "total_system": 31432157,
+        "threads_user": 28201296,
+        "threads_system": 31344246,
+        "policy": 1,
+        "faults": 1498,
+        "pageins": 0,
+        "cow_faults": 116,
+        "messages_sent": 47,
+        "messages_received": 23,
+        "mach_syscalls": 221,
+        "unix_syscalls": 269186,
+        "context_switches": 33423,
+        "threads": 16,
+        "running_threads": 0,
+        "priority": 31,
+        "physical_footprint_bytes": 8585672
+      }
+    },
+    {
+      "event": "process_sample",
+      "rows": 10041,
+      "server": {
+        "virtual_bytes": 500598374400,
+        "resident_bytes": 18661376,
+        "total_user": 228169964,
+        "total_system": 325575472,
+        "threads_user": 228043397,
+        "threads_system": 325369345,
+        "policy": 1,
+        "faults": 2011,
+        "pageins": 0,
+        "cow_faults": 116,
+        "messages_sent": 64,
+        "messages_received": 23,
+        "mach_syscalls": 386,
+        "unix_syscalls": 2927914,
+        "context_switches": 465266,
+        "threads": 25,
+        "running_threads": 0,
+        "priority": 31,
+        "physical_footprint_bytes": 10420704
+      }
+    }
+  ],
+  "labeled_targets_beyond_prefix": {
+    "1041": 22,
+    "10041": 24
+  },
+  "profiles": [
+    {
+      "rows": 1041,
+      "profile": "broad_lexical",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 2,
+      "labeled": 24,
+      "returned": 64,
+      "incomplete": 8,
+      "mean_ndcg": 0.0740204777414663,
+      "p50_ms": 3.6995,
+      "p95_ms": 9.337542,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "broad_semantic",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 64,
+      "incomplete": 8,
+      "mean_ndcg": 0.9715344855530231,
+      "p50_ms": 3.501333,
+      "p95_ms": 4.89675,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "broad_temporal",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 8,
+      "labeled": 16,
+      "returned": 64,
+      "incomplete": 8,
+      "mean_ndcg": 0.3030069587185672,
+      "p50_ms": 2.834208,
+      "p95_ms": 3.323375,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "graph_assisted",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 24,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.2185,
+      "p95_ms": 2.72975,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "scoped_hybrid",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 24,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.102625,
+      "p95_ms": 4.941709,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "scoped_lexical",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 9,
+      "labeled": 24,
+      "returned": 9,
+      "incomplete": 0,
+      "mean_ndcg": 0.375,
+      "p50_ms": 2.160958,
+      "p95_ms": 5.032167,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "scoped_semantic",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 24,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.022875,
+      "p95_ms": 4.54375,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 1041,
+      "profile": "scoped_temporal",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 16,
+      "labeled": 16,
+      "returned": 16,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.069667,
+      "p95_ms": 4.885375,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "broad_lexical",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 2,
+      "labeled": 24,
+      "returned": 64,
+      "incomplete": 8,
+      "mean_ndcg": 0.0740204777414663,
+      "p50_ms": 4.024125,
+      "p95_ms": 8.455792,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "broad_semantic",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 64,
+      "incomplete": 8,
+      "mean_ndcg": 0.9715344855530231,
+      "p50_ms": 3.815292,
+      "p95_ms": 4.565417,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "broad_temporal",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 8,
+      "labeled": 16,
+      "returned": 64,
+      "incomplete": 8,
+      "mean_ndcg": 0.3030069587185672,
+      "p50_ms": 3.031708,
+      "p95_ms": 4.250208,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "graph_assisted",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 24,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.929584,
+      "p95_ms": 6.254042,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "scoped_hybrid",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 24,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.472625,
+      "p95_ms": 5.472042,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "scoped_lexical",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 9,
+      "labeled": 24,
+      "returned": 9,
+      "incomplete": 0,
+      "mean_ndcg": 0.375,
+      "p50_ms": 2.363042,
+      "p95_ms": 11.065083,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "scoped_semantic",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 24,
+      "labeled": 24,
+      "returned": 24,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 3.758875,
+      "p95_ms": 6.605708,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    },
+    {
+      "rows": 10041,
+      "profile": "scoped_temporal",
+      "attempts": 8,
+      "outcomes": {
+        "ok": 8
+      },
+      "hits": 16,
+      "labeled": 16,
+      "returned": 16,
+      "incomplete": 0,
+      "mean_ndcg": 1.0,
+      "p50_ms": 2.324459,
+      "p95_ms": 5.390875,
+      "stale": 0,
+      "out_of_scope": 0,
+      "provenance_mismatches": 0
+    }
+  ],
+  "recovery": {
+    "event": "recovery",
+    "prior_history": [
+      2,
+      1
+    ],
+    "forgotten_history": [],
+    "cross_tenant_private": false,
+    "cross_tenant_shared": false,
+    "authorized_shared": true,
+    "replayed_correction_version": 2,
+    "mismatched_replay": "IDEMPOTENCY_CONFLICT",
+    "stale_review": "VERSION_CONFLICT"
+  },
+  "capture_sha256": "e3ef6e244fc3c6e7141fdf3cce202a1d4f6c8ce831f18d217d1ea8223c01a40e"
+}

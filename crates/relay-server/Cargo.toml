@@ -7,8 +7,26 @@ license.workspace = true
 repository.workspace = true
 
 [features]
-default = []
+default = ["sqlite-backend"]
+sqlite-backend = ["relay-core/sqlite-backend", "relay-protocol/sqlite-backend"]
+studio = ["dep:sha2", "dep:subtle"]
+graph = ["relay-protocol/graph", "relay-core/native-multimodel"]
+reactive-subscriptions = ["relay-protocol/reactive-subscriptions", "relay-core/reactive-subscriptions"]
+reactive-shared-evaluation = ["reactive-subscriptions"]
+remote-durable-workflows = ["relay-core/durable-workflows"]
+workflow-runtime = ["relay-core/workflow-runtime"]
+workflow-event-triggers = ["workflow-runtime", "relay-core/workflow-event-triggers"]
+native-shared-wal = ["relay-core/native-shared-wal"]
 webrtc = ["dep:webrtc"]
+benchmark-rate-policy = []
+advanced-document-query = ["relay-core/advanced-document-query"]
+optimizer-statistics = ["relay-core/optimizer-statistics"]
+relayql = ["advanced-document-query", "relay-core/relayql"]
+prepared-relayql = ["relayql"]
+
+[[example]]
+name = "phase16_capacity"
+required-features = ["benchmark-rate-policy"]
 
 [dependencies]
 webrtc = { version = "=0.17.3", optional = true }
@@ -17,10 +35,13 @@ hex = "0.4"
 jsonwebtoken = { version = "=12.0.0", default-features = false, features = ["rust_crypto"] }
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio", "ws"] }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
-relay-core = { path = "../relay-core" }
-relay-protocol = { path = "../relay-protocol" }
+reqwest = { version = "0.12.28", default-features = false, features = ["json"] }
+relay-core = { path = "../relay-core", default-features = false }
+relay-protocol = { path = "../relay-protocol", default-features = false }
 serde.workspace = true
 serde_json.workspace = true
+sha2 = { version = "0.10", optional = true }
+subtle = { version = "2.6", optional = true }
 tokio = { workspace = true, features = ["net", "signal", "io-util"] }
 
 [dev-dependencies]

@@ -1,0 +1,31 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+error: no rules expected `[`
+   --> examples/phase9_semantic_runtime.rs:438:93
+    |
+438 |             Ok(sampled.then(||json!({"operation":["document","outgoing","property","replay"][(id%4) as usize]})))
+    |                                                                                             ^ no rules expected this token in macro call
+    |
+    = note: while trying to match end of macro
+
+error: could not compile `relay-native-storage-research` (example "phase9_semantic_runtime") due to 1 previous error
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+error[E0282]: type annotations needed
+   --> examples/phase9_semantic_runtime.rs:435:55
+    |
+435 |             let read = Box::new(move |scope: u64, id, sampled| {
+    |                                                       ^^^^^^^
+...
+449 |                 Ok(sampled.then(|| json!({"operation":kind})))
+    |                    ------- type must be known at this point
+    |
+help: consider giving this closure parameter an explicit type
+    |
+435 |             let read = Box::new(move |scope: u64, id, sampled: /* Type */| {
+    |                                                              ++++++++++++
+
+For more information about this error, try `rustc --explain E0282`.
+error: could not compile `relay-native-storage-research` (example "phase9_semantic_runtime") due to 1 previous error
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/experiments/native-storage)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.14s

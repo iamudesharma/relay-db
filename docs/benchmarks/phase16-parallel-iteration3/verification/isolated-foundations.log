@@ -1,0 +1,54 @@
+target/phase16-foundation-tests/debug/deps/document_query-5bd95aef08b83812 --test-threads=1
+
+running 9 tests
+test competing_declared_indexes_select_a_proven_smaller_interval ... ok
+test native_field_index_and_full_aggregate ... ok
+test native_full_aggregate_uses_one_snapshot ... ok
+test native_shared_wal_structured_numeric_ranges ... ok
+test native_structured_document_query ... ok
+test sqlite_field_index_and_full_aggregate ... ok
+test sqlite_full_aggregate_uses_one_snapshot ... ok
+test sqlite_structured_document_query ... ok
+test sqlite_structured_numeric_ranges ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
+
+target/phase16-foundation-tests/debug/deps/storage_headroom-41db7602bde9f76e --test-threads=1
+
+running 2 tests
+test disk_floor_preserves_previous_artifact_on_refused_replacement ... ok
+test disk_floor_preserves_receipts_and_allows_retry_after_restart ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+target/phase16-foundation-tests/debug/deps/phase12_persistent_memory-7d22fb23e84a9b3b --test-threads=1
+
+running 13 tests
+test broad_memory_recovers_late_vectors_and_historical_revisions ... ok
+test compact_semantic_scan_recovers_shifted_vectors_with_bounded_authority_reads ... ok
+test context_deduplicates_exact_facts_and_preserves_distinct_evidence ... ok
+test finalized_conversation_is_verified_and_voice_join_is_fenced ... ok
+test graph_memory_references_are_applied_before_same_source_deduplication ... ok
+test indexed_recall_reaches_late_records_and_rechecks_authority ... ok
+test interrupted_purge_clears_memory_files_without_affecting_neighbor ... ok
+test knowledge_references_require_scope_and_exact_active_version ... ok
+test list_cursors_cover_large_scopes_and_recall_reports_bounded_results ... ok
+test memory_int8_reuse_recovery_and_invalidation ... ok
+test private_memory_follows_identity_and_shared_memory_stays_inside_partition ... ok
+test recall_preserves_explicit_conflicts_and_retention_purges_history ... ok
+test versioned_memory_replays_recovers_and_forgets ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.08s
+
+target/phase16-foundation-tests/debug/deps/phase10_1_disk-9acf5a92fe0ba44f --test-threads=1
+
+running 6 tests
+test authoritative_backup_recovers_with_a_fresh_derived_generation ... ok
+test changed_watermark_and_failed_build_never_publish_old_results ... ok
+test disk_modes_reopen_rerank_authority_and_fall_back_on_corruption ... ok
+test ivf_prunes_postings_reranks_and_validates_after_reopen ... ok
+test ivf_publishes_bounded_mutations_and_recovers_delta_corruption ... ok
+test true_dimension_geometry_reopens_with_exact_authority ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.05s
+

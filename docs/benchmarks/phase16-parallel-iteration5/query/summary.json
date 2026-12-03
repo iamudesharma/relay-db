@@ -1,0 +1,124 @@
+{
+  "sqlite": {
+    "index_build": {
+      "after_live_bytes": 9867264,
+      "before_live_bytes": 13631616,
+      "elapsed_ms": 18.484,
+      "stage": "index_build"
+    },
+    "hydrated_projection_control": {
+      "samples": 60,
+      "p50_us": 100.75,
+      "p95_us": 118.83399999999999,
+      "p99_us": 150.083,
+      "actual_candidates": 8,
+      "index_candidates": 16,
+      "decoded_bytes": 6448,
+      "document_batches": 1
+    },
+    "hydrated_count": {
+      "samples": 60,
+      "p50_us": 97.75,
+      "p95_us": 141.417,
+      "p99_us": 168.417,
+      "actual_candidates": 16,
+      "index_candidates": 16,
+      "decoded_bytes": 12896,
+      "document_batches": 1
+    },
+    "covering_projection_control": {
+      "samples": 60,
+      "p50_us": 45.708,
+      "p95_us": 70.917,
+      "p99_us": 97.041,
+      "actual_candidates": 8,
+      "index_candidates": 16,
+      "decoded_bytes": 0,
+      "document_batches": 0
+    },
+    "covering_count": {
+      "samples": 60,
+      "p50_us": 39.25,
+      "p95_us": 50.209,
+      "p99_us": 69.20899999999999,
+      "actual_candidates": 16,
+      "index_candidates": 16,
+      "decoded_bytes": 0,
+      "document_batches": 0
+    },
+    "without_index": {
+      "samples": 30,
+      "p50_us": 136.125,
+      "p95_us": 230.625,
+      "p99_us": 4496.541
+    },
+    "with_index": {
+      "samples": 30,
+      "p50_us": 191.41699999999997,
+      "p95_us": 261.04200000000003,
+      "p99_us": 303.792
+    },
+    "maximum_rss_bytes": 11386880
+  },
+  "native": {
+    "index_build": {
+      "after_live_bytes": 20054740,
+      "before_live_bytes": 28667084,
+      "elapsed_ms": 2750.172416,
+      "stage": "index_build"
+    },
+    "hydrated_projection_control": {
+      "samples": 60,
+      "p50_us": 39.458,
+      "p95_us": 49.833000000000006,
+      "p99_us": 84.0,
+      "actual_candidates": 8,
+      "index_candidates": 16,
+      "decoded_bytes": 6448,
+      "document_batches": 8
+    },
+    "hydrated_count": {
+      "samples": 60,
+      "p50_us": 61.75,
+      "p95_us": 76.917,
+      "p99_us": 89.833,
+      "actual_candidates": 16,
+      "index_candidates": 16,
+      "decoded_bytes": 12896,
+      "document_batches": 16
+    },
+    "covering_projection_control": {
+      "samples": 60,
+      "p50_us": 16.959000000000003,
+      "p95_us": 27.791,
+      "p99_us": 51.166,
+      "actual_candidates": 8,
+      "index_candidates": 16,
+      "decoded_bytes": 0,
+      "document_batches": 0
+    },
+    "covering_count": {
+      "samples": 60,
+      "p50_us": 16.041,
+      "p95_us": 24.041,
+      "p99_us": 35.75,
+      "actual_candidates": 16,
+      "index_candidates": 16,
+      "decoded_bytes": 0,
+      "document_batches": 0
+    },
+    "without_index": {
+      "samples": 30,
+      "p50_us": 5326.5830000000005,
+      "p95_us": 6839.917,
+      "p99_us": 7256.625
+    },
+    "with_index": {
+      "samples": 30,
+      "p50_us": 4214.208,
+      "p95_us": 5209.542,
+      "p99_us": 5248.0419999999995
+    },
+    "maximum_rss_bytes": 26279936
+  }
+}

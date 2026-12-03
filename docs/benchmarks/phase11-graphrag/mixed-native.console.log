@@ -1,0 +1,5 @@
+{"window": "screen-12", "rate": 12, "offered": 360, "completed": 360, "pass": true}
+{"window": "screen-60", "rate": 60, "offered": 1800, "completed": 1800, "pass": true}
+{"window": "screen-180", "rate": 180, "offered": 5400, "completed": 5340, "pass": false}
+{"window": "screen-360", "rate": 360, "offered": 10800, "completed": 9918, "pass": false}
+{"window": "sustained-60", "rate": 60, "offered": 10800, "completed": 10151, "pass": false}

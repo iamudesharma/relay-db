@@ -1,0 +1,2 @@
+target/phase15-3-cont-dual/release/examples/phase15_memory_scale: OK
+crates/relay-core/examples/phase15_memory_scale.rs: OK

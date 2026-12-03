@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.10s
+     Running tests/native_purge.rs (target/phase10-runtime-qa/debug/deps/native_purge-7676b1bfd65681ac)
+
+running 2 tests
+test failed_native_purge_stays_closed_and_restarts_from_intent ... ok
+test native_purge_removes_multi_partition_data_and_fences_only_deleted_tenant ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+

@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-02T12:50:36.528726+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "binary_sha256": "81e0f27d59e9024e3484418542c9592a4dee79849f139efdb99018ef3a3bf962",
+  "skills": [
+    "relaydb",
+    "relaydb-admin",
+    "relaydb-graph",
+    "relaydb-graphrag",
+    "relaydb-memory",
+    "relaydb-migration",
+    "relaydb-performance",
+    "relaydb-query",
+    "relaydb-setup",
+    "relaydb-vector",
+    "relaydb-voice"
+  ],
+  "idempotent_install": true,
+  "ownership_preserving_uninstall": true,
+  "mcp": {
+    "protocol": "2025-11-25",
+    "tools": [
+      "relaydb_v1_health",
+      "relaydb_v1_info"
+    ],
+    "authenticated_sqlite_read": true,
+    "prohibited_write": "FORBIDDEN"
+  }
+}

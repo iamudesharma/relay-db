@@ -9,8 +9,9 @@ use serde::{Deserialize, Serialize};
 use tokio::sync::{OwnedSemaphorePermit, oneshot};
 
 use crate::{
-    CommitReceipt, Error, Result, WriteQueueMetrics,
-    storage::{GroupEntry, Idempotency, Scope, ShardWriter},
+    CommitReceipt, Error, RequestReadTiming, Result, WriteQueueMetrics,
+    request_deadline::RequestDeadline,
+    storage::{GroupEntry, ShardWriter},
 };
 
 const REALTIME_BURST: usize = 4;
@@ -29,7 +30,9 @@ pub enum WritePriority {
     Bulk,
 }
 
-type Other = Box<dyn FnOnce(&mut dyn ShardWriter) + Send>;
+type GrantLifetime = (Arc<std::sync::atomic::AtomicBool>, Option<u64>);
+
+type Other = Box<dyn FnOnce(&mut dyn ShardWriter) -> bool + Send>;
 
 enum Job {
     Transact(GroupEntry, oneshot::Sender<Result<CommitReceipt>>),
@@ -40,6 +43,9 @@ struct Queued {
     owner: (WritePriority, String),
     size: usize,
     enqueued_at: Instant,
+    grant: Option<GrantLifetime>,
+    deadline: Option<RequestDeadline>,
+    timing: Option<RequestReadTiming>,
     job: Job,
     _bytes: OwnedSemaphorePermit,
     _bulk_bytes: Option<OwnedSemaphorePermit>,
@@ -178,13 +184,11 @@ impl WriteWorker {
         metrics
     }
 
-    pub fn record_rejection(&self) {
-        self.state
-            .0
-            .lock()
-            .expect("writer queue mutex poisoned")
-            .metrics
-            .rejected += 1;
+    pub fn reject_byte_budget(&self) -> Error {
+        let mut state = self.state.0.lock().expect("writer queue mutex poisoned");
+        state.metrics.rejected += 1;
+        state.metrics.byte_budget_rejected += 1;
+        Error::Overloaded
     }
 
     pub async fn call<R: Send + 'static>(
@@ -196,13 +200,28 @@ impl WriteWorker {
         work: impl FnOnce(&mut dyn ShardWriter) -> Result<R> + Send + 'static,
     ) -> Result<R> {
         let (send, receive) = oneshot::channel();
+        let deadline = RequestDeadline::current();
+        let timing = RequestReadTiming::current().map(|timing| (timing, Instant::now()));
         self.enqueue_other_job(
             tenant,
             priority,
             bytes,
             bulk_bytes,
             Box::new(move |storage| {
-                let _ = send.send(work(storage));
+                let begun = timing.as_ref().map(|_| Instant::now());
+                let result = deadline
+                    .as_ref()
+                    .map_or(Ok(()), RequestDeadline::begin_write);
+                let expired = result.is_err();
+                let result = result.and_then(|()| work(storage));
+                if let (Some((timing, submitted)), Some(begun)) = (timing, begun) {
+                    timing.record_write(
+                        begun.duration_since(submitted),
+                        begun.elapsed().as_nanos() as u64,
+                    );
+                }
+                let _ = send.send(result);
+                expired
             }),
         )?;
         receive.await.map_err(|_| Error::WorkerStopped)?
@@ -240,6 +259,9 @@ impl WriteWorker {
             owner,
             size: 0,
             enqueued_at: Instant::now(),
+            grant: None,
+            deadline: None,
+            timing: None,
             job: Job::Other(work),
             _bytes: bytes,
             _bulk_bytes: bulk_bytes,
@@ -249,54 +271,30 @@ impl WriteWorker {
     }
 
     /// Submit a document transaction for coalesced durable commit.
-    #[allow(clippy::too_many_arguments)]
     pub async fn transact(
         &self,
-        tenant: String,
         priority: WritePriority,
         bytes: OwnedSemaphorePermit,
         bulk_bytes: Option<OwnedSemaphorePermit>,
-        scope: Scope,
-        mutations: Vec<crate::Mutation>,
-        idempotency: Option<Idempotency>,
-        size: usize,
+        grant: Option<GrantLifetime>,
+        entry: GroupEntry,
     ) -> Result<CommitReceipt> {
         let (send, receive) = oneshot::channel();
-        self.enqueue_transact(
-            tenant,
-            priority,
-            bytes,
-            bulk_bytes,
-            scope,
-            mutations,
-            idempotency,
-            size,
-            send,
-        )?;
+        self.enqueue_transact(priority, bytes, bulk_bytes, entry, grant, send)?;
         receive.await.map_err(|_| Error::WorkerStopped)?
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn enqueue_transact(
         &self,
-        tenant: String,
         priority: WritePriority,
         bytes: OwnedSemaphorePermit,
         bulk_bytes: Option<OwnedSemaphorePermit>,
-        scope: Scope,
-        mutations: Vec<crate::Mutation>,
-        idempotency: Option<Idempotency>,
-        size: usize,
+        entry: GroupEntry,
+        grant: Option<GrantLifetime>,
         send: oneshot::Sender<Result<CommitReceipt>>,
     ) -> Result<()> {
-        let entry = GroupEntry {
-            scope,
-            mutations,
-            idempotency,
-            #[cfg(feature = "native-storage")]
-            admitted_bytes: size,
-            result: None,
-        };
+        let tenant = entry.scope.tenant.clone();
+        let size = bytes.num_permits();
         let (mutex, changed) = &*self.state;
         let mut state = mutex.lock().expect("writer queue mutex poisoned");
         if state.closed || self.thread.as_ref().is_some_and(JoinHandle::is_finished) {
@@ -321,6 +319,9 @@ impl WriteWorker {
             owner,
             size,
             enqueued_at: Instant::now(),
+            grant,
+            deadline: RequestDeadline::current(),
+            timing: RequestReadTiming::current(),
             job: Job::Transact(entry, send),
             _bytes: bytes,
             _bulk_bytes: bulk_bytes,
@@ -349,8 +350,10 @@ fn run_batch(storage: &mut dyn ShardWriter, mut batch: Vec<Queued>, metrics_stat
             ..
         } = queued;
         let _permits = (_bytes, _bulk_bytes);
-        if let Job::Other(job) = job {
-            job(storage);
+        if let Job::Other(job) = job
+            && job(storage)
+        {
+            record_expired(metrics_state);
         }
         return;
     }
@@ -358,14 +361,44 @@ fn run_batch(storage: &mut dyn ShardWriter, mut batch: Vec<Queued>, metrics_stat
     let mut entries = Vec::with_capacity(batch.len());
     let mut permits = Vec::with_capacity(batch.len());
     for queued in batch {
-        permits.push((queued._bytes, queued._bulk_bytes));
         match queued.job {
             Job::Transact(entry, send) => {
+                let authorized = queued.grant.map_or(Ok(()), |(live, expires_at)| {
+                    crate::credentials::check_live(&live, expires_at)
+                });
+                let ready = authorized.and_then(|()| {
+                    queued
+                        .deadline
+                        .as_ref()
+                        .map_or(Ok(()), RequestDeadline::begin_write)
+                });
+                if let Err(error) = ready {
+                    let mut state = metrics_state.lock().expect("writer queue mutex poisoned");
+                    if matches!(error, Error::DeadlineExceeded | Error::WriteOutcomeUnknown) {
+                        state.metrics.expired_before_execution += 1;
+                    }
+                    state
+                        .metrics
+                        .acknowledgement
+                        .record(queued.enqueued_at.elapsed());
+                    state.metrics.document_groups.failed_requests += 1;
+                    state.metrics.document_groups.scheduler_requests += 1;
+                    let _ = send.send(Err(error));
+                    continue;
+                }
+                permits.push((queued._bytes, queued._bulk_bytes));
                 entries.push(entry);
-                senders.push(send);
+                senders.push((queued.enqueued_at, queued.timing, send));
             }
-            Job::Other(job) => job(storage),
+            Job::Other(job) => {
+                if job(storage) {
+                    record_expired(metrics_state);
+                }
+            }
         }
+    }
+    if entries.is_empty() {
+        return;
     }
     let before = storage.native_group_counters();
     let began = Instant::now();
@@ -383,6 +416,7 @@ fn run_batch(storage: &mut dyn ShardWriter, mut batch: Vec<Queued>, metrics_stat
         prepare,
         publish,
         ambiguous,
+        prep_rejections,
     ] = std::array::from_fn(|i| after[i].saturating_sub(before[i]));
     let metrics = crate::metrics::DocumentGroupMetrics {
         scheduler_groups: 1,
@@ -402,17 +436,30 @@ fn run_batch(storage: &mut dyn ShardWriter, mut batch: Vec<Queued>, metrics_stat
         native_prepare_ns: prepare,
         native_publish_ns: publish,
         native_ambiguous_groups: ambiguous,
+        native_preparation_rejections: prep_rejections,
     };
+    let mut state = metrics_state.lock().expect("writer queue mutex poisoned");
+    state.metrics.document_groups.merge(&metrics);
+    if metrics.wall_ns > state.metrics.slowest_document_group.wall_ns {
+        state.metrics.slowest_document_group = metrics;
+    }
+    for (entry, (enqueued, timing, send)) in entries.into_iter().zip(senders) {
+        if let Some(timing) = timing {
+            timing.record_write(began.duration_since(enqueued), wall_ns);
+        }
+        state.metrics.acknowledgement.record(enqueued.elapsed());
+        let _ = send.send(entry.result.unwrap_or(Err(Error::WorkerStopped)));
+    }
+    drop(state);
+    drop(permits);
+}
+
+fn record_expired(metrics_state: &Mutex<Queues>) {
     metrics_state
         .lock()
         .expect("writer queue mutex poisoned")
         .metrics
-        .document_groups
-        .merge(&metrics);
-    for (entry, send) in entries.into_iter().zip(senders) {
-        let _ = send.send(entry.result.unwrap_or(Err(Error::WorkerStopped)));
-    }
-    drop(permits);
+        .expired_before_execution += 1;
 }
 
 impl Drop for WriteWorker {
@@ -432,7 +479,10 @@ mod tests {
             owner: (priority, tenant.into()),
             size: 1,
             enqueued_at: Instant::now(),
-            job: Job::Other(Box::new(|_| {})),
+            grant: None,
+            deadline: None,
+            timing: None,
+            job: Job::Other(Box::new(|_| false)),
             _bytes: budget.clone().try_acquire_owned().unwrap(),
             _bulk_bytes: None,
         }

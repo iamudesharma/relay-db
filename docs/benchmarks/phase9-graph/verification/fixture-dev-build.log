@@ -1,0 +1,70 @@
+    Blocking waiting for file lock on build directory
+   Compiling anyhow v1.0.105
+   Compiling rustix v1.1.6
+   Compiling redb v5.0.0
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-storage-native)
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core)
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-validation/experiments/native-storage)
+error[E0502]: cannot borrow `writes` as immutable because it is also borrowed as mutable
+   --> examples/phase9_graph/mixed.rs:114:5
+    |
+ 68 |     let background = async {
+    |                      ----- mutable borrow occurs here
+...
+ 85 |             writes.add(start);
+    |             ------ first borrow occurs due to use of `writes` in coroutine
+...
+114 |     writes.emit("concurrent_document_vector_preference_commit", 192);
+    |     ^^^^^^ immutable borrow occurs here
+...
+118 | }
+    | - mutable borrow might be used here, when `background` is dropped and runs the destructor for coroutine
+
+error[E0502]: cannot borrow `replay` as immutable because it is also borrowed as mutable
+   --> examples/phase9_graph/mixed.rs:115:5
+    |
+ 94 |     let watch = async {
+    |                 ----- mutable borrow occurs here
+...
+102 |             replay.add(start);
+    |             ------ first borrow occurs due to use of `replay` in coroutine
+...
+115 |     replay.emit("concurrent_event_replay", 96);
+    |     ^^^^^^ immutable borrow occurs here
+...
+118 | }
+    | - mutable borrow might be used here, when `watch` is dropped and runs the destructor for coroutine
+
+error[E0502]: cannot borrow `checkpoint` as immutable because it is also borrowed as mutable
+   --> examples/phase9_graph/mixed.rs:116:5
+    |
+ 68 |     let background = async {
+    |                      ----- mutable borrow occurs here
+...
+ 89 |                 checkpoint.add(start);
+    |                 ---------- first borrow occurs due to use of `checkpoint` in coroutine
+...
+116 |     checkpoint.emit("explicit_native_checkpoint", checkpoint.0.len());
+    |     ^^^^^^^^^^ immutable borrow occurs here
+117 |     Ok(())
+118 | }
+    | - mutable borrow might be used here, when `background` is dropped and runs the destructor for coroutine
+
+error[E0502]: cannot borrow `checkpoint.0` as immutable because it is also borrowed as mutable
+   --> examples/phase9_graph/mixed.rs:116:51
+    |
+ 68 |     let background = async {
+    |                      ----- mutable borrow occurs here
+...
+ 89 |                 checkpoint.add(start);
+    |                 ---------- first borrow occurs due to use of `checkpoint` in coroutine
+...
+116 |     checkpoint.emit("explicit_native_checkpoint", checkpoint.0.len());
+    |                                                   ^^^^^^^^^^^^ immutable borrow occurs here
+117 |     Ok(())
+118 | }
+    | - mutable borrow might be used here, when `background` is dropped and runs the destructor for coroutine
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `relay-native-storage-research` (example "phase9_graph") due to 4 previous errors

@@ -1,0 +1,26 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 01s
+     Running tests/network.rs (target/phase16-iteration3-tests/debug/deps/network-a98d52a2f3608103)
+
+running 1 test
+test intelligent_context_uses_existing_http_scope ... FAILED
+
+failures:
+
+---- intelligent_context_uses_existing_http_scope stdout ----
+
+thread 'intelligent_context_uses_existing_http_scope' (6183480) panicked at crates/relay-server/tests/network.rs:514:63:
+called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    intelligent_context_uses_existing_http_scope
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.12s
+
+error: test failed, to rerun pass `-p relay-server --test network`

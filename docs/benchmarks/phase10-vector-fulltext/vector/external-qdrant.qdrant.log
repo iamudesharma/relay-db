@@ -1,0 +1,36 @@
+<jemalloc>: option background_thread currently supports pthread only
+           _                 _    
+  __ _  __| |_ __ __ _ _ __ | |_  
+ / _` |/ _` | '__/ _` | '_ \| __| 
+| (_| | (_| | | | (_| | | | | |_  
+ \__, |\__,_|_|  \__,_|_| |_|\__| 
+    |_|                           
+
+Version: 1.16.3, build: bd49f45a
+Access web UI at http://localhost:62996/dashboard
+
+2026-12-01T10:16:13.430536Z  WARN qdrant::settings: Config file not found: config/config
+2026-12-01T10:16:13.431111Z  WARN qdrant::settings: Config file not found: config/development
+2026-12-01T10:16:13.432938Z  INFO storage::content_manager::consensus::persistent: Initializing new raft state at /private/tmp/rdb10vec-1soqhvrw/storage/raft_state.json
+2026-12-01T10:16:13.469575Z  INFO qdrant: Distributed mode disabled
+2026-12-01T10:16:13.470417Z  INFO qdrant: Telemetry reporting disabled
+2026-12-01T10:16:13.638318Z  WARN qdrant::actix::web_ui: Static content folder for Web UI './static' does not exist
+2026-12-01T10:16:13.638446Z  INFO qdrant::actix: TLS disabled for REST API
+2026-12-01T10:16:13.640021Z  INFO qdrant::actix: Qdrant HTTP listening on 62996
+2026-12-01T10:16:13.640596Z  INFO actix_server::builder: starting 9 workers
+2026-12-01T10:16:13.641231Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-12-01T10:16:13.641247Z  INFO actix_server::server: starting service: "actix-web-service-127.0.0.1:62996", workers: 9, listening on: 127.0.0.1:62996
+2026-12-01T10:16:13.643455Z  INFO qdrant::tonic: Qdrant gRPC listening on 62997
+2026-12-01T10:16:13.643483Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-12-01T10:16:13.780766Z  INFO actix_web::middleware::logger: 127.0.0.1 "PUT /collections/phase10 HTTP/1.1" 422 137 "-" "-" 0.000644
+2026-12-01T10:16:13.782001Z  INFO actix_server::server: SIGTERM received; starting graceful shutdown
+2026-12-01T10:16:13.782055Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782098Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782119Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782076Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782103Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782061Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782109Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782109Z  INFO actix_server::worker: shutting down idle worker
+2026-12-01T10:16:13.782069Z  INFO actix_server::accept: accept thread stopped
+2026-12-01T10:16:13.782110Z  INFO actix_server::worker: shutting down idle worker

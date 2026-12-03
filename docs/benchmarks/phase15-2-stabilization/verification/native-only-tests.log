@@ -1,0 +1,62 @@
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_json v1.0.154
+   Compiling getrandom v0.3.4
+   Compiling serde v1.0.229
+   Compiling crc-catalog v2.5.0
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling adler2 v2.0.1
+   Compiling thiserror v2.0.21
+   Compiling miniz_oxide v0.8.9
+   Compiling crc v3.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling digest v0.10.7
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.18
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling hex v0.4.3
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0432]: unresolved import `rusqlite`
+ --> crates/relay-core/tests/native_indexes.rs:4:5
+  |
+4 | use rusqlite::{Connection, params};
+  |     ^^^^^^^^ use of unresolved module or unlinked crate `rusqlite`
+  |
+  = help: if you wanted to use a crate named `rusqlite`, use `cargo add rusqlite` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rusqlite` in this scope
+  --> crates/relay-core/tests/native_indexes.rs:83:20
+   |
+83 |         .collect::<rusqlite::Result<_>>()
+   |                    ^^^^^^^^ use of unresolved module or unlinked crate `rusqlite`
+   |
+   = help: if you wanted to use a crate named `rusqlite`, use `cargo add rusqlite` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `relay-core` (test "native_indexes") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

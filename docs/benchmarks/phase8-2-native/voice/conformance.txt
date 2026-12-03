@@ -1,0 +1,36 @@
+
+running 8 tests
+test drain_timeout_reopens_admission_and_preserves_cumulative_metrics ... ok
+test incomplete_tenant_purge_is_replayed_on_startup ... ok
+test native_and_sqlite_match_unicode_phrase_filters_and_all_distance_rankings ... ok
+test compatible_schema_change_applies_to_live_shards_and_is_retryable ... ok
+test memory_search_is_scoped_and_fts_tracks_atomic_batch_changes ... ok
+test relocating_a_partition_preserves_history_and_rejects_old_cursors_on_return ... ok
+test owner_can_enforce_retention_and_purge_cross_shard_data ... ok
+test lazy_reload_preserves_fences_and_live_backup_can_restore_search ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.09s
+
+
+running 10 tests
+test queued_voice_and_memory_reads_charge_the_allocated_request_capacity ... ok
+test context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_budget ... ok
+test exclusive_voice_lease_fences_media_and_cancels_provider_on_release ... ok
+test native_catalog_restore_preserves_voice_context_and_rotates_provider_ownership ... ok
+test interruption_is_idempotent_and_late_work_cannot_commit ... ok
+test v5_voice_history_remains_available_after_the_playback_schema_upgrade ... ok
+test maximum_turn_and_replay_share_a_commit_and_exact_retries_emit_one_event ... ok
+test tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_restart ... ok
+test restart_reissues_the_generation_and_preserves_completed_turns ... ok
+test lease_expiration_cancels_provider_and_requires_handoff ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.35s
+
+
+running 3 tests
+test write_worker::tests::voice_work_is_served_before_other_lanes ... ok
+test voice::budget_tests::frame_admission_owns_bytes_through_fanout_and_preserves_retry_sequence ... ok
+test native_adapter::voice_store::tests::native_voice_reply_keeps_its_decode_budget_until_delivery ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.24s
+

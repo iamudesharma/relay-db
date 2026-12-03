@@ -1,0 +1,27 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> crates/relay-core/src/native_indexes.rs:480:9
+    |
+480 |           choose_index_candidates(plan, composite, |field, condition, limit| {
+    |  _________^^^^^^^^^^^^^^^^^^^^^^^__________________-
+481 | |             for active in &schema.active {
+...   |
+496 | |             Ok(None)
+497 | |         })
+    | |_________- argument #3 of type `std::option::Option<usize>` is missing
+    |
+note: function defined here
+   --> crates/relay-core/src/document_query/plan.rs:128:15
+    |
+128 | pub(crate) fn choose_index_candidates(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+...
+131 |     preferred: Option<usize>,
+    |     ------------------------
+help: provide the argument
+    |
+480 |         choose_index_candidates(plan, composite, /* std::option::Option<usize> */, |field, condition, limit| {
+    |                                                  +++++++++++++++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `relay-core` (lib) due to 1 previous error

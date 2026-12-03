@@ -1,0 +1,10 @@
+{
+  "host_model": "MacBookPro18,3",
+  "cpu": "Apple M1 Pro",
+  "logical_cpus": 10,
+  "physical_ram_bytes": 17179869184,
+  "host_query": "sysctl hw.model machdep.cpu.brand_string hw.memsize hw.logicalcpu",
+  "role": "development Mac, internal APFS scratch, no cache eviction between trials",
+  "screening_conditions": "Workspace builds, the random overflow seed, short shared-WAL trials and voice runs overlapped some screening windows. Each new suite records host load and the exact executable digest.",
+  "qualification_conditions": "Primary and audited runtime cases run one engine at a time. The large overflow, voice and short shard experiments finished before the first 60/300-second pair. Some builds and verification tests overlapped this precursor pair. Repeated qualification and subsequent timed runs use the updated executable on the same development host. Each capture includes load averages; unrelated host workloads and OS page cache were uncontrolled."
+}

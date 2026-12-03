@@ -1,0 +1,7 @@
+{
+  "binaries": {
+    "native": "ff03f15dc864e20fad812ae8bbaf7389d4d805ed1dd19f07683880416dcb23e4",
+    "sqlite": "09eb9f3bcd2d48ff4861fc5dadb583845f35dfb037722e5043ff7e6583c04c43"
+  },
+  "status": "passed"
+}

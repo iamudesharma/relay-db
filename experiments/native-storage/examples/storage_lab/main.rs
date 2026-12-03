@@ -1,8 +1,12 @@
+#[cfg(feature = "http-qualification")]
+mod http;
 mod io;
 mod native;
 mod phase72;
+mod phase83;
 mod queue;
 mod runtime;
+mod sqlite_sync;
 mod voice;
 use std::time::Instant;
 
@@ -131,7 +135,7 @@ fn run_native(kind: &str, shards: usize, config: queue::Config) -> Result<serde_
         let (mut writer, reader, counters) = native::open(kind, &path)?;
         writer.seed()?;
         workers.push(queue::Shard {
-            read: Box::new(move |scope, id| reader.point(scope, id)),
+            read: Box::new(move |scope, id, _| reader.point(scope, id).map(|()| None)),
             write: vec![Box::new(move |job| writer.apply(job, false))],
             counters,
         });
@@ -143,11 +147,16 @@ fn main() -> Result<()> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     let words = args.iter().map(String::as_str).collect::<Vec<_>>();
     match words.as_slice() {
+        #[cfg(feature = "http-qualification")]
+        ["http-server", profile] => runtime::executor()?.block_on(http::serve(profile)),
         ["legacy"] => legacy(),
-        ["voice", clients] => voice::run(clients.parse()?),
+        ["voice", clients] => voice::run(clients.parse()?, false),
+        ["voice", backend @ ("native" | "sqlite"), clients] => {
+            voice::run(clients.parse()?, *backend == "native")
+        }
         [
             "phase72",
-            "concurrency",
+            mode @ ("concurrency" | "native-concurrency"),
             shards,
             clients,
             seconds,
@@ -166,6 +175,7 @@ fn main() -> Result<()> {
                     readers.parse()?,
                     queue_capacity.parse()?,
                     tenants_per_shard.parse()?,
+                    *mode == "native-concurrency",
                 )?)?
             );
             Ok(())
@@ -178,7 +188,13 @@ fn main() -> Result<()> {
             bulk,
             realtime,
             seconds,
+            backend @ ..,
         ] => {
+            let native = match backend {
+                [] | ["sqlite"] => false,
+                ["native"] => true,
+                _ => anyhow::bail!("expected sqlite or native backend"),
+            };
             println!(
                 "{}",
                 serde_json::to_string(&phase72::isolation(
@@ -187,6 +203,7 @@ fn main() -> Result<()> {
                     bulk.parse()?,
                     realtime.parse()?,
                     seconds.parse()?,
+                    native,
                 )?)?
             );
             Ok(())
@@ -240,15 +257,23 @@ fn main() -> Result<()> {
                 batch: records.parse()?,
                 seed: seed.parse()?,
             };
-            anyhow::ensure!(config.seconds <= 300 && config.millis < 1000);
+            anyhow::ensure!(
+                config.seconds <= 7200 && config.millis < 1000,
+                "mixed benchmark accepts up to 7200 seconds and a millisecond remainder below 1000"
+            );
             anyhow::ensure!(
                 (1..=100_000).contains(&config.rate) && (1..=1024).contains(&config.batch)
             );
             let report = match (*path, *kind) {
                 ("native", _) => run_native(kind, shards, config)?,
-                ("runtime", "sqlite" | "native") => runtime::run(kind, shards, config, 1)?,
-                ("runtime-concurrent", "sqlite" | "native") => {
-                    runtime::run(kind, shards, config, 4)?
+                ("runtime", "sqlite" | "native") => runtime::run(kind, shards, config, 1, path)?,
+                (
+                    "runtime-concurrent" | "runtime-checkpoint" | "runtime-overflow"
+                    | "runtime-fullfsync",
+                    "sqlite" | "native",
+                ) => runtime::run(kind, shards, config, 4, path)?,
+                (path, "sqlite" | "native") if phase83::is_scenario(path) => {
+                    runtime::run(kind, shards, config, phase83::submitters()?, path)?
                 }
                 _ => anyhow::bail!("unsupported embedded runtime engine"),
             };

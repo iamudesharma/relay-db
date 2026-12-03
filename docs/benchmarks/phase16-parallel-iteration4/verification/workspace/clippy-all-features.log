@@ -1,0 +1,18 @@
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Checking relay-agent-install v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-agent-install)
+    Checking relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+    Checking relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+    Checking relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+error: no rules expected `;`
+  --> crates/relay-server/examples/phase16_capacity.rs:32:86
+   |
+32 |         json!({"port":listener.local_addr()?.port(),"grants":[["transport-control";8];4]})
+   |                                                                                      ^ no rules expected this token in macro call
+   |
+   = note: while trying to match end of macro
+
+error: could not compile `relay-server` (example "phase16_capacity") due to 1 previous error

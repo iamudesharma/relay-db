@@ -1,0 +1,27 @@
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-server/tests/network.rs:981:
+     assert!(denied.pointer("/error/reason").is_none());
+     let (status, limited_response) = http(address, Some(&writer), request(limited.clone())).await;
+     assert_eq!(status, 503, "{limited_response}");
+-    assert_eq!(limited_response["error"], json!({"code":"OVERLOADED","reason":"result_bytes"}));
++    assert_eq!(
++        limited_response["error"],
++        json!({"code":"OVERLOADED","reason":"result_bytes"})
++    );
+     let mut client = Client::connect(address, &writer).await.unwrap();
+-    client.send("small", serde_json::from_value(limited).unwrap()).await.unwrap();
+-    let Message::Error { error, .. } = receive(&mut client).await else { panic!("expected a bounded rejection"); };
+-    assert_eq!(error.reason,Some(relay_core::GraphOverloadReason::ResultBytes));
++    client
++        .send("small", serde_json::from_value(limited).unwrap())
++        .await
++        .unwrap();
++    let Message::Error { error, .. } = receive(&mut client).await else {
++        panic!("expected a bounded rejection");
++    };
++    assert_eq!(
++        error.reason,
++        Some(relay_core::GraphOverloadReason::ResultBytes)
++    );
+     client
+         .send("lookup", serde_json::from_value(get).unwrap())
+         .await

@@ -1,0 +1,43 @@
+{
+  "backend": "sqlite",
+  "argv": [
+    "scripts/phase10/http_vectors.py",
+    "--backend",
+    "sqlite",
+    "--relaydb",
+    "target/phase10-final-build/release/relaydb",
+    "--cli-sha256",
+    "718db4ea6b9b8b0ddfda04785570aab7fc9e82ca6195075babe98b5100605c22",
+    "--source-manifest",
+    "docs/benchmarks/phase10-vector-fulltext/runtime/final-candidate/source.json",
+    "--prior",
+    "target/phase10-qualified/relaydb",
+    "target/phase10-vector-data",
+    "docs/benchmarks/phase10-vector-fulltext/vector/http-scale/sqlite"
+  ],
+  "utc": "2026-12-01T11:32:42.071802+00:00",
+  "network": "Python SDK over authenticated loopback HTTP, single-client closed loop",
+  "requests": "32 disjoint queries, 10000 vectors, 1% selective, ef32/96, ranks=10, 2000ms query",
+  "runtime_cli_flags": [],
+  "config": {
+    "initial_shards": 4,
+    "readers_per_shard": 1
+  },
+  "index_budget_bytes": 96468992,
+  "executable_sha256": "718db4ea6b9b8b0ddfda04785570aab7fc9e82ca6195075babe98b5100605c22",
+  "source_archive_sha256": "31007feb2b41f133820162ec25461e67eb864130978a4a1f6edd4e43e1e48ce5",
+  "head": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "source_manifest_sha256": "ed9766f8e2da60ef9a1e079c7d19238d5fc2857c3861cb52fd84f10dcefcde47",
+  "prior_sha256": "f993b563243d2c8c06af37bfe0b543dba58816505a3b4b8244b2fabee0466834",
+  "corpus_manifest_sha256": "620bf1929de8344d721b725f2313fa186c6a2d59e7ff36d3ea9764ca282bbcc9",
+  "matrix_sha256": "07ce5fd57d91419c50808d67ebe4852f7fc8de589ccf063b5a08c942f8c301d3",
+  "script_sha256": "434dff02352726e03c1f1630e0f663ae2ff709243a11e24695a0fb1cbf23fb5a",
+  "sdk_sha256": "73a08d0914cb09beab6d462421c8440a22e15292ab3b5613a65d0c0e73d57354",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "product_inputs": {
+    "esci-products.f32": "ecc4d566974c503e093cb3750aac2aa882f33d8f7f10bfe7bd195b1fbc3b4afe",
+    "esci-heldout.f32": "ca0df8a571a0bd29504a58545ed9567058985298b24cdf332c05491ebef07c6f",
+    "esci-product-ids.txt": "073e537aa49e99d4ac2dc79d22dd507f014e746104e3119ca5f886e382ee1844"
+  }
+}

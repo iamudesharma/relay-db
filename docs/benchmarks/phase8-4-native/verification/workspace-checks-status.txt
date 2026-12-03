@@ -1,0 +1,4 @@
+format exit 0
+clippy exit 0
+all-feature clippy exit 0
+release exit 0

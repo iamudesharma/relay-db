@@ -1,0 +1,4 @@
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/crates/relay-storage-native)
+    Checking relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/experiments/native-storage)
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-qualified.9uzjn051/crates/relay-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.68s

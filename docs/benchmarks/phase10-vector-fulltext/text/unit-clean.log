@@ -1,0 +1,63 @@
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling cc v1.12.0
+   Compiling serde_core v1.0.229
+   Compiling vcpkg v0.2.15
+   Compiling cfg-if v1.0.5
+   Compiling pkg-config v0.3.34
+   Compiling libsqlite3-sys v0.40.0
+   Compiling bitflags v2.13.2
+   Compiling getrandom v0.4.3
+   Compiling foldhash v0.2.0
+   Compiling zmij v1.0.23
+   Compiling rustix v1.1.6
+   Compiling hashbrown v0.17.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling errno v0.3.15
+   Compiling getrandom v0.3.4
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling cpufeatures v0.2.17
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling once_cell v1.21.4
+   Compiling smallvec v1.16.6
+   Compiling fallible-iterator v0.3.0
+   Compiling memchr v2.8.3
+   Compiling fastrand v2.5.0
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.18
+   Compiling tokio v1.54.1
+   Compiling tempfile v3.27.0
+   Compiling rusqlite v0.42.0
+   Compiling sha2 v0.10.9
+   Compiling fs2 v0.4.3
+   Compiling hex v0.4.3
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.47s
+     Running unittests src/lib.rs (target/phase10-text/build/debug/deps/relay_core-8ac23fa4c30803a5)
+
+running 6 tests
+test retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes ... ok
+test retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 ... ok
+test retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings ... ok
+test retrieval_text::tests::replace_delete_and_refused_replacement_preserve_consistent_indexes ... ok
+test retrieval_text::tests::scratch_and_cancelled_build_fail_before_publication ... ok
+test retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.18s
+

@@ -1,0 +1,28 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: unexpected `cfg` condition value: `relayql`
+  --> crates/relay-core/src/document_query.rs:19:7
+   |
+19 | #[cfg(feature = "relayql")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `advanced-document-query`, `default`, `derived-vector-hw-sha`, `durable-jobs`, `durable-workflows`, `native-multimodel`, `native-shared-wal`, `native-storage`, `optimizer-statistics`, `reactive-subscriptions`, `sqlite-backend`, and `workflow-runtime`
+   = help: consider adding `relayql` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+warning: `relay-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.35s
+     Running tests/reactive_documents.rs (target/phase16-iteration3-tests/debug/deps/reactive_documents-3fd4307d9ee1105e)
+
+running 5 tests
+test enabled::equivalent_predicates_reuse_one_exact_projection_across_authorized_sockets ... ok
+test enabled::key_cursor_reconnects_and_repeats_delivery_across_restart_then_resyncs_after_retention ... ok
+test enabled::predicate_deltas_filter_unrelated_changes_and_replay_the_same_update_after_restart ... ok
+test enabled::predicate_falls_back_for_repeated_keys_or_incomplete_membership ... ok
+test enabled::structured_predicate_empty_and_membership_changes_backpressure_and_revocation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.06s
+

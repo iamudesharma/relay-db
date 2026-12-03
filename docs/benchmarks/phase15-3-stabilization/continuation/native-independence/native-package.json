@@ -1,0 +1,9 @@
+{
+  "archive": "relaydb-0.1.0-aarch64-apple-darwin.zip",
+  "archive_sha256": "3885cceaa3f0dec7e203e741292e3498392ad88563fd4914959e808beda53de1",
+  "executable": "relaydb",
+  "executable_sha256": "1308fa94c7d4bd1e9bd651dc8900c7c6553be9ad4fd82a2aad35df40ae24e26c",
+  "release_version": "0.1.0",
+  "schema_version": 1,
+  "target": "aarch64-apple-darwin"
+}

@@ -1,0 +1,28 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: unused import: `Pointer`
+ --> crates/relay-core/src/persistent_memory/index.rs:3:20
+  |
+3 | use super::store::{Pointer, State, hash, validate_after};
+  |                    ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MAX_COORDINATES` is never used
+  --> crates/relay-core/src/persistent_memory/index.rs:19:7
+   |
+19 | const MAX_COORDINATES: usize = 4;
+   |       ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `relay-core` (lib test) generated 2 warnings (run `cargo fix --lib -p relay-core --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.67s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-7149e4b561586044)
+
+running 1 test
+{"built_records":7189,"catalog_retained_bytes":94375337,"configured_records":7189,"metadata_bytes":15144402,"nonvector_budget_bytes":88131720,"status":"ready","text":{"documents_bytes":2912098,"identifiers_bytes":1853010,"peak_analysis_allowance_bytes":1037832,"positions_bytes":7956550,"posting_lists_bytes":34173700,"reverse_bytes":12288994,"term_dictionary_bytes":7879055},"text_bytes":67063407,"vector_retained_bytes":12167528}
+{"built_records":4846,"catalog_retained_bytes":99588307,"configured_records":17189,"metadata_bytes":10073717,"nonvector_budget_bytes":71021928,"status":"Overloaded","text":{"documents_bytes":1945090,"identifiers_bytes":1239075,"peak_analysis_allowance_bytes":1037832,"positions_bytes":7456482,"posting_lists_bytes":31388464,"reverse_bytes":11082856,"term_dictionary_bytes":7606551},"text_bytes":60718518,"vector_retained_bytes":28796072}
+test retrieval::catalog::lexical_capacity_tests::lexical_capacity_profile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 69 filtered out; finished in 6.44s
+

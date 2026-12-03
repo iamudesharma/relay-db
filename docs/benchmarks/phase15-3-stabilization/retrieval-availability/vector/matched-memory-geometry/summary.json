@@ -1,0 +1,434 @@
+{
+  "sqlite": {
+    "queries_with_same_exact_top10_order": 24,
+    "total_exacts": 24,
+    "queries_with_same_exact_top10_membership": 24,
+    "unbuilt_exact": [
+      {
+        "codec": "disk_int8",
+        "error": "GraphOverload(Deadline)",
+        "event": "unbuilt_exact",
+        "ms": 2000.102875,
+        "success": false
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "error": "GraphOverload(Deadline)",
+        "event": "unbuilt_exact",
+        "ms": 2000.0714999999998,
+        "success": false
+      }
+    ],
+    "builds": [
+      {
+        "codec": "disk_int8",
+        "event": "build",
+        "ms": 4306.023458000001,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 1048576,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_int8"
+          },
+          "indexed_watermark": "4bb1fb3f7eb84aefefa929c363bf6b79-100000",
+          "persistent_bytes": 42327496,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "4bb1fb3f7eb84aefefa929c363bf6b79-100000",
+          "vectors": 100000
+        }
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "build",
+        "ms": 5418.762167,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 67108864,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_ivf_int8"
+          },
+          "indexed_watermark": "cd33eefe6652131c679550608e2f78b6-0",
+          "persistent_bytes": 43012844,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "cd33eefe6652131c679550608e2f78b6-0",
+          "vectors": 100000
+        }
+      }
+    ],
+    "reopen": [
+      {
+        "codec": "disk_int8",
+        "event": "reopen_ready",
+        "ms": 10.3675,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 1048576,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_int8"
+          },
+          "indexed_watermark": "4bb1fb3f7eb84aefefa929c363bf6b79-100000",
+          "persistent_bytes": 42327496,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "4bb1fb3f7eb84aefefa929c363bf6b79-100000",
+          "vectors": 100000
+        }
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "reopen_ready",
+        "ms": 6.061541,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 67108864,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_ivf_int8"
+          },
+          "indexed_watermark": "cd33eefe6652131c679550608e2f78b6-0",
+          "persistent_bytes": 43012844,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "cd33eefe6652131c679550608e2f78b6-0",
+          "vectors": 100000
+        }
+      }
+    ],
+    "runs": [
+      {
+        "codec": "disk_int8",
+        "probes": null,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 1.0,
+        "p50_ms": 177.025584,
+        "p95_ms": 192.17225,
+        "p99_ms": 211.665875
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 1,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.3208333333333333,
+        "p50_ms": 8.452667,
+        "p95_ms": 14.338125,
+        "p99_ms": 17.034292
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 4,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.6708333333333333,
+        "p50_ms": 10.767666,
+        "p95_ms": 16.574458,
+        "p99_ms": 28.31025
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 8,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.7625,
+        "p50_ms": 14.038791999999999,
+        "p95_ms": 19.656584000000002,
+        "p99_ms": 25.304459
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 16,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.8208333333333333,
+        "p50_ms": 20.188000000000002,
+        "p95_ms": 24.359125,
+        "p99_ms": 24.576292
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 32,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.8625,
+        "p50_ms": 32.048667,
+        "p95_ms": 41.896791,
+        "p99_ms": 44.852834
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 64,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.9208333333333334,
+        "p50_ms": 54.900292,
+        "p95_ms": 77.889708,
+        "p99_ms": 106.190875
+      }
+    ]
+  },
+  "native": {
+    "queries_with_same_exact_top10_order": 24,
+    "total_exacts": 24,
+    "queries_with_same_exact_top10_membership": 24,
+    "unbuilt_exact": [
+      {
+        "codec": "disk_int8",
+        "error": "GraphOverload(Deadline)",
+        "event": "unbuilt_exact",
+        "ms": 2000.069875,
+        "success": false
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "error": "GraphOverload(Deadline)",
+        "event": "unbuilt_exact",
+        "ms": 2000.0413749999998,
+        "success": false
+      }
+    ],
+    "builds": [
+      {
+        "codec": "disk_int8",
+        "event": "build",
+        "ms": 3395.695459,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 1048576,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_int8"
+          },
+          "indexed_watermark": "ed3df02e5f2c959d6fd70f809daffdb0-100000",
+          "persistent_bytes": 42327496,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "ed3df02e5f2c959d6fd70f809daffdb0-100000",
+          "vectors": 100000
+        }
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "build",
+        "ms": 4231.6519579999995,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 67108864,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_ivf_int8"
+          },
+          "indexed_watermark": "c8582c62d8a40b078b96db87150d2b08-0",
+          "persistent_bytes": 43012844,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "c8582c62d8a40b078b96db87150d2b08-0",
+          "vectors": 100000
+        }
+      }
+    ],
+    "reopen": [
+      {
+        "codec": "disk_int8",
+        "event": "reopen_ready",
+        "ms": 30.133166,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 1048576,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_int8"
+          },
+          "indexed_watermark": "ed3df02e5f2c959d6fd70f809daffdb0-100000",
+          "persistent_bytes": 42327496,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "ed3df02e5f2c959d6fd70f809daffdb0-100000",
+          "vectors": 100000
+        }
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "event": "reopen_ready",
+        "ms": 31.308999999999997,
+        "state": {
+          "definition": {
+            "dimensions": 384,
+            "hnsw": {
+              "ef_construction": 64,
+              "m": 12
+            },
+            "max_index_bytes": 67108864,
+            "max_records": 100000,
+            "metric": "cosine",
+            "model": "multilingual-e5-small",
+            "model_version": "1",
+            "source": "vectors",
+            "vector_storage": "disk_ivf_int8"
+          },
+          "indexed_watermark": "c8582c62d8a40b078b96db87150d2b08-0",
+          "persistent_bytes": 43012844,
+          "ready": true,
+          "records": 100000,
+          "retained_bytes": 0,
+          "source_watermark": "c8582c62d8a40b078b96db87150d2b08-0",
+          "vectors": 100000
+        }
+      }
+    ],
+    "runs": [
+      {
+        "codec": "disk_int8",
+        "probes": null,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 1.0,
+        "p50_ms": 175.101166,
+        "p95_ms": 179.369959,
+        "p99_ms": 179.454625
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 1,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.3208333333333333,
+        "p50_ms": 6.9176660000000005,
+        "p95_ms": 7.856916,
+        "p99_ms": 9.582167
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 4,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.6708333333333333,
+        "p50_ms": 8.804958,
+        "p95_ms": 11.022167,
+        "p99_ms": 11.375958
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 8,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.7625,
+        "p50_ms": 12.199,
+        "p95_ms": 15.969125,
+        "p99_ms": 17.197333
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 16,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.8208333333333333,
+        "p50_ms": 17.724709,
+        "p95_ms": 24.594958,
+        "p99_ms": 26.88075
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 32,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.8625,
+        "p50_ms": 29.7675,
+        "p95_ms": 36.728583,
+        "p99_ms": 36.812
+      },
+      {
+        "codec": "disk_ivf_int8",
+        "probes": 64,
+        "offered": 24,
+        "returned": 24,
+        "errors": {},
+        "recall_at_10": 0.9208333333333334,
+        "p50_ms": 52.520875000000004,
+        "p95_ms": 59.443916,
+        "p99_ms": 59.88
+      }
+    ]
+  }
+}

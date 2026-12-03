@@ -1,0 +1,15 @@
+Wed Dec  2 07:52:20 UTC 2026
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+13:22  up 2 days,  2:47, 1 user, load averages: 8.68 9.70 10.22
+Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s1   971350180 797766744 129978952    86% 7851498 1299789520    1%   /System/Volumes/Data
+MacBookPro18,3
+10
+17179869184
+total = 18432.00M  used = 16882.62M  free = 1549.38M  (encrypted)
+Pageouts:                                    7398176.
+Swapins:                                    59469066.
+Swapouts:                                   64492366.
+compilers_and_runtimes 0

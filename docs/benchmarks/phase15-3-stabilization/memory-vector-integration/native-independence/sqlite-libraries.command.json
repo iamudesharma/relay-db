@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "otool",
+    "-L",
+    "/Users/udesh/Documents/Code/relay-db/target/phase15-3-memory-vector-dual/release/relaydb"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,18 @@
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0382]: use of moved value: `db`
+   --> crates/relay-core/tests/phase10_vector_properties.rs:216:9
+    |
+127 |         let db = Database::open(opts.clone()).await.unwrap();
+    |             -- move occurs because `db` has type `relay_core::Database`, which does not implement the `Copy` trait
+...
+215 |         db.backup(archive.clone()).await.unwrap();
+    |         -- value moved here
+216 |         db.close().await.unwrap();
+    |         ^^ value used here after move
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `relay-core` (test "phase10_vector_properties") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

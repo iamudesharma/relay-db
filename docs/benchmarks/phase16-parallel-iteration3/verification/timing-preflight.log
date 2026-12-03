@@ -1,0 +1,34 @@
+Wed Dec  2 11:49:07 UTC 2026
+17:19  up 2 days,  6:44, 1 user, load averages: 2.77 10.02 14.27
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+hw.model: MacBookPro18,3
+hw.logicalcpu: 10
+hw.memsize: 17179869184
+vm.swapusage: total = 14336.00M  used = 12979.12M  free = 1356.88M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4291.
+Pages active:                                 221492.
+Pages inactive:                               213001.
+Pages speculative:                              7596.
+Pages throttled:                                   0.
+Pages wired down:                             183531.
+Pages purgeable:                                   2.
+"Translation faults":                     7839325743.
+Pages copy-on-write:                       126587133.
+Pages zero filled:                        1348597824.
+Pages reactivated:                        3170563507.
+Pages purged:                               55542514.
+File-backed pages:                             97573.
+Anonymous pages:                              344516.
+Pages stored in compressor:                   784630.
+Pages occupied by compressor:                 366469.
+Decompressions:                           3405848996.
+Compressions:                             3602280943.
+Pageins:                                   117915485.
+Pageouts:                                    7569145.
+Swapins:                                    63315998.
+Swapouts:                                   68424194.
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   811Gi    78Gi    92%    8.3M  820M    1%   /System/Volumes/Data

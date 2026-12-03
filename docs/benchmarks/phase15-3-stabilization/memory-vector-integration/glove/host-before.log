@@ -1,0 +1,12 @@
+Wed Dec  2 08:33:44 UTC 2026
+14:03  up 2 days,  3:28, 1 user, load averages: 4.27 4.34 4.67
+Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s1   971350180 797872444 130921892    86% 7852565 1309218920    1%   /System/Volumes/Data
+Pageouts:                                    7405824.
+Swapouts:                                   64597970.
+compilers_and_runtimes 0
+Wed Dec  2 08:34:02 UTC 2026
+14:04  up 2 days,  3:29, 1 user, load averages: 5.08 4.53 4.73
+Pageouts:                                    7405824.
+Swapouts:                                   64597970.
+compilers_and_runtimes 0

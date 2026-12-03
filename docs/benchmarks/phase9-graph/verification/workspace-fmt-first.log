@@ -1,0 +1,162 @@
+error: mismatched closing delimiter: `}`
+   --> /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-cli/src/main.rs:446:7
+    |
+446 |     Ok(match command {
+    |       ^ unclosed delimiter
+...
+630 |     })
+    |     ^ mismatched closing delimiter
+
+error: unexpected closing delimiter: `)`
+   --> /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-cli/src/main.rs:630:6
+    |
+446 |     Ok(match command {
+    |                      - this delimiter might not be properly closed...
+447 |             unreachable!("handled before opening a local catalog")
+448 |         }
+    |         - ...as it matches this but it has different indentation
+...
+630 |     })
+    |      ^ unexpected closing delimiter
+
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/database.rs:36:
+     write_worker::WriteWorker,
+ };
+ 
+-#[cfg(feature = "native-storage")]
+-#[path = "native_tenant.rs"]
+-pub(crate) mod native_tenant;
+ #[cfg(feature = "native-multimodel")]
+-#[path = "graph_tenant.rs"]
+-mod graph_tenant;
+-#[cfg(feature = "native-multimodel")]
+ #[path = "graph_references.rs"]
+ pub(crate) mod graph_references;
++#[cfg(feature = "native-multimodel")]
++#[path = "graph_tenant.rs"]
++mod graph_tenant;
++#[cfg(feature = "native-storage")]
++#[path = "native_tenant.rs"]
++pub(crate) mod native_tenant;
+ 
+ type ActiveGrants = Arc<Mutex<HashMap<String, Weak<AtomicBool>>>>;
+ type RouteCache = Arc<Mutex<HashMap<[u8; 32], (Route, Arc<AtomicBool>)>>>;
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/database.rs:237:
+             storage,
+             options.queue_capacity,
+         )?;
+-        let memory_reader = Worker::start_reader(format!("relaydb-{id}-memory"), open_reader()?, 1)?;
++        let memory_reader =
++            Worker::start_reader(format!("relaydb-{id}-memory"), open_reader()?, 1)?;
+         let readers = (0..options.readers_per_shard)
+-            .map(|index| Worker::start_reader(format!("relaydb-{id}-reader-{index}"), open_reader()?, 2))
++            .map(|index| {
++                Worker::start_reader(format!("relaydb-{id}-reader-{index}"), open_reader()?, 2)
++            })
+             .collect::<Result<_>>()?;
+         Ok(Self {
+             writer,
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/database.rs:2054:
+         key: Option<String>,
+         priority: WritePriority,
+     ) -> Result<CommitReceipt> {
+-        self.transact_checked(mutations, key, priority, false, None).await
++        self.transact_checked(mutations, key, priority, false, None)
++            .await
+     }
+ 
+     async fn transact_checked(
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/database.rs:2206:
+             let owner = scope.tenant.clone();
+             let live = self.live.clone();
+             let expires_at = self.grant.expires_at;
+-            let receipt = shard.writer.call(owner, priority, bytes, bulk_bytes, move |writer| {
+-                let _charge = payload_charge;
+-                if !live.load(Ordering::Acquire) || expires_at.is_some_and(|t| unix_seconds().is_ok_and(|now| now>=t)) {
+-                    return Err(Error::Unauthorized);
+-                }
+-                writer.check_finalized_turn(&scope, &fence)?;
+-                let _permit = gate.begin_commit()?;
+-                writer.transact(&scope, &mutations, idempotency.as_ref())
+-            }).await?;
++            let receipt = shard
++                .writer
++                .call(owner, priority, bytes, bulk_bytes, move |writer| {
++                    let _charge = payload_charge;
++                    if !live.load(Ordering::Acquire)
++                        || expires_at.is_some_and(|t| unix_seconds().is_ok_and(|now| now >= t))
++                    {
++                        return Err(Error::Unauthorized);
++                    }
++                    writer.check_finalized_turn(&scope, &fence)?;
++                    let _permit = gate.begin_commit()?;
++                    writer.transact(&scope, &mutations, idempotency.as_ref())
++                })
++                .await?;
+             changes.send_replace(());
+             return Ok(receipt);
+         }
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/lib.rs:9:
+ mod events;
+ #[cfg(feature = "native-multimodel")]
+ pub mod graph_query;
+-#[cfg(feature="native-multimodel")]
++#[cfg(feature = "native-multimodel")]
+ mod graph_store;
+-#[cfg(feature="native-multimodel")]
+-pub use graph_store::{GraphNodeRecord, GraphEdgeRecord, GraphResolution};
++#[cfg(feature = "native-multimodel")]
++pub use graph_store::{GraphEdgeRecord, GraphNodeRecord, GraphResolution};
+ mod lifecycle;
+ mod maintenance;
+ mod memory;
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/lib.rs:34:
+ pub use credentials::{IssuedCredential, Role};
+ #[cfg(feature = "native-storage")]
+ pub use database::NativeShardDiagnostics;
+-#[cfg(feature = "native-storage")]
+-pub use database::native_tenant::IndexScan;
+ #[cfg(feature = "native-multimodel")]
+ pub use database::graph_references::{GraphReference, ResolvedGraphReference};
++#[cfg(feature = "native-storage")]
++pub use database::native_tenant::IndexScan;
+ pub use database::{Database, Options, Tenant};
+ pub use ephemeral::{EphemeralSubscription, EphemeralValue};
+ pub use events::{
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/lib.rs:44:
+     ChangeEvent, EventFilter, EventPage, PartitionEvents, PartitionOffset, StreamCursor,
+ };
+-pub use lifecycle::ShardState;
+ #[cfg(feature = "native-multimodel")]
+ pub use graph_query::{
+-    ConflictOrder, FactValidity, GraphCandidates, GraphData, GraphHistoryEntry, HistoricalRecord, GraphLimits, GraphOperation, GraphPath, GraphQuery,
+-    GraphResult, GraphStep, GraphVectorCoverage, GraphVectorQuery, GraphWork, NodeFilter, PreferencePolicy,
+-    ProductConstraints, ProductMatch, RankedEdge, RankedEntity, RankedExpansion, TraversalOrder, VectorEvidence,
++    ConflictOrder, FactValidity, GraphCandidates, GraphData, GraphHistoryEntry, GraphLimits,
++    GraphOperation, GraphPath, GraphQuery, GraphResult, GraphStep, GraphVectorCoverage,
++    GraphVectorQuery, GraphWork, HistoricalRecord, NodeFilter, PreferencePolicy,
++    ProductConstraints, ProductMatch, RankedEdge, RankedEntity, RankedExpansion, TraversalOrder,
++    VectorEvidence,
+ };
++pub use lifecycle::ShardState;
+ pub use maintenance::{
+     AuditEntry, CheckpointMode, CheckpointReport, OnlineMigration, ShardPlacement,
+ };
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/sqlite.rs:359:
+         control: &crate::graph_query::GraphControl,
+     ) -> Result<ReadReply<crate::GraphResult>> {
+         control.check()?;
+-        let left = control.deadline.saturating_duration_since(std::time::Instant::now());
++        let left = control
++            .deadline
++            .saturating_duration_since(std::time::Instant::now());
+         self.0.busy_timeout(READER_BUSY_TIMEOUT.min(left))?;
+         let signal = control.clone();
+         let result = (|| {
+Diff in /Users/udesh/Documents/Code/relay-db/target/phase9-validation/crates/relay-core/src/sqlite.rs:366:
+-            self.0.progress_handler(512, Some(move || signal.check().is_err()))?;
++            self.0
++                .progress_handler(512, Some(move || signal.check().is_err()))?;
+             let tx = self.0.transaction()?;
+             let mut view = graph::view(scope, collection, &tx);
+             view.store.scratch = Some(crate::graph_query::ReadScratch::new(control));

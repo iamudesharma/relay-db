@@ -1,0 +1,11 @@
+{
+  "split": "development",
+  "source": "independently seeded authored synthetic memory",
+  "query_count": 48,
+  "fixtures": {
+    "fixture.json": "01d38c527341700510f31a505c5489c6565ec3d813571b0ad11576f6c8af004b",
+    "projected-screen.json": "c6ecfe7f352ce1cbb0e512b587d80742dcde296888a56795e8712a71b344a58d",
+    "vectors.f32": "70ad342af0b4dc24ce50e759f83c78acfad2c4523fda83fc4fb888e80498a00f"
+  },
+  "driver_sha256": "47c723f4b34092fcc9b127731f9e89023cc95b7509b76b3572f900b5c3b17093"
+}

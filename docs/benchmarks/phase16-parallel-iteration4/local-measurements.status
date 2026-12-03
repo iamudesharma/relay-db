@@ -1,0 +1,5 @@
+query_native=0
+query_sqlite=0
+vector_sqlite=0
+vector_native=0
+mixed=0

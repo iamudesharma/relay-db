@@ -1,0 +1,72 @@
+--- a/scripts/phase10_2/hybrid.py
++++ b/scripts/phase10_2/hybrid.py
+@@ -308,6 +308,46 @@
+                        'arms': provenance})
+ 
+ 
++def fixed_qualification(args):
++    selected = json.loads(args.selected.read_text())
++    development = set(json.loads(args.development.read_text())['selected_ids'])
++    cases = {case['id']: case for case in lines(args.prepared)}
++    assert set(cases).isdisjoint(development)
++    profiles = ('vector', 'text', 'matched_reference', 'selected')
++    arms = {}
++    reference = None
++    for path in args.captures:
++        configuration, *rows = lines(path)
++        assert configuration['kind'] == 'configuration'
++        assert configuration['fixture_sha256'] == sha(args.prepared)
++        assert configuration['selected'] == selected['selected']
++        assert set(configuration['cases']) == set(cases)
++        results = defaultdict(list)
++        sequence = {}
++        for row in rows:
++            if row['kind'] != 'ranking' or row['profile'] not in profiles:
++                continue
++            by_chunk = {hit['chunk_id']: hit['source_id'] for hit in row['hits']}
++            ordered = list(by_chunk)
++            sequence[row['case'], row['profile']] = ordered[:K]
++            results[row['profile']].append(offline(cases[row['case']], ordered, by_chunk))
++        assert len(sequence) == len(cases) * len(profiles)
++        if reference is None:
++            reference = sequence
++        else:
++            assert sequence == reference
++        latency, _ = summarize_capture(path)
++        arms[configuration['backend']] = {'quality': {p: summarize(metrics) for p, metrics in results.items()},
++                                          'queries': {p: latency[p] for p in profiles},
++                                          'raw_sha256': sha(path),
++                                          'binary_sha256': configuration['binary_sha256']}
++    save(args.output, {'fixed_development_profile': selected['selected_profile'],
++                       'fixed_development_settings': selected['selected'],
++                       'development_selection_sha256': sha(args.selected),
++                       'holdout_fixture_sha256': sha(args.prepared),
++                       'cases': len(cases), 'arms': arms})
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     sub = parser.add_subparsers(dest='operation', required=True)
+@@ -327,6 +367,10 @@
+     compare = sub.add_parser('parity')
+     for field in ('v2', 'v3', 'output'):
+         compare.add_argument(field, type=Path)
++    qualification = sub.add_parser('fixed')
++    for field in ('prepared', 'development', 'selected', 'output'):
++        qualification.add_argument(field, type=Path)
++    qualification.add_argument('captures', type=Path, nargs=2)
+     args = parser.parse_args()
+     if args.operation == 'capture':
+         asyncio.run(capture(args))
+@@ -334,8 +378,10 @@
+         prepare(args)
+     elif args.operation == 'sweep':
+         sweep(args)
++    elif args.operation == 'parity':
++        parity(args)
+     else:
+-        parity(args)
++        fixed_qualification(args)
+ 
+ 
+ if __name__ == '__main__':

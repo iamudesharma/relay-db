@@ -1,0 +1,12 @@
+2026-12-02T04:44:20Z Start lexical sqlite
+2026-12-02T04:44:31Z End lexical sqlite exit=1
+2026-12-02T04:44:31Z Start lexical native
+2026-12-02T04:44:42Z End lexical native exit=1
+2026-12-02T04:44:42Z Start maintenance native
+2026-12-02T04:45:49Z End maintenance native exit=0
+2026-12-02T04:45:49Z Start maintenance sqlite
+2026-12-02T04:46:55Z End maintenance sqlite exit=0
+2026-12-02T04:47:31Z Start lexical-reduced native
+2026-12-02T04:47:43Z End lexical-reduced native exit=0
+2026-12-02T04:47:43Z Start lexical-reduced sqlite
+2026-12-02T04:47:55Z End lexical-reduced sqlite exit=0

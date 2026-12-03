@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.32s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-73c5eb8f522f6983)
+
+running 2 tests
+test native_adapter::purge::tests::native_purge_batches_resume_after_wal_barrier_failure ... ok
+test native_adapter::purge::tests::native_purge_removes_both_declared_index_generations ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.23s
+

@@ -1,0 +1,130 @@
+{
+  "command": [
+    "/Users/udesh/Documents/Code/relay-db/target/phase15-2-dual/release/examples/phase15_2_catalog",
+    "native"
+  ],
+  "exit": 0,
+  "executable_sha256": "bd9556a1f0ef9e828078cc7af8430f15551a304dd73c0817effa2c9b7bfba9a0",
+  "capture_sha256": "6dbea11b43371010db955ebc168499a8f1af74759593b4261ce4b1f7298ec992",
+  "process_peak_rss_bytes": 7503872,
+  "process_cpu_seconds": {
+    "user": 0.08202799999999999,
+    "system": 0.210967
+  },
+  "configuration": [
+    {
+      "concurrent_catalog_writers": 4,
+      "kind": "configuration",
+      "native": true,
+      "shards": 4,
+      "sqlite_profile": "wal_full",
+      "tenants": 32
+    }
+  ],
+  "files": [
+    {
+      "kind": "files",
+      "position": "initialized",
+      "sizes": {
+        "catalog.native": 8192,
+        "catalog.native-wal": 20916
+      }
+    },
+    {
+      "kind": "files",
+      "position": "before_backup",
+      "sizes": {
+        "catalog.native": 241664,
+        "catalog.native-wal": 900388
+      }
+    }
+  ],
+  "verified": [
+    {
+      "kind": "verified",
+      "reopen": true,
+      "restore": true,
+      "subscribers": 32
+    }
+  ],
+  "timing": {
+    "fresh_startup": {
+      "count": 1,
+      "p50_ms": 124.780042,
+      "p95_ms": 124.780042,
+      "p99_ms": 124.780042
+    },
+    "provision": {
+      "count": 32,
+      "p50_ms": 4.986625,
+      "p95_ms": 6.472083,
+      "p99_ms": 7.573125
+    },
+    "uncached_authentication": {
+      "count": 32,
+      "p50_ms": 0.0295,
+      "p95_ms": 0.129458,
+      "p99_ms": 0.167959
+    },
+    "route_and_grant_lookup": {
+      "count": 32,
+      "p50_ms": 0.025542,
+      "p95_ms": 0.08525,
+      "p99_ms": 0.104666
+    },
+    "cached_authentication": {
+      "count": 512,
+      "p50_ms": 0.001917,
+      "p95_ms": 0.004125,
+      "p99_ms": 0.005125
+    },
+    "credential_rotation": {
+      "count": 32,
+      "p50_ms": 9.963541,
+      "p95_ms": 13.276916,
+      "p99_ms": 14.295292
+    },
+    "subscriber_checkpoint": {
+      "count": 32,
+      "p50_ms": 5.003833,
+      "p95_ms": 8.341417,
+      "p99_ms": 25.065916
+    },
+    "shard_write_alone": {
+      "count": 64,
+      "p50_ms": 4.85125,
+      "p95_ms": 7.996667,
+      "p99_ms": 13.885708
+    },
+    "concurrent_provision": {
+      "count": 32,
+      "p50_ms": 29.6055,
+      "p95_ms": 36.0985,
+      "p99_ms": 36.929667
+    },
+    "shard_write_with_catalog": {
+      "count": 64,
+      "p50_ms": 5.080833,
+      "p95_ms": 10.135792,
+      "p99_ms": 12.810209
+    },
+    "coordinated_backup": {
+      "count": 1,
+      "p50_ms": 57.370666,
+      "p95_ms": 57.370666,
+      "p99_ms": 57.370666
+    },
+    "clean_reopen": {
+      "count": 1,
+      "p50_ms": 54.125333,
+      "p95_ms": 54.125333,
+      "p99_ms": 54.125333
+    },
+    "archive_restore": {
+      "count": 1,
+      "p50_ms": 470.19225,
+      "p95_ms": 470.19225,
+      "p99_ms": 470.19225
+    }
+  }
+}

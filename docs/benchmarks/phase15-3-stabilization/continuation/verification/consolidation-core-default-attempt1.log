@@ -1,0 +1,9 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0599]: no method named `reserve_native_request` found for reference `&database::Tenant<'_>` in the current scope
+  --> crates/relay-core/src/persistent_memory/consolidation.rs:69:28
+   |
+69 |         let _memory = self.reserve_native_request(PAGE_BYTES)?;
+   |                            ^^^^^^^^^^^^^^^^^^^^^^ method not found in `&database::Tenant<'_>`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `relay-core` (lib test) due to 1 previous error

@@ -1,0 +1,607 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+   Compiling relay-client-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client-native)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+   Compiling relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 25s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_agent_install-51b2cbb144525b5a)
+
+running 12 tests
+test tests::an_interrupted_install_resumes_without_losing_the_original_config ... ok
+test tests::existing_jsonc_is_the_only_selected_opencode_target ... ok
+test tests::invalid_config_is_rejected_without_disclosing_values ... ok
+test tests::manual_matching_entry_is_never_claimed_even_when_identical ... ok
+test tests::portable_settings_and_custom_packages_are_usable_without_a_client_adapter ... ok
+test tests::preexisting_empty_skill_directory_survives_removal ... ok
+test tests::refuses_collisions_and_preserves_post_install_edits ... ok
+test tests::refusing_redirected_parent_applies_to_reads_writes_and_cleanup ... ok
+test tests::rejects_symlinked_targets_and_preserves_private_backups ... ok
+test tests::repairs_missing_nondefault_opencode_file_at_its_original_path ... ok
+test tests::round_trip_preserves_each_client_config_and_personal_files ... ok
+test tests::user_and_project_destinations_match_documented_scopes ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
+
+     Running unittests src/main.rs (target/phase10-runtime-qa/debug/deps/relaydb-ef6da8292f58a749)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/agent_cli.rs (target/phase10-runtime-qa/debug/deps/agent_cli-bacefe60b5335d73)
+
+running 2 tests
+test cli_deadline_does_not_wait_for_blocked_stdin_on_exit ... ok
+test remote_cli_uses_structured_output_and_authorized_scope ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+     Running tests/native_backup.rs (target/phase10-runtime-qa/debug/deps/native_backup-6769e0b757631e58)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_client-f25eda443dda40b6)
+
+running 1 test
+test agent::tests::reject_unsafe_origins_and_paths_before_io ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relaydb_native-9728109a7c7506fc)
+
+running 1 test
+test tests::rejects_unsafe_inputs_and_never_reuses_a_closed_handle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-ebb45b07dbe754da)
+
+running 28 tests
+test database::persistent_memory::index::tests::backfill_resumes_after_reopen_and_indexes_an_old_scope ... ok
+test database::request_deadline_tests::byte_budget_is_shared_by_shards_and_reserves_voice_capacity ... ok
+test database::request_deadline_tests::dropping_scoped_request_cancels_its_queued_write ... ok
+test database::request_deadline_tests::entered_write_reports_unknown_on_timeout_and_remains_atomic_after_reopen ... ok
+test database::request_deadline_tests::expired_queued_write_leaves_no_document_event_or_receipt ... ok
+test permit_timing::tests::capacity_counts_untimed_holders_and_trace_buffers_are_bounded ... ok
+test permit_timing::tests::orders_acquisition_rejection_and_release_across_scopes ... ok
+test rebalance::tests::startup_discards_a_copy_before_catalog_cutover ... ok
+test rebalance::tests::startup_discards_the_old_copy_after_catalog_cutover ... ok
+test retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes ... ok
+test retrieval_text::tests::missing_required_token_revalidates_authority_before_an_empty_reply ... ok
+test retrieval_text::tests::phrases_and_required_terms_visit_the_shortest_posting_list ... ok
+test retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 ... ok
+test retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings ... ok
+test retrieval_text::tests::replace_delete_and_refused_replacement_preserve_consistent_indexes ... ok
+test retrieval_text::tests::scratch_and_cancelled_build_fail_before_publication ... ok
+test retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings ... ok
+test retrieval_text::tests::visit_budget_bounds_lexical_and_exact_identifier_postings ... ok
+test retrieval_text::tokenizer::tests::compound_sequences_and_folded_token_capacity_match_fts ... ok
+test retrieval_text::tokenizer::tests::every_unicode_scalar_matches_fts_positions_alone_and_inside_words ... ok
+test sqlite::fault_tests::migration_failure_keeps_original_schema_and_allows_retry ... ok
+test sqlite::fault_tests::sqlite_full_rolls_back_records_events_and_receipts_and_allows_retry ... ok
+test sqlite::structured_documents::tests::sql_plan_seeks_the_scoped_id_range_with_typed_predicates ... ok
+test sqlite::tests::balanced_is_local_to_the_writer_connection_and_reopen_defaults_strict ... ok
+test sqlite::tests::independent_writer_workers_commit_while_other_shard_is_writing ... ok
+test worker::tests::queued_cancelled_reads_release_work_while_catalog_mutations_still_run ... ok
+test write_worker::tests::scheduling_reserves_realtime_progress_and_services_bulk ... ok
+test write_worker::tests::voice_work_is_served_before_other_lanes ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.17s
+
+     Running tests/agent_identity.rs (target/phase10-runtime-qa/debug/deps/agent_identity-b5b75a9095f96c53)
+
+running 2 tests
+test adoption_key_rotation_and_restart_keep_the_private_namespace ... ok
+test retention_hides_expired_rows_preserves_correction_deadlines_and_cleans_fts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/backup.rs (target/phase10-runtime-qa/debug/deps/backup-68c49b19d89794ab)
+
+running 2 tests
+test corrupt_backups_are_rejected_and_partial_restores_cannot_open ... ok
+test restores_routes_data_versions_and_idempotency_from_multiple_shards ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests/document_query.rs (target/phase10-runtime-qa/debug/deps/document_query-e754ef18eb698aa0)
+
+running 2 tests
+test sqlite_structured_document_query ... ok
+test sqlite_structured_numeric_ranges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/ephemeral.rs (target/phase10-runtime-qa/debug/deps/ephemeral-50c811f4253398c9)
+
+running 3 tests
+test lagged_ephemeral_subscriptions_signal_a_gap_and_entries_are_bounded ... ok
+test ram_state_is_scoped_versioned_expiring_and_restart_local ... ok
+test skipped_text_deltas_are_recoverable_from_the_latest_snapshot ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/events.rs (target/phase10-runtime-qa/debug/deps/events-fc063fe3d27929db)
+
+running 3 tests
+test durable_retention_rejects_missing_history ... ok
+test event_order_filtering_atomicity_and_restore_generation ... ok
+test upgrading_a_v3_shard_keeps_old_cursors_and_unlabeled_history ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/foundation.rs (target/phase10-runtime-qa/debug/deps/foundation-030c5545179a44bb)
+
+running 11 tests
+test administrative_sql_binds_values_and_rejects_side_effects ... ok
+test cached_authentication_routes_honor_revocation ... ok
+test coalesced_commits_isolate_a_failing_request ... ok
+test empty_catalog_cannot_adopt_existing_shards ... ok
+test missing_cataloged_shard_fails_startup_without_recreating_it ... ok
+test physical_shards_can_write_at_the_same_time ... ok
+test restart_preserves_routes_and_adding_shards_does_not_move_tenants ... ok
+test shared_shard_crud_is_isolated_and_transactions_roll_back ... ok
+test unclean_exit_child ... ignored, subprocess fixture invoked by wal_recovers_after_unclean_process_exit
+test unpublished_shard_can_be_recovered_only_when_empty ... ok
+test wal_recovers_after_unclean_process_exit ... ok
+
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/graph_merged_preferences.rs (target/phase10-runtime-qa/debug/deps/graph_merged_preferences-d39bc2625d3e09ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/graph_scope_voice.rs (target/phase10-runtime-qa/debug/deps/graph_scope_voice-a1829b0ebd050405)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/layout_conversion.rs (target/phase10-runtime-qa/debug/deps/layout_conversion-5fe2304a926b32b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_budget.rs (target/phase10-runtime-qa/debug/deps/native_budget-3309853b607e39ae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_compact_events.rs (target/phase10-runtime-qa/debug/deps/native_compact_events-4a9a18c3c2cf4e19)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_indexes.rs (target/phase10-runtime-qa/debug/deps/native_indexes-16f4cd5047761973)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_models.rs (target/phase10-runtime-qa/debug/deps/native_models-7e30c79479fcb233)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_purge.rs (target/phase10-runtime-qa/debug/deps/native_purge-d1972b077b50f315)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_shared_wal.rs (target/phase10-runtime-qa/debug/deps/native_shared_wal-c9c44e905384d913)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_storage.rs (target/phase10-runtime-qa/debug/deps/native_storage-b562e56495577c0b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/partitions.rs (target/phase10-runtime-qa/debug/deps/partitions-e4623a88c982b01d)
+
+running 4 tests
+test compare_and_swap_has_one_winner_and_rejects_stale_versions_after_recreation ... ok
+test idempotency_is_atomic_partition_scoped_and_persists_across_restart ... ok
+test partition_keys_are_isolated_on_shared_shards_and_routes_survive_expansion ... ok
+test version_one_catalog_and_shard_keep_their_data_and_keys ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/phase10_1_disk.rs (target/phase10-runtime-qa/debug/deps/phase10_1_disk-04f54a934dec09cf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase10_1_planner.rs (target/phase10-runtime-qa/debug/deps/phase10_1_planner-86dfdfe376c9aa75)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase10_recovery.rs (target/phase10-runtime-qa/debug/deps/phase10_recovery-fffec48d9db00c31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase10_search.rs (target/phase10-runtime-qa/debug/deps/phase10_search-dea26528dd349de9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase10_vector_properties.rs (target/phase10-runtime-qa/debug/deps/phase10_vector_properties-d514f0899ba03c6e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase11_graphrag.rs (target/phase10-runtime-qa/debug/deps/phase11_graphrag-7a5fe732d726ce29)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase12_persistent_memory.rs (target/phase10-runtime-qa/debug/deps/phase12_persistent_memory-8d6f1312d3d311e6)
+
+running 7 tests
+test context_deduplicates_exact_facts_and_preserves_distinct_evidence ... ok
+test finalized_conversation_is_verified_and_voice_join_is_fenced ... ok
+test indexed_recall_reaches_late_records_and_rechecks_authority ... ok
+test list_cursors_cover_large_scopes_and_recall_reports_bounded_results ... ok
+test private_memory_follows_identity_and_shared_memory_stays_inside_partition ... ok
+test recall_preserves_explicit_conflicts_and_retention_purges_history ... ok
+test versioned_memory_replays_recovers_and_forgets ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
+
+     Running tests/phase5.rs (target/phase10-runtime-qa/debug/deps/phase5-014157bad8f8ed24)
+
+running 9 tests
+test broken_startup_migration_reports_shard_and_step_without_advancing_version ... ok
+test compatible_schema_change_applies_to_live_shards_and_is_retryable ... ok
+test drain_timeout_reopens_admission_and_preserves_cumulative_metrics ... ok
+test incomplete_tenant_purge_is_replayed_on_startup ... ok
+test lazy_reload_preserves_fences_and_live_backup_can_restore_search ... ok
+test memory_search_is_scoped_and_fts_tracks_atomic_batch_changes ... ok
+test owner_can_enforce_retention_and_purge_cross_shard_data ... ok
+test relocating_a_partition_preserves_history_and_rejects_old_cursors_on_return ... ok
+test tenant_purge_failure_revokes_live_access_and_same_tenant_retry_resumes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests/phase6.rs (target/phase10-runtime-qa/debug/deps/phase6-5a925ce5bcbbd2aa)
+
+running 7 tests
+test bounded_writer_queue_recovers_after_pressure ... ok
+test corrupt_live_shard_requires_restoring_from_a_verified_archive ... ok
+test failed_archive_and_incomplete_destination_leave_live_data_recoverable ... ok
+test killed_writer_discards_an_uncommitted_transaction ... ok
+test new_data_and_archive_roots_are_owner_private ... ok
+test pinned_wal_reader_reports_checkpoint_contention_and_allows_retry ... ok
+test uncommitted_writer_child ... ignored, spawned and terminated by killed_writer_discards_an_uncommitted_transaction
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.52s
+
+     Running tests/phase9_history_budget.rs (target/phase10-runtime-qa/debug/deps/phase9_history_budget-6e502c33f7529a84)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase9_query.rs (target/phase10-runtime-qa/debug/deps/phase9_query-0377a62b4ce6f4e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/phase9_storage.rs (target/phase10-runtime-qa/debug/deps/phase9_storage-1f73c7172d1c76a9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/voice.rs (target/phase10-runtime-qa/debug/deps/voice-c0c06cd5c3f21ab2)
+
+running 8 tests
+test context_uses_aligned_heard_text_and_caller_supplied_embeddings_under_a_budget ... ok
+test exclusive_voice_lease_fences_media_and_cancels_provider_on_release ... ok
+test interruption_is_idempotent_and_late_work_cannot_commit ... ok
+test lease_expiration_cancels_provider_and_requires_handoff ... ok
+test maximum_turn_and_replay_share_a_commit_and_exact_retries_emit_one_event ... ok
+test restart_reissues_the_generation_and_preserves_completed_turns ... ok
+test tool_claims_are_not_reissued_and_pending_calls_can_be_reconciled_after_restart ... ok
+test v5_voice_history_remains_available_after_the_playback_schema_upgrade ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.21s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_mcp-f8ce1013f1d9dda0)
+
+running 5 tests
+test catalog::tests::knowledge_recipe_and_resources_follow_scoped_capabilities ... ok
+test http::config_tests::oversized_config_and_directory_are_rejected ... ok
+test tests::official_client_discovers_reads_and_cannot_mutate_or_use_hidden_resources ... ok
+test tests::stdio_cancellation_drops_the_upstream_http_read_and_keeps_the_session_usable ... ok
+test tests::streamable_http_binds_oauth_audience_client_and_subject_then_maps_backend_credential ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_protocol-fb00a7e1193ab5e3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/roundtrip.rs (target/phase10-runtime-qa/debug/deps/roundtrip-d1729fae5b958179)
+
+running 1 test
+test seeded_codec_properties_and_bounded_byte_mutations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_server-5817ad1d2ecd6d35)
+
+running 6 tests
+test agent::context::tests::policies_preserve_rank_and_bound_items_with_their_evidence ... ok
+test agent::models::tests::model_tools_require_explicit_delegation_and_send_only_supplied_text ... ok
+test agent::models::tests::rejects_nonlocal_sources_and_unverifiable_excerpts ... ok
+test agent::retention::tests::scheduling_removes_expired_rows_and_stops_with_the_server ... ok
+test permit_trace_tests::permit_trace_requires_server_and_authenticated_request_opt_in ... ok
+test persistent_expiry::tests::expiry_schedule_limits_deletion_to_configured_scope_and_stops ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s
+
+     Running tests/agent_api.rs (target/phase10-runtime-qa/debug/deps/agent_api-aa6524f44cfcb920)
+
+running 5 tests
+test context_selects_document_and_vector_work_and_bounds_evidence ... ok
+test discovery_delegation_routing_and_idempotent_transactions ... ok
+test stable_identity_scopes_tokens_and_preserves_retention_on_correction ... ok
+test two_agents_recall_correct_and_delete_without_leaking_private_memory ... ok
+test versioned_memory_tools_respect_delegation_and_require_explicit_forget ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/network.rs (target/phase10-runtime-qa/debug/deps/network-a3ce5512e90a3ee5)
+
+running 10 tests
+test authenticated_http_and_websocket_resume_committed_partition_events ... ok
+test expired_credentials_close_existing_sockets ... ok
+test fanout_filters_conversation_and_topic_on_multiple_shards ... ok
+test jwt_roles_revocation_and_single_use_resume_survive_restart ... ok
+test leased_voice_media_and_client_gate_reject_stale_frames_end_to_end ... ok
+test request_timing_is_opt_in_and_reports_storage_and_response_stages ... ok
+test same_socket_ram_command_can_finish_while_a_durable_write_is_blocked ... ok
+test structured_document_query_uses_existing_http_authorization ... ok
+test voice_interrupt_cancels_over_websocket_while_the_shard_writer_is_locked ... ok
+test websocket_holds_a_connection_slot_until_disconnect ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.62s
+
+     Running tests/studio_operator.rs (target/phase10-runtime-qa/debug/deps/studio_operator-c314a3d7aa3eaac6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transports.rs (target/phase10-runtime-qa/debug/deps/transports-ca0b31a763bb71a3)
+
+running 3 tests
+test browser_configuration_is_explicit ... ok
+test browser_ticket_is_bound_to_configured_origin_and_consumed_once ... ok
+test rust_sdk_resumes_after_server_restart_from_handled_cursor ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_storage_native-7182a0e639ca1a32)
+
+running 8 tests
+test budget::tests::grow_and_handoff_keep_one_admission_total ... ok
+test budget::tests::simultaneous_classes_use_the_same_cap ... ok
+test engine::tests::independent_voice_work_can_pass_an_ordered_bulk_head ... ok
+test engine::tests::lost_ack_at_either_publication_boundary_replays_receipt_once ... 
+running 1 test
+
+running 1 test
+ok
+test pager::tests::pressure_writeback_can_retain_internal_pages_until_checkpoint ... ok
+test pager::tests::recycled_page_storage_is_bounded_and_never_aliases_a_reader ... ok
+test vfs::tests::positioned_io_retries_interrupts_and_short_transfers ... ok
+test wal::tests::successful_frame_statistics_cover_each_serialized_byte_once ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/basic.rs (target/phase10-runtime-qa/debug/deps/basic-104e7acc140efc4b)
+
+running 7 tests
+test binary_prefix_scans_cover_empty_and_unbounded_prefixes ... ok
+test cache_and_config_are_bounded ... ok
+test empty_and_large_keys_are_rejected_without_corruption ... ok
+test group_commit_acknowledges_independent_transactions ... ok
+test put_get_delete_and_range ... ok
+test reopen_preserves_data_and_sequence ... ok
+test snapshots_are_stable_across_commits ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+
+     Running tests/bulk_seed.rs (target/phase10-runtime-qa/debug/deps/bulk_seed-92d8cfe94c7cafe2)
+
+running 2 tests
+test bulk_seed_2000 ... ok
+test workload_sequence ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+     Running tests/checkpoint_pins.rs (target/phase10-runtime-qa/debug/deps/checkpoint_pins-f399a2d616ae865a)
+
+running 3 tests
+test a_single_retired_id_remains_accounted_as_freelist_metadata ... ok
+test checkpoint_retains_old_snapshots_and_recovers_all_pinned_ids ... ok
+test page_images_recycle_while_snapshots_pin_older_overflow_versions ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/debug_reopen.rs (target/phase10-runtime-qa/debug/deps/debug_reopen-2449afc26674e83d)
+
+running 1 test
+test debug_reopen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/group.rs (target/phase10-runtime-qa/debug/deps/group-6da1fdfc794acbef)
+
+running 8 tests
+test a_rejected_batch_does_not_abort_its_group ... ok
+test ambiguous_split_barrier_keeps_prior_ack_and_stops_later_preparation ... ok
+test checkpoint_keeps_an_active_snapshot_readable ... ok
+test mixed_priority_members_observe_preceding_tenants_across_barriers ... ok
+test one_conditional_writer_wins_and_failures_do_not_leak ... ok
+test same_lane_tenant_quota_never_reorders_an_approved_group ... ok
+test scheduler_group_can_span_multiple_kernel_barriers_in_request_order ... ok
+test tentative_receipt_is_not_acknowledged_on_an_ambiguous_group_barrier ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running tests/model.rs (target/phase10-runtime-qa/debug/deps/model-0d062aaf62fc45bc)
+
+running 3 tests
+test secondary_index_stays_consistent_with_documents ... ok
+test sequential_operations_match_a_btreemap ... ok
+test snapshots_match_the_model_at_capture_time ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.08s
+
+     Running tests/phase81.rs (target/phase10-runtime-qa/debug/deps/phase81-b178c0a837fc235e)
+
+running 8 tests
+test backup_restores_overflow_and_detects_truncated_archives ... ok
+test checkpoint_memory_pressure_is_retryable_with_a_pinned_snapshot ... ok
+test missing_deletes_do_not_write_or_retire_tree_pages ... ok
+test overflow_values_survive_replace_range_and_reopen ... ok
+test oversized_capacity_and_read_results_cannot_escape_shared_admission ... ok
+test shared_cache_reservation_follows_snapshot_lifetime_and_denies_overcommit ... ok
+test streaming_overflow_preserves_snapshot_and_propagates_sink_errors ... ok
+test v1_inline_pages_reopen_and_checkpoint_as_v2 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests/power_model.rs (target/phase10-runtime-qa/debug/deps/power_model-e175d31d2d5f55d5)
+
+running 13 tests
+test a_soft_checkpoint_yields_to_queued_work_then_serves_the_frontier ... ok
+test acknowledged_data_survives_when_unsynchronized_bytes_are_lost ... ok
+test checkpoint_covers_data_and_freelist_before_metadata_and_wal_reset ... ok
+test coalesced_dirty_images_keep_snapshot_and_replay_acknowledged_values ... ok
+test commit_without_page_images_reserves_wal_staging_through_the_append ... ok
+test crash_at_each_checkpoint_barrier_preserves_acknowledged_state ... ok
+test idle_writeback_is_bounded_and_acknowledged_values_replay_if_it_is_lost ... ok
+test local_wal_limit_backpressures_before_append_and_checkpoint_allows_retry ... ok
+test pruning_an_entire_tree_preserves_pinned_overflow_and_recovers ... ok
+test recovery_under_original_budget_streams_a_log_larger_than_that_budget ... ok
+test rolling_key_windows_reuse_empty_leaf_and_branch_pages ... ok
+test snapshot_release_discards_dirty_images_during_checkpoint_writeback ... ok
+test wal_backed_pages_remain_pinned_and_recover_after_interrupted_flush ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/recovery.rs (target/phase10-runtime-qa/debug/deps/recovery-bf141309671d6c77)
+
+running 15 tests
+test complete_corrupt_wal_frame_is_preserved_on_failed_open ... ok
+test complete_images_without_a_commit_do_not_consume_new_page_ids ... ok
+test concurrent_readers_see_stable_snapshots ... ok
+test corrupt_data_page_is_detected ... ok
+test disk_full_write_failure_does_not_corrupt ... ok
+test failed_sync_poisons_the_engine ... ok
+test file_ownership_stays_with_a_surviving_snapshot ... ok
+test free_pages_are_reused_after_checkpoint ... ok
+test interrupted_checkpoint_keeps_the_wal ... ok
+test one_corrupt_metadata_copy_falls_back_to_the_other ... ok
+test process_termination_keeps_acknowledged_commits ... 
+running 1 test
+ok
+test rejected_write_does_not_reclaim_pages_pinned_by_a_snapshot ... ok
+test torn_page_is_repaired_from_wal ... ok
+test torn_wal_tail_is_truncated ... ok
+test wal_replays_after_unclean_process_drop ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.55s
+
+     Running tests/secondary.rs (target/phase10-runtime-qa/debug/deps/secondary-264751163c83c68d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/phase10-runtime-qa/debug/deps/relaydb_studio-b7450294701d2b6b)
+
+running 2 tests
+test backend::tests::operator_connection_only_accepts_numeric_loopback_http_origins ... ok
+test backend::tests::undiscovered_tools_and_unconfirmed_writes_are_rejected_before_transport ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests relay_agent_install
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relay_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relaydb_native
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relay_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relay_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relay_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relay_server
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests relay_storage_native
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

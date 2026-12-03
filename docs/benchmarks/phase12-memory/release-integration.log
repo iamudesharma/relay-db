@@ -1,0 +1,22 @@
+   Compiling tokio v1.54.1
+   Compiling relay-agent-install v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-agent-install)
+   Compiling hyper v1.13.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling tower-http v0.6.11
+   Compiling hyper-rustls v0.27.10
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling reqwest v0.12.28
+   Compiling axum v0.8.9
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling rmcp v3.12.0
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+   Compiling relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+   Compiling relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+   Compiling relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Finished `release` profile [optimized] target(s) in 1m 53s

@@ -126,7 +126,11 @@ pub(crate) async fn cors(State(browser): State<Browser>, request: Request, next:
     let Some(origin) = request.headers().get(header::ORIGIN).cloned() else {
         return next.run(request).await;
     };
-    if Some(&origin) != browser.origin.as_ref() {
+    #[cfg(feature = "studio")]
+    let studio_origin = crate::studio::same_loopback_origin(&request, &origin);
+    #[cfg(not(feature = "studio"))]
+    let studio_origin = false;
+    if Some(&origin) != browser.origin.as_ref() && !studio_origin {
         return (
             StatusCode::FORBIDDEN,
             Json(Message::error(None, "ORIGIN_NOT_ALLOWED")),

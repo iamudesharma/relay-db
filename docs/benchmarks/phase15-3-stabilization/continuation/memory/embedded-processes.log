@@ -1,0 +1,4 @@
+2026-12-02T05:42:13Z native started command=/usr/bin/time -l target/phase15-3-cont-dual/release/examples/phase15_memory_scale native 100000 --semantic
+2026-12-02T05:48:26Z native exit=0
+2026-12-02T05:48:27Z sqlite started command=/usr/bin/time -l target/phase15-3-cont-dual/release/examples/phase15_memory_scale sqlite 100000 --semantic
+2026-12-02T05:50:02Z sqlite exit=0

@@ -1,0 +1,2 @@
+Forced a voice rollover on the first background tick for a functional check.
+{"completed_in_window": 899, "decisions": {"submitted": 900}, "drain": 0, "finished_ns": 113807089175000, "kind": "window_end", "offered": 900, "outcomes": {"OVERLOADED": 1, "ok": 899}, "rate": 60, "window": "measured"}

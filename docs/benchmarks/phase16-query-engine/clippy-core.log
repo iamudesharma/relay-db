@@ -1,0 +1,33 @@
+    Checking bitflags v2.13.2
+    Checking errno v0.3.15
+    Checking rusqlite v0.42.0
+    Checking rustix v1.1.6
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Checking getrandom v0.4.3
+    Checking fastrand v2.5.0
+    Checking once_cell v1.21.4
+    Checking tempfile v3.27.0
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error: large size difference between variants
+  --> crates/relay-core/src/write_worker.rs:37:1
+   |
+37 | / enum Job {
+38 | |     Transact(GroupEntry, oneshot::Sender<Result<CommitReceipt>>),
+   | |     ------------------------------------------------------------ the largest variant contains at least 240 bytes
+39 | |     Other(Other),
+   | |     ------------ the second-largest variant contains at least 16 bytes
+40 | | }
+   | |_^ the entire enum is at least 240 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+   = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+38 -     Transact(GroupEntry, oneshot::Sender<Result<CommitReceipt>>),
+38 +     Transact(Box<GroupEntry>, oneshot::Sender<Result<CommitReceipt>>),
+   |
+
+error: could not compile `relay-core` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `relay-core` (lib test) due to 1 previous error

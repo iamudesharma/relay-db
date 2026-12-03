@@ -1,0 +1,11 @@
+info: syncing channel updates for stable-aarch64-unknown-linux-gnu
+Linux 7.0.14-orbstack-00380-ga7e0a2dc9535 aarch64
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: aarch64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+cargo 1.96.0 (30a34c682 2026-05-25)
+docs/benchmarks/phase8-6-native/operations/linux-check.sh: line 39: --lib: command not found

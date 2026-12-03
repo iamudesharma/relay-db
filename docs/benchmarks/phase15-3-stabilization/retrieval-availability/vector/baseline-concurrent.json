@@ -1,0 +1,122 @@
+{
+  "native": {
+    "base_released": {
+      "complete": 0,
+      "errors": {
+        "GraphOverload(Deadline)": 6
+      },
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 6,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    },
+    "covered": {
+      "complete": 0,
+      "errors": {
+        "GraphOverload(Deadline)": 8
+      },
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 8,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    },
+    "journal_exhausted": {
+      "complete": 0,
+      "errors": {
+        "GraphOverload(Deadline)": 1
+      },
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 1,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    },
+    "metadata_control": {
+      "complete": 0,
+      "errors": {},
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 0,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    }
+  },
+  "sqlite": {
+    "base_released": {
+      "complete": 0,
+      "errors": {
+        "GraphOverload(Deadline)": 6
+      },
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 6,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    },
+    "covered": {
+      "complete": 0,
+      "errors": {
+        "GraphOverload(Deadline)": 8
+      },
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 8,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    },
+    "journal_exhausted": {
+      "complete": 0,
+      "errors": {
+        "GraphOverload(Deadline)": 1
+      },
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 1,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    },
+    "metadata_control": {
+      "complete": 0,
+      "errors": {},
+      "incomplete": 0,
+      "journal_overlay_results": 0,
+      "mean_recall_at_10": null,
+      "offered": 0,
+      "query_p50_ms": null,
+      "query_p95_ms": null,
+      "query_p99_ms": null,
+      "returned": 0,
+      "returned_before_publication_completed": 0
+    }
+  }
+}

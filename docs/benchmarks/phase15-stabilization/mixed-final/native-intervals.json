@@ -1,0 +1,86 @@
+{
+  "path": "docs/benchmarks/phase15-stabilization/mixed-final/native.jsonl",
+  "sha256": "6455cf9c567c3f99d78edf271d20a01a292b919e01245a554e76bd3b8eab8fc2",
+  "windows": [
+    {
+      "window": "screen-60",
+      "missed": 0,
+      "driver_refused": 0,
+      "admission_delta": {
+        "graph_refused": 0,
+        "knowledge_context_refused": 0,
+        "maintenance_refused": 0,
+        "memory_refused": 0,
+        "retrieval_refused": 0
+      },
+      "intervals": [
+        {
+          "start_s": 0,
+          "end_s": 20,
+          "offered": 1200,
+          "attempted": 1200,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 12.82325,
+          "dispatch_p95_ms": 3.595459,
+          "host_load1_median": 18.52978515625,
+          "sample_rss_peak_bytes": 33652736
+        }
+      ]
+    },
+    {
+      "window": "sustained-60",
+      "missed": 15,
+      "driver_refused": 0,
+      "admission_delta": {
+        "graph_refused": 0,
+        "knowledge_context_refused": 1,
+        "maintenance_refused": 0,
+        "memory_refused": 0,
+        "retrieval_refused": 1
+      },
+      "intervals": [
+        {
+          "start_s": 0,
+          "end_s": 60,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {},
+          "context_p95_ms": 12.539375,
+          "dispatch_p95_ms": 3.347708,
+          "host_load1_median": 19.234375,
+          "sample_rss_peak_bytes": 29425664
+        },
+        {
+          "start_s": 60,
+          "end_s": 120,
+          "offered": 3600,
+          "attempted": 3585,
+          "unstarted": 15,
+          "errors": {
+            "OVERLOADED": 1
+          },
+          "context_p95_ms": 13.12975,
+          "dispatch_p95_ms": 2.814084,
+          "host_load1_median": 16.49609375,
+          "sample_rss_peak_bytes": 31981568
+        },
+        {
+          "start_s": 120,
+          "end_s": 180,
+          "offered": 3600,
+          "attempted": 3600,
+          "unstarted": 0,
+          "errors": {
+            "OVERLOADED/context_slots": 1
+          },
+          "context_p95_ms": 12.70625,
+          "dispatch_p95_ms": 2.881583,
+          "host_load1_median": 15.05322265625,
+          "sample_rss_peak_bytes": 29704192
+        }
+      ]
+    }
+  ]
+}

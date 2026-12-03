@@ -1,0 +1,12 @@
+
+running 7 tests
+test enabled::equivalent_predicates_reuse_one_exact_projection_across_authorized_sockets ... ok
+test enabled::key_cursor_reconnects_and_repeats_delivery_across_restart_then_resyncs_after_retention ... ok
+test enabled::predicate_deltas_filter_unrelated_changes_and_replay_the_same_update_after_restart ... ok
+test enabled::predicate_falls_back_for_repeated_keys_or_incomplete_membership ... ok
+test enabled::structured_predicate_empty_and_membership_changes_backpressure_and_revocation ... ok
+test enabled::voice_metadata_and_workflow_replay_share_only_matching_filters ... ok
+test enabled::workflow_status_advances_document_cursors_without_a_document_delta ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.58s
+

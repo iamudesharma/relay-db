@@ -1,0 +1,78 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0659]: `diagnostic` is ambiguous
+ --> crates/relay-core/src/persistent_memory/index.rs:8:5
+  |
+8 | use diagnostic::millis;
+  |     ^^^^^^^^^^ ambiguous name
+  |
+  = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+  = note: `diagnostic` could refer to a tool module
+note: `diagnostic` could also refer to the module imported here
+ --> crates/relay-core/src/persistent_memory/index.rs:4:5
+  |
+4 | use super::*;
+  |     ^^^^^^^^
+  = help: consider adding an explicit import of `diagnostic` to disambiguate
+  = help: or use `self::diagnostic` to refer to this module unambiguously
+
+error[E0659]: `diagnostic` is ambiguous
+ --> crates/relay-core/src/persistent_memory/recall.rs:7:5
+  |
+7 | use diagnostic::millis;
+  |     ^^^^^^^^^^ ambiguous name
+  |
+  = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+  = note: `diagnostic` could refer to a tool module
+note: `diagnostic` could also refer to the module imported here
+ --> crates/relay-core/src/persistent_memory/recall.rs:4:5
+  |
+4 | use super::*;
+  |     ^^^^^^^^
+  = help: consider adding an explicit import of `diagnostic` to disambiguate
+  = help: or use `self::diagnostic` to refer to this module unambiguously
+
+error[E0061]: this method takes 3 arguments but 1 argument was supplied
+    --> crates/relay-core/src/persistent_memory/index.rs:1122:65
+     |
+1122 |         let PersistentMemoryResult::Context { context } = store.run(query()).await.unwrap() else {
+     |                                                                 ^^^--------- two arguments of type `std::option::Option<&mut persistent_memory::diagnostic::MemoryRecallDiagnostics>` and `bool` are missing
+     |
+note: method defined here
+    --> crates/relay-core/src/persistent_memory/store.rs:772:25
+     |
+ 772 |     pub(super) async fn run(
+     |                         ^^^
+...
+ 775 |         diagnostics: Option<&mut MemoryRecallDiagnostics>,
+     |         -------------------------------------------------
+ 776 |         allow_scalar_scan: bool,
+     |         -----------------------
+help: provide the arguments
+     |
+1122 |         let PersistentMemoryResult::Context { context } = store.run(query(), /* std::option::Option<&mut persistent_memory::diagnostic::MemoryRecallDiagnostics> */, /* bool */).await.unwrap() else {
+     |                                                                            ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+error[E0061]: this method takes 3 arguments but 1 argument was supplied
+    --> crates/relay-core/src/persistent_memory/index.rs:1169:65
+     |
+1169 |         let PersistentMemoryResult::Context { context } = store.run(query()).await.unwrap() else {
+     |                                                                 ^^^--------- two arguments of type `std::option::Option<&mut persistent_memory::diagnostic::MemoryRecallDiagnostics>` and `bool` are missing
+     |
+note: method defined here
+    --> crates/relay-core/src/persistent_memory/store.rs:772:25
+     |
+ 772 |     pub(super) async fn run(
+     |                         ^^^
+...
+ 775 |         diagnostics: Option<&mut MemoryRecallDiagnostics>,
+     |         -------------------------------------------------
+ 776 |         allow_scalar_scan: bool,
+     |         -----------------------
+help: provide the arguments
+     |
+1169 |         let PersistentMemoryResult::Context { context } = store.run(query(), /* std::option::Option<&mut persistent_memory::diagnostic::MemoryRecallDiagnostics> */, /* bool */).await.unwrap() else {
+     |                                                                            ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Some errors have detailed explanations: E0061, E0659.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `relay-core` (lib test) due to 4 previous errors

@@ -1,0 +1,2 @@
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.31s

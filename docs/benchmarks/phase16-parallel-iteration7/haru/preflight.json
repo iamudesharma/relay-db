@@ -1,0 +1,25 @@
+{
+  "library": [
+    {
+      "path": "/Users/udesh/Documents/Code/voice-duplex/target/haru/libspeech.4.dylib",
+      "is_file": false
+    },
+    {
+      "path": "/Users/udesh/Documents/Code/voice_agents/target/haru/libspeech.4.dylib",
+      "is_file": false
+    }
+  ],
+  "model": [
+    {
+      "path": "/Users/udesh/Documents/Code/voice-duplex/target/haru/Haru-4B-Q4_K.gguf",
+      "is_file": false
+    },
+    {
+      "path": "/Users/udesh/Documents/Code/voice_agents/target/haru/Haru-4B-Q4_K.gguf",
+      "is_file": false
+    }
+  ],
+  "pinned_model_sha256": "e0e5fdd049b41c0510cac04f30468795565ec7f532aeb4552730d75406be19df",
+  "spotlight_exact_name_matches": 0,
+  "actual_voice_qualified": false
+}

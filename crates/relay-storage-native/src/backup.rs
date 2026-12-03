@@ -7,8 +7,8 @@ use std::{
 };
 
 use crate::{
-    CommitOptions, Engine, Error, MAX_VALUE_BYTES, PAGE_SIZE, Result, Snapshot, WriteBatch,
-    crc::CRC32C,
+    CommitOptions, Config, Engine, Error, MAX_VALUE_BYTES, MemoryClass, PAGE_SIZE, Result,
+    Snapshot, WriteBatch, crc::CRC32C,
 };
 
 const MAGIC: &[u8; 8] = b"RLDBBK01";
@@ -38,6 +38,15 @@ impl Engine {
     /// Restore a verified archive to a fresh, independently owned shard file.
     /// Publishes the checkpointed data file only after the complete stream verifies.
     pub fn restore_new(archive: impl AsRef<Path>, path: impl AsRef<Path>) -> Result<BackupInfo> {
+        Self::restore_new_with_config(archive, path, Config::default())
+    }
+
+    /// Restore while charging the staging shard against the supplied storage budget.
+    pub fn restore_new_with_config(
+        archive: impl AsRef<Path>,
+        path: impl AsRef<Path>,
+        config: Config,
+    ) -> Result<BackupInfo> {
         let archive = archive.as_ref();
         let path = path.as_ref();
         let mut wal = path.as_os_str().to_os_string();
@@ -45,29 +54,10 @@ impl Engine {
         if path.symlink_metadata().is_ok() || Path::new(&wal).symlink_metadata().is_ok() {
             return Err(std::io::Error::from(std::io::ErrorKind::AlreadyExists).into());
         }
-        let expected = verify_backup(archive)?;
         let staging = Staging::create(path)?;
         let staged = staging.0.join("data");
-        let engine = Engine::open(&staged)?;
-        let mut batch = WriteBatch::new();
-        let write = |batch: &mut WriteBatch| -> Result<()> {
-            if !batch.is_empty() {
-                engine.commit(std::mem::take(batch), CommitOptions::default())?;
-            }
-            Ok(())
-        };
-        let restored = parse_archive(archive, |key, value| {
-            batch.put(key, value);
-            if batch.len() >= BATCH_ROWS {
-                write(&mut batch)?;
-            }
-            Ok(())
-        })?;
-        if restored != expected {
-            return Err(Error::Corrupt("archive changed during restore"));
-        }
-        write(&mut batch)?;
-        engine.checkpoint()?;
+        let engine = Engine::open_with_config(&staged, config)?;
+        let restored = engine.restore_private_archive(archive)?;
         drop(engine);
         // A same-directory hard link publishes without replacing an existing destination.
         if Path::new(&wal).symlink_metadata().is_ok() {
@@ -75,6 +65,40 @@ impl Engine {
         }
         fs::hard_link(&staged, path)?;
         sync_parent(path)?;
+        Ok(restored)
+    }
+
+    /// Populate a privately owned empty staging engine before it is published.
+    pub(crate) fn restore_private_archive(&self, archive: &Path) -> Result<BackupInfo> {
+        if self.sequence() != 0 {
+            return Err(Error::Unsupported(
+                "archive restore requires an empty shard",
+            ));
+        }
+        let _record =
+            self.reserve_memory_class(MemoryClass::Recovery, MAX_VALUE_BYTES + 2 * PAGE_SIZE)?;
+        let expected = verify_backup(archive)?;
+        let mut batch = WriteBatch::new();
+        let mut staged = self.reserve_memory_class(MemoryClass::Recovery, 0)?;
+        let restored = parse_archive(archive, |key, value| {
+            if let Some(reservation) = &mut staged {
+                reservation.grow(key.capacity() + value.capacity() + 128)?;
+            }
+            batch.put(key, value);
+            if batch.len() == BATCH_ROWS {
+                self.commit(std::mem::take(&mut batch), CommitOptions::default())?;
+                staged = self.reserve_memory_class(MemoryClass::Recovery, 0)?;
+            }
+            Ok(())
+        })?;
+        if restored != expected {
+            return Err(Error::Corrupt("archive changed during restore"));
+        }
+        if !batch.is_empty() {
+            self.commit(batch, CommitOptions::default())?;
+        }
+        drop(staged);
+        self.checkpoint()?;
         Ok(restored)
     }
 }
@@ -97,7 +121,7 @@ fn write_archive(snapshot: &Snapshot, file: File) -> Result<BackupInfo> {
     let mut bound = None::<Vec<u8>>;
     let mut records = 0_u64;
     loop {
-        let rows = snapshot.range(bound.as_deref(), None, BATCH_ROWS)?;
+        let (rows, _charge) = snapshot.range_charged(bound.as_deref(), None, BATCH_ROWS)?;
         if rows.is_empty() {
             break;
         }
@@ -190,7 +214,7 @@ fn parent(path: &Path) -> &Path {
         .unwrap_or(Path::new("."))
 }
 
-fn sync_parent(path: &Path) -> Result<()> {
+pub(crate) fn sync_parent(path: &Path) -> Result<()> {
     #[cfg(unix)]
     File::open(parent(path))?.sync_all()?;
     #[cfg(not(unix))]

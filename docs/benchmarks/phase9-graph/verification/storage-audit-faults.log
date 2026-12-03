@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-storage-check/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 37s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-1c5350dc65e1b337)
+
+running 6 tests
+test database::graph_queued_tests::phase9_graph_rejects_a_revoked_waiting_write_and_commits_its_live_neighbor ... ok
+test database::graph_queued_tests::phase9_graph_replay_rechecks_the_grant_after_waiting_for_a_reader ... ok
+test native_adapter::graph::tests::phase9_graph_ambiguous_barrier_recovers_a_whole_mutation_with_both_indexes ... ok
+test native_adapter::graph::tests::phase9_graph_backfills_legacy_primary_and_resumes_after_partial_metadata ... ok
+test native_adapter::graph::tests::phase9_graph_protects_a_vector_that_arrives_after_legacy_node_upgrade ... ok
+test sqlite::graph::tests::phase9_graph_sqlite_index_fault_rolls_back_primary_reverse_index_receipt_and_event ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 1.36s
+

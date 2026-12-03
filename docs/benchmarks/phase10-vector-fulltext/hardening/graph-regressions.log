@@ -1,0 +1,93 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling syn v3.0.10
+   Compiling generic-array v0.14.7
+   Compiling find-msvc-tools v0.1.16
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling cc v1.12.0
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling vcpkg v0.2.15
+   Compiling zmij v1.0.23
+   Compiling libsqlite3-sys v0.40.0
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling hashbrown v0.17.2
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling getrandom v0.4.3
+   Compiling adler2 v2.0.1
+   Compiling crc-catalog v2.5.0
+   Compiling rustix v1.1.6
+   Compiling thiserror v2.0.21
+   Compiling getrandom v0.3.4
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling crc v3.4.0
+   Compiling miniz_oxide v0.8.9
+   Compiling digest v0.10.7
+   Compiling hashlink v0.12.2
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling cpufeatures v0.2.17
+   Compiling errno v0.3.15
+   Compiling pin-project-lite v0.2.18
+   Compiling fallible-iterator v0.3.0
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling smallvec v1.16.6
+   Compiling rusqlite v0.42.0
+   Compiling tokio v1.54.1
+   Compiling sha2 v0.10.9
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+   Compiling fs2 v0.4.3
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling hex v0.4.3
+   Compiling tempfile v3.27.0
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 37.45s
+     Running tests/native_shared_wal.rs (target/phase10-hardening-qa/debug/deps/native_shared_wal-71d594f3b721287c)
+
+running 7 tests
+test compact_shared_wal_recovers_acknowledged_records_with_torn_or_missing_data_pages ... ok
+test explicit_groups_share_the_live_log_and_refuse_layout_changes ... ok
+test global_backup_restores_voice_models_and_index_in_the_original_scope ... ok
+test grouped_backup_restores_overflow_receipts_routing_and_event_generations ... ok
+test invalid_group_membership_does_not_publish_a_layout ... ok
+test shared_acknowledgements_survive_process_exit ... ok
+test shared_writer_process_fixture ... ignored, subprocess fixture invoked by shared_acknowledgements_survive_process_exit
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.91s
+
+     Running tests/phase9_history_budget.rs (target/phase10-hardening-qa/debug/deps/phase9_history_budget-929e116bef89cd1c)
+
+running 1 test
+test current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running tests/phase9_query.rs (target/phase10-hardening-qa/debug/deps/phase9_query-000cb3549fcbc596)
+
+running 11 tests
+test audit_retention_is_bounded_for_either_subject_and_reports_prior_eviction ... ok
+test bounded_traversals_agree_with_a_directed_multigraph_reference_on_both_backends ... ok
+test corrections_hard_constraints_and_vector_ranking_preserve_evidence_on_both_backends ... ok
+test decode_budget_checks_large_nested_documents_before_returning_any_result ... ok
+test duplicate_suggestions_never_merge_or_cross_scope_and_external_ids_are_exact ... ok
+test identity_review_evidence_survives_undo_and_subject_erasure_reaches_both_indexes ... ok
+test pagination_exact_work_limits_and_late_exclusions_on_both_backends ... ok
+test per_id_timelines_page_clamp_knowledge_and_report_validity_on_both_backends ... ok
+test retained_node_timeline_marks_eviction_and_never_fills_missing_time_with_current_data ... ok
+test simultaneous_updates_and_reads_never_mix_revisions_or_timestamps ... ok
+test temporal_wildcard_adjacency_and_filtered_patterns_respect_one_snapshot ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s
+

@@ -1,0 +1,83 @@
+    Checking libc v0.2.191
+    Checking typenum v1.20.1
+    Checking serde_core v1.0.229
+    Checking generic-array v0.14.7
+    Checking cpufeatures v0.2.17
+    Checking errno v0.3.15
+    Checking smallvec v1.16.6
+    Checking memchr v2.8.3
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking rusqlite v0.42.0
+    Checking sha2 v0.10.9
+    Checking tokio v1.54.1
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking thiserror v2.0.21
+    Checking rustix v1.1.6
+    Checking getrandom v0.3.4
+    Checking getrandom v0.4.3
+    Checking fs2 v0.4.3
+    Checking once_cell v1.21.4
+    Checking tempfile v3.27.0
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error: very complex type used. Consider factoring parts into `type` definitions
+  --> crates/relay-core/src/retrieval/catalog.rs:18:14
+   |
+18 |     entries: Mutex<HashMap<(crate::storage::Scope, String), Arc<Mutex<Catalog>>>>,
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#type_complexity
+   = note: `-D clippy::type-complexity` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: this boolean expression can be simplified
+   --> crates/relay-core/src/retrieval/catalog.rs:737:16
+    |
+737 |               if !index
+    |  ________________^
+738 | |                 .rows
+739 | |                 .get(&id)
+740 | |                 .is_some_and(|r| r.fingerprint == restored.row.fingerprint)
+    | |___________________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#nonminimal_bool
+    = note: `-D clippy::nonminimal-bool` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::nonminimal_bool)]`
+help: try
+    |
+737 ~             if index
+738 +                 .rows
+739 +                 .get(&id).is_none_or(|r| r.fingerprint != restored.row.fingerprint)
+    |
+
+error: items after a test module
+   --> crates/relay-core/src/native_adapter/graph.rs:221:1
+    |
+221 | mod tests {
+    | ^^^^^^^^^
+...
+445 | impl crate::retrieval::CatalogRead for Store<'_> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#items_after_test_module
+    = note: `-D clippy::items-after-test-module` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::items_after_test_module)]`
+    = help: move the items to before the test module was defined
+
+error: could not compile `relay-core` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: items after a test module
+   --> crates/relay-core/src/sqlite_graph.rs:229:1
+    |
+229 | mod tests {
+    | ^^^^^^^^^
+...
+313 | impl crate::retrieval::CatalogRead for Store<'_> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#items_after_test_module
+    = help: move the items to before the test module was defined
+
+error: could not compile `relay-core` (lib test) due to 4 previous errors

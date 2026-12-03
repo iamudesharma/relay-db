@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "e8f57b9f5710df54074aa304b1090c0ff3f7fcbe38bd1148af1e7572f40a2acf",
+  "cargo_fingerprint": "release/.fingerprint/relay-cli-90bd236e390bc5dc/bin-relaydb.json",
+  "dependency_matches": [],
+  "dynamic_library_matches": [],
+  "features": [
+    "graph",
+    "native-shared-wal",
+    "native-storage",
+    "studio"
+  ],
+  "release_artifact_matches": [],
+  "requested_features": [
+    "graph",
+    "native-shared-wal",
+    "studio"
+  ],
+  "symbol_matches": [],
+  "target_directory": "/Users/udesh/Documents/Code/relay-db/target/phase15-3-memory-vector-native"
+}

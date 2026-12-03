@@ -6,7 +6,10 @@ use serde::{Deserialize, Serialize};
 
 const ISSUER: &str = "relaydb";
 const ACCESS: &str = "relaydb-access";
+const AGENT: &str = "relaydb-agent-v1";
 const RESUME: &str = "relaydb-resume";
+#[cfg(feature = "reactive-subscriptions")]
+const REACTIVE_RESUME: &str = "relaydb-reactive-documents-v1";
 const TOKEN_LIFETIME: u64 = 300;
 const TOKEN_SIZE: usize = 4096;
 
@@ -21,6 +24,8 @@ struct Claims {
     sub: String,
     exp: u64,
     resume: Option<Resume>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scopes: Option<Vec<String>>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -45,11 +50,61 @@ impl Signer {
     }
 
     pub fn access(&self, tenant: &Tenant<'_>) -> Result<(String, u64)> {
-        self.issue(ACCESS, tenant, None)
+        self.issue(ACCESS, tenant, None, None, TOKEN_LIFETIME)
     }
 
     pub fn resume(&self, tenant: &Tenant<'_>, payload: Resume) -> Result<(String, u64)> {
-        self.issue(RESUME, tenant, Some(payload))
+        self.issue(RESUME, tenant, Some(payload), None, TOKEN_LIFETIME)
+    }
+
+    #[cfg(feature = "reactive-subscriptions")]
+    pub fn reactive_checkpoint(
+        &self,
+        tenant: &Tenant<'_>,
+        query: &str,
+        cursor: StreamCursor,
+        membership: String,
+    ) -> Result<(String, u64)> {
+        let resume = Resume {
+            consumer: String::new(),
+            filter: query.into(),
+            cursor,
+            nonce: membership,
+        };
+        self.issue(REACTIVE_RESUME, tenant, Some(resume), None, TOKEN_LIFETIME)
+    }
+
+    #[cfg(feature = "reactive-subscriptions")]
+    pub fn verify_reactive_checkpoint(
+        &self,
+        token: &str,
+        tenant: &Tenant<'_>,
+        query: &str,
+    ) -> Result<Resume> {
+        let claims = self.verify(REACTIVE_RESUME, token)?;
+        let resume = claims.resume.ok_or(Error::Unauthorized)?;
+        if claims.sub != tenant.credential_id() || resume.filter != query {
+            return Err(Error::Unauthorized);
+        }
+        Ok(resume)
+    }
+
+    pub fn agent(
+        &self,
+        tenant: &Tenant<'_>,
+        scopes: Vec<String>,
+        ttl: u64,
+    ) -> Result<(String, u64)> {
+        self.issue(AGENT, tenant, None, Some(scopes), ttl)
+    }
+
+    pub fn verify_agent(&self, token: &str) -> Result<(String, u64, Vec<String>)> {
+        let claims = self.verify(AGENT, token)?;
+        Ok((
+            claims.sub,
+            claims.exp,
+            claims.scopes.ok_or(Error::Unauthorized)?,
+        ))
     }
 
     fn issue(
@@ -57,9 +112,11 @@ impl Signer {
         audience: &str,
         tenant: &Tenant<'_>,
         resume: Option<Resume>,
+        scopes: Option<Vec<String>>,
+        ttl: u64,
     ) -> Result<(String, u64)> {
         tenant.check_live()?;
-        let until = now() + TOKEN_LIFETIME;
+        let until = now() + ttl;
         let exp = tenant
             .credential_expires_at()
             .map_or(until, |expiry| expiry.min(until));
@@ -69,6 +126,7 @@ impl Signer {
             sub: tenant.credential_id().into(),
             exp,
             resume,
+            scopes,
         };
         let key =
             EncodingKey::from_secret(&self.0).map_err(|error| Error::Storage(Box::new(error)))?;

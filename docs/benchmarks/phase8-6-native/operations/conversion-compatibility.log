@@ -1,0 +1,14 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 20s
+     Running tests/layout_conversion.rs (target/debug/deps/layout_conversion-8bafbc11ff37b437)
+
+running 5 tests
+test cross_backend_roundtrip_preserves_graph_history_lookup_adjacency_alias_vectors_and_receipts ... ok
+test cross_backend_roundtrip_preserves_identity_receipts_events_memory_voice_and_new_writes ... ok
+test sqlite_custom_constraint_and_corrupt_backup_fail_before_cutover ... ok
+test stock_sqlite_shard_v9_catalog_v4_backup_converts_without_modifying_its_old_formats ... ok
+test unmapped_native_index_is_rejected_without_publishing_a_partial_sqlite_root ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.59s
+

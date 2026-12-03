@@ -1,0 +1,42 @@
+--- a/crates/relay-core/src/retrieval_text/search.rs
++++ b/crates/relay-core/src/retrieval_text/search.rs
+@@ -115,7 +115,6 @@
+                         phrase.push(pos);
+                     }
+                 } else if query.mode != TextMode::Terms {
+-                    check()?;
+                     return Ok(top);
+                 }
+             }
+--- a/crates/relay-core/src/retrieval_text/tests.rs
++++ b/crates/relay-core/src/retrieval_text/tests.rs
+@@ -233,29 +233,3 @@
+     assert!(matches!(err, Err(Error::Unauthorized)));
+     assert_eq!(ids(&search(&index, TextMode::Terms, "old")), ["a"]);
+ }
+-
+-#[test]
+-fn missing_required_token_revalidates_authority_before_an_empty_reply() {
+-    let index = TextIndex::new(MIB);
+-    let query = TextQuery {
+-        mode: TextMode::All,
+-        text: "missing".into(),
+-    };
+-    let mut checks = 0;
+-    assert!(matches!(
+-        index.search(
+-            &query,
+-            2,
+-            |_| true,
+-            || {
+-                checks += 1;
+-                if checks > 1 {
+-                    Err(Error::Forbidden)
+-                } else {
+-                    Ok(())
+-                }
+-            }
+-        ),
+-        Err(Error::Forbidden)
+-    ));
+-}

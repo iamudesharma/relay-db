@@ -1,16 +1,8 @@
-# Known limitations
+# Native storage limits
 
-- Embedded native document shards are opt-in. Native SQL, voice, vector
-  memory, coordinated maintenance and general secondary indexes remain open.
-- The shared budget accounts for configured cache capacity and queued
-  input estimates. Total process RSS remains outside the admission contract.
-- Values use a 64 KiB cap. Background checkpointing, allocator compaction,
-  and a page-size and occupancy study remain open.
-- The single-shard archive preserves keys and values. Catalog-aware
-  multi-shard publication and interrupted restore cleanup are open.
-- File checksum verification detects corruption. A lost required WAL
-  cannot be reconstructed from checksums.
-- The experimental shared WAL operates on tagged opaque records.
-  It has no provision for full shard publication or safe reclamation.
-- Physical power-loss validation and Linux and Windows qualification
-  remain open.
+- SQLite is the production backend. Native layout selection is explicit. The embedded native adapter implements documents, declared indexes, voice and memory. SQL queries and SQLite-specific maintenance require a SQLite layout.
+- The admission budget covers native resources and estimated runtime work. Process RSS also includes the allocator, executor, catalog and caller-owned data. [Memory accounting](GLOBAL_MEMORY_BUDGET.md)
+- Individual native values support up to 64 KiB. Long snapshots can exhaust the retirement budget and produce explicit write backpressure. Checkpointing currently runs on the committer.
+- The catalog archive covers a drained native runtime root. Shared-domain experiments have separate segment retention requirements. [Backup and restore](BACKUP_RESTORE.md)
+- Shared WAL, graph and vector foundations are experimental. Cross-shard atomic transactions, openCypher, HNSW and automatic promotion fall outside the supported contract.
+- Hardware power-loss behavior and Linux/Windows performance qualification remain open. Complete-frame corruption and missing authoritative WAL data require intervention.

@@ -1,0 +1,161 @@
+   Compiling subtle v2.6.1
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling ctutils v0.4.8
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling num-traits v0.2.19
+   Compiling crypto-bigint v0.7.11
+   Compiling errno v0.3.15
+   Compiling ff v0.14.0
+   Compiling getrandom v0.3.4
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling tokio v1.54.1
+   Compiling group v0.14.0
+   Compiling signature v3.0.0
+   Compiling sec1 v0.8.1
+   Compiling hmac v0.13.0
+   Compiling cpufeatures v0.3.1
+   Compiling sha2 v0.11.2
+   Compiling elliptic-curve v0.14.3
+   Compiling rand_core v0.9.5
+   Compiling primefield v0.14.0
+   Compiling wnaf v0.14.1
+   Compiling rand_chacha v0.9.0
+   Compiling rfc6979 v0.6.0
+   Compiling futures-sink v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling serde v1.0.229
+   Compiling ecdsa v0.17.0
+   Compiling rand v0.9.5
+   Compiling primeorder v0.14.0
+   Compiling sha1 v0.10.7
+   Compiling hyper v1.13.0
+   Compiling tungstenite v0.29.0
+   Compiling curve25519-dalek v5.1.0
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-storage-native)
+   Compiling sha2 v0.10.9
+   Compiling ed25519 v3.0.0
+   Compiling crypto-primes v0.7.2
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-core)
+   Compiling rsa v0.10.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling p384 v0.14.0
+   Compiling p256 v0.14.0
+   Compiling axum v0.8.9
+   Compiling jsonwebtoken v12.0.0
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-protocol)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/crates/relay-server)
+   Compiling anyhow v1.0.105
+   Compiling rustix v1.1.6
+   Compiling redb v5.0.0
+   Compiling tempfile v3.27.0
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-qualified-v2/experiments/native-storage)
+    Finished `test` profile [unoptimized] target(s) in 52.86s
+     Running unittests src/lib.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/deps/relay_native_storage_research-19c300cc99d3ee72)
+
+running 4 tests
+test tests::concurrent_compare_and_swap_has_one_winner ... ok
+test tests::killed_writer_recovers_last_commit_and_discards_uncommitted_state ... ok
+test tests::reader_snapshot_stays_stable_and_separate_shards_write_independently ... ok
+test tests::writer_child ... ignored, spawned and killed by the recovery test
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests/parity.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/deps/parity-68dd9d036ef99419)
+
+running 1 test
+test scoped_transactions_and_replay_match_sqlite_after_reopen_and_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running unittests examples/compare.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/compare-c83b765f861de9f2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/native_lab.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/native_lab-49378307fd2d5a33)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase83_mixed_models.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/phase83_mixed_models-8dae01cfa8ea08c1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase83_wal_delta.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/phase83_wal_delta-37d15119cd8b02b5)
+
+running 2 tests
+test tests::corrupted_delta_is_rejected_at_segment_record_and_base_boundaries ... ok
+test tests::run_rejects_out_of_bounds_and_record_requires_same_segment_anchor ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase84_snapshot_retention.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/phase84_snapshot_retention-d12c056c9f7d4329)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase85_compression.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/phase85_compression-caaa2137f7264072)
+
+running 2 tests
+test tests::compressed_fixture_contains_independent_zlib_streams ... ok
+test tests::embedding_fixtures_are_dense_finite_float32_at_requested_dimensions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests examples/phase9_graph/main.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/phase9_graph-d257b0794ed18554)
+
+running 1 test
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests examples/phase9_semantic_runtime.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/phase9_semantic_runtime-a21b33b293596199)
+
+running 6 tests
+test queue::tests::diagnostic_log_keeps_a_bounded_number_of_samples ... ok
+test queue::tests::full_read_queue_trace_records_the_attempt_and_reader_activity ... ok
+test queue::tests::read_diagnostics_preserve_typed_worker_outcomes_and_slow_stage_timestamps ... ok
+test queue::tests::read_queue_depth_is_explicitly_bounded ... ok
+test queue::tests::write_diagnostics_count_the_same_late_completions_as_the_existing_threshold ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests examples/scale.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/scale-27a85a7483986f02)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/storage_lab/main.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/storage_lab-eb86f12b95e12ad1)
+
+running 7 tests
+test queue::tests::diagnostic_log_keeps_a_bounded_number_of_samples ... ok
+test queue::tests::full_read_queue_trace_records_the_attempt_and_reader_activity ... ok
+test queue::tests::read_diagnostics_preserve_typed_worker_outcomes_and_slow_stage_timestamps ... ok
+test queue::tests::read_queue_depth_is_explicitly_bounded ... ok
+test queue::tests::write_diagnostics_count_the_same_late_completions_as_the_existing_threshold ... ok
+test runtime::tests::ready_bulk_never_waits_to_fill ... ok
+test sqlite_sync::tests::sqlite_sync_observes_journal_wal_fullsync_checkpoint_and_snapshot_reads ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests examples/sync_contract.rs (/Users/udesh/Documents/Code/relay-db/target/phase9-final-v2-verification/debug/examples/sync_contract-2b9ca3670790c6c2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

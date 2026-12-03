@@ -1,0 +1,160 @@
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:1:
+ //! Declared document indexes share their document's commit record and snapshot.
+ use super::*;
+-use crate::document_query::{
+-    DocumentPlan, FieldCondition, IndexCandidates, QueryPage, choose_index_candidates,
+-};
+ #[cfg(feature = "optimizer-statistics")]
+ use crate::document_query::optimizer_stats::{
+     Declaration, RECORD_ID, ScalarType, StatisticsRead, candidate_preference, namespace,
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:9:
+ };
++use crate::document_query::{
++    DocumentPlan, FieldCondition, IndexCandidates, QueryPage, choose_index_candidates,
++};
+ use crate::request_deadline::RequestDeadline;
+ use relay_storage_native::{
+     Snapshot,
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:136:
+         if active.definition.fields.len() > 2 {
+             continue;
+         }
+-        let fields = active.definition.fields.iter().map(|field| {
+-            let kind = match field.kind {
+-                IndexKind::Bool => ScalarType::Bool,
+-                IndexKind::Signed => ScalarType::Signed,
+-                IndexKind::Unsigned => ScalarType::Unsigned,
+-                IndexKind::Float => ScalarType::Number,
+-                IndexKind::Text => ScalarType::Text,
+-                IndexKind::Bytes => return None,
+-            };
+-            Some((field.field.clone(), kind))
+-        }).collect::<Option<Vec<_>>>();
++        let fields = active
++            .definition
++            .fields
++            .iter()
++            .map(|field| {
++                let kind = match field.kind {
++                    IndexKind::Bool => ScalarType::Bool,
++                    IndexKind::Signed => ScalarType::Signed,
++                    IndexKind::Unsigned => ScalarType::Unsigned,
++                    IndexKind::Float => ScalarType::Number,
++                    IndexKind::Text => ScalarType::Text,
++                    IndexKind::Bytes => return None,
++                };
++                Some((field.field.clone(), kind))
++            })
++            .collect::<Option<Vec<_>>>();
+         if let Some(fields) = fields {
+-            declarations.push(Declaration::new(active.definition.name.clone(), fields, &serde_json::to_vec(active)?));
++            declarations.push(Declaration::new(
++                active.definition.name.clone(),
++                fields,
++                &serde_json::to_vec(active)?,
++            ));
+         }
+     }
+-    declarations.sort_unstable_by(|a,b| a.name.cmp(&b.name));
++    declarations.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+     declarations.truncate(crate::document_query::optimizer_stats::MAX_INDEXES);
+     Ok(declarations)
+ }
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:449:
+         scope: &Scope,
+         collection: &str,
+     ) -> Result<Vec<Declaration>> {
+-        let schema = decode_schema(snapshot.get(&schema_key(scope, collection)).map_err(map_native)?.as_deref())?;
++        let schema = decode_schema(
++            snapshot
++                .get(&schema_key(scope, collection))
++                .map_err(map_native)?
++                .as_deref(),
++        )?;
+         optimizer_declarations(&schema)
+     }
+ 
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:474:
+         #[cfg(feature = "optimizer-statistics")]
+         let mut statistics = StatisticsRead::at(
+             self.decode_reply(
+-                snapshot.get(&document_key(scope, &namespace(collection), RECORD_ID)).map_err(map_native)?,
++                snapshot
++                    .get(&document_key(scope, &namespace(collection), RECORD_ID))
++                    .map_err(map_native)?,
+                 RECORD_ID,
+-            )?.take(),
+-            || self.event_position(scope, snapshot).map(|(cursor, _)| cursor),
++            )?
++            .take(),
++            || {
++                self.event_position(scope, snapshot)
++                    .map(|(cursor, _)| cursor)
++            },
+             || optimizer_declarations(&schema),
+         )?;
+         let scan = |start: Vec<u8>, end: Vec<u8>, limit| -> Result<Vec<String>> {
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:520:
+                         active.typed_bounds(&index, &[&leading], &condition)?
+                     {
+                         let ids = scan(start, end, plan.index_candidate_budget())?;
+-                        composite = Some((active.definition.name.clone(), ids, vec![first.field.clone(), last.field.clone()]));
++                        composite = Some((
++                            active.definition.name.clone(),
++                            ids,
++                            vec![first.field.clone(), last.field.clone()],
++                        ));
+                         break;
+                     }
+                 }
+Diff in /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_indexes.rs:533:
+         let preferred = None;
+         #[cfg(feature = "optimizer-statistics")]
+         let preferred = candidate_preference(plan, &mut statistics, composite.is_some());
+-        let result = choose_index_candidates(plan, composite, preferred, |field, condition, limit| {
+-            for active in &schema.active {
+-                // An index omits any document with a missing/null component.
+-                // A prefix on a sparse composite does not prove full coverage.
+-                if !matches!(active.definition.fields.as_slice(), [indexed] if indexed.field == field)
+-                {
+-                    continue;
++        let result = choose_index_candidates(
++            plan,
++            composite,
++            preferred,
++            |field, condition, limit| {
++                for active in &schema.active {
++                    // An index omits any document with a missing/null component.
++                    // A prefix on a sparse composite does not prove full coverage.
++                    if !matches!(active.definition.fields.as_slice(), [indexed] if indexed.field == field)
++                    {
++                        continue;
++                    }
++                    deadline.map_or(Ok(()), RequestDeadline::check)?;
++                    let index = active.index(scope, collection)?;
++                    let Some((start, end)) = active.typed_bounds(&index, &[], &condition)? else {
++                        continue;
++                    };
++                    let ids = scan(start, end, limit)?;
++                    return Ok(Some((
++                        active.definition.name.clone(),
++                        ids,
++                        vec![field.to_owned()],
++                    )));
+                 }
+-                deadline.map_or(Ok(()), RequestDeadline::check)?;
+-                let index = active.index(scope, collection)?;
+-                let Some((start, end)) = active.typed_bounds(&index, &[], &condition)? else {
+-                    continue;
+-                };
+-                let ids = scan(start, end, limit)?;
+-                return Ok(Some((active.definition.name.clone(), ids, vec![field.to_owned()])));
+-            }
+-            Ok(None)
+-        });
++                Ok(None)
++            },
++        );
+         #[cfg(feature = "optimizer-statistics")]
+         _page.note_optimizer_statistics(statistics.diagnostic());
+         result

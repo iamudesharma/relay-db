@@ -1,0 +1,10 @@
+sqlite-query-1x8 0
+native-predicate-1x8 0
+native-query-1x8 0
+sqlite-predicate-1x8 0
+native-query-4x12 0
+sqlite-predicate-4x12 0
+sqlite-query-4x12 0
+native-predicate-4x12 0
+native-predicate-8x8 0
+native-query-8x8 0

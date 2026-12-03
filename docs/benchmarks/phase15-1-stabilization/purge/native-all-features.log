@@ -1,0 +1,28 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.13s
+     Running tests/layout_conversion.rs (target/phase10-runtime-qa/debug/deps/layout_conversion-8bafbc11ff37b437)
+
+running 6 tests
+test cross_backend_roundtrip_preserves_graph_history_lookup_adjacency_alias_vectors_and_receipts ... ok
+test cross_backend_roundtrip_preserves_identity_receipts_events_memory_voice_and_new_writes ... ok
+test pruned_stream_and_partition_retention_survive_interleaved_shard_sequences ... ok
+test sqlite_custom_constraint_and_corrupt_backup_fail_before_cutover ... ok
+test stock_sqlite_shard_v9_catalog_v4_backup_converts_without_modifying_its_old_formats ... ok
+test unmapped_native_index_is_rejected_without_publishing_a_partial_sqlite_root ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+
+     Running tests/native_purge.rs (target/phase10-runtime-qa/debug/deps/native_purge-7676b1bfd65681ac)
+
+running 4 tests
+test failed_native_purge_stays_closed_and_restarts_from_intent ... ok
+test native_purge_removes_multi_partition_data_and_fences_only_deleted_tenant ... ok
+test pending_native_purge_child ... ignored, subprocess fixture invoked by pending_native_purge_survives_unclean_process_exit
+test pending_native_purge_survives_unclean_process_exit ... 
+running 1 test
+
+running 1 test
+ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.27s
+

@@ -1,0 +1,10 @@
+120d7aff9b02df1662c45006a7ece50d2e91baa1c7f325de04380ee33d91a382  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/README.md
+b3fbf3780451b7372ca939d6cf07fe497a7039791ec27e3ebf97429354478d08  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/candidate.sha256
+11f0d678d8f775ceca491cbf748276f391c881aae7f192bdffdcb393fdbab90b  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/fixture.json
+89ac1ff5b32224b0200d58ff8b3fe2883a775cb3bea5b3d7aec2a2ab74c2dbfe  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/glove-100-1m-native.jsonl
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/glove-100-1m-native.stderr.log
+120e07e9c2028eb904101f9296f376b3c9a7cc4e9313afb5164a132772a5bdac  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/host-before.log
+cce852445303dcb09e05977b5b2c56ff0b91d64563384232afcc0648bcacffac  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/host-after.log
+3fc54671e892a08fe36033671dc4d8723bf47bf7bd2e808407975ad0051f018e  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/processes.jsonl
+658cd639d3e7bceed4d6c815068db01166a2a9ca648f99a82985dd0fb2556448  docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/summary-native.json
+10ef2d97351933f03ed683a00e15cc44946ea0564cb808ba1d9a556c57a50c04  scripts/phase15_3/glove_disk_fixture.py

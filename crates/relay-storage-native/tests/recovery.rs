@@ -96,6 +96,38 @@ fn torn_wal_tail_is_truncated() {
 }
 
 #[test]
+fn complete_images_without_a_commit_do_not_consume_new_page_ids() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = dir.path().join("source");
+    let copy = dir.path().join("recovered");
+    let config = Config {
+        dirty_cache_pages: 64,
+        ..Config::default()
+    };
+    let engine = Engine::open_with_config(&source, config).unwrap();
+    put(&engine, "durable", "first");
+    engine.checkpoint().unwrap();
+    let next = engine.stats().next_page;
+    std::fs::copy(&source, &copy).unwrap();
+    let mut batch = WriteBatch::new();
+    batch.put(b"incomplete", vec![0x35; 64 * 1024]);
+    engine.commit(batch, options()).unwrap();
+    let wal = std::fs::read(dir.path().join("source-wal")).unwrap();
+    // Keep every complete page image and simulate a cut before the commit frame.
+    let mut offset = 0;
+    while wal[offset + 8] == 1 {
+        let payload = u32::from_le_bytes(wal[offset..offset + 4].try_into().unwrap());
+        offset += 32 + payload as usize;
+    }
+    assert_eq!(wal[offset + 8], 2);
+    std::fs::write(dir.path().join("recovered-wal"), &wal[..offset]).unwrap();
+    let recovered = Engine::open(copy).unwrap();
+    assert_eq!(value(&recovered, "durable").as_deref(), Some("first"));
+    assert!(recovered.get(b"incomplete").unwrap().is_none());
+    assert_eq!(recovered.stats().next_page, next);
+}
+
+#[test]
 fn torn_page_is_repaired_from_wal() {
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path().join("data.relay");

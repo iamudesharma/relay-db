@@ -1,0 +1,15 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.29s
+     Running tests/phase10_search.rs (target/phase10-runtime-qa/debug/deps/phase10_search-f205559cb615c0b6)
+
+running 7 tests
+test derived_document_tracks_absent_and_recreated_embedding_versions ... ok
+test evicted_journal_and_failed_build_fall_back_without_exposing_stale_data ... ok
+test finalized_voice_recall_requires_the_live_fence_and_voice_collection_grant ... ok
+test lexical_catalog_defers_graph_and_keeps_exact_scalar_filters ... ok
+test lexical_catalog_refuses_oversized_late_graph_without_serving_stale_state ... ok
+test scoped_search_indexes_replay_recover_and_preserve_hard_filters ... ok
+test vector_record_timestamps_and_document_derived_text_follow_commits ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+

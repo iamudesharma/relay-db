@@ -1,0 +1,79 @@
+{
+  "executables": {
+    "frozen": {
+      "path": "/Users/udesh/Documents/Code/relay-db/target/phase15-1-frozen/relaydb",
+      "sha256": "8d886c4492de4b238b65ad254a5797be497b346c49c9390f85deff02ef1e18c7"
+    },
+    "compatibility": {
+      "path": "/Users/udesh/Documents/Code/relay-db/target/phase15-3-retrieval-dual/release/relaydb",
+      "sha256": "b2e0d2c9a0f417f658cbe68b77b7725c73e6ac0cebd92d1700b7c4a03d8a5dd3"
+    },
+    "native": {
+      "path": "/Users/udesh/Documents/Code/relay-db/target/phase15-3-retrieval-native/release/relaydb",
+      "sha256": "4a5cea739eddccac3c0b8fa4c132d875e9f5e788227b2b764e72d5d849ddacbd"
+    }
+  },
+  "cases": [
+    {
+      "source_archive_format": 2,
+      "current_archive_format": 4,
+      "source_archive_sha256": {
+        "backup-manifest.json": "cf96a30d8a1f991d41b6c85b65d5908cc5315df5066775e6aabaf0f0f59c568c",
+        "catalog.db": "5c683edc9da00a9f19194ee109b9ef644e2d877974e1df118d0597d110c7be0a",
+        "runtime.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shards/shard-000001/shard.archive": "64b8c84fc9008edd51043ebcef9f3aad15c86e93e880dfa8ef875a251837b151",
+        "shards/shard-000002/shard.archive": "79651d9ace044765c908e5309f59096f0fca9a8fd75ff4e72403ec5202efb5c7"
+      },
+      "sqlite_free_restored_files": [
+        "catalog.native",
+        "catalog.native-wal",
+        "native-layout",
+        "runtime.lock",
+        "shards/shard-000001/data.native",
+        "shards/shard-000001/data.native-wal",
+        "shards/shard-000001/data.native.lock",
+        "shards/shard-000002/data.native",
+        "shards/shard-000002/data.native-wal",
+        "shards/shard-000002/data.native.lock"
+      ],
+      "durability": "independent",
+      "native_only_legacy_restore_error": "invalid input: this archive requires a build with SQLite compatibility",
+      "legacy_live_root_open_error": "invalid database layout: this root has a SQLite catalog; offline native catalog conversion is required",
+      "archive_unchanged_by_conversion": true,
+      "credential_revocation_preserved": true,
+      "original_receipt_preserved": true,
+      "restored_document_verified": true
+    },
+    {
+      "source_archive_format": 3,
+      "current_archive_format": 4,
+      "source_archive_sha256": {
+        "backup-manifest.json": "92f3601708506360f3641d8ededa9ecf0041e6f1d107f083377d8cc45b05efdd",
+        "catalog.db": "364e68a2ea1617f963c670898bb55ce1c4f7722a91ee213727e1aa0381828edd",
+        "runtime.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shards/shard-000001/shard.archive": "a67f387b043faf45af6c3f3505c7693757e3a8db08fd2bf4273e87e33c4900fb",
+        "shards/shard-000002/shard.archive": "1038a46fef8c4c89a3e782608c1f7818c6cda0e872181fb634ab4a4cba6c5477"
+      },
+      "sqlite_free_restored_files": [
+        "catalog.native",
+        "catalog.native-wal",
+        "durability/domain-01/domain.lock",
+        "durability/domain-01/domain.meta",
+        "durability/domain-01/segment-0000000000000000",
+        "durability/domain-01/shard-1.projection",
+        "durability/domain-01/shard-2.projection",
+        "native-layout",
+        "runtime.lock",
+        "shards/shard-000001/data.native",
+        "shards/shard-000002/data.native"
+      ],
+      "durability": "global",
+      "native_only_legacy_restore_error": "invalid input: this archive requires a build with SQLite compatibility",
+      "legacy_live_root_open_error": "invalid database layout: this root has a SQLite catalog; offline native catalog conversion is required",
+      "archive_unchanged_by_conversion": true,
+      "credential_revocation_preserved": true,
+      "original_receipt_preserved": true,
+      "restored_document_verified": true
+    }
+  ]
+}

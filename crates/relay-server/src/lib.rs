@@ -1,18 +1,34 @@
 //! Local authenticated HTTP and WebSocket server for RelayDB.
 #![forbid(unsafe_code)]
 
+mod agent;
 mod browser;
+#[cfg(test)]
+mod permit_trace_tests;
+mod persistent_expiry;
+#[cfg(feature = "prepared-relayql")]
+mod prepared_relayql;
+mod reactive_socket;
+pub use persistent_expiry::{PersistentExpiryMetrics, PersistentExpiryScope};
 #[cfg(feature = "webrtc")]
 mod rtc;
+#[cfg(feature = "studio")]
+mod studio;
+#[cfg(feature = "studio")]
+pub use studio::operator::{StudioOperatorOptions, serve_with_studio_operator};
 mod tokens;
+#[cfg(feature = "workflow-runtime")]
+mod workflow_runtime;
 #[cfg(feature = "webrtc")]
 pub use rtc::{IceServer, RtcOptions};
+#[cfg(feature = "workflow-runtime")]
+pub use workflow_runtime::WorkflowRuntimeScope;
 
 use std::{
     collections::HashMap,
     future::Future,
     io,
-    net::SocketAddr,
+    net::{IpAddr, SocketAddr},
     pin::Pin,
     sync::{Arc, Mutex},
     task::{Context, Poll},
@@ -26,14 +42,19 @@ use axum::{
         Request as HttpRequest, State, WebSocketUpgrade,
         ws::{Message as Frame, WebSocket},
     },
-    http::{HeaderMap, StatusCode, header::AUTHORIZATION},
+    http::{
+        HeaderMap, HeaderValue, StatusCode,
+        header::{AUTHORIZATION, HOST, ORIGIN},
+        uri::Authority,
+    },
     response::{IntoResponse, Response},
     routing::{get, post},
 };
 use futures_util::{StreamExt, stream::FuturesUnordered};
 use relay_core::{
     Database, EphemeralSubscription, Error, EventFilter, LatencyHistogram, PartitionEvents,
-    PartitionOffset, SessionFence, StreamCursor, Tenant, VoiceCancellation, VoiceFrameReceiver,
+    PartitionOffset, PermitTiming, SessionFence, StreamCursor, Tenant, VoiceCancellation,
+    VoiceFrameReceiver, with_request_deadline,
 };
 use relay_protocol::{Command, MAX_MESSAGE_BYTES, Message, Request, VERSION, WireError};
 use serde_json::{Value, json};
@@ -52,15 +73,24 @@ const RATE_WINDOW: Duration = Duration::from_secs(1);
 const TENANT_REQUESTS_PER_WINDOW: u32 = 100;
 const MAX_INFLIGHT_PER_SOCKET: usize = 8;
 const MAX_TRACKED_TENANTS: usize = 4096;
+const PERMIT_TRACE_HEADER: &str = "x-relaydb-permit-trace";
+const MAX_PERMIT_TRACE_BYTES: usize = 8 * 1024;
 
 #[derive(Clone)]
 struct App {
     db: Arc<Database>,
     shutdown: watch::Sender<bool>,
     rate: Arc<Mutex<HashMap<String, (Instant, u32)>>>,
+    tenant_request_limit: u32,
     signer: tokens::Signer,
+    agent_models: Option<Arc<agent::Models>>,
     metrics: ServerMetrics,
     browser: browser::Browser,
+    permit_trace_enabled: bool,
+    #[cfg(feature = "prepared-relayql")]
+    prepared_relayql: Arc<prepared_relayql::Registry>,
+    #[cfg(feature = "reactive-shared-evaluation")]
+    reactive_sharing: Arc<reactive_socket::shared::Evaluation>,
     #[cfg(feature = "webrtc")]
     rtc: Option<Arc<rtc::Rtc>>,
 }
@@ -79,7 +109,7 @@ impl App {
         if now.duration_since(*start) >= RATE_WINDOW {
             (*start, *used) = (now, 0);
         }
-        if *used >= TENANT_REQUESTS_PER_WINDOW {
+        if *used >= self.tenant_request_limit {
             return false;
         }
         *used += 1;
@@ -89,19 +119,48 @@ impl App {
 
 /// Observed age of event metadata when each WebSocket frame is sent.
 #[derive(Clone, Default)]
-pub struct ServerMetrics(Arc<Mutex<LatencyHistogram>>);
+pub struct ServerMetrics {
+    delivery: Arc<Mutex<LatencyHistogram>>,
+    persistent_expiry: Arc<Mutex<PersistentExpiryMetrics>>,
+    #[cfg(feature = "reactive-shared-evaluation")]
+    reactive_sharing: Arc<reactive_socket::shared::Counters>,
+}
+
+#[cfg(feature = "reactive-shared-evaluation")]
+pub use reactive_socket::shared::ReactiveSharingMetrics;
 
 impl ServerMetrics {
+    #[cfg(feature = "reactive-shared-evaluation")]
+    pub fn reactive_sharing(&self) -> ReactiveSharingMetrics {
+        self.reactive_sharing.snapshot()
+    }
+
     pub fn delivery_age(&self) -> LatencyHistogram {
-        self.0
+        self.delivery
             .lock()
             .expect("delivery metrics mutex poisoned")
             .clone()
     }
 
+    pub fn persistent_expiry(&self) -> PersistentExpiryMetrics {
+        self.persistent_expiry
+            .lock()
+            .expect("persistent expiry metrics mutex poisoned")
+            .clone()
+    }
+
+    fn update_persistent_expiry(&self, update: impl FnOnce(&mut PersistentExpiryMetrics)) {
+        update(
+            &mut self
+                .persistent_expiry
+                .lock()
+                .expect("persistent expiry metrics mutex poisoned"),
+        );
+    }
+
     fn sent(&self, message: &Message) {
         let pages: Vec<&relay_core::EventPage> = match message {
-            Message::Events { page, .. } => vec![page],
+            Message::Events { page, .. } | Message::ReactiveChanges { page, .. } => vec![page],
             Message::TenantEvents { partitions, .. } => {
                 partitions.iter().map(|entry| &entry.page).collect()
             }
@@ -111,7 +170,10 @@ impl ServerMetrics {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_millis() as i64;
-        let mut delivery = self.0.lock().expect("delivery metrics mutex poisoned");
+        let mut delivery = self
+            .delivery
+            .lock()
+            .expect("delivery metrics mutex poisoned");
         for event in pages.into_iter().flat_map(|page| &page.events) {
             delivery.record(Duration::from_millis(
                 now.saturating_sub(event.occurred_at_ms).max(0) as u64,
@@ -140,6 +202,9 @@ pub async fn serve(
 #[derive(Default)]
 pub struct ServerOptions {
     pub browser_origin: Option<String>,
+    pub persistent_memory_expiry: Vec<PersistentExpiryScope>,
+    #[cfg(feature = "workflow-runtime")]
+    pub workflow_runtime: Vec<WorkflowRuntimeScope>,
     #[cfg(feature = "webrtc")]
     pub rtc: Option<RtcOptions>,
 }
@@ -190,6 +255,56 @@ pub async fn serve_with_options(
     options: ServerOptions,
     shutdown: impl Future<Output = ()> + Send + 'static,
 ) -> io::Result<()> {
+    serve_with_rate_policy(
+        listener,
+        db,
+        max_connections,
+        metrics,
+        options,
+        TENANT_REQUESTS_PER_WINDOW,
+        shutdown,
+    )
+    .await
+}
+
+/// Loopback-only capacity fixture entry point. Production serving uses its
+/// fixed per-tenant policy and has no configuration knob for this override.
+#[cfg(feature = "benchmark-rate-policy")]
+#[doc(hidden)]
+pub async fn serve_capacity_fixture(
+    listener: TcpListener,
+    db: Arc<Database>,
+    max_connections: usize,
+    requests_per_tenant: u32,
+    shutdown: impl Future<Output = ()> + Send + 'static,
+) -> io::Result<()> {
+    if !(TENANT_REQUESTS_PER_WINDOW..=2000).contains(&requests_per_tenant) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "invalid benchmark rate policy",
+        ));
+    }
+    serve_with_rate_policy(
+        listener,
+        db,
+        max_connections,
+        ServerMetrics::default(),
+        ServerOptions::default(),
+        requests_per_tenant,
+        shutdown,
+    )
+    .await
+}
+
+async fn serve_with_rate_policy(
+    listener: TcpListener,
+    db: Arc<Database>,
+    max_connections: usize,
+    metrics: ServerMetrics,
+    options: ServerOptions,
+    tenant_request_limit: u32,
+    shutdown: impl Future<Output = ()> + Send + 'static,
+) -> io::Result<()> {
     if !listener.local_addr()?.ip().is_loopback() || !(1..=4096).contains(&max_connections) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidInput,
@@ -197,27 +312,54 @@ pub async fn serve_with_options(
         ));
     }
     let (stop, _) = watch::channel(false);
+    persistent_expiry::validate(&options.persistent_memory_expiry)?;
+    #[cfg(feature = "workflow-runtime")]
+    workflow_runtime::validate(&options.workflow_runtime)?;
     let signer = tokens::Signer::new(db.token_signing_key().await.map_err(io::Error::other)?);
+    let permit_trace_enabled = options.browser_origin.is_none()
+        && std::env::var_os("RELAYDB_PERMIT_TRACE").is_some_and(|value| value == "1");
     let browser = browser::Browser::new(options.browser_origin)?;
     #[cfg(feature = "webrtc")]
     let rtc = options.rtc.map(rtc::Rtc::new).transpose()?.map(Arc::new);
     let idle_database = db.clone();
     let mut idle_stop = stop.subscribe();
+    let memory_retention = agent::reap_memory(db.clone(), stop.subscribe());
+    let persistent_expiry = persistent_expiry::run(
+        db.clone(),
+        options.persistent_memory_expiry,
+        metrics.clone(),
+        stop.subscribe(),
+    );
+    #[cfg(feature = "workflow-runtime")]
+    let workflow_runtime =
+        workflow_runtime::run(db.clone(), options.workflow_runtime, stop.subscribe());
+    #[cfg(not(feature = "workflow-runtime"))]
+    let workflow_runtime = std::future::pending::<()>();
     let app = App {
         db,
         shutdown: stop.clone(),
         rate: Arc::default(),
+        tenant_request_limit,
         signer,
+        agent_models: agent::Models::from_env()?.map(Arc::new),
         metrics,
         browser: browser.clone(),
+        permit_trace_enabled,
+        #[cfg(feature = "prepared-relayql")]
+        prepared_relayql: Arc::default(),
+        #[cfg(feature = "reactive-shared-evaluation")]
+        reactive_sharing: Arc::default(),
         #[cfg(feature = "webrtc")]
         rtc: rtc.clone(),
     };
     let router = Router::new()
+        .merge(agent::routes())
         .route("/v1/command", post(http_command))
         .route("/v1/access", post(issue_access))
         .route("/v1/ws", get(websocket))
         .route("/v1/ws-ticket", post(browser::issue_ticket));
+    #[cfg(feature = "studio")]
+    let router = router.merge(studio::routes());
     #[cfg(feature = "webrtc")]
     let router = if rtc.is_some() {
         router.route("/v1/rtc/offer", post(rtc::offer))
@@ -258,6 +400,9 @@ pub async fn serve_with_options(
     tokio::select! {
         result = &mut serve => result?,
         () = reaper => serve.await?,
+        () = memory_retention => serve.await?,
+        () = persistent_expiry => serve.await?,
+        () = workflow_runtime => serve.await?,
     }
     let _closed = timeout(
         Duration::from_secs(8),
@@ -278,11 +423,147 @@ pub async fn serve_with_options(
     Ok(())
 }
 
-async fn http_command(State(app): State<App>, request: HttpRequest) -> (StatusCode, Json<Message>) {
-    let tenant = match authenticate(&app, request.headers()).await {
+#[derive(Default)]
+struct HttpStages {
+    authorization: Duration,
+    decode: Duration,
+    dispatch: Duration,
+}
+
+#[derive(Default)]
+struct HttpPermitTrace {
+    timing: Option<PermitTiming>,
+}
+
+impl HttpPermitTrace {
+    fn attach(self, mut reply: Response) -> Response {
+        if let Some(timing) = self.timing
+            && !matches!(
+                reply.status(),
+                StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN
+            )
+            && let Some(header) = permit_trace_header(&timing)
+        {
+            reply.headers_mut().insert(PERMIT_TRACE_HEADER, header);
+        }
+        reply
+    }
+}
+
+fn permit_trace_header(timing: &PermitTiming) -> Option<HeaderValue> {
+    let mut snapshot = timing.snapshot();
+    let mut value = serde_json::to_string(&snapshot).ok()?;
+    if value.len() > MAX_PERMIT_TRACE_BYTES {
+        snapshot.lost = true;
+        snapshot.events.clear();
+        snapshot.stages.clear();
+        value = serde_json::to_string(&snapshot).ok()?;
+    }
+    HeaderValue::from_str(&value).ok()
+}
+
+fn direct_diagnostic_request(headers: &HeaderMap) -> bool {
+    let mut hosts = headers.get_all(HOST).iter();
+    let host = hosts
+        .next()
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.parse::<Authority>().ok());
+    hosts.next().is_none()
+        && host.is_some_and(|authority| {
+            let host = authority.host();
+            host.eq_ignore_ascii_case("localhost")
+                || host
+                    .trim_matches(['[', ']'])
+                    .parse::<IpAddr>()
+                    .is_ok_and(|address| address.is_loopback())
+        })
+        && !headers.contains_key(ORIGIN)
+        && [
+            "forwarded",
+            "x-forwarded-for",
+            "x-forwarded-host",
+            "x-forwarded-proto",
+            "x-real-ip",
+        ]
+        .iter()
+        .all(|name| !headers.contains_key(*name))
+}
+
+async fn http_command(State(app): State<App>, request: HttpRequest) -> Response {
+    let mut permit_trace = HttpPermitTrace::default();
+    let trace = (app.permit_trace_enabled
+        && request
+            .headers()
+            .get(PERMIT_TRACE_HEADER)
+            .is_some_and(|value| value == "1")
+        && direct_diagnostic_request(request.headers()))
+    .then_some(&mut permit_trace);
+    if request
+        .headers()
+        .get("x-relaydb-timing")
+        .is_none_or(|value| value != "1")
+    {
+        let reply = receive_http_command(&app, request, None, trace).await;
+        return permit_trace.attach(reply.into_response());
+    }
+    let received = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let mut stages = HttpStages::default();
+    let reader = relay_core::RequestReadTiming::default();
+    let result = reader
+        .measure(Box::pin(receive_http_command(
+            &app,
+            request,
+            Some(&mut stages),
+            trace,
+        )))
+        .await;
+    let serialize_start = Instant::now();
+    let mut reply = result.into_response();
+    let serialization = serialize_start.elapsed();
+    let millis = |time: Duration| time.as_secs_f64() * 1000.0;
+    let timing = format!(
+        "auth;dur={:.3}, decode;dur={:.3}, dispatch;dur={:.3}, serialize;dur={:.3}, reader_queue;dur={:.3}, reader_service;dur={:.3}, reader_calls;desc=\"{}\", reader_refused;desc=\"{}\", writer_queue;dur={:.3}, writer_service;dur={:.3}, writer_calls;desc=\"{}\", catalog_queue;dur={:.3}, catalog_service;dur={:.3}, catalog_calls;desc=\"{}\", catalog_refused;desc=\"{}\", arrival_unix_ns;desc=\"{received}\"",
+        millis(stages.authorization),
+        millis(stages.decode),
+        millis(stages.dispatch),
+        millis(serialization),
+        millis(reader.queue_time()),
+        millis(reader.service_time()),
+        reader.reads(),
+        reader.refusals(),
+        millis(reader.write_queue_time()),
+        millis(reader.write_service_time()),
+        reader.writes(),
+        millis(reader.catalog_queue_time()),
+        millis(reader.catalog_service_time()),
+        reader.catalog_calls(),
+        reader.catalog_refusals(),
+    );
+    if let Ok(header) = HeaderValue::from_str(&timing) {
+        reply.headers_mut().insert("server-timing", header);
+    }
+    permit_trace.attach(reply)
+}
+
+async fn receive_http_command(
+    app: &App,
+    request: HttpRequest,
+    mut stages: Option<&mut HttpStages>,
+    trace: Option<&mut HttpPermitTrace>,
+) -> (StatusCode, Json<Message>) {
+    let entered = stages.is_some().then(Instant::now);
+    let authentication = authenticate(app, request.headers()).await;
+    if let (Some(stages), Some(entered)) = (stages.as_mut(), entered) {
+        stages.authorization = entered.elapsed();
+    }
+    let tenant = match authentication {
         Ok(tenant) => tenant,
         Err((status, code)) => return (status, Json(Message::error(None, code))),
     };
+    let entered = stages.is_some().then(Instant::now);
     let body = match timeout(
         REQUEST_DEADLINE,
         to_bytes(request.into_body(), MAX_MESSAGE_BYTES),
@@ -312,7 +593,25 @@ async fn http_command(State(app): State<App>, request: HttpRequest) -> (StatusCo
             );
         }
     };
-    let (status, message) = execute(&app, &tenant, request).await;
+    if let (Some(stages), Some(entered)) = (stages.as_mut(), entered) {
+        stages.decode = entered.elapsed();
+    }
+    let entered = stages.is_some().then(Instant::now);
+    let (status, message) = if let Some(trace) = trace {
+        let timing = PermitTiming::now();
+        // Keep the full dispatch future out of the additional traced branch's
+        // state. The normal path needs no extra allocation.
+        let result = timing
+            .measure(Box::pin(execute(app, &tenant, request)))
+            .await;
+        trace.timing = Some(timing);
+        result
+    } else {
+        execute(app, &tenant, request).await
+    };
+    if let (Some(stages), Some(entered)) = (stages, entered) {
+        stages.dispatch = entered.elapsed();
+    }
     (status, Json(message))
 }
 
@@ -418,16 +717,145 @@ fn decode(body: &[u8]) -> Result<Request, (Option<String>, &'static str)> {
     Ok(request)
 }
 
+fn command_deadline(command: &Command) -> Duration {
+    use relay_core::persistent_memory::{EMBEDDING_REINDEX_TIMEOUT, PersistentMemoryRequest};
+    match command {
+        Command::RelayQl {
+            timeout_ms: Some(ms),
+            ..
+        }
+        | Command::RelayQlExecute {
+            timeout_ms: Some(ms),
+            ..
+        } if *ms > 0 => Duration::from_millis((*ms).into()).min(REQUEST_DEADLINE),
+        Command::PersistentMemory { request, .. }
+            if matches!(
+                request.as_ref(),
+                PersistentMemoryRequest::ReindexEmbedding { .. }
+            ) =>
+        {
+            EMBEDDING_REINDEX_TIMEOUT
+        }
+        #[cfg(feature = "graph")]
+        Command::Search { request, .. }
+            if matches!(
+                request.as_ref(),
+                relay_core::retrieval::SearchRequest::Rebuild { .. }
+                    | relay_core::retrieval::SearchRequest::Verify
+            ) =>
+        {
+            Duration::from_millis(request.timeout().unwrap_or(0)).max(REQUEST_DEADLINE)
+        }
+        _ => REQUEST_DEADLINE,
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn relayql_can_shorten_but_cannot_extend_the_command_deadline() {
+    for (timeout_ms, deadline) in [
+        (None, REQUEST_DEADLINE),
+        (Some(1), Duration::from_millis(1)),
+        (Some(3001), REQUEST_DEADLINE),
+    ] {
+        let command = Command::RelayQl {
+            statement: "SELECT * FROM notes".into(),
+            parameters: Default::default(),
+            scan_limit: 8,
+            timeout_ms,
+        };
+        assert_eq!(command_deadline(&command), deadline);
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn memory_embedding_reindex_uses_only_its_maintenance_deadline() {
+    use serde_json::json;
+    let command = |request| {
+        serde_json::from_value::<Command>(json!({
+            "op": "persistent_memory",
+            "collection": "memory",
+            "request": request,
+        }))
+        .unwrap()
+    };
+    assert_eq!(
+        command_deadline(&command(json!({
+            "op": "reindex_embedding",
+            "embedding": {"model": "test", "version": "1", "dimensions": 384}
+        }))),
+        relay_core::persistent_memory::EMBEDDING_REINDEX_TIMEOUT
+    );
+    for request in [
+        json!({"op": "recall", "query": {}}),
+        json!({"op": "reindex"}),
+    ] {
+        assert_eq!(command_deadline(&command(request)), REQUEST_DEADLINE);
+    }
+}
+
+#[cfg(all(test, not(feature = "graph"), feature = "sqlite-backend"))]
+#[tokio::test]
+async fn graph_memory_command_has_explicit_feature_gate() {
+    let temp = tempfile::tempdir().unwrap();
+    let db = Database::open(relay_core::Options::new(temp.path()))
+        .await
+        .unwrap();
+    let (_, key) = db.provision_tenant("context".into()).await.unwrap();
+    let tenant = db.authenticate(&key).await.unwrap();
+    for command in ["graph_memory_context", "intelligent_context"] {
+        let op = serde_json::from_value(json!({"op": command, "query": {}})).unwrap();
+        assert!(matches!(
+            dispatch(&tenant, op).await,
+            Err(Error::Invalid("graph feature is disabled"))
+        ));
+    }
+    db.close().await.unwrap();
+}
+
 async fn execute(app: &App, tenant: &Tenant<'_>, request: Request) -> (StatusCode, Message) {
+    if reactive_socket::is_control(&request.command) {
+        let (status, code) = if cfg!(feature = "reactive-subscriptions") {
+            (StatusCode::BAD_REQUEST, "WEBSOCKET_REQUIRED")
+        } else {
+            (StatusCode::NOT_IMPLEMENTED, "UNSUPPORTED_CAPABILITY")
+        };
+        return (status, Message::error(Some(request.request_id), code));
+    }
     if !app.admit(tenant.id()) {
         return (
             StatusCode::TOO_MANY_REQUESTS,
             Message::error(Some(request.request_id), "RATE_LIMITED"),
         );
     }
+    if !cfg!(feature = "workflow-event-triggers")
+        && matches!(&request.command, Command::WorkflowTrigger { .. })
+    {
+        return (
+            StatusCode::NOT_IMPLEMENTED,
+            Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
+        );
+    }
+    if (!cfg!(feature = "relayql") && matches!(&request.command, Command::RelayQl { .. }))
+        || (!cfg!(feature = "prepared-relayql") && is_prepared_relayql(&request.command))
+    {
+        return (
+            StatusCode::NOT_IMPLEMENTED,
+            Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
+        );
+    }
     let request_id = Some(request.request_id);
-    match timeout(REQUEST_DEADLINE, dispatch(tenant, request.command)).await {
-        Ok(Ok(result)) => (
+    let deadline = command_deadline(&request.command);
+    let run = async {
+        #[cfg(feature = "prepared-relayql")]
+        if is_prepared_relayql(&request.command) {
+            return app.prepared_relayql.dispatch(tenant, request.command).await;
+        }
+        dispatch(tenant, request.command).await
+    };
+    match with_request_deadline(deadline, run).await {
+        Ok(result) => (
             StatusCode::OK,
             Message::Response {
                 version: VERSION,
@@ -435,15 +863,17 @@ async fn execute(app: &App, tenant: &Tenant<'_>, request: Request) -> (StatusCod
                 result,
             },
         ),
-        Ok(Err(error)) => {
-            let (status, code) = status(&error);
-            (status, Message::error(request_id, code))
-        }
-        Err(_) => (
-            StatusCode::GATEWAY_TIMEOUT,
-            Message::error(request_id, "DEADLINE_EXCEEDED"),
-        ),
+        Err(error) => (status(&error).0, operation_error(request_id, &error)),
     }
+}
+
+fn is_prepared_relayql(command: &Command) -> bool {
+    matches!(
+        command,
+        Command::RelayQlPrepare { .. }
+            | Command::RelayQlExecute { .. }
+            | Command::RelayQlInvalidate { .. }
+    )
 }
 
 async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<Value> {
@@ -461,6 +891,36 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
             }
             serde_json::to_value(tenant.list_versioned(collection, after_id, limit).await?)?
         }
+        Command::QueryDocuments { collection, query } => {
+            serde_json::to_value(tenant.query_documents(collection, *query).await?)?
+        }
+        #[cfg(feature = "relayql")]
+        Command::RelayQl {
+            statement,
+            parameters,
+            scan_limit,
+            timeout_ms,
+        } => {
+            if timeout_ms
+                .is_some_and(|ms| ms == 0 || Duration::from_millis(ms.into()) > REQUEST_DEADLINE)
+            {
+                return Err(Error::Invalid("RelayQL timeout exceeds command bounds"));
+            }
+            serde_json::to_value(
+                tenant
+                    .relayql_with_parameters(&statement, scan_limit, &parameters)
+                    .await?,
+            )?
+        }
+        #[cfg(not(feature = "relayql"))]
+        Command::RelayQl { .. } => return Err(Error::Invalid("RelayQL is disabled")),
+        Command::RelayQlPrepare { .. }
+        | Command::RelayQlExecute { .. }
+        | Command::RelayQlInvalidate { .. } => {
+            return Err(Error::Invalid(
+                "prepared RelayQL requires the command service",
+            ));
+        }
         Command::Transact {
             mutations,
             idempotency_key,
@@ -470,6 +930,86 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
                 .transact_with_priority(mutations, idempotency_key, priority)
                 .await?,
         )?,
+        #[cfg(feature = "graph")]
+        Command::Search {
+            collection,
+            request,
+        } => serde_json::to_value(tenant.search(collection, *request).await?)?,
+        #[cfg(feature = "graph")]
+        Command::GraphRag {
+            collection,
+            request,
+        } => serde_json::to_value(tenant.graphrag(collection, *request).await?)?,
+        #[cfg(feature = "graph")]
+        Command::GraphQuery { collection, query } => {
+            if query.limits.max_result_bytes > MAX_MESSAGE_BYTES / 2 {
+                return Err(Error::Invalid("graph result budget exceeds wire limit"));
+            }
+            serde_json::to_value(tenant.graph_query_detailed(collection, *query).await?)?
+        }
+        #[cfg(feature = "graph")]
+        Command::GraphMemoryContext { query } => {
+            serde_json::to_value(tenant.graph_memory_context(*query).await?)?
+        }
+        #[cfg(feature = "graph")]
+        Command::IntelligentContext { query } => {
+            serde_json::to_value(tenant.intelligent_context(*query).await?)?
+        }
+        #[cfg(feature = "graph")]
+        Command::GraphTransact {
+            collection,
+            mutations,
+            idempotency_key,
+            priority,
+        } => serde_json::to_value(
+            tenant
+                .model_transact_with_priority(collection, mutations, idempotency_key, priority)
+                .await?,
+        )?,
+        #[cfg(feature = "graph")]
+        Command::GraphVoiceEvidence {
+            collection,
+            fence,
+            reference,
+        } => serde_json::to_value(
+            tenant
+                .graph_voice_evidence(collection, fence, reference)
+                .await?,
+        )?,
+        #[cfg(feature = "graph")]
+        Command::GraphIngestTurn {
+            collection,
+            fence,
+            facts,
+            idempotency_key,
+        } => serde_json::to_value(
+            tenant
+                .ingest_voice_facts(collection, fence, facts, idempotency_key)
+                .await?,
+        )?,
+        #[cfg(feature = "graph")]
+        Command::GraphReferences {
+            collection,
+            references,
+            valid_at,
+            recorded_at,
+        } => serde_json::to_value(
+            tenant
+                .graph_references_detailed(collection, references, valid_at, recorded_at)
+                .await?,
+        )?,
+        #[cfg(not(feature = "graph"))]
+        Command::Search { .. }
+        | Command::GraphRag { .. }
+        | Command::GraphQuery { .. }
+        | Command::GraphMemoryContext { .. }
+        | Command::IntelligentContext { .. }
+        | Command::GraphTransact { .. }
+        | Command::GraphVoiceEvidence { .. }
+        | Command::GraphIngestTurn { .. }
+        | Command::GraphReferences { .. } => {
+            return Err(Error::Invalid("graph feature is disabled"));
+        }
         Command::TenantPartitions { after } => {
             let partitions = tenant
                 .tenant_partitions(after)
@@ -488,6 +1028,15 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
             id,
         } => serde_json::to_value(tenant.tenant_documents(partitions, collection, id).await?)?,
         Command::Memory { request } => serde_json::to_value(tenant.memory(request).await?)?,
+        Command::PersistentMemory {
+            collection,
+            scope,
+            request,
+        } => serde_json::to_value(
+            tenant
+                .persistent_memory(collection, scope, *request)
+                .await?,
+        )?,
         Command::VoiceManage { request } => {
             serde_json::to_value(tenant.voice_action(request).await?)?
         }
@@ -514,6 +1063,48 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
         Command::VoiceFramePublish { lease, frame } => {
             tenant.publish_voice_frame(lease, frame).await?;
             json!({"accepted": true})
+        }
+        #[cfg(feature = "remote-durable-workflows")]
+        Command::DurableWorkflow {
+            collection,
+            request,
+        } => {
+            use relay_core::durable_jobs::JobRequest;
+            let request: JobRequest = serde_json::from_value(request)?;
+            match request {
+                #[cfg(feature = "workflow-runtime")]
+                JobRequest::WorkflowEnqueueObserved { .. } => {
+                    serde_json::to_value(tenant.durable_job(collection, request).await?)?
+                }
+                JobRequest::WorkflowEnqueue { .. }
+                | JobRequest::WorkflowInspect { .. }
+                | JobRequest::WorkflowAdvance { .. }
+                | JobRequest::Claim { .. }
+                | JobRequest::List { .. }
+                | JobRequest::Renew { .. }
+                | JobRequest::Complete { .. }
+                | JobRequest::Fail { .. } => {
+                    serde_json::to_value(tenant.durable_job(collection, request).await?)?
+                }
+                _ => return Err(Error::Invalid("unsupported remote workflow operation")),
+            }
+        }
+        #[cfg(not(feature = "remote-durable-workflows"))]
+        Command::DurableWorkflow { .. } => {
+            return Err(Error::Invalid("remote workflows are disabled"));
+        }
+        #[cfg(feature = "workflow-event-triggers")]
+        Command::WorkflowTrigger {
+            collection,
+            request,
+        } => serde_json::to_value(
+            tenant
+                .workflow_trigger(&collection, serde_json::from_value(request)?)
+                .await?,
+        )?,
+        #[cfg(not(feature = "workflow-event-triggers"))]
+        Command::WorkflowTrigger { .. } => {
+            return Err(Error::Invalid("workflow event triggers are disabled"));
         }
         Command::VoiceOpen {
             session_id,
@@ -584,6 +1175,9 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
         Command::Subscribe { .. }
         | Command::TenantSubscribe { .. }
         | Command::TenantUnsubscribe {}
+        | Command::ReactiveSubscribe { .. }
+        | Command::ReactiveAcknowledge { .. }
+        | Command::ReactiveUnsubscribe {}
         | Command::VoiceFrames { .. }
         | Command::VoiceFramesClose {}
         | Command::VoiceWatch { .. }
@@ -596,6 +1190,20 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
             return Err(Error::Invalid("subscription controls require WebSocket"));
         }
     })
+}
+
+fn operation_error(request_id: Option<String>, error: &Error) -> Message {
+    Message::Error {
+        version: VERSION,
+        request_id,
+        error: WireError {
+            code: status(error).1.into(),
+            reason: match error {
+                Error::GraphOverload(reason) => Some(*reason),
+                _ => None,
+            },
+        },
+    }
 }
 
 fn status(error: &Error) -> (StatusCode, &'static str) {
@@ -613,8 +1221,13 @@ fn status(error: &Error) -> (StatusCode, &'static str) {
         Error::IdempotencyConflict => (StatusCode::CONFLICT, "IDEMPOTENCY_CONFLICT"),
         Error::EphemeralGap => (StatusCode::GONE, "EPHEMERAL_GAP"),
         Error::ResyncRequired => (StatusCode::GONE, "RESYNC_REQUIRED"),
+        Error::PreparedQueryStale => (StatusCode::GONE, "PREPARED_QUERY_STALE"),
         Error::StorageFull => (StatusCode::INSUFFICIENT_STORAGE, "STORAGE_FULL"),
-        Error::Overloaded => (StatusCode::SERVICE_UNAVAILABLE, "OVERLOADED"),
+        Error::DeadlineExceeded => (StatusCode::GATEWAY_TIMEOUT, "DEADLINE_EXCEEDED"),
+        Error::WriteOutcomeUnknown => (StatusCode::GATEWAY_TIMEOUT, "WRITE_OUTCOME_UNKNOWN"),
+        Error::Overloaded | Error::GraphOverload(_) => {
+            (StatusCode::SERVICE_UNAVAILABLE, "OVERLOADED")
+        }
         Error::ShardUnavailable | Error::DrainTimeout => {
             (StatusCode::SERVICE_UNAVAILABLE, "MAINTENANCE")
         }
@@ -721,6 +1334,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
     let mut requests = FuturesUnordered::new();
     let mut voice = VoiceSubscriptions::default();
     let mut subscription: Option<Subscription> = None;
+    let mut reactive = reactive_socket::Slot::default();
     let mut tenant_subscription: Option<TenantSubscription> = None;
     let mut fanout = tokio::time::interval(Duration::from_millis(250));
     fanout.set_missed_tick_behavior(MissedTickBehavior::Skip);
@@ -763,8 +1377,12 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                         Ok(request) if ephemeral_only && !allowed_on_ephemeral_lane(&request.command) =>
                             Message::error(Some(request.request_id), "RELIABLE_CHANNEL_REQUIRED"),
                         Ok(request) if frame_limit < MAX_MESSAGE_BYTES && matches!(request.command,
-                            Command::TenantSubscribe { .. } | Command::VoiceFrames { .. }) =>
+                            Command::TenantSubscribe { .. } | Command::VoiceFrames { .. }
+                            | Command::ReactiveSubscribe { .. } | Command::ReactiveAcknowledge { .. }
+                            | Command::ReactiveUnsubscribe {}) =>
                             Message::error(Some(request.request_id), "WEBSOCKET_REQUIRED"),
+                        Ok(request) if reactive_socket::is_control(&request.command) =>
+                            reactive.control(app, tenant, request).await,
                         Ok(request) if is_subscription_control(&request.command) =>
                             socket_command(app, tenant, request, &mut subscription, &mut ephemeral, &mut tenant_subscription, &mut voice).await,
                         Ok(request) if is_ephemeral_command(&request.command) =>
@@ -796,7 +1414,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                     Err(error) => {
                         voice.frames = None;
                         Message::SubscriptionError { version: VERSION, subscription_id: id,
-                            error: WireError { code: status(&error).1.into() } }
+                            error: WireError { code: status(&error).1.into(), reason: None } }
                     }
                 }
             }
@@ -811,7 +1429,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                             ephemeral = None;
                         }
                         Message::SubscriptionError {
-                            version: VERSION, subscription_id, error: WireError { code: status(&error).1.into() }
+                            version: VERSION, subscription_id, error: WireError { code: status(&error).1.into(), reason: None }
                         }
                     }
                 }
@@ -833,13 +1451,13 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                             Ok(Err(error)) => status(&error).1,
                             _ => "DEADLINE_EXCEEDED",
                         };
-                        Message::SubscriptionError { version: VERSION, subscription_id, error: WireError { code: code.into() } }
+                        Message::SubscriptionError { version: VERSION, subscription_id, error: WireError { code: code.into(), reason: None } }
                     }
                 }
             }
             page = async {
                 let sub = subscription.as_ref().expect("active subscription");
-                tenant.wait_events(sub.cursor.clone(), sub.filter.clone(), read_page_size).await
+                wait_subscription_page(app, tenant, sub, read_page_size).await
             }, if subscription.is_some() => {
                 let sub = subscription.as_mut().expect("active subscription");
                 match page {
@@ -853,9 +1471,15 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                         subscription = None;
                         Message::SubscriptionError {
                             version: VERSION, subscription_id,
-                            error: WireError { code: status(&error).1.into() },
+                            error: WireError { code: status(&error).1.into(), reason: None },
                         }
                     }
+                }
+            }
+            message = reactive.next(app, tenant), if reactive.active() => {
+                match message {
+                    Some(message) => message,
+                    None => continue,
                 }
             }
         };
@@ -882,6 +1506,34 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
         app.metrics.sent(&message);
     }
     let _ = timeout(WRITE_DEADLINE, socket.send(Frame::Close(None))).await;
+}
+
+async fn wait_subscription_page(
+    _app: &App,
+    tenant: &Tenant<'_>,
+    sub: &Subscription,
+    page_size: u32,
+) -> relay_core::Result<relay_core::EventPage> {
+    #[cfg(feature = "reactive-shared-evaluation")]
+    if sub.filter.collection.is_some()
+        && (sub.filter.record_id.is_some()
+            || sub.filter.conversation_id.is_some()
+            || sub.filter.topic.is_some())
+    {
+        return _app
+            .reactive_sharing
+            .wait_filtered_page(
+                &_app.metrics.reactive_sharing,
+                tenant,
+                sub.filter.clone(),
+                sub.cursor.clone(),
+                page_size,
+            )
+            .await;
+    }
+    tenant
+        .wait_events(sub.cursor.clone(), sub.filter.clone(), page_size)
+        .await
 }
 
 fn is_ephemeral_command(command: &Command) -> bool {
@@ -925,7 +1577,7 @@ async fn socket_command(
     if !app.admit(tenant.id()) {
         return Message::error(Some(id), "RATE_LIMITED");
     }
-    let result = timeout(REQUEST_DEADLINE, async {
+    let result = with_request_deadline(REQUEST_DEADLINE, async {
         match request.command {
             Command::Subscribe { after, filter } => {
                 let cursor = match after {
@@ -1029,13 +1681,12 @@ async fn socket_command(
     })
     .await;
     match result {
-        Ok(Ok(result)) => Message::Response {
+        Ok(result) => Message::Response {
             version: VERSION,
             request_id: Some(id),
             result,
         },
-        Ok(Err(error)) => Message::error(Some(id), status(&error).1),
-        Err(_) => Message::error(Some(id), "DEADLINE_EXCEEDED"),
+        Err(error) => operation_error(Some(id), &error),
     }
 }
 

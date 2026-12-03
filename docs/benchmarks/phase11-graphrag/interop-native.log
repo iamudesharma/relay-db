@@ -1,0 +1,7 @@
+Python verified resumable staging, source correction, empty evidence and voice fencing.
+JavaScript verified the current quotation and bounded evidence paths.
+Rust WebSocket verified the published source and replaced chunk version.
+Dart verified multilingual evidence and the exclusive validity endpoint.
+CLI read the same authorized evidence envelope.
+MCP discovered authorized tools, returned current evidence, and refused a delegated write.
+{"backend": "native", "release_sha256": "6deb59e3b53c29f862eede7ddc707d28c2296af4e4f32cbcfaf7829d8dc676dd", "interop_verified": true}

@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.80s
+     Running tests/declarative_query.rs (target/phase16-iteration3-tests/debug/deps/declarative_query-b80e6b74c6bd6c57)
+
+running 2 tests
+test covering_requires_exact_postings_and_preserves_projection_on_fallback ... ok
+test join_uses_one_scoped_snapshot_and_bounds_its_left_scan ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+

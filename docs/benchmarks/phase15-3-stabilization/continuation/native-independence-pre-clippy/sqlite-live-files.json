@@ -1,0 +1,58 @@
+[
+  {
+    "bytes": 81920,
+    "path": "catalog.db",
+    "sqlite_database_name": true,
+    "sqlite_format": "database",
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "runtime.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 135168,
+    "path": "shards/shard-000001/data.db",
+    "sqlite_database_name": true,
+    "sqlite_format": "database",
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 32768,
+    "path": "shards/shard-000001/data.db-shm",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": true
+  },
+  {
+    "bytes": 32992,
+    "path": "shards/shard-000001/data.db-wal",
+    "sqlite_database_name": false,
+    "sqlite_format": "WAL",
+    "sqlite_sidecar_name": true
+  },
+  {
+    "bytes": 135168,
+    "path": "shards/shard-000002/data.db",
+    "sqlite_database_name": true,
+    "sqlite_format": "database",
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 135168,
+    "path": "shards/shard-000003/data.db",
+    "sqlite_database_name": true,
+    "sqlite_format": "database",
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 135168,
+    "path": "shards/shard-000004/data.db",
+    "sqlite_database_name": true,
+    "sqlite_format": "database",
+    "sqlite_sidecar_name": false
+  }
+]

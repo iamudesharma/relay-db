@@ -1,0 +1,2 @@
+{"completed_in_window": 1200, "decisions": {"submitted": 1200}, "drain": 0, "finished_ns": 152330346503958, "kind": "window_end", "offered": 1200, "outcomes": {"ok": 1200}, "rate": 60, "window": "warmup"}
+{"completed_in_window": 10799, "decisions": {"submitted": 10800}, "drain": 0, "finished_ns": 152510360952625, "kind": "window_end", "offered": 10800, "outcomes": {"RESYNC_REQUIRED": 1, "ok": 10799}, "rate": 60, "window": "measured"}

@@ -1,0 +1,9 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.60s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-137662fb87e359f1)
+
+running 1 test
+test native_resources::tests::completed_and_cancelled_worker_replies_release_decoded_memory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.08s
+

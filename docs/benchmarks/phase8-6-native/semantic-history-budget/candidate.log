@@ -1,0 +1,30 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests/phase9_history_budget.rs (target/debug/deps/phase9_history_budget-be737bdebf22c67d)
+
+running 1 test
+test current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens ... history_budget {"backend":"sqlite","elapsed_ns":1470625,"max_memory_bytes":131072,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"sqlite","elapsed_ns":268875,"max_memory_bytes":2097152,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"sqlite","elapsed_ns":299459,"max_memory_bytes":131072,"outcome":"overloaded","phase":"full_history","result_bytes":null}
+history_budget {"backend":"sqlite","elapsed_ns":374750,"max_memory_bytes":2097152,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"sqlite","elapsed_ns":2609542,"max_memory_bytes":131072,"outcome":"overloaded","phase":"reopened","result_bytes":null}
+history_budget {"backend":"sqlite","elapsed_ns":365208,"max_memory_bytes":2097152,"outcome":"ok","phase":"reopened","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":331750,"max_memory_bytes":131072,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"native","elapsed_ns":148875,"max_memory_bytes":2097152,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"native","elapsed_ns":309875,"max_memory_bytes":131072,"outcome":"overloaded","phase":"full_history","result_bytes":null}
+history_budget {"backend":"native","elapsed_ns":423875,"max_memory_bytes":2097152,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":696375,"max_memory_bytes":131072,"outcome":"overloaded","phase":"reopened","result_bytes":null}
+history_budget {"backend":"native","elapsed_ns":383333,"max_memory_bytes":2097152,"outcome":"ok","phase":"reopened","result_bytes":472}
+
+thread 'current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens' (3204532) panicked at crates/relay-core/tests/phase9_history_budget.rs:181:5:
+strict current reads differed from reference: [("sqlite", "full_history"), ("sqlite", "reopened"), ("native", "full_history"), ("native", "reopened")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+error: test failed, to rerun pass `-p relay-core --test phase9_history_budget`

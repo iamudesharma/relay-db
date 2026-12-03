@@ -1,0 +1,15 @@
+   Compiling rustix v1.1.6
+   Compiling relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-frozen.q2yanw/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-frozen.q2yanw/crates/relay-core)
+   Compiling tempfile v3.27.0
+   Compiling relay-native-storage-research v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase85-frozen.q2yanw/experiments/native-storage)
+error: no rules expected `[`
+   --> examples/phase85_compression.rs:217:192
+    |
+217 | ...active": true, "size": ["medium", "large"][cluster % 2]}})
+    |                                              ^ no rules expected this token in macro call
+    |
+    = note: while trying to match end of macro
+
+error: could not compile `relay-native-storage-research` (example "phase85_compression" test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

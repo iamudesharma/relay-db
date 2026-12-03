@@ -1,0 +1,15 @@
+--- a/experiments/native-storage/examples/storage_lab/main.rs
++++ b/experiments/native-storage/examples/storage_lab/main.rs
+@@ -253,8 +253,11 @@
+                 batch: records.parse()?,
+                 seed: seed.parse()?,
+             };
+-            anyhow::ensure!(config.seconds <= 3600 && config.millis < 1000);
+             anyhow::ensure!(
++                config.seconds <= 7200 && config.millis < 1000,
++                "mixed benchmark accepts up to 7200 seconds and a millisecond remainder below 1000"
++            );
++            anyhow::ensure!(
+                 (1..=100_000).contains(&config.rate) && (1..=1024).contains(&config.batch)
+             );
+             let report = match (*path, *kind) {

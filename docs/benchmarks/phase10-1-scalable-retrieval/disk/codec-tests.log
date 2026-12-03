@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized] target(s) in 11.33s
+     Running unittests src/lib.rs (target/phase10-1-disk/debug/deps/relay_core-054d8470397f47ab)
+
+running 2 tests
+test retrieval_vector::quantized::tests::binary16_boundary_rounding ... ok
+test retrieval_vector::quantized::tests::code_dynamic_range_and_metric ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+

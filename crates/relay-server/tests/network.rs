@@ -68,6 +68,590 @@ async fn http_route(
     (status, serde_json::from_str(body).unwrap())
 }
 
+async fn structured_document_query_http(options: Options) {
+    let db = Arc::new(Database::open(options).await.unwrap());
+    let (_, owner) = db.provision_tenant("query".into()).await.unwrap();
+    let reader = db
+        .issue_credential(
+            "query".into(),
+            "default".into(),
+            Role::Reader,
+            Some("notes".into()),
+            600,
+        )
+        .await
+        .unwrap();
+    db.authenticate(&owner)
+        .await
+        .unwrap()
+        .transact(vec![Mutation::Insert {
+            collection: "notes".into(),
+            document: Document {
+                id: "first".into(),
+                body: json!({"category":"approved","amount":4.25}),
+            },
+        }])
+        .await
+        .unwrap();
+    let running = Running::start(db.clone()).await;
+    let request = |collection| {
+        json!({"version":1,"request_id":"structured","command":{
+            "op":"query_documents","collection":collection,"query":{
+                "scan_limit":32,"filters":[{"field":"category","value":"approved"}],
+                "ranges":[{"field":"amount","min":4.25,"max":6}],
+                "select":{"kind":"aggregate","sum_field":"amount"}
+            }
+        }})
+    };
+    let (status, response) = http(running.address, Some(&reader.api_key), request("notes")).await;
+    assert_eq!(status, 200);
+    assert_eq!(
+        response["result"],
+        json!({"scanned":1,"complete":true,"next_after":null,"kind":"aggregate",
+            "count":1,"sum":4.25,"sum_values":1})
+    );
+    let mut legacy = request("notes");
+    legacy["command"]["query"]
+        .as_object_mut()
+        .unwrap()
+        .remove("ranges");
+    let (status, without_ranges) = http(running.address, Some(&reader.api_key), legacy).await;
+    assert_eq!(status, 200);
+    assert_eq!(without_ranges["result"], response["result"]);
+    let full_request = |collection| {
+        let mut request = request(collection);
+        request["command"]["query"]["select"] = json!({"kind":"full_aggregate","field":"amount"});
+        request
+    };
+    let (status, full) = http(
+        running.address,
+        Some(&reader.api_key),
+        full_request("notes"),
+    )
+    .await;
+    assert_eq!(status, 200);
+    let result = &full["result"];
+    assert_eq!(result["kind"], "full_aggregate");
+    assert_eq!(result["complete"], true);
+    assert_eq!(
+        result["values"],
+        json!({"count":1,"numeric_count":1,"sum":4.25,"min":4.25,"max":4.25,"avg":4.25})
+    );
+    assert_eq!(result["plan"]["access"], "documents");
+    assert_eq!(result["plan"]["actual_candidates"], 1);
+    assert_eq!(
+        http(
+            running.address,
+            Some(&reader.api_key),
+            full_request("other")
+        )
+        .await
+        .0,
+        403
+    );
+    let (status, response) = http(running.address, Some(&reader.api_key), request("other")).await;
+    assert_eq!(status, 403);
+    assert_eq!(response["error"]["code"], "FORBIDDEN");
+    assert_eq!(http(running.address, None, request("notes")).await.0, 401);
+    running.stop().await;
+    Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+}
+
+#[tokio::test]
+async fn structured_document_query_uses_existing_http_authorization() {
+    let directory = tempfile::tempdir().unwrap();
+    structured_document_query_http(Options::new(directory.path())).await;
+}
+
+#[cfg(any(feature = "graph", feature = "native-shared-wal"))]
+#[tokio::test]
+async fn native_structured_document_query_uses_existing_http_authorization() {
+    let directory = tempfile::tempdir().unwrap();
+    let mut options = Options::new(directory.path());
+    options.native_storage = true;
+    structured_document_query_http(options).await;
+}
+
+#[tokio::test]
+async fn authenticated_relayql_binds_values_and_keeps_query_limits() {
+    for native in [
+        #[cfg(feature = "sqlite-backend")]
+        false,
+        #[cfg(any(feature = "native-shared-wal", feature = "graph"))]
+        true,
+    ] {
+        let root = tempfile::tempdir().unwrap();
+        let mut options = Options::new(root.path());
+        options.native_storage = native;
+        #[cfg(feature = "native-shared-wal")]
+        if native {
+            options.native_durability = relay_core::NativeDurability::Global;
+        }
+        let db = Arc::new(Database::open(options).await.unwrap());
+        let (_, owner) = db.provision_tenant("relayql".into()).await.unwrap();
+        let (_, other) = db.provision_tenant("other".into()).await.unwrap();
+        let reader = db
+            .issue_credential(
+                "relayql".into(),
+                "default".into(),
+                Role::Reader,
+                Some("notes".into()),
+                600,
+            )
+            .await
+            .unwrap();
+        let value = "a\" OR TRUE; SELECT * FROM secret";
+        for (key, docs) in [
+            (&owner, vec![("first", 7), ("second", 19)]),
+            (&other, vec![("private", 7)]),
+        ] {
+            db.authenticate(key)
+                .await
+                .unwrap()
+                .transact(
+                    docs.into_iter()
+                        .map(|(id, amount)| Mutation::Insert {
+                            collection: "notes".into(),
+                            document: Document {
+                                id: id.into(),
+                                body: json!({"category":value,"amount":amount}),
+                            },
+                        })
+                        .collect(),
+                )
+                .await
+                .unwrap();
+        }
+        let running = Running::start(db.clone()).await;
+        let statement = "SELECT amount FROM notes WHERE category = $category AND amount >= $price AND amount <= $price";
+        let request = |statement, parameters: Value| {
+            json!({"version":1,"request_id":"parameterized","command":{
+                "op":"relayql","statement":statement,"parameters":parameters,"scan_limit":8
+            }})
+        };
+        let bindings = json!({"category":value,"price":7});
+        let run = |command| http(running.address, Some(&reader.api_key), command);
+        assert_eq!(
+            http(running.address, None, request(statement, bindings.clone()))
+                .await
+                .0,
+            401
+        );
+        let capabilities: Value = reqwest::Client::new()
+            .get(format!("http://{}/v1/agent/capabilities", running.address))
+            .bearer_auth(&reader.api_key)
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap()
+            .json()
+            .await
+            .unwrap();
+        let (status, reply) = run(request(statement, bindings.clone())).await;
+        if cfg!(feature = "relayql") {
+            assert_eq!(capabilities["relayql_version"], 1);
+            assert_eq!(status, 200, "{reply:?}");
+            assert_eq!(reply["result"]["complete"], true);
+            assert_eq!(
+                reply["result"]["records"],
+                json!([{"id":"first","fields":{"amount":7}}])
+            );
+            let forbidden = run(request("SELECT * FROM secret", json!({}))).await;
+            assert_eq!(forbidden.0, 403);
+            assert_eq!(forbidden.1["error"]["code"], "FORBIDDEN");
+            for (query, bindings) in [
+                (statement, json!({"category":value})),
+                (statement, json!({"category":value,"price":"7"})),
+                (statement, json!({"category":[value],"price":7})),
+                (
+                    statement,
+                    json!({"category":value,"price":7,"unused":false}),
+                ),
+                (statement, json!({"category":"x".repeat(1025),"price":7})),
+                ("SELECT * FROM $collection", json!({"collection":"notes"})),
+            ] {
+                let (status, reply) = run(request(query, bindings)).await;
+                assert_eq!(status, 400, "{query} {reply:?}");
+                assert_eq!(reply["error"]["code"], "INVALID_INPUT");
+            }
+            let mut limited = request("SELECT COUNT(*) FROM notes", json!({}));
+            limited["command"]["scan_limit"] = json!(1);
+            let (status, result) = run(limited).await;
+            assert_eq!(status, 200);
+            assert_eq!(result["result"]["complete"], false);
+            assert_eq!(result["result"]["count"], Value::Null);
+            let mut invalid_deadline = request(statement, bindings.clone());
+            invalid_deadline["command"]["timeout_ms"] = json!(3001);
+            assert_eq!(run(invalid_deadline).await.0, 400);
+
+            let mut socket = Client::connect(running.address, &reader.api_key)
+                .await
+                .unwrap();
+            socket
+                .send_relayql(
+                    "parameterized",
+                    statement,
+                    serde_json::from_value(bindings).unwrap(),
+                    8,
+                    Some(1000),
+                )
+                .await
+                .unwrap();
+            assert_eq!(response(&mut socket).await, reply["result"]);
+        } else {
+            assert_eq!(capabilities["relayql_version"], Value::Null);
+            assert_eq!(status, 501);
+            assert_eq!(reply["error"]["code"], "UNSUPPORTED_CAPABILITY");
+        }
+        running.stop().await;
+        Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+    }
+}
+
+#[tokio::test]
+async fn prepared_relayql_is_scoped_bounded_and_revalidated_after_index_change() {
+    for native in [
+        #[cfg(feature = "sqlite-backend")]
+        false,
+        #[cfg(any(feature = "native-shared-wal", feature = "graph"))]
+        true,
+    ] {
+        let root = tempfile::tempdir().unwrap();
+        let mut options = Options::new(root.path());
+        options.native_storage = native;
+        #[cfg(feature = "native-shared-wal")]
+        if native {
+            options.native_durability = relay_core::NativeDurability::Global;
+        }
+        let db = Arc::new(Database::open(options).await.unwrap());
+        let (_, owner) = db.provision_tenant("prepared".into()).await.unwrap();
+        let (_, other) = db.provision_tenant("outside".into()).await.unwrap();
+        let reader = db
+            .issue_credential(
+                "prepared".into(),
+                "default".into(),
+                Role::Reader,
+                Some("notes".into()),
+                600,
+            )
+            .await
+            .unwrap();
+        let lookalike = db
+            .issue_credential(
+                "prepared".into(),
+                "default".into(),
+                Role::Reader,
+                Some("notes".into()),
+                600,
+            )
+            .await
+            .unwrap();
+        let text = "note\" OR TRUE; SELECT * FROM private";
+        db.authenticate(&owner)
+            .await
+            .unwrap()
+            .transact(vec![Mutation::Insert {
+                collection: "notes".into(),
+                document: Document {
+                    id: "first".into(),
+                    body: json!({"kind":text,"amount":7}),
+                },
+            }])
+            .await
+            .unwrap();
+        let running = Running::start(db.clone()).await;
+        let statement =
+            "SELECT amount FROM notes WHERE kind = $key AND amount >= 5 AND amount <= $cap";
+        let prepare = |statement, ttl_ms| {
+            json!({"op":"relayql_prepare","statement":statement,
+            "scan_limit":8,"parameter_types":{"key":"text","cap":"number"},"ttl_ms":ttl_ms})
+        };
+        let execute = |handle: &str| json!({"op":"relayql_execute","handle":handle,"parameters":{"key":text,"cap":7}});
+        let request = |command| json!({"version":1,"request_id":"prepared","command":command});
+        let run = |command| http(running.address, Some(&reader.api_key), request(command));
+        let capabilities: Value = reqwest::Client::new()
+            .get(format!("http://{}/v1/agent/capabilities", running.address))
+            .bearer_auth(&reader.api_key)
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap()
+            .json()
+            .await
+            .unwrap();
+        let registered = run(prepare(statement, 60_000)).await;
+        if !cfg!(feature = "prepared-relayql") {
+            assert_eq!(registered.0, 501);
+            assert_eq!(registered.1["error"]["code"], "UNSUPPORTED_CAPABILITY");
+            assert_eq!(capabilities["prepared_relayql_version"], Value::Null);
+            running.stop().await;
+            Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+            continue;
+        }
+        assert_eq!(registered.0, 200, "{registered:?}");
+        assert_eq!(capabilities["prepared_relayql_version"], 1);
+        let handle = registered.1["result"]["handle"].as_str().unwrap();
+        assert_eq!(
+            http(running.address, None, request(execute(handle)))
+                .await
+                .0,
+            401
+        );
+        for key in [&lookalike.api_key, &other] {
+            let denied = http(running.address, Some(key), request(execute(handle))).await;
+            assert_eq!(denied.0, 410);
+            assert_eq!(denied.1["error"]["code"], "PREPARED_QUERY_STALE");
+            assert_eq!(
+                http(
+                    running.address,
+                    Some(key),
+                    request(json!({"op":"relayql_invalidate","handle":handle}))
+                )
+                .await
+                .0,
+                410
+            );
+        }
+        assert_eq!(
+            run(prepare(
+                "SELECT * FROM private WHERE kind = $key AND amount <= $cap",
+                60_000
+            ))
+            .await
+            .0,
+            403
+        );
+        assert_eq!(
+            run(prepare(
+                "SELECT * FROM notes WHERE amount >= $key AND amount <= $cap",
+                60_000
+            ))
+            .await
+            .0,
+            400
+        );
+        assert_eq!(run(prepare(statement, 60_001)).await.0, 400);
+        for parameters in [
+            json!({"key":text}),
+            json!({"key":false,"cap":7}),
+            json!({"key":text,"cap":"7"}),
+            json!({"key":text,"cap":4}),
+            json!({"key":text,"cap":7,"extra":1}),
+        ] {
+            let malformed = json!({"op":"relayql_execute","handle":handle,"parameters":parameters});
+            assert_eq!(run(malformed).await.0, 400);
+        }
+        let current = run(execute(handle)).await;
+        assert_eq!(current.0, 200, "{current:?}");
+        assert_eq!(
+            current.1["result"]["records"],
+            json!([{"id":"first","fields":{"amount":7}}])
+        );
+        let expected = &current.1["result"];
+        let mut socket = Client::connect(running.address, &reader.api_key)
+            .await
+            .unwrap();
+        let network_execute = |handle: &str| serde_json::from_value(execute(handle)).unwrap();
+        socket.send("first", network_execute(handle)).await.unwrap();
+        assert_eq!(&response(&mut socket).await, expected);
+        drop(socket);
+        let mut reconnect = Client::connect(running.address, &reader.api_key)
+            .await
+            .unwrap();
+        reconnect
+            .send("again", network_execute(handle))
+            .await
+            .unwrap();
+        let (parallel, ws) = tokio::join!(run(execute(handle)), response(&mut reconnect));
+        assert_eq!(&parallel.1["result"], expected);
+        assert_eq!(&ws, expected);
+        drop(reconnect);
+
+        // Ordinary data writes are visible on the next execution without a new handle.
+        db.authenticate(&owner)
+            .await
+            .unwrap()
+            .transact(vec![Mutation::Upsert {
+                collection: "notes".into(),
+                document: Document {
+                    id: "first".into(),
+                    body: json!({"kind":text,"amount":11}),
+                },
+            }])
+            .await
+            .unwrap();
+        assert_eq!(run(execute(handle)).await.1["result"]["records"], json!([]));
+        #[cfg(feature = "sqlite-backend")]
+        if !native {
+            assert_eq!(
+                db.migrate_online(relay_core::OnlineMigration::ConversationEventIndex)
+                    .await
+                    .unwrap()
+                    .len(),
+                1,
+            );
+        }
+        #[cfg(any(feature = "native-shared-wal", feature = "graph"))]
+        if native {
+            db.authenticate(&owner)
+                .await
+                .unwrap()
+                .define_index(
+                    "notes".into(),
+                    relay_core::IndexDefinition {
+                        name: "kind_lookup".into(),
+                        fields: vec![relay_core::IndexField {
+                            field: "kind".into(),
+                            kind: relay_core::IndexKind::Text,
+                        }],
+                        unique: false,
+                    },
+                    false,
+                )
+                .await
+                .unwrap();
+        }
+        let stale = run(execute(handle)).await;
+        assert_eq!(
+            (stale.0, &stale.1["error"]["code"]),
+            (410, &json!("PREPARED_QUERY_STALE"))
+        );
+
+        let short = run(prepare(statement, 1)).await.1;
+        let short = short["result"]["handle"].as_str().unwrap();
+        tokio::time::sleep(Duration::from_millis(20)).await;
+        assert_eq!(run(execute(short)).await.0, 410);
+        let mut handles = Vec::new();
+        for _ in 0..8 {
+            let registered = run(prepare(statement, 60_000)).await;
+            assert_eq!(registered.0, 200, "{registered:?}");
+            handles.push(
+                registered.1["result"]["handle"]
+                    .as_str()
+                    .unwrap()
+                    .to_owned(),
+            );
+        }
+        assert_eq!(run(prepare(statement, 60_000)).await.0, 503);
+        let invalidated = run(json!({"op":"relayql_invalidate","handle":handles[0]})).await;
+        assert_eq!(invalidated.1["result"]["invalidated"], true);
+        assert_eq!(run(execute(&handles[0])).await.0, 410);
+        assert_eq!(run(prepare(statement, 60_000)).await.0, 200);
+        running.stop().await;
+
+        let reopened = Running::start(db.clone()).await;
+        let stale = http(
+            reopened.address,
+            Some(&reader.api_key),
+            request(execute(&handles[1])),
+        )
+        .await;
+        assert_eq!(stale.0, 410);
+        let fresh = http(
+            reopened.address,
+            Some(&reader.api_key),
+            request(prepare(statement, 60_000)),
+        )
+        .await;
+        assert_eq!(fresh.0, 200);
+        db.revoke_credential(reader.id).await.unwrap();
+        let fresh = fresh.1["result"]["handle"].as_str().unwrap();
+        assert_eq!(
+            http(
+                reopened.address,
+                Some(&reader.api_key),
+                request(execute(fresh))
+            )
+            .await
+            .0,
+            401
+        );
+        reopened.stop().await;
+        Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+    }
+}
+
+#[tokio::test]
+async fn request_timing_is_opt_in_and_reports_storage_and_response_stages() {
+    let root = tempfile::tempdir().unwrap();
+    let db = Arc::new(Database::open(Options::new(root.path())).await.unwrap());
+    let (_, key) = db.provision_tenant("timing".into()).await.unwrap();
+    let (_, cold_key) = db.provision_tenant("cold".into()).await.unwrap();
+    let running = Running::start(db.clone()).await;
+    let address = running.address;
+    let read = json!({"op":"get","collection":"notes","id":"missing"});
+    let write = json!({"op":"transact","mutations":[{"op":"insert","collection":"notes",
+        "document":{"id":"timed","body":{"value":1}}}]});
+    for (opt_in, writing, access_key, command) in [
+        (false, false, &key, read.clone()),
+        (true, false, &cold_key, read),
+        (true, true, &key, write),
+    ] {
+        let message = json!({"version":1,"request_id":"timing","command":command}).to_string();
+        let mut connection = TcpStream::connect(address).await.unwrap();
+        let header = if opt_in {
+            "X-RelayDB-Timing: 1\r\n"
+        } else {
+            ""
+        };
+        let request = format!(
+            "POST /v1/command HTTP/1.1\r\nHost: {address}\r\nConnection: close\r\n{header}Authorization: Bearer {access_key}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{message}",
+            message.len(),
+        );
+        connection.write_all(request.as_bytes()).await.unwrap();
+        let mut reply = String::new();
+        timeout(
+            Duration::from_secs(5),
+            connection.read_to_string(&mut reply),
+        )
+        .await
+        .unwrap()
+        .unwrap();
+        let (headers, body) = reply.split_once("\r\n\r\n").unwrap();
+        let result = &serde_json::from_str::<Value>(body).unwrap()["result"];
+        if writing {
+            assert_eq!(*result, json!({"committed":true}));
+        } else {
+            assert_eq!(*result, Value::Null);
+        }
+        let timing = headers
+            .lines()
+            .find_map(|line| line.strip_prefix("server-timing: "));
+        assert_eq!(timing.is_some(), opt_in);
+        if let Some(timing) = timing {
+            assert!(timing.contains("reader_queue;dur="));
+            assert!(timing.contains("reader_service;dur="));
+            assert!(timing.contains("writer_queue;dur="));
+            assert!(timing.contains("writer_service;dur="));
+            assert!(timing.contains("catalog_queue;dur="));
+            assert!(timing.contains("catalog_service;dur="));
+            let catalog_calls = usize::from(!writing);
+            assert!(
+                timing.contains(&format!("catalog_calls;desc=\"{catalog_calls}\"")),
+                "{timing}"
+            );
+            assert!(timing.contains("serialize;dur="));
+            assert!(timing.contains("arrival_unix_ns;desc=\""));
+            assert!(
+                timing.contains(if writing {
+                    "writer_calls;desc=\"1\""
+                } else {
+                    "reader_calls;desc=\"1\""
+                }),
+                "{timing}"
+            );
+        }
+    }
+    running.stop().await;
+    Arc::into_inner(db)
+        .unwrap_or_else(|| panic!("runtime retains the database"))
+        .close()
+        .await
+        .unwrap();
+}
+
 #[tokio::test]
 async fn authenticated_http_and_websocket_resume_committed_partition_events() {
     let directory = tempfile::tempdir().unwrap();
@@ -944,4 +1528,137 @@ async fn leased_voice_media_and_client_gate_reject_stale_frames_end_to_end() {
     drop((worker, listener));
     server.stop().await;
     Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+}
+
+#[cfg(feature = "graph")]
+#[tokio::test]
+async fn intelligent_context_uses_existing_http_scope() {
+    use relay_core::persistent_memory::{MemoryScope, PersistentMemoryRequest};
+
+    for native in [false, true]
+        .into_iter()
+        .filter(|native| *native || cfg!(feature = "sqlite-backend"))
+    {
+        let tmp = tempfile::tempdir().unwrap();
+        let mut options = Options::new(tmp.path());
+        options.native_storage = native;
+        let db = Arc::new(Database::open(options).await.unwrap());
+        let (_, owner) = db.provision_tenant("context".into()).await.unwrap();
+        let reader = db
+            .issue_credential(
+                "context".into(),
+                "default".into(),
+                Role::Reader,
+                Some("restricted".into()),
+                600,
+            )
+            .await
+            .unwrap();
+        let tenant = db.authenticate(&owner).await.unwrap();
+        tenant
+            .persistent_memory(
+                "memory".into(),
+                MemoryScope::Shared,
+                serde_json::from_value::<PersistentMemoryRequest>(json!({
+                    "op":"remember", "id":"receipt", "mutation_id":"receipt",
+                    "input":{"category":"records","key":"record","text":"first result",
+                        "source":{"kind":"application","reference":"receipt-source"}}
+                }))
+                .unwrap(),
+            )
+            .await
+            .unwrap();
+        let running = Running::start(db.clone()).await;
+        let request = json!({"version":1,"request_id":"intelligent","command":{
+            "op":"intelligent_context","query":{"memory_collection":"memory","scope":"shared",
+                "sources":{"lexical":"first","structured":true},
+                "recall":{"category":"records", "timeout_ms":1000},
+                "execution":"adaptive","max_context_tokens":1024}}});
+        let (status, payload) = http(running.address, Some(&owner), request.clone()).await;
+        assert_eq!(status, 200, "{payload}");
+        assert_eq!(payload["result"]["context"]["records"][0]["id"], "receipt");
+        assert_eq!(payload["result"]["sources"][0]["source"], "lexical");
+        assert_eq!(payload["result"]["execution"]["mode"], "adaptive");
+        assert_eq!(payload["result"]["execution"]["index_hydration_keys"], 1);
+        assert_eq!(payload["result"]["token_budget"]["limit"], 1024);
+        assert!(
+            payload["result"]["token_budget"]["estimated_tokens"]
+                .as_u64()
+                .is_some()
+        );
+        let (status, payload) = http(running.address, Some(&reader.api_key), request.clone()).await;
+        assert_eq!(status, 403);
+        assert_eq!(payload["error"]["code"], "FORBIDDEN");
+        assert_eq!(http(running.address, None, request).await.0, 401);
+        running.stop().await;
+        Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+    }
+}
+
+#[cfg(feature = "graph")]
+#[tokio::test]
+async fn structured_graph_commands_share_the_authenticated_http_and_websocket_runtime() {
+    let tmp = tempfile::tempdir().unwrap();
+    let db = Arc::new(Database::open(Options::new(tmp.path())).await.unwrap());
+    let (_, writer) = db.provision_tenant("graph".into()).await.unwrap();
+    let (_, outsider) = db.provision_tenant("other".into()).await.unwrap();
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let (stop, shutdown) = oneshot::channel();
+    let server = tokio::spawn(relay_server::serve(listener, db, 8, async {
+        let _ = shutdown.await;
+    }));
+    let request =
+        |command: Value| json!({"version":1,"request_id":"graph-request","command":command});
+    let insert = request(
+        json!({"op":"graph_transact","collection":"knowledge","idempotency_key":"ingest-42",
+        "mutations":[{"op":"put_node","value":{"node":{"id":"person","properties":{"locale":"en"},
+        "fact":{"valid_from":0,"valid_until":null,"inferred":false,"evidence":"registration"}},"labels":["Customer"]}}]}),
+    );
+    assert_eq!(http(address, None, insert.clone()).await.0, 401);
+    let (status, body) = http(address, Some(&writer), insert).await;
+    assert_eq!(status, 200, "{body}");
+    let get = json!({"op":"graph_query","collection":"knowledge","query":{"valid_at":1,"operation":{"op":"get_node","id":"person"}}});
+    let (status, body) = http(address, Some(&outsider), request(get.clone())).await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(body.pointer("/result/data/kind"), Some(&json!("node")));
+    assert_eq!(body.pointer("/result/data/node"), Some(&Value::Null));
+    let mut limited = get.clone();
+    limited["query"]["limits"] = json!({"max_result_bytes":256});
+    let (status, denied) = http(address, None, request(limited.clone())).await;
+    assert_eq!(status, 401);
+    assert!(denied.pointer("/error/reason").is_none());
+    let (status, limited_response) = http(address, Some(&writer), request(limited.clone())).await;
+    assert_eq!(status, 503, "{limited_response}");
+    assert_eq!(
+        limited_response["error"],
+        json!({"code":"OVERLOADED","reason":"result_bytes"})
+    );
+    let mut client = Client::connect(address, &writer).await.unwrap();
+    client
+        .send("small", serde_json::from_value(limited).unwrap())
+        .await
+        .unwrap();
+    let Message::Error { error, .. } = receive(&mut client).await else {
+        panic!("expected a bounded rejection");
+    };
+    assert_eq!(
+        error.reason,
+        Some(relay_core::GraphOverloadReason::ResultBytes)
+    );
+    client
+        .send("lookup", serde_json::from_value(get).unwrap())
+        .await
+        .unwrap();
+    let Message::Response {
+        request_id, result, ..
+    } = receive(&mut client).await
+    else {
+        panic!("expected graph response");
+    };
+    assert_eq!(request_id.as_deref(), Some("lookup"));
+    assert_eq!(result.pointer("/data/node/node/id"), Some(&json!("person")));
+    drop(client);
+    stop.send(()).unwrap();
+    server.await.unwrap().unwrap();
 }

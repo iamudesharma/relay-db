@@ -1,0 +1,5 @@
+{
+  "changed_paths": [
+    "crates/relay-core/tests/phase12_persistent_memory.rs"
+  ]
+}

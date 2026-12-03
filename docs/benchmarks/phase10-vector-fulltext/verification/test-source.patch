@@ -1,0 +1,88 @@
+--- a/crates/relay-core/tests/phase10_search.rs
++++ b/crates/relay-core/tests/phase10_search.rs
+@@ -380,7 +380,7 @@
+             .await
+             .unwrap();
+         let indexed = req(&tenant, query(None)).await.unwrap();
+-        let original_version = &indexed["hits"][0]["vector_version"];
++        let original_version = indexed["hits"][0]["vector_version"].as_i64().unwrap();
+         assert_eq!(indexed["hits"][0]["vector_score"], 1.0);
+         let malformed = ModelMutation::Document(Mutation::Upsert {
+             collection: "catalog".into(),
+@@ -397,8 +397,7 @@
+             Err(Error::Invalid(_))
+         ));
+         assert_eq!(tenant.event_head().await.unwrap(), head);
+-        // Both commits can land between queries. Reusing a version number after deletion
+-        // cannot make the old Float32 slot a valid representation of the new vector.
++        // Both commits can land between queries while the document keeps the same reference.
+         tenant
+             .model_transact(
+                 "catalog".into(),
+@@ -412,7 +411,7 @@
+             .await
+             .unwrap();
+         let replaced = req(&tenant, query(None)).await.unwrap();
+-        assert_eq!(&replaced["hits"][0]["vector_version"], original_version);
++        assert!(replaced["hits"][0]["vector_version"].as_i64().unwrap() > original_version);
+         assert_eq!(replaced["hits"][0]["vector_score"], 0.0);
+         req(&tenant, json!({"op":"verify"})).await.unwrap();
+         db.close().await.unwrap();
+--- a/crates/relay-core/tests/phase10_vector_properties.rs
++++ b/crates/relay-core/tests/phase10_vector_properties.rs
+@@ -211,9 +211,16 @@
+             assert!(matches!(res, Err(Error::Invalid(_))), "{res:?}");
+             assert_eq!(t.event_head().await.unwrap(), head);
+         }
++        let ids = t
++            .read_events(None, Default::default(), 16)
++            .await
++            .unwrap()
++            .events
++            .into_iter()
++            .map(|event| event.event_id)
++            .collect::<Vec<_>>();
+         let archive = dir.path().join("typed-backup");
+         db.backup(archive.clone()).await.unwrap();
+-        db.close().await.unwrap();
+         let mut converted = Options::new(dir.path().join("converted"));
+         converted.native_storage = !native;
+         Database::convert_storage_backup(archive, converted.clone())
+@@ -221,10 +228,20 @@
+             .unwrap();
+         let destination = Database::open(converted).await.unwrap();
+         let converted_tenant = destination.authenticate(&token).await.unwrap();
+-        assert_eq!(
+-            converted_tenant.event_head().await.unwrap().sequence,
+-            head.sequence
++        // Storage conversion rotates the cursor generation and may renumber sequences.
++        assert_ne!(
++            converted_tenant.event_head().await.unwrap().generation,
++            head.generation
+         );
++        let converted_ids = converted_tenant
++            .read_events(None, Default::default(), 16)
++            .await
++            .unwrap()
++            .events
++            .into_iter()
++            .map(|event| event.event_id)
++            .collect::<Vec<_>>();
++        assert_eq!(converted_ids, ids);
+         check_properties(&converted_tenant).await;
+         destination.close().await.unwrap();
+         let reopened = Database::open(opts).await.unwrap();
+--- a/experiments/native-storage/examples/phase10_durable_vectors.rs
++++ b/experiments/native-storage/examples/phase10_durable_vectors.rs
+@@ -371,10 +371,7 @@
+             if matches!(
+                 error.downcast_ref::<Error>(),
+                 Some(Error::Overloaded | Error::GraphOverload(_))
+-            ) =>
+-        {
+-            ()
+-        }
++            ) => {}
+         Err(error) => return Err(error),
+     }
+     let mut explicit = query(&queries[0], "exact", false, None)?;

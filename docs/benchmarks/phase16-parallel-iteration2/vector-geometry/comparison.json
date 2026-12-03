@@ -1,0 +1,581 @@
+{
+  "padded_reference": "docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/glove-100-1m-native.jsonl",
+  "captures": [
+    {
+      "capture": "docs/benchmarks/phase15-3-stabilization/memory-vector-integration/glove/glove-100-1m-native.jsonl",
+      "backend": "native",
+      "dimensions": 384,
+      "rows": 1000000,
+      "queries": 24,
+      "exact_reference_seconds": 8.143361833,
+      "ordered_exact_matches": 24,
+      "exact_membership_matches": 24,
+      "different_exact_order_holdouts": [],
+      "different_exact_membership_holdouts": [],
+      "missing_probe_counts": [],
+      "unbuilt_exact_control": [
+        {
+          "codec": "disk_ivf_int8",
+          "error": "GraphOverload(Deadline)",
+          "event": "unbuilt_exact",
+          "ms": 2000.876125,
+          "success": false
+        }
+      ],
+      "arms": [
+        {
+          "probes": 1,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.4,
+          "min_recall_at_10": 0.0,
+          "ms": {
+            "p50": 37.430708,
+            "p95": 65.38404200000001,
+            "p99": 78.060666
+          },
+          "logical_candidate_bytes": {
+            "p50": 2432322,
+            "p95": 4821291,
+            "p99": 6623073
+          },
+          "candidate_rows": {
+            "p50": 4102,
+            "p95": 9737,
+            "p99": 13987
+          }
+        },
+        {
+          "probes": 4,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.5916666666666667,
+          "min_recall_at_10": 0.0,
+          "ms": {
+            "p50": 42.294875000000005,
+            "p95": 68.794542,
+            "p99": 94.054125
+          },
+          "logical_candidate_bytes": {
+            "p50": 7340022,
+            "p95": 10620504,
+            "p99": 11342916
+          },
+          "candidate_rows": {
+            "p50": 15678,
+            "p95": 23416,
+            "p99": 25120
+          }
+        },
+        {
+          "probes": 8,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.7458333333333333,
+          "min_recall_at_10": 0.3,
+          "ms": {
+            "p50": 62.80733300000001,
+            "p95": 103.15020799999999,
+            "p99": 113.535166
+          },
+          "logical_candidate_bytes": {
+            "p50": 13333014,
+            "p95": 18027369,
+            "p99": 19014732
+          },
+          "candidate_rows": {
+            "p50": 29814,
+            "p95": 40887,
+            "p99": 43216
+          }
+        },
+        {
+          "probes": 16,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.8333333333333334,
+          "min_recall_at_10": 0.4,
+          "ms": {
+            "p50": 120.66091700000001,
+            "p95": 148.410834,
+            "p99": 159.864542
+          },
+          "logical_candidate_bytes": {
+            "p50": 23198013,
+            "p95": 34090065,
+            "p99": 36214821
+          },
+          "candidate_rows": {
+            "p50": 53083,
+            "p95": 78775,
+            "p99": 83787
+          }
+        },
+        {
+          "probes": 32,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.9083333333333333,
+          "min_recall_at_10": 0.6,
+          "ms": {
+            "p50": 189.352708,
+            "p95": 276.303083,
+            "p99": 299.94512499999996
+          },
+          "logical_candidate_bytes": {
+            "p50": 46628622,
+            "p95": 64976535,
+            "p99": 65059659
+          },
+          "candidate_rows": {
+            "p50": 108350,
+            "p95": 151629,
+            "p99": 151825
+          }
+        },
+        {
+          "probes": 64,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.975,
+          "min_recall_at_10": 0.8,
+          "ms": {
+            "p50": 386.920042,
+            "p95": 471.7725,
+            "p99": 483.62283299999996
+          },
+          "logical_candidate_bytes": {
+            "p50": 93607929,
+            "p95": 116649459,
+            "p99": 117545274
+          },
+          "candidate_rows": {
+            "p50": 219163,
+            "p95": 273513,
+            "p99": 275626
+          }
+        }
+      ]
+    },
+    {
+      "capture": "docs/benchmarks/phase16-parallel-iteration2/vector-geometry/glove-true-100-native.jsonl",
+      "backend": "native",
+      "dimensions": 100,
+      "rows": 1000000,
+      "queries": 24,
+      "exact_reference_seconds": 1.559928542,
+      "ordered_exact_matches": 24,
+      "exact_membership_matches": 24,
+      "different_exact_order_holdouts": [],
+      "different_exact_membership_holdouts": [],
+      "missing_probe_counts": [],
+      "unbuilt_exact_control": [
+        {
+          "codec": "disk_ivf_int8",
+          "error": "GraphOverload(Deadline)",
+          "event": "unbuilt_exact",
+          "ms": 2000.707791,
+          "success": false
+        }
+      ],
+      "arms": [
+        {
+          "probes": 1,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.4,
+          "min_recall_at_10": 0.0,
+          "ms": {
+            "p50": 6.501042,
+            "p95": 11.775459,
+            "p99": 13.367
+          },
+          "logical_candidate_bytes": {
+            "p50": 771738,
+            "p95": 1556731,
+            "p99": 2148777
+          },
+          "candidate_rows": {
+            "p50": 4102,
+            "p95": 9737,
+            "p99": 13987
+          }
+        },
+        {
+          "probes": 4,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.5916666666666667,
+          "min_recall_at_10": 0.0,
+          "ms": {
+            "p50": 11.095832999999999,
+            "p95": 16.232208,
+            "p99": 17.1775
+          },
+          "logical_candidate_bytes": {
+            "p50": 2384402,
+            "p95": 3462396,
+            "p99": 3699792
+          },
+          "candidate_rows": {
+            "p50": 15678,
+            "p95": 23416,
+            "p99": 25120
+          }
+        },
+        {
+          "probes": 8,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.7458333333333333,
+          "min_recall_at_10": 0.3,
+          "ms": {
+            "p50": 21.253208,
+            "p95": 27.549291,
+            "p99": 32.875707999999996
+          },
+          "logical_candidate_bytes": {
+            "p50": 4353698,
+            "p95": 5896301,
+            "p99": 6220716
+          },
+          "candidate_rows": {
+            "p50": 29814,
+            "p95": 40887,
+            "p99": 43216
+          }
+        },
+        {
+          "probes": 16,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.8333333333333334,
+          "min_recall_at_10": 0.4,
+          "ms": {
+            "p50": 32.098791,
+            "p95": 48.397208,
+            "p99": 221.710625
+          },
+          "logical_candidate_bytes": {
+            "p50": 7595433,
+            "p95": 11174505,
+            "p99": 11872721
+          },
+          "candidate_rows": {
+            "p50": 53083,
+            "p95": 78775,
+            "p99": 83787
+          }
+        },
+        {
+          "probes": 32,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.9083333333333333,
+          "min_recall_at_10": 0.6,
+          "ms": {
+            "p50": 58.765708,
+            "p95": 87.276667,
+            "p99": 87.999708
+          },
+          "logical_candidate_bytes": {
+            "p50": 15294826,
+            "p95": 21323855,
+            "p99": 21351207
+          },
+          "candidate_rows": {
+            "p50": 108350,
+            "p95": 151629,
+            "p99": 151825
+          }
+        },
+        {
+          "probes": 64,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.975,
+          "min_recall_at_10": 0.8,
+          "ms": {
+            "p50": 114.788708,
+            "p95": 147.764291,
+            "p99": 154.516167
+          },
+          "logical_candidate_bytes": {
+            "p50": 30732501,
+            "p95": 38303855,
+            "p99": 38598174
+          },
+          "candidate_rows": {
+            "p50": 219163,
+            "p95": 273513,
+            "p99": 275626
+          }
+        }
+      ]
+    },
+    {
+      "capture": "docs/benchmarks/phase16-parallel-iteration2/vector-geometry/glove-true-100-sqlite.jsonl",
+      "backend": "sqlite",
+      "dimensions": 100,
+      "rows": 1000000,
+      "queries": 24,
+      "exact_reference_seconds": 1.733252875,
+      "ordered_exact_matches": 24,
+      "exact_membership_matches": 24,
+      "different_exact_order_holdouts": [],
+      "different_exact_membership_holdouts": [],
+      "missing_probe_counts": [],
+      "unbuilt_exact_control": [
+        {
+          "codec": "disk_ivf_int8",
+          "error": "GraphOverload(Deadline)",
+          "event": "unbuilt_exact",
+          "ms": 2000.3792090000002,
+          "success": false
+        }
+      ],
+      "arms": [
+        {
+          "probes": 1,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.4,
+          "min_recall_at_10": 0.0,
+          "ms": {
+            "p50": 12.121416,
+            "p95": 24.875917,
+            "p99": 30.264542
+          },
+          "logical_candidate_bytes": {
+            "p50": 771738,
+            "p95": 1556731,
+            "p99": 2148777
+          },
+          "candidate_rows": {
+            "p50": 4102,
+            "p95": 9737,
+            "p99": 13987
+          }
+        },
+        {
+          "probes": 4,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.5916666666666667,
+          "min_recall_at_10": 0.0,
+          "ms": {
+            "p50": 13.738125,
+            "p95": 23.064459,
+            "p99": 30.705667
+          },
+          "logical_candidate_bytes": {
+            "p50": 2384402,
+            "p95": 3462396,
+            "p99": 3699792
+          },
+          "candidate_rows": {
+            "p50": 15678,
+            "p95": 23416,
+            "p99": 25120
+          }
+        },
+        {
+          "probes": 8,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.7458333333333333,
+          "min_recall_at_10": 0.3,
+          "ms": {
+            "p50": 20.880292,
+            "p95": 32.662667,
+            "p99": 32.997042
+          },
+          "logical_candidate_bytes": {
+            "p50": 4353698,
+            "p95": 5896301,
+            "p99": 6220716
+          },
+          "candidate_rows": {
+            "p50": 29814,
+            "p95": 40887,
+            "p99": 43216
+          }
+        },
+        {
+          "probes": 16,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.8333333333333334,
+          "min_recall_at_10": 0.4,
+          "ms": {
+            "p50": 36.356417,
+            "p95": 50.058583,
+            "p99": 53.662334
+          },
+          "logical_candidate_bytes": {
+            "p50": 7595433,
+            "p95": 11174505,
+            "p99": 11872721
+          },
+          "candidate_rows": {
+            "p50": 53083,
+            "p95": 78775,
+            "p99": 83787
+          }
+        },
+        {
+          "probes": 32,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.9083333333333333,
+          "min_recall_at_10": 0.6,
+          "ms": {
+            "p50": 59.3835,
+            "p95": 92.007875,
+            "p99": 93.216542
+          },
+          "logical_candidate_bytes": {
+            "p50": 15294826,
+            "p95": 21323855,
+            "p99": 21351207
+          },
+          "candidate_rows": {
+            "p50": 108350,
+            "p95": 151629,
+            "p99": 151825
+          }
+        },
+        {
+          "probes": 64,
+          "ef": 128,
+          "offered": 24,
+          "ivf_results": 24,
+          "missing_holdouts": [],
+          "errors": {},
+          "error_count": 0,
+          "fallbacks": {},
+          "fallback_count": 0,
+          "recall_at_10": 0.975,
+          "min_recall_at_10": 0.8,
+          "ms": {
+            "p50": 121.209833,
+            "p95": 166.924167,
+            "p99": 300.784333
+          },
+          "logical_candidate_bytes": {
+            "p50": 30732501,
+            "p95": 38303855,
+            "p99": 38598174
+          },
+          "candidate_rows": {
+            "p50": 219163,
+            "p95": 273513,
+            "p99": 275626
+          }
+        }
+      ]
+    }
+  ]
+}

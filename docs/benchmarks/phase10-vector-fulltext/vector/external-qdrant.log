@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase10/external_vectors.py", line 176, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase10/external_vectors.py", line 169, in main
+    elif a.engine=="qdrant":qdrant(td,corpus,queries,out,a.data/"qdrant-bin/qdrant")
+                            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase10/external_vectors.py", line 102, in qdrant
+    request("PUT",root,dict(vectors=dict(size=384,distance="Cosine"),shard_number=1,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        hnsw_config=dict(m=12,ef_construct=64,full_scan_threshold=0,max_indexing_threads=1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        optimizers_config=dict(indexing_threshold=0,default_segment_number=1),on_disk_payload=False))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase10/external_vectors.py", line 89, in request
+    if response.status>=400: raise RuntimeError((response.status,out.decode()[:500]))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: (422, '{"status":{"error":"Validation error in JSON body: [hnsw_config.full_scan_threshold: value 0 invalid, must be 10 or larger]"},"time":0.0}')
+        0.91 real         0.25 user         0.11 sys
+           101711872  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               12491  page reclaims
+                 837  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   6  messages sent
+                   5  messages received
+                   1  signals received
+                 234  voluntary context switches
+                1817  involuntary context switches
+          1130168128  instructions retired
+           593583067  cycles elapsed
+            89014944  peak memory footprint

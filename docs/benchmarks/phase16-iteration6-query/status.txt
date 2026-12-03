@@ -1,0 +1,5 @@
+network_dual=101
+network_disabled=101
+network_native=101
+deadline=0
+typed_compatibility=0

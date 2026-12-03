@@ -1,0 +1,43 @@
+{
+  "base_archive_sha256": "fa5e8903648cb9fcafcbc265042b40f4e2da871f27a2fe345d15333b5c16feb3",
+  "candidate_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "base_members": 193,
+  "candidate_members": 196,
+  "changes": {
+    "crates/relay-core/src/graph_store.rs": {
+      "purpose": "current read integration",
+      "before": "b70ae161e279381fd66e3d67b994570d7a67c1dcef25f0ecb4ce217186a9d9fb",
+      "after": "d8d972f883b51631cb6cbb144972058dbdb243c339b9202df78709c14c1a1a3e"
+    },
+    "crates/relay-core/src/graph_store/current.rs": {
+      "purpose": "streaming current metadata decode",
+      "before": null,
+      "after": "07decab41d1f93e09393340b4bb90df6487d69298d186f0b49e1b1f345f59c26"
+    },
+    "crates/relay-core/tests/events.rs": {
+      "purpose": "legacy fixture retention setup",
+      "before": "9d7a096b634e16569824132fa1354f07ad5158086607dc2ab2909985619dc5af",
+      "after": "9c32ac142c8a1a31b87bc034ac3eaee834bd09a5aac84b83e67caecd7eec484e"
+    },
+    "crates/relay-core/tests/phase9_history_budget.rs": {
+      "purpose": "full history two-budget regression",
+      "before": null,
+      "after": "b81b01b0276bc41c520e2e188b8c75e785d713aa5dfe730b8cc69a5ae74d4b0b"
+    },
+    "crates/relay-core/tests/voice.rs": {
+      "purpose": "legacy fixture retention setup",
+      "before": "43fb046ffff45fd588270e2b3718cfa3194ee32b0fa5472a998e5f01b7f7ccba",
+      "after": "be8c309e06d7888c9b03e18b6c58dd0fc9a7f58827f3d38bf466527581a03618"
+    },
+    "experiments/native-storage/examples/phase9_graph/history_probe.rs": {
+      "purpose": "release full history preflight",
+      "before": null,
+      "after": "e513a1c91ae8cda9260a05657dd334f9980ce4dd52e726e2d6068ae281d09183"
+    },
+    "experiments/native-storage/examples/phase9_graph/main.rs": {
+      "purpose": "release preflight dispatch",
+      "before": "290fdab45ec658bffc3bdb8130e4e9edde22ab3a9d624c37e70f5d3c1511e063",
+      "after": "4ac496b8dafca1fa581bedeaf84c9c0c3b6b334318926bc8d928d53fb6ed76f4"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+59a5ecd70763e29843b2bac99b2cfef2f56450ca4ea48611c6050dbd96fa30d7  scripts/phase15/verify_upgrade.py
+17ea24b7ad332254e81ea114a683eaacc37acde9645e761c190daa9034412d18  sdks/dart/test/phase15_structured.dart
+ca3b78eb89e3941511ba2aca72d8337d915bea5844729bc17b293e4f42074c82  scripts/phase12/verify_memory.py

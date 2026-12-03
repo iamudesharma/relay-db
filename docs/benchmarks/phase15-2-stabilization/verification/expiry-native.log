@@ -1,0 +1,1 @@
+{"backend": "native", "binary_sha256": "f5cb7062522e6366bfadecda4145db3517fcef348856b2cef5a389edc62f6dfd", "metrics": {"authorization_failures": 0, "completed_passes": 1, "configured_scopes": 1, "errors": 0, "pages": 1, "removed_revisions": 1, "retries": 0}, "untargeted_record_left_for_manual_cleanup": true, "server_stopped": true}

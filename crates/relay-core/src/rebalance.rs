@@ -1,14 +1,19 @@
+#[cfg(feature = "sqlite-backend")]
 use std::path::Path;
 
+use crate::{ShardId, storage::Scope};
+
+#[cfg(feature = "sqlite-backend")]
 use rusqlite::{OptionalExtension, Transaction, params};
 
+#[cfg(feature = "sqlite-backend")]
 use crate::{
-    Error, Result, ShardId,
+    Error, Result,
     catalog::{Catalog, shard_path},
     memory, sqlite,
-    storage::Scope,
 };
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const SHARD_MIGRATION: &str = "
 CREATE TABLE online_migrations(
     id TEXT PRIMARY KEY
@@ -24,6 +29,7 @@ CREATE TABLE partition_streams(
 ) STRICT, WITHOUT ROWID;
 ";
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const CATALOG_MIGRATION: &str = "
 CREATE TABLE admin_audit(
     id INTEGER PRIMARY KEY AUTOINCREMENT, occurred_at INTEGER NOT NULL, action TEXT NOT NULL,
@@ -42,16 +48,20 @@ CREATE TABLE partition_moves(
 ) STRICT, WITHOUT ROWID;
 ";
 
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct PartitionMove {
     pub scope: Scope,
     pub source: ShardId,
     pub target: ShardId,
 }
 
+#[cfg(feature = "sqlite-backend")]
 const FILTER: &str = "tenant_id=?1 AND partition_id=?2";
 // Keep this inventory in sync with shard migrations.
-const TABLES: [(&str, Option<&str>); 14] = [
+#[cfg(feature = "sqlite-backend")]
+const TABLES: [(&str, Option<&str>); 15] = [
     ("documents", None),
+    ("graph_keys", None),
     ("document_revision", None),
     ("idempotency", None),
     ("voice_sessions", None),
@@ -67,7 +77,17 @@ const TABLES: [(&str, Option<&str>); 14] = [
     ("change_retention", None),
 ];
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn recover(root: &Path, catalog: &mut Catalog) -> Result<()> {
+    recover_moves(root, catalog)?;
+    while let Some(tenant) = catalog.next_pending_purge()? {
+        recover_purge(root, catalog, &tenant)?;
+    }
+    Ok(())
+}
+
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn recover_moves(root: &Path, catalog: &mut Catalog) -> Result<()> {
     for record in catalog.pending_moves()? {
         let active = catalog.partition_shard(&record.scope.tenant, &record.scope.partition)?;
         let discard = if active == record.source {
@@ -82,22 +102,26 @@ pub(crate) fn recover(root: &Path, catalog: &mut Catalog) -> Result<()> {
         clean(root, &record.scope, discard)?;
         catalog.finish_move(&record.scope)?;
     }
-    for tenant in catalog.pending_purges()? {
-        for (partition, shard) in catalog.all_partitions(&tenant)? {
-            clean(
-                root,
-                &Scope {
-                    tenant: tenant.clone(),
-                    partition,
-                },
-                shard,
-            )?;
-        }
-        catalog.finish_purge(&tenant)?;
-    }
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn recover_purge(root: &Path, catalog: &mut Catalog, tenant: &str) -> Result<()> {
+    crate::derived_vector_files::purge(root, tenant)?;
+    catalog.visit_partitions(tenant, |partition, shard| {
+        clean(
+            root,
+            &Scope {
+                tenant: tenant.to_owned(),
+                partition,
+            },
+            shard,
+        )
+    })?;
+    catalog.finish_purge(tenant)
+}
+
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn relocate(
     root: &Path,
     catalog: &mut Catalog,
@@ -120,6 +144,7 @@ pub(crate) fn relocate(
     result
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn copy(root: &Path, record: &PartitionMove) -> Result<()> {
     let source = shard_path(root, record.source);
     let target = shard_path(root, record.target);
@@ -219,6 +244,7 @@ fn copy(root: &Path, record: &PartitionMove) -> Result<()> {
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn clean(root: &Path, scope: &Scope, id: ShardId) -> Result<()> {
     let mut db = sqlite::open_writer(&shard_path(root, id))?;
     let tx = db.transaction()?;
@@ -235,6 +261,7 @@ pub(crate) fn clean(root: &Path, scope: &Scope, id: ShardId) -> Result<()> {
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
 fn columns(tx: &Transaction<'_>, table: &str, excluded: Option<&str>) -> Result<String> {
     let mut statement = tx.prepare(&format!("PRAGMA main.table_info({table})"))?;
     let columns = statement.query_map([], |row| row.get::<_, String>(1))?;
@@ -248,7 +275,7 @@ fn columns(tx: &Transaction<'_>, table: &str, excluded: Option<&str>) -> Result<
     Ok(selected.join(","))
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "sqlite-backend"))]
 mod tests {
     use super::*;
     use crate::{Database, Document, Mutation, Options};
@@ -282,7 +309,7 @@ mod tests {
             .unwrap();
         db.close().await.unwrap();
 
-        let mut catalog = Catalog::open(dir.path()).unwrap();
+        let mut catalog = Catalog::open(dir.path(), false).unwrap();
         catalog.begin_move(&record).unwrap();
         copy(dir.path(), &record).unwrap();
         if cutover {
@@ -312,7 +339,7 @@ mod tests {
             .unwrap();
         assert_eq!(count, 0);
         assert!(
-            Catalog::open(dir.path())
+            Catalog::open(dir.path(), false)
                 .unwrap()
                 .pending_moves()
                 .unwrap()

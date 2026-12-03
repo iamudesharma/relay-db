@@ -1,0 +1,7 @@
+interop-native 0
+expiry-native 0
+studio-native 1
+interop-sqlite 0
+expiry-sqlite 0
+studio-sqlite 0
+sqlite-only-runtime 0

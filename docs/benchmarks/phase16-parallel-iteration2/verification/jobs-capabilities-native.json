@@ -1,0 +1,18 @@
+{
+  "durable_jobs": true,
+  "limits": {
+    "experimental": true,
+    "job_types": [
+      "verify",
+      "purge_expired_memory"
+    ],
+    "max_active": 1024,
+    "max_active_task_bytes": 4194304,
+    "max_page": 16,
+    "max_payload_bytes": 4096,
+    "max_retained": 4096,
+    "max_retained_task_bytes": 16777216,
+    "request_slots": 4,
+    "worker_slots": 1
+  }
+}

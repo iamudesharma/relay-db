@@ -1,0 +1,11 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.78s
+     Running tests/native_budget.rs (target/debug/deps/native_budget-cff2dae960a2dd60)
+
+running 3 tests
+test request_spare_capacity_and_decoded_tree_are_charged_before_enqueue ... ok
+test decoded_pages_backpressure_and_resume_the_pinned_index_cursor ... ok
+test a_budget_refused_shard_reloads_after_the_other_shard_unloads ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+

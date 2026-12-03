@@ -1,0 +1,5 @@
+relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+├── crc v3.4.0
+│   └── crc-catalog v2.5.0
+└── miniz_oxide v0.8.9
+    └── adler2 v2.0.1

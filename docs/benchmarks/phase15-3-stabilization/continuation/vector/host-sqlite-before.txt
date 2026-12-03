@@ -1,0 +1,33 @@
+Wed Dec  2 05:33:54 UTC 2026
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Darwin 27.2.0 arm64
+11:03  1 user, load averages: 3.28 4.95 6.26
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   870Gi    14Gi    99%    8.3M  147M    5%   /System/Volumes/Data
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4236.
+Pages active:                                 204538.
+Pages inactive:                               203275.
+Pages speculative:                               375.
+Pages throttled:                                   0.
+Pages wired down:                             178539.
+Pages purgeable:                                   2.
+"Translation faults":                     6923561531.
+Pages copy-on-write:                       112666673.
+Pages zero filled:                        1168550244.
+Pages reactivated:                        2819807674.
+Pages purged:                               43325109.
+File-backed pages:                             86229.
+Anonymous pages:                              321959.
+Pages stored in compressor:                   839374.
+Pages occupied by compressor:                 405421.
+Decompressions:                           3031994198.
+Compressions:                             3205880271.
+Pageins:                                    98113867.
+Pageouts:                                    7253186.
+Swapins:                                    58838055.
+Swapouts:                                   63827074.
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+record_host:8: operation not permitted: ps

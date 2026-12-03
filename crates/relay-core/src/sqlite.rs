@@ -10,16 +10,28 @@ use rusqlite::{
 
 use crate::{
     AlignmentPoint, CommitReceipt, Document, Error, EventFilter, EventPage, MemoryRequest,
-    MemoryResult, Mutation, Result, SessionFence, ShardId, SqlRows, SqlValue, StreamCursor,
-    VersionedDocument, VoiceAction, VoiceResult, VoiceSession, VoiceTurn, events, memory,
-    storage::{GroupEntry, Idempotency, Scope, ShardReader, ShardWriter},
+    MemoryResult, Mutation, Result, SessionFence, ShardId, SqlRows, SqlValue, SqliteDurability,
+    StreamCursor, VersionedDocument, VoiceAction, VoiceResult, VoiceSession, VoiceTurn, events,
+    memory,
+    storage::{
+        DocumentSnapshot, GroupEntry, Idempotency, MemoryDiscovery, ReadReply, Scope, ShardReader,
+        ShardWriter,
+    },
     voice::SessionCoordinator,
     voice::{self, Gate},
     voice_runtime,
 };
 
-const SHARD_APPLICATION_ID: u32 = 0x52445348;
+#[cfg(feature = "native-multimodel")]
+#[path = "sqlite_graph.rs"]
+mod graph;
+#[path = "document_query_sqlite.rs"]
+mod structured_documents;
+
+pub(crate) const SHARD_APPLICATION_ID: u32 = 0x52445348;
+pub(crate) const SHARD_SCHEMA_VERSION: u32 = 11;
 const MAX_SQL_BYTES: usize = 1024 * 1024;
+const READER_BUSY_TIMEOUT: Duration = Duration::from_secs(2);
 
 pub(crate) struct SqliteReader(Connection, Arc<events::ChangeRing>);
 pub(crate) struct SqliteWriter(Connection, Arc<events::ChangeRing>, ShardId);
@@ -108,27 +120,70 @@ pub(crate) fn initialize(
     let create = current_id == 0 && version == 0 && allow_create;
     let latest = migrations.len() as u32;
     if !create && (current_id != application_id || !(1..=latest).contains(&version)) {
+        let path = connection.path().unwrap_or("<unknown>");
         return Err(Error::Layout(format!(
-            "unexpected SQLite application ID {current_id:#x} or schema version {version}"
+            "{path}: SQLite application ID {current_id:#x} or schema version {version} is incompatible with application ID {application_id:#x} and supported versions 1–{latest}"
         )));
     }
     if version == latest {
         return Ok(());
     }
 
-    let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let path = connection.path().unwrap_or("<unknown>").to_owned();
+    let migration_error = |stage: &str, error: rusqlite::Error| match Error::from(error) {
+        Error::StorageFull => Error::StorageFull,
+        error => Error::Layout(format!(
+            "{path}: SQLite migration from schema {version} to {latest} failed at {stage}: {error}"
+        )),
+    };
+    let transaction = connection
+        .transaction_with_behavior(TransactionBehavior::Immediate)
+        .map_err(|error| migration_error("begin", error))?;
     if create {
-        transaction.pragma_update(None, "application_id", application_id)?;
+        transaction
+            .pragma_update(None, "application_id", application_id)
+            .map_err(|error| migration_error("application identity", error))?;
     }
-    for migration in &migrations[version as usize..] {
-        transaction.execute_batch(migration)?;
+    for (index, migration) in migrations.iter().enumerate().skip(version as usize) {
+        transaction
+            .execute_batch(migration)
+            .map_err(|error| migration_error(&format!("schema step {}", index + 1), error))?;
     }
-    transaction.pragma_update(None, "user_version", latest)?;
-    transaction.commit()?;
+    transaction
+        .pragma_update(None, "user_version", latest)
+        .map_err(|error| migration_error("schema version", error))?;
+    transaction
+        .commit()
+        .map_err(|error| migration_error("commit", error))?;
     Ok(())
 }
 
 impl SqliteWriter {
+    pub(crate) fn configure_durability(&self, profile: SqliteDurability) -> Result<()> {
+        let synchronization = match profile {
+            SqliteDurability::Strict => "FULL",
+            SqliteDurability::Balanced => "NORMAL",
+        };
+        self.0.pragma_update(None, "synchronous", synchronization)?;
+        Ok(())
+    }
+
+    #[cfg(feature = "native-storage")]
+    pub(crate) fn enable_fullfsync(&self) -> Result<()> {
+        self.0
+            .execute_batch("PRAGMA fullfsync=ON; PRAGMA checkpoint_fullfsync=ON;")?;
+        for name in ["fullfsync", "checkpoint_fullfsync"] {
+            if self
+                .0
+                .pragma_query_value(None, name, |row| row.get::<_, i64>(0))?
+                != 1
+            {
+                return Err(Error::Layout(format!("SQLite did not enable {name}")));
+            }
+        }
+        Ok(())
+    }
+
     pub fn open(
         path: &Path,
         shard: ShardId,
@@ -195,6 +250,11 @@ impl SqliteWriter {
                 memory::MIGRATION,
                 crate::rebalance::SHARD_MIGRATION,
                 events::MIGRATION_RETENTION,
+                "CREATE TABLE graph_keys (
+                   tenant_id TEXT NOT NULL, partition_id TEXT NOT NULL, key BLOB NOT NULL, value BLOB NOT NULL,
+                   PRIMARY KEY (tenant_id, partition_id, key)
+                 ) STRICT, WITHOUT ROWID;",
+                crate::agent_retention::MIGRATION,
             ],
         )?;
         let stored_id: ShardId =
@@ -254,7 +314,7 @@ pub(crate) fn recover_voice(connection: &Connection, scope: Option<&Scope>) -> R
 impl SqliteReader {
     pub fn open(path: &Path, ring: Arc<events::ChangeRing>) -> Result<Self> {
         let connection = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
-        connection.busy_timeout(Duration::from_secs(2))?;
+        connection.busy_timeout(READER_BUSY_TIMEOUT)?;
         connection.execute_batch(
             "PRAGMA query_only = ON; PRAGMA trusted_schema = OFF; PRAGMA cache_size = -512;",
         )?;
@@ -324,26 +384,273 @@ impl SqliteReader {
     }
 }
 
-impl ShardReader for SqliteReader {
-    fn search_memory(&self, scope: &Scope, request: MemoryRequest) -> Result<MemoryResult> {
-        if !request.is_read() {
-            return Err(Error::Invalid("expected memory search"));
-        }
-        let tx = self.0.unchecked_transaction()?;
-        memory::run(&tx, scope, request)
-    }
+struct SqliteDocumentView<'a>(&'a Connection, &'a Scope);
 
-    fn get(&self, scope: &Scope, collection: &str, id: &str) -> Result<Option<VersionedDocument>> {
+impl SqliteDocumentView<'_> {
+    /// Visit raw rows in request order. The left join represents each miss as
+    /// a row of NULL values. Callers may stop before decoding the remainder.
+    fn visit_many(
+        &self,
+        collection: &str,
+        ids: &[String],
+        mut visit: impl FnMut(&rusqlite::Row<'_>) -> Result<bool>,
+    ) -> Result<bool> {
+        use crate::storage::SNAPSHOT_BATCH_KEYS;
+        if ids.len() > SNAPSHOT_BATCH_KEYS {
+            return Err(Error::Overloaded);
+        }
+        if ids.is_empty() {
+            return Ok(true);
+        }
+        let sql = "WITH wanted(position, id) AS (
+            VALUES (0,?4),(1,?5),(2,?6),(3,?7),(4,?8),(5,?9),(6,?10),(7,?11),
+                   (8,?12),(9,?13),(10,?14),(11,?15),(12,?16),(13,?17),(14,?18),(15,?19)
+        )
+        SELECT d.id, d.body, d.version FROM wanted
+        LEFT JOIN documents AS d
+          ON d.tenant_id=?1 AND d.partition_id=?2 AND d.collection=?3 AND d.id=wanted.id
+        WHERE wanted.id IS NOT NULL ORDER BY wanted.position";
+        let mut bind = [None; SNAPSHOT_BATCH_KEYS + 3];
+        bind[..3].copy_from_slice(&[
+            Some(self.1.tenant.as_str()),
+            Some(self.1.partition.as_str()),
+            Some(collection),
+        ]);
+        for (parameter, id) in bind[3..].iter_mut().zip(ids) {
+            *parameter = Some(id.as_str());
+        }
+        let mut statement = self.0.prepare_cached(sql)?;
+        let mut rows = statement.query(rusqlite::params_from_iter(bind))?;
+        while let Some(row) = rows.next()? {
+            if !visit(row)? {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+}
+
+impl DocumentSnapshot for SqliteDocumentView<'_> {
+    fn get(&self, collection: &str, id: &str) -> Result<Option<VersionedDocument>> {
         self.0
             .query_row(
                 "SELECT id, body, version FROM documents
              WHERE tenant_id = ?1 AND partition_id = ?2 AND collection = ?3 AND id = ?4",
-                params![scope.tenant, scope.partition, collection, id],
-                Self::read_document,
+                params![self.1.tenant, self.1.partition, collection, id],
+                SqliteReader::read_document,
             )
             .optional()?
-            .map(Self::decode_document)
+            .map(SqliteReader::decode_document)
             .transpose()
+    }
+
+    fn get_many(
+        &self,
+        collection: &str,
+        ids: &[String],
+        check: &mut dyn FnMut() -> Result<()>,
+    ) -> Result<Vec<Option<VersionedDocument>>> {
+        use crate::storage::SNAPSHOT_BATCH_KEYS;
+        if ids.len() > SNAPSHOT_BATCH_KEYS {
+            return Err(Error::Overloaded);
+        }
+        check()?;
+        if let [id] = ids {
+            return Ok(vec![self.get(collection, id)?]);
+        }
+        let mut results = Vec::with_capacity(ids.len());
+        self.visit_many(collection, ids, |row| {
+            check()?;
+            let id: Option<String> = row.get(0)?;
+            let document = match id {
+                Some(id) => Some(SqliteReader::decode_document((
+                    id,
+                    row.get(1)?,
+                    row.get(2)?,
+                ))?),
+                None => None,
+            };
+            results.push(document);
+            Ok(true)
+        })?;
+        Ok(results)
+    }
+
+    fn list(&self, collection: &str, after: &str, limit: u32) -> Result<Vec<VersionedDocument>> {
+        let mut statement = self.0.prepare(
+            "SELECT id, body, version FROM documents
+             WHERE tenant_id = ?1 AND partition_id = ?2 AND collection = ?3 AND id > ?4
+             ORDER BY id LIMIT ?5",
+        )?;
+        let rows = statement.query_map(
+            params![self.1.tenant, self.1.partition, collection, after, limit],
+            SqliteReader::read_document,
+        )?;
+        rows.map(|row| SqliteReader::decode_document(row?))
+            .collect()
+    }
+}
+
+impl ShardReader for SqliteReader {
+    #[cfg(feature = "advanced-document-query")]
+    fn join_documents(
+        &mut self,
+        scope: &Scope,
+        query: &crate::document_query::join::DocumentJoin,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<ReadReply<crate::document_query::join::DocumentJoinResult>> {
+        structured_documents::read_join(&mut self.0, scope, query, deadline)
+            .map(ReadReply::unmetered)
+    }
+
+    fn memory_snapshot(
+        &mut self,
+        scope: &Scope,
+        discover: MemoryDiscovery<'_>,
+    ) -> Result<(Vec<VersionedDocument>, bool)> {
+        let transaction = self.0.transaction()?;
+        discover(&SqliteDocumentView(&transaction, scope))
+    }
+
+    #[cfg(feature = "native-multimodel")]
+    fn retrieval(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        registry: &crate::retrieval::Registry,
+        request: &crate::retrieval::SearchRequest,
+        ctl: &crate::graph_query::GraphControl,
+    ) -> Result<ReadReply<crate::retrieval::SearchResult>> {
+        ctl.check()?;
+        let remaining = ctl
+            .deadline
+            .saturating_duration_since(std::time::Instant::now());
+        self.0.busy_timeout(READER_BUSY_TIMEOUT.min(remaining))?;
+        let guard = ctl.clone();
+        let result = (|| {
+            self.0
+                .progress_handler(512, Some(move || guard.check().is_err()))?;
+            let tx = self.0.transaction()?;
+            let mut view = graph::view(scope, collection, &tx);
+            view.store.scratch = Some(crate::graph_query::ReadScratch::new(ctl));
+            crate::retrieval::handle(&view, registry, request, ctl).map(ReadReply::unmetered)
+        })();
+        let cleared = self.0.progress_handler(0, None::<fn() -> bool>);
+        self.0.busy_timeout(READER_BUSY_TIMEOUT)?;
+        cleared?;
+        ctl.check()?;
+        result
+    }
+    #[cfg(feature = "native-multimodel")]
+    fn graph_query(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        query: &crate::GraphQuery,
+        control: &crate::graph_query::GraphControl,
+    ) -> Result<ReadReply<crate::GraphResult>> {
+        control.check()?;
+        let left = control
+            .deadline
+            .saturating_duration_since(std::time::Instant::now());
+        self.0.busy_timeout(READER_BUSY_TIMEOUT.min(left))?;
+        let signal = control.clone();
+        let result = (|| {
+            self.0
+                .progress_handler(512, Some(move || signal.check().is_err()))?;
+            let tx = self.0.transaction()?;
+            let mut view = graph::view(scope, collection, &tx);
+            view.store.scratch = Some(crate::graph_query::ReadScratch::new(control));
+            crate::graph_query::execute(&view, query, control).map(ReadReply::unmetered)
+        })();
+        let cleared = self.0.progress_handler(0, None::<fn() -> bool>);
+        self.0.busy_timeout(READER_BUSY_TIMEOUT)?;
+        cleared?;
+        control.check()?;
+        result
+    }
+    #[cfg(feature = "native-multimodel")]
+    fn model_node(
+        &self,
+        scope: &Scope,
+        c: &str,
+        id: &str,
+    ) -> Result<ReadReply<Option<crate::Node>>> {
+        use crate::graph_store::GraphSnapshot;
+        let tx = self.0.unchecked_transaction()?;
+        Ok(ReadReply::unmetered(
+            graph::view(scope, c, &tx).node(id, None)?.map(|r| r.node),
+        ))
+    }
+    #[cfg(feature = "native-multimodel")]
+    fn model_edge(
+        &self,
+        scope: &Scope,
+        c: &str,
+        id: &str,
+    ) -> Result<ReadReply<Option<crate::Edge>>> {
+        use crate::graph_store::GraphSnapshot;
+        let tx = self.0.unchecked_transaction()?;
+        Ok(ReadReply::unmetered(
+            graph::view(scope, c, &tx).edge(id, None)?.map(|r| r.edge),
+        ))
+    }
+    #[cfg(feature = "native-multimodel")]
+    fn model_traverse(
+        &self,
+        scope: &Scope,
+        c: &str,
+        query: crate::Traversal,
+    ) -> Result<ReadReply<Vec<crate::Edge>>> {
+        let tx = self.0.unchecked_transaction()?;
+        crate::graph_store::traverse(&graph::view(scope, c, &tx), query).map(ReadReply::unmetered)
+    }
+    #[cfg(feature = "native-multimodel")]
+    fn model_embedding(
+        &self,
+        scope: &Scope,
+        c: &str,
+        id: &str,
+    ) -> Result<ReadReply<Option<crate::Embedding>>> {
+        use crate::graph_store::GraphSnapshot;
+        graph::view(scope, c, &self.0)
+            .embedding(id)
+            .map(ReadReply::unmetered)
+    }
+    #[cfg(feature = "native-multimodel")]
+    fn model_nearest(
+        &self,
+        scope: &Scope,
+        c: &str,
+        values: &[f32],
+        distance: crate::Distance,
+        filter: &std::collections::BTreeMap<String, String>,
+        k: usize,
+    ) -> Result<ReadReply<Vec<crate::Neighbor>>> {
+        let tx = self.0.unchecked_transaction()?;
+        graph::nearest(&tx, scope, c, values, distance, filter, k).map(ReadReply::unmetered)
+    }
+    fn search_memory(
+        &self,
+        scope: &Scope,
+        request: MemoryRequest,
+    ) -> Result<ReadReply<MemoryResult>> {
+        if !request.is_read() {
+            return Err(Error::Invalid("expected memory search"));
+        }
+        let tx = self.0.unchecked_transaction()?;
+        memory::run(&tx, scope, request).map(ReadReply::unmetered)
+    }
+
+    fn get(
+        &self,
+        scope: &Scope,
+        collection: &str,
+        id: &str,
+    ) -> Result<crate::storage::ReadReply<Option<VersionedDocument>>> {
+        SqliteDocumentView(&self.0, scope)
+            .get(collection, id)
+            .map(ReadReply::unmetered)
     }
 
     fn list(
@@ -352,17 +659,70 @@ impl ShardReader for SqliteReader {
         collection: &str,
         after_id: &str,
         limit: u32,
-    ) -> Result<Vec<VersionedDocument>> {
-        let mut statement = self.0.prepare(
-            "SELECT id, body, version FROM documents
-             WHERE tenant_id = ?1 AND partition_id = ?2 AND collection = ?3 AND id > ?4
-             ORDER BY id LIMIT ?5",
-        )?;
-        let rows = statement.query_map(
-            params![scope.tenant, scope.partition, collection, after_id, limit],
-            Self::read_document,
-        )?;
-        rows.map(|row| Self::decode_document(row?)).collect()
+    ) -> Result<crate::storage::ReadReply<Vec<VersionedDocument>>> {
+        SqliteDocumentView(&self.0, scope)
+            .list(collection, after_id, limit)
+            .map(ReadReply::unmetered)
+    }
+
+    fn query_documents(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        plan: &crate::document_query::DocumentPlan,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+        #[cfg(feature = "relayql")] schema: Option<crate::document_query::relayql::SchemaStamp>,
+    ) -> Result<ReadReply<crate::document_query::DocumentQueryResult>> {
+        #[cfg(feature = "relayql")]
+        if let Some(schema) = schema {
+            return structured_documents::read_prepared(
+                &mut self.0,
+                scope,
+                collection,
+                plan,
+                deadline,
+                schema,
+            )
+            .map(ReadReply::unmetered);
+        }
+        structured_documents::read(&mut self.0, scope, collection, plan, deadline)
+            .map(ReadReply::unmetered)
+    }
+
+    #[cfg(feature = "relayql")]
+    fn relayql_schema_stamp(
+        &mut self,
+        _scope: &Scope,
+        _collection: &str,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<crate::document_query::relayql::SchemaStamp> {
+        deadline
+            .as_ref()
+            .map_or(Ok(()), crate::request_deadline::RequestDeadline::check)?;
+        structured_documents::relayql_schema_stamp(&self.0)
+    }
+
+    #[cfg(feature = "optimizer-statistics")]
+    fn optimizer_statistics_sample(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<ReadReply<crate::document_query::optimizer_stats::Sample>> {
+        structured_documents::optimizer_statistics_sample(&mut self.0, scope, collection, deadline)
+            .map(ReadReply::unmetered)
+    }
+
+    #[cfg(feature = "reactive-subscriptions")]
+    fn reactive_snapshot(
+        &mut self,
+        scope: &Scope,
+        collection: &str,
+        target: &crate::reactive_documents::TargetPlan,
+        deadline: Option<crate::request_deadline::RequestDeadline>,
+    ) -> Result<ReadReply<crate::reactive_documents::ReactiveSnapshot>> {
+        structured_documents::reactive_snapshot(&mut self.0, scope, collection, target, deadline)
+            .map(ReadReply::unmetered)
     }
 
     fn replay(
@@ -372,16 +732,19 @@ impl ShardReader for SqliteReader {
         filter: &EventFilter,
         limit: u32,
         tail: bool,
-    ) -> Result<EventPage> {
+    ) -> Result<crate::storage::ReadReply<EventPage>> {
         events::replay(&self.0, &self.1, scope, after, filter, limit, tail)
+            .map(crate::storage::ReadReply::unmetered)
     }
 
-    fn voice_read(&self, scope: &Scope, action: VoiceAction) -> Result<VoiceResult> {
+    fn voice_read(&self, scope: &Scope, action: VoiceAction) -> Result<ReadReply<VoiceResult>> {
         if !action.is_read() {
             return Err(Error::Invalid("expected a voice read operation"));
         }
         let tx = self.0.unchecked_transaction()?;
-        Ok(voice_runtime::run(&tx, scope, action)?.0)
+        Ok(ReadReply::unmetered(
+            voice_runtime::run(&tx, scope, action)?.0,
+        ))
     }
 
     fn voice_lease(
@@ -413,8 +776,12 @@ impl ShardReader for SqliteReader {
         Ok(retry)
     }
 
-    fn voice_turn(&self, scope: &Scope, fence: &SessionFence) -> Result<Option<VoiceTurn>> {
-        voice::saved_turn(&self.0, scope, fence)
+    fn voice_turn(
+        &self,
+        scope: &Scope,
+        fence: &SessionFence,
+    ) -> Result<ReadReply<Option<VoiceTurn>>> {
+        voice::saved_turn(&self.0, scope, fence).map(ReadReply::unmetered)
     }
 
     fn query(&mut self, sql: &str, parameters: &[SqlValue], limit: u32) -> Result<SqlRows> {
@@ -465,6 +832,19 @@ impl ShardReader for SqliteReader {
 }
 
 impl ShardWriter for SqliteWriter {
+    #[cfg(feature = "native-multimodel")]
+    fn check_finalized_turn(&self, scope: &Scope, fence: &SessionFence) -> Result<()> {
+        let session = voice::session(&self.0, scope, &fence.session_id)?;
+        if session.fence != *fence {
+            return Err(Error::StaleFence);
+        }
+        let finalized:bool = self.0.query_row("SELECT EXISTS(SELECT 1 FROM voice_turns WHERE tenant_id=?1 AND partition_id=?2 AND session_id=?3 AND generation=?4 AND turn_epoch=?5)",params![scope.tenant,scope.partition,fence.session_id,fence.generation,fence.turn_epoch],|row|row.get(0))?;
+        if !finalized {
+            return Err(Error::NotFound);
+        }
+        Ok(())
+    }
+
     fn write_memory(&mut self, scope: &Scope, request: MemoryRequest) -> Result<MemoryResult> {
         if request.is_read() {
             return Err(Error::Invalid("expected a memory write"));
@@ -477,12 +857,21 @@ impl ShardWriter for SqliteWriter {
         Ok(result)
     }
 
+    fn sweep_expired_agent_memory(&mut self, now: i64, limit: u32) -> Result<usize> {
+        let transaction = self
+            .0
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let count = crate::agent_retention::sweep(&transaction, now, limit)?;
+        transaction.commit()?;
+        Ok(count)
+    }
+
     fn voice_action(
         &mut self,
         scope: &Scope,
         action: VoiceAction,
         coordinator: &SessionCoordinator,
-    ) -> Result<VoiceResult> {
+    ) -> Result<ReadReply<VoiceResult>> {
         let tx = self
             .0
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -496,7 +885,7 @@ impl ShardWriter for SqliteWriter {
         }
         let _permit = gate.as_ref().map(|gate| gate.begin_commit()).transpose()?;
         tx.commit()?;
-        Ok(result)
+        Ok(ReadReply::unmetered(result))
     }
 
     fn voice_open(
@@ -579,29 +968,34 @@ impl ShardWriter for SqliteWriter {
         }
         let order = voice_runtime::bump(&tx, scope)?;
         voice::insert_turn(&tx, scope, fence, turn, alignment.as_deref(), order)?;
+        let conversation_id = voice::session(&tx, scope, &fence.session_id)?.conversation_id;
+        let events = events::record_turn(&tx, self.2, scope, fence, conversation_id)?;
         // Recheck the fence and lease at the last point before taking the commit permit.
         voice_runtime::lease_check(&tx, scope, fence, lease)?;
         let _permit = gate.begin_commit()?;
         tx.commit()?;
+        self.1.publish(events);
         Ok(())
     }
 
-    fn transact(
+    fn transact_with_space(
         &mut self,
         scope: &Scope,
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
     ) -> Result<CommitReceipt> {
         let transaction = self
             .0
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let mut events = Vec::new();
-        let receipt = Self::transact_in(
+        let (receipt, _space) = Self::transact_in(
             &transaction,
             self.2,
             scope,
             mutations,
             idempotency,
+            disk,
             &mut events,
         )?;
         transaction.commit()?;
@@ -627,6 +1021,7 @@ impl ShardWriter for SqliteWriter {
             }
         };
         let mut published = Vec::new();
+        let mut reservations = Vec::new();
         let mut failed = false;
         for entry in entries.iter_mut() {
             let mut events = Vec::new();
@@ -636,9 +1031,11 @@ impl ShardWriter for SqliteWriter {
                 &entry.scope,
                 &entry.mutations,
                 entry.idempotency.as_ref(),
+                entry.disk.as_deref(),
                 &mut events,
             ) {
-                Ok(receipt) => {
+                Ok((receipt, space)) => {
+                    reservations.extend(space);
                     published.extend(events);
                     entry.result = Some(Ok(receipt));
                 }
@@ -666,9 +1063,14 @@ impl ShardWriter for SqliteWriter {
         // atomicity. Application-level failures are rare; the retry is cheaper
         // than a savepoint on every steady-state batch.
         drop(transaction);
+        drop(reservations);
         for entry in entries.iter_mut() {
-            entry.result =
-                Some(self.transact(&entry.scope, &entry.mutations, entry.idempotency.as_ref()));
+            entry.result = Some(self.transact_with_space(
+                &entry.scope,
+                &entry.mutations,
+                entry.idempotency.as_ref(),
+                entry.disk.as_deref(),
+            ));
         }
     }
 }
@@ -680,8 +1082,9 @@ impl SqliteWriter {
         scope: &Scope,
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
         events_out: &mut Vec<crate::ChangeEvent>,
-    ) -> Result<CommitReceipt> {
+    ) -> Result<(CommitReceipt, Option<crate::disk_headroom::Reservation>)> {
         if let Some(request) = idempotency {
             let saved = transaction
                 .prepare_cached(
@@ -696,10 +1099,13 @@ impl SqliteWriter {
                 if fingerprint != request.fingerprint {
                     return Err(Error::IdempotencyConflict);
                 }
-                return Ok(serde_json::from_str(&response)?);
+                return Ok((serde_json::from_str(&response)?, None));
             }
         }
 
+        let space = disk
+            .map(crate::disk_headroom::WriteGrowth::reserve)
+            .transpose()?;
         // Bump the partition revision once for the whole batch and hand each
         // mutating document the next version in request order.
         let non_delete = mutations
@@ -712,13 +1118,19 @@ impl SqliteWriter {
             Self::bump_revision(transaction, scope, non_delete)? - non_delete + 1
         };
         let mut labels = Vec::with_capacity(mutations.len());
+        #[cfg(feature = "native-multimodel")]
+        let mut graph_changes = crate::graph_store::Changes::new();
         for mutation in mutations {
+            #[cfg(feature = "native-multimodel")]
+            graph::stage(transaction, scope, mutation, &mut graph_changes)?;
             labels.push(Self::change_labels(transaction, scope, mutation)?);
             Self::apply_mutation(transaction, scope, mutation, version)?;
             if !matches!(mutation, Mutation::Delete { .. }) {
                 version += 1;
             }
         }
+        #[cfg(feature = "native-multimodel")]
+        graph::apply(transaction, scope, graph_changes)?;
         let events = events::record_batch(transaction, shard, scope, mutations, labels)?;
         let receipt = CommitReceipt { committed: true };
         if let Some(request) = idempotency {
@@ -733,7 +1145,7 @@ impl SqliteWriter {
                 ])?;
         }
         events_out.extend(events);
-        Ok(receipt)
+        Ok((receipt, space))
     }
 }
 
@@ -882,6 +1294,33 @@ mod tests {
     use crate::worker::Worker;
     use serde_json::json;
     use tokio::sync::oneshot;
+
+    #[test]
+    fn balanced_is_local_to_the_writer_connection_and_reopen_defaults_strict() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("shard.db");
+        let writer = SqliteWriter::open(&path, 1, true, Arc::default(), true).unwrap();
+        let synchronous = |db: &Connection| {
+            db.pragma_query_value(None, "synchronous", |row| row.get::<_, u32>(0))
+                .unwrap()
+        };
+        assert_eq!(SqliteDurability::default(), SqliteDurability::Strict);
+        assert_eq!(synchronous(&writer.0), 2);
+        writer
+            .configure_durability(SqliteDurability::Balanced)
+            .unwrap();
+        assert_eq!(synchronous(&writer.0), 1);
+        let mode: String = writer
+            .0
+            .pragma_query_value(None, "journal_mode", |r| r.get(0))
+            .unwrap();
+        assert_eq!(mode, "wal");
+        let maintenance = open_writer(&path).unwrap();
+        assert_eq!(synchronous(&maintenance), 2);
+        drop(writer);
+        let reopened = SqliteWriter::open(&path, 1, false, Arc::default(), false).unwrap();
+        assert_eq!(synchronous(&reopened.0), 2);
+    }
 
     #[tokio::test]
     async fn independent_writer_workers_commit_while_other_shard_is_writing() {

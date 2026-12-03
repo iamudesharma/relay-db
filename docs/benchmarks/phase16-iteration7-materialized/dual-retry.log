@@ -1,0 +1,11 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.22s
+     Running unittests src/lib.rs (target/phase16-iteration3-tests/debug/deps/relay_core-2334ca0762bb47bc)
+
+running 3 tests
+test database::materialized_query::tests::archive_restore_preserves_definition_and_checks_the_restored_stream_identity ... ok
+test database::materialized_query::tests::concurrent_source_change_stays_stale_and_abandoned_claim_recovers_after_reopen ... ok
+test database::materialized_query::tests::persisted_definition_enforces_access_and_exposes_only_current_aggregates ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 1.17s
+

@@ -1,0 +1,8 @@
+
+running 1 test
+{"concurrent_ms":66.44812499999999,"document_events":1,"handled_after_restart":2,"native":false,"post_restart_ms":19.003334,"query_ms":0.340875,"workflow_events":3}
+{"concurrent_ms":57.747875,"document_events":1,"handled_after_restart":2,"native":true,"post_restart_ms":71.2675,"query_ms":0.169583,"workflow_events":3}
+test autonomous_application_recovers_and_replays_document_and_workflow ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.55s
+

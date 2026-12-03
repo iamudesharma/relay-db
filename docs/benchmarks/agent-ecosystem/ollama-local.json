@@ -1,0 +1,65 @@
+{
+  "fixture": "synthetic contact preference and unrelated weather text",
+  "provider_preloaded": true,
+  "configuration": "isolated numeric loopback Ollama with cloud disabled",
+  "runs": [
+    {
+      "binary_sha256": "737e831ced3a6a6f60582e1b9e117cf27a44fc4f816374664ee9ea0c133d55a4",
+      "ollama_version": "0.40.19",
+      "backend": "sqlite",
+      "cloud_disabled": true,
+      "embedding": {
+        "model": "all-minilm:22m",
+        "dimensions": 384,
+        "query_order": [
+          "0",
+          "1"
+        ],
+        "workflow_ms": 252.98
+      },
+      "extraction": {
+        "model": "smollm2:135m-instruct-q4_K_M",
+        "synthetic_attempts": [
+          {
+            "accepted": false,
+            "failure": "INVALID_MODEL_RESPONSE",
+            "status": 502
+          },
+          {
+            "accepted": false,
+            "failure": "INVALID_MODEL_RESPONSE",
+            "status": 502
+          }
+        ]
+      }
+    },
+    {
+      "binary_sha256": "737e831ced3a6a6f60582e1b9e117cf27a44fc4f816374664ee9ea0c133d55a4",
+      "ollama_version": "0.40.19",
+      "backend": "sqlite",
+      "cloud_disabled": true,
+      "embedding": {
+        "model": "all-minilm:22m",
+        "dimensions": 384,
+        "query_order": [
+          "0",
+          "1"
+        ],
+        "workflow_ms": 233.99
+      },
+      "extraction": {
+        "model": "qwen2.5:0.5b",
+        "synthetic_attempts": [
+          {
+            "accepted": true,
+            "fact_count": 1
+          },
+          {
+            "accepted": true,
+            "fact_count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

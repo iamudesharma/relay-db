@@ -1,0 +1,33 @@
+2026-12-01T07:10:48.592854+00:00 cargo test --locked --offline -j1 -p relay-core --features native-multimodel --test phase9_history_budget -- --nocapture --test-threads=1
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/target/phase9-warm-history-probe/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.79s
+     Running tests/phase9_history_budget.rs (/Users/udesh/Documents/Code/relay-db/target/debug/deps/phase9_history_budget-be737bdebf22c67d)
+
+running 1 test
+test current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens ... history_budget {"backend":"sqlite","elapsed_ns":680458,"max_memory_bytes":131072,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"sqlite","elapsed_ns":248375,"max_memory_bytes":2097152,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"sqlite","elapsed_ns":393625,"max_memory_bytes":131072,"outcome":"overloaded","phase":"full_history","result_bytes":null}
+history_budget {"backend":"sqlite","elapsed_ns":358166,"max_memory_bytes":2097152,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"sqlite","elapsed_ns":2435042,"max_memory_bytes":131072,"outcome":"overloaded","phase":"reopened","result_bytes":null}
+history_budget {"backend":"sqlite","elapsed_ns":376833,"max_memory_bytes":2097152,"outcome":"ok","phase":"reopened","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":217333,"max_memory_bytes":131072,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"native","elapsed_ns":140125,"max_memory_bytes":2097152,"outcome":"ok","phase":"fresh","result_bytes":470}
+history_budget {"backend":"native","elapsed_ns":260084,"max_memory_bytes":131072,"outcome":"overloaded","phase":"full_history","result_bytes":null}
+history_budget {"backend":"native","elapsed_ns":308292,"max_memory_bytes":2097152,"outcome":"ok","phase":"full_history","result_bytes":472}
+history_budget {"backend":"native","elapsed_ns":713166,"max_memory_bytes":131072,"outcome":"overloaded","phase":"reopened","result_bytes":null}
+history_budget {"backend":"native","elapsed_ns":369917,"max_memory_bytes":2097152,"outcome":"ok","phase":"reopened","result_bytes":472}
+
+thread 'current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens' (3202714) panicked at crates/relay-core/tests/phase9_history_budget.rs:181:5:
+strict current reads differed from reference: [("sqlite", "full_history"), ("sqlite", "reopened"), ("native", "full_history"), ("native", "reopened")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    current_one_hop_uses_the_same_bounded_budget_after_history_fills_and_reopens
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `-p relay-core --test phase9_history_budget`
+2026-12-01T07:10:57.907641+00:00 exit 101

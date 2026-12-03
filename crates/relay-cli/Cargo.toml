@@ -11,13 +11,38 @@ name = "relaydb"
 path = "src/main.rs"
 
 [features]
-default = []
+default = ["sqlite-backend"]
+sqlite-backend = ["relay-core/sqlite-backend", "relay-server/sqlite-backend"]
+studio = ["relay-server/studio"]
+graph = ["relay-server/graph"]
+native-storage = ["relay-core/native-storage"]
+native-shared-wal = ["native-storage", "relay-server/native-shared-wal"]
 webrtc = ["relay-server/webrtc"]
+durable-jobs = ["relay-core/durable-jobs"]
+durable-workflows = ["durable-jobs", "relay-core/durable-workflows"]
+remote-durable-workflows = ["durable-workflows", "relay-server/remote-durable-workflows"]
+workflow-runtime = ["durable-workflows", "relay-server/workflow-runtime"]
+workflow-event-triggers = ["workflow-runtime", "relay-server/workflow-event-triggers"]
+reactive-subscriptions = ["relay-server/reactive-subscriptions"]
+reactive-shared-evaluation = ["relay-server/reactive-shared-evaluation"]
+derived-vector-hw-sha = ["relay-core/derived-vector-hw-sha"]
+advanced-document-query = ["relay-server/advanced-document-query"]
+optimizer-statistics = ["relay-server/optimizer-statistics"]
+relayql = ["relay-core/relayql"]
+remote-relayql = ["relayql", "relay-server/relayql"]
+remote-prepared-relayql = ["remote-relayql", "relay-server/prepared-relayql"]
 
 [dependencies]
+relay-agent-install = { path = "../relay-agent-install" }
+relay-client = { path = "../relay-client", default-features = false }
+relay-mcp = { path = "../relay-mcp", default-features = false }
 clap = { version = "4.5", features = ["derive"] }
-relay-core = { path = "../relay-core" }
-relay-server = { path = "../relay-server" }
+relay-core = { path = "../relay-core", default-features = false }
+relay-server = { path = "../relay-server", default-features = false }
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { workspace = true, features = ["process"] }

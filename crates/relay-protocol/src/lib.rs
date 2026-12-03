@@ -1,6 +1,10 @@
 //! Versioned JSON request and response envelopes shared by RelayDB transports.
 #![forbid(unsafe_code)]
 
+use std::collections::BTreeMap;
+
+pub use relay_core::document_query::RelayQlParameterType;
+use relay_core::persistent_memory::{MemoryScope, PersistentMemoryRequest};
 use relay_core::{AlignmentPoint, MemoryRequest, SessionFence, VoiceAction, VoiceFrame, VoiceTurn};
 use relay_core::{
     EphemeralValue, EventFilter, EventPage, Mutation, PartitionEvents, PartitionOffset,
@@ -8,6 +12,38 @@ use relay_core::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+
+#[cfg(feature = "graph")]
+pub use relay_core::{
+    GraphQuery as WireGraphQuery, GraphReference as WireGraphReference,
+    ModelMutation as WireModelMutation,
+};
+#[cfg(not(feature = "graph"))]
+pub type WireGraphQuery = Value;
+#[cfg(feature = "graph")]
+pub type WireGraphMemoryQuery = relay_core::graph_memory::GraphMemoryQuery;
+#[cfg(not(feature = "graph"))]
+pub type WireGraphMemoryQuery = Value;
+#[cfg(feature = "graph")]
+pub type WireIntelligentContextQuery = relay_core::graph_memory::IntelligentContextQuery;
+#[cfg(not(feature = "graph"))]
+pub type WireIntelligentContextQuery = Value;
+#[cfg(feature = "reactive-subscriptions")]
+pub type WireReactiveQuery = relay_core::reactive_documents::ReactiveQuery;
+#[cfg(not(feature = "reactive-subscriptions"))]
+pub type WireReactiveQuery = Value;
+#[cfg(feature = "graph")]
+pub type WireGraphRagRequest = relay_core::graphrag::GraphRagRequest;
+#[cfg(not(feature = "graph"))]
+pub type WireGraphRagRequest = Value;
+#[cfg(feature = "graph")]
+pub type WireSearchRequest = relay_core::retrieval::SearchRequest;
+#[cfg(not(feature = "graph"))]
+pub type WireSearchRequest = Value;
+#[cfg(not(feature = "graph"))]
+pub type WireGraphReference = Value;
+#[cfg(not(feature = "graph"))]
+pub type WireModelMutation = Value;
 
 pub const VERSION: u32 = 1;
 pub const MAX_MESSAGE_BYTES: usize = 512 * 1024;
@@ -32,11 +68,85 @@ pub enum Command {
         after_id: Option<String>,
         limit: u32,
     },
+    QueryDocuments {
+        collection: String,
+        query: Box<relay_core::document_query::DocumentQuery>,
+    },
+    #[serde(rename = "relayql")]
+    RelayQl {
+        statement: String,
+        scan_limit: u32,
+        #[serde(default)]
+        parameters: BTreeMap<String, Value>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        timeout_ms: Option<u16>,
+    },
+    #[serde(rename = "relayql_prepare")]
+    RelayQlPrepare {
+        statement: String,
+        scan_limit: u32,
+        #[serde(default)]
+        parameter_types: BTreeMap<String, RelayQlParameterType>,
+        ttl_ms: Option<u32>,
+    },
+    #[serde(rename = "relayql_execute")]
+    RelayQlExecute {
+        handle: String,
+        #[serde(default)]
+        parameters: BTreeMap<String, Value>,
+        timeout_ms: Option<u16>,
+    },
+    #[serde(rename = "relayql_invalidate")]
+    RelayQlInvalidate {
+        handle: String,
+    },
     Transact {
         mutations: Vec<Mutation>,
         idempotency_key: Option<String>,
         #[serde(default)]
         priority: WritePriority,
+    },
+    Search {
+        collection: String,
+        request: Box<WireSearchRequest>,
+    },
+    GraphRag {
+        collection: String,
+        request: Box<WireGraphRagRequest>,
+    },
+    GraphQuery {
+        collection: String,
+        query: Box<WireGraphQuery>,
+    },
+    GraphMemoryContext {
+        query: Box<WireGraphMemoryQuery>,
+    },
+    IntelligentContext {
+        query: Box<WireIntelligentContextQuery>,
+    },
+    GraphTransact {
+        collection: String,
+        mutations: Vec<WireModelMutation>,
+        idempotency_key: Option<String>,
+        #[serde(default)]
+        priority: WritePriority,
+    },
+    GraphVoiceEvidence {
+        collection: String,
+        fence: SessionFence,
+        reference: String,
+    },
+    GraphIngestTurn {
+        collection: String,
+        fence: SessionFence,
+        facts: Vec<WireModelMutation>,
+        idempotency_key: String,
+    },
+    GraphReferences {
+        collection: String,
+        references: Vec<WireGraphReference>,
+        valid_at: i64,
+        recorded_at: Option<i64>,
     },
     EventHead {},
     Replay {
@@ -69,6 +179,12 @@ pub enum Command {
     Memory {
         request: MemoryRequest,
     },
+    PersistentMemory {
+        collection: String,
+        #[serde(default)]
+        scope: MemoryScope,
+        request: Box<PersistentMemoryRequest>,
+    },
     VoiceManage {
         request: VoiceAction,
     },
@@ -91,6 +207,14 @@ pub enum Command {
         fence: SessionFence,
     },
     VoiceFramesClose {},
+    DurableWorkflow {
+        collection: String,
+        request: Value,
+    },
+    WorkflowTrigger {
+        collection: String,
+        request: Value,
+    },
     VoiceOpen {
         session_id: String,
         conversation_id: String,
@@ -137,6 +261,15 @@ pub enum Command {
         filter: EventFilter,
     },
     TenantUnsubscribe {},
+    ReactiveSubscribe {
+        query: Box<WireReactiveQuery>,
+        resume_token: Option<String>,
+    },
+    ReactiveAcknowledge {
+        subscription_id: String,
+        resume_token: String,
+    },
+    ReactiveUnsubscribe {},
     Unsubscribe {},
     EphemeralGet {
         key: String,
@@ -166,6 +299,8 @@ pub enum Command {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct WireError {
     pub code: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<relay_core::GraphOverloadReason>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -185,6 +320,12 @@ pub enum Message {
         version: u32,
         subscription_id: String,
         page: EventPage,
+    },
+    ReactiveChanges {
+        version: u32,
+        subscription_id: String,
+        page: EventPage,
+        resume_token: String,
     },
     VoiceFrame {
         version: u32,
@@ -219,7 +360,10 @@ impl Message {
         Self::Error {
             version: VERSION,
             request_id,
-            error: WireError { code: code.into() },
+            error: WireError {
+                code: code.into(),
+                reason: None,
+            },
         }
     }
 }

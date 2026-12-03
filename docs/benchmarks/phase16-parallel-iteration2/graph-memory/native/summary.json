@@ -1,0 +1,32 @@
+{
+  "two_requests": {
+    "outcomes": {
+      "ok": 40
+    },
+    "p50_ms": 3.040875,
+    "p95_ms": 8.17775,
+    "p99_ms": 13.709709,
+    "response_bytes_p95": 3969,
+    "candidate_counts": [
+      3
+    ],
+    "returned": 120,
+    "correct": 120,
+    "incomplete": 0
+  },
+  "single_request": {
+    "outcomes": {
+      "ok": 40
+    },
+    "p50_ms": 2.180875,
+    "p95_ms": 3.765792,
+    "p99_ms": 6.822542,
+    "response_bytes_p95": 3219,
+    "candidate_counts": [
+      3
+    ],
+    "returned": 120,
+    "correct": 120,
+    "incomplete": 0
+  }
+}

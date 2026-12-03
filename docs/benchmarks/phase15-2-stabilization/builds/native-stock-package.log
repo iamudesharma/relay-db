@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/package_release.py", line 109, in <module>
+    print(package(args.binary, args.target, args.output, native_only=args.native_only))
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/package_release.py", line 96, in package
+    release_smoke(cli, native_only=native_only)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/verify_release.py", line 73, in release_smoke
+    assert run(root, "doctor")["ok"]
+           ~~~^^^^^^^^^^^^^^^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/verify_release.py", line 22, in run
+    result = subprocess.run(
+        [str(binary), "--data-dir", str(root), *args],
+    ...<5 lines>...
+        check=True,
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/udesh/Documents/Code/relay-db/target/phase15-2-local-package/stock-native-attempt/.relaydb-package-4fdy0ebo/unpacked/relaydb', '--data-dir', '/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-release-8li4ouhs/live', 'doctor']' returned non-zero exit status 1.

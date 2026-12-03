@@ -1,0 +1,20 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 49.24s
+     Running tests/phase10_1_disk.rs (target/phase16-iteration3-tests/debug/deps/phase10_1_disk-79af2be8f73854b3)
+
+running 1 test
+
+thread 'mixed_workflow_reopens_and_resumes_with_coherent_document_replay' (6209546) panicked at crates/relay-core/tests/phase10_1_disk.rs:241:17:
+called `Result::unwrap()` on an `Err` value: Error("unknown field `memory_scope`, expected one of `memory_collection`, `scope`, `sources`, `recall`, `candidate_budget`, `max_result_bytes`, `execution`, `max_context_tokens`", line: 0, column: 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mixed_workflow_reopens_and_resumes_with_coherent_document_replay ... FAILED
+
+failures:
+
+failures:
+    mixed_workflow_reopens_and_resumes_with_coherent_document_replay
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p relay-core --test phase10_1_disk`

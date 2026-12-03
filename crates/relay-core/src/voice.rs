@@ -6,6 +6,9 @@ use std::{
     },
 };
 
+#[cfg(feature = "native-storage")]
+use relay_storage_native::MemoryClass;
+#[cfg(feature = "sqlite-backend")]
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore, broadcast, watch};
@@ -16,6 +19,7 @@ const CANCELLED: u8 = 1;
 const COMMITTING: u8 = 2;
 const MAX_GATES: usize = 4096;
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) const MIGRATION: &str = "
 CREATE TABLE voice_sessions (
     tenant_id TEXT NOT NULL, partition_id TEXT NOT NULL, session_id TEXT NOT NULL,
@@ -44,6 +48,15 @@ pub struct SessionFence {
     pub turn_epoch: i64,
 }
 
+impl SessionFence {
+    pub(crate) fn retained_bytes(&self) -> usize {
+        self.session_id.capacity() + self.generation.capacity()
+    }
+    pub(crate) fn event_topic(&self) -> String {
+        format!("{}/{}", self.generation, self.turn_epoch)
+    }
+}
+
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
 pub struct VoiceSession {
     pub fence: SessionFence,
@@ -58,27 +71,37 @@ pub struct VoiceTurn {
     pub generated: String,
 }
 
+struct CachedGate {
+    gate: Weak<Gate>,
+    #[cfg(feature = "native-storage")]
+    _key_memory: Option<relay_storage_native::MemoryReservation>,
+}
+
 pub(crate) struct SessionCoordinator {
-    gates: Mutex<HashMap<(Scope, SessionFence), Weak<Gate>>>,
+    gates: Mutex<HashMap<(Scope, SessionFence), CachedGate>>,
+    #[cfg(feature = "native-storage")]
+    budget: Option<Arc<relay_storage_native::MemoryBudget>>,
     frame_bytes: Arc<Semaphore>,
 }
 
-impl Default for SessionCoordinator {
-    fn default() -> Self {
+impl SessionCoordinator {
+    pub(crate) fn new(
+        #[cfg(feature = "native-storage")] budget: Option<Arc<relay_storage_native::MemoryBudget>>,
+    ) -> Self {
         Self {
             gates: Mutex::default(),
+            #[cfg(feature = "native-storage")]
+            budget,
             frame_bytes: Arc::new(Semaphore::new(8 * 1024 * 1024)),
         }
     }
-}
 
-impl SessionCoordinator {
     pub fn interrupt_scope(&self, tenant: &str, partition: Option<&str>) {
         let gates = self.gates.lock().expect("voice coordinator mutex poisoned");
-        for ((scope, _), gate) in gates.iter() {
+        for ((scope, _), entry) in gates.iter() {
             if scope.tenant == tenant
                 && partition.is_none_or(|id| scope.partition == id)
-                && let Some(gate) = gate.upgrade()
+                && let Some(gate) = entry.gate.upgrade()
             {
                 gate.interrupt();
             }
@@ -91,7 +114,7 @@ impl SessionCoordinator {
             .lock()
             .expect("voice coordinator mutex poisoned")
             .get(&(scope.clone(), fence.clone()))
-            .and_then(Weak::upgrade)
+            .and_then(|entry| entry.gate.upgrade())
         {
             gate.interrupt();
         }
@@ -100,36 +123,74 @@ impl SessionCoordinator {
     pub fn gate(&self, scope: &Scope, fence: &SessionFence) -> Result<Arc<Gate>> {
         let mut gates = self.gates.lock().expect("voice coordinator mutex poisoned");
         let key = (scope.clone(), fence.clone());
-        if let Some(gate) = gates.get(&key).and_then(Weak::upgrade) {
+        if let Some(gate) = gates.get(&key).and_then(|entry| entry.gate.upgrade()) {
             return Ok(gate);
         }
         if gates.len() >= MAX_GATES {
-            gates.retain(|_, gate| gate.strong_count() != 0);
+            gates.retain(|_, entry| entry.gate.strong_count() != 0);
             if gates.len() >= MAX_GATES {
                 return Err(Error::Overloaded);
             }
         }
+        #[cfg(feature = "native-storage")]
+        let (key_memory, gate_memory) = {
+            let key_bytes = scope.tenant.len()
+                + scope.partition.len()
+                + fence.session_id.len()
+                + fence.generation.len()
+                + size_of::<(Scope, SessionFence, CachedGate)>() * 2;
+            // A weak entry retains its key after all receivers leave. Its gate,
+            // cancellation watch and 16 broadcast slots have a separate lifetime.
+            let reserve = || -> relay_storage_native::Result<_> {
+                let charge = |bytes| {
+                    self.budget
+                        .as_ref()
+                        .map(|budget| budget.reserve_class(MemoryClass::VoiceSession, bytes))
+                        .transpose()
+                };
+                Ok((charge(key_bytes)?, charge(4096)?))
+            };
+            match reserve() {
+                Ok(charges) => charges,
+                Err(_) => {
+                    gates.retain(|_, entry| entry.gate.strong_count() != 0);
+                    gates.shrink_to_fit();
+                    reserve().map_err(|_| Error::Overloaded)?
+                }
+            }
+        };
         let gate = Arc::new(Gate {
             state: AtomicU8::new(0),
             cancellation: watch::channel(false).0,
             frames: broadcast::channel(16).0,
             last_frame: Mutex::default(),
             frame_bytes: self.frame_bytes.clone(),
+            #[cfg(feature = "native-storage")]
+            budget: self.budget.clone(),
+            #[cfg(feature = "native-storage")]
+            _memory: gate_memory,
         });
-        gates.insert(key, Arc::downgrade(&gate));
+        gates.insert(
+            key,
+            CachedGate {
+                gate: Arc::downgrade(&gate),
+                #[cfg(feature = "native-storage")]
+                _key_memory: key_memory,
+            },
+        );
         Ok(gate)
     }
 }
 
 impl Drop for SessionCoordinator {
     fn drop(&mut self) {
-        for gate in self
+        for entry in self
             .gates
             .get_mut()
             .expect("voice coordinator mutex poisoned")
             .values()
         {
-            if let Some(gate) = gate.upgrade() {
+            if let Some(gate) = entry.gate.upgrade() {
                 gate.interrupt();
             }
         }
@@ -137,6 +198,10 @@ impl Drop for SessionCoordinator {
 }
 
 pub(crate) struct Gate {
+    #[cfg(feature = "native-storage")]
+    budget: Option<Arc<relay_storage_native::MemoryBudget>>,
+    #[cfg(feature = "native-storage")]
+    _memory: Option<relay_storage_native::MemoryReservation>,
     state: AtomicU8,
     cancellation: watch::Sender<bool>,
     frames: broadcast::Sender<Arc<BufferedFrame>>,
@@ -201,6 +266,8 @@ pub struct VoiceFrame {
 struct BufferedFrame {
     frame: Arc<VoiceFrame>,
     _bytes: OwnedSemaphorePermit,
+    #[cfg(feature = "native-storage")]
+    _memory: Option<relay_storage_native::MemoryReservation>,
 }
 
 impl VoiceFrame {
@@ -209,7 +276,11 @@ impl VoiceFrame {
             VoiceFrameData::Transcript { text } | VoiceFrameData::Token { text } => text.capacity(),
             VoiceFrameData::Audio { bytes } => bytes.capacity(),
         };
-        u32::try_from(capacity.saturating_add(1024)).map_err(|_| Error::Overloaded)
+        let bytes = capacity
+            .saturating_add(self.fence.session_id.capacity())
+            .saturating_add(self.fence.generation.capacity())
+            .saturating_add(1024);
+        u32::try_from(bytes).map_err(|_| Error::Overloaded)
     }
 
     pub(crate) fn validate_size(&self) -> Result<()> {
@@ -238,23 +309,29 @@ impl Gate {
         if last.is_some_and(|previous| previous >= frame.sequence) {
             return Err(Error::VoiceFrameOrder);
         }
-        let buffered = if self.frames.receiver_count() > 0 {
+        let sequence = frame.sequence;
+        if self.frames.receiver_count() > 0 {
+            let size = frame.queue_bytes()?;
             let bytes = self
                 .frame_bytes
                 .clone()
-                .try_acquire_many_owned(frame.queue_bytes()?)
+                .try_acquire_many_owned(size)
                 .map_err(|_| Error::Overloaded)?;
-            Some(bytes)
-        } else {
-            None
-        };
-        *last = Some(frame.sequence);
-        if let Some(bytes) = buffered {
+            #[cfg(feature = "native-storage")]
+            let memory = self
+                .budget
+                .as_ref()
+                .map(|b| b.reserve_class(MemoryClass::VoiceMedia, size as usize))
+                .transpose()
+                .map_err(|_| Error::Overloaded)?;
             let _ = self.frames.send(Arc::new(BufferedFrame {
                 frame: Arc::new(frame),
                 _bytes: bytes,
+                #[cfg(feature = "native-storage")]
+                _memory: memory,
             }));
         }
+        *last = Some(sequence);
         Ok(())
     }
 
@@ -315,6 +392,7 @@ impl VoiceCancellation {
     }
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn session(db: &Connection, scope: &Scope, id: &str) -> Result<VoiceSession> {
     let session = db
         .query_row(
@@ -341,6 +419,7 @@ pub(crate) fn session(db: &Connection, scope: &Scope, id: &str) -> Result<VoiceS
     Ok(session)
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn open(
     db: &Connection,
     scope: &Scope,
@@ -381,6 +460,7 @@ pub(crate) fn open(
     session(db, scope, id)
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn check_transition(
     db: &Connection,
     scope: &Scope,
@@ -412,6 +492,7 @@ pub(crate) fn check_transition(
     Ok(None)
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn advance(
     db: &Connection,
     scope: &Scope,
@@ -455,6 +536,7 @@ pub(crate) fn stale_if_missing(error: Error) -> Error {
     }
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn verify(db: &Connection, scope: &Scope, fence: &SessionFence) -> Result<()> {
     let current = session(db, scope, &fence.session_id).map_err(stale_if_missing)?;
     if current.fence != *fence {
@@ -463,6 +545,7 @@ pub(crate) fn verify(db: &Connection, scope: &Scope, fence: &SessionFence) -> Re
     Ok(())
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn saved_turn(
     db: &Connection,
     scope: &Scope,
@@ -476,6 +559,7 @@ pub(crate) fn saved_turn(
     ).optional()?)
 }
 
+#[cfg(feature = "sqlite-backend")]
 pub(crate) fn insert_turn(
     db: &Connection,
     scope: &Scope,
@@ -502,4 +586,59 @@ pub(crate) fn insert_turn(
         ],
     )?;
     Ok(())
+}
+
+#[cfg(all(test, feature = "native-storage"))]
+mod budget_tests {
+    use super::*;
+
+    #[test]
+    fn frame_admission_owns_bytes_through_fanout_and_preserves_retry_sequence() {
+        let budget = Arc::new(relay_storage_native::MemoryBudget::new(32_768));
+        let coordinator = SessionCoordinator::new(Some(budget.clone()));
+        let scope = Scope {
+            tenant: "calls".into(),
+            partition: "main".into(),
+        };
+        let fence = SessionFence {
+            session_id: "s".into(),
+            generation: "0".repeat(32),
+            turn_epoch: 0,
+        };
+        let gate = coordinator.gate(&scope, &fence).unwrap();
+        let mut reader = gate.frames.subscribe();
+        let baseline = budget.reserved();
+        assert!(baseline >= 4096);
+        assert_eq!(
+            budget.breakdown().class(MemoryClass::VoiceSession).reserved,
+            baseline
+        );
+        let pressure = budget.reserve(budget.capacity() - baseline).unwrap();
+        let packet = VoiceFrame {
+            fence,
+            sequence: 1,
+            data: VoiceFrameData::Audio {
+                bytes: vec![4; 8192],
+            },
+        };
+        assert!(matches!(
+            gate.publish(packet.clone(), None),
+            Err(Error::Overloaded)
+        ));
+        drop(pressure);
+        gate.publish(packet, None).unwrap();
+        assert!(budget.reserved() >= baseline + 8192);
+        assert!(budget.breakdown().class(MemoryClass::VoiceMedia).reserved >= 8192);
+        let delivered = reader.try_recv().unwrap();
+        assert_eq!(delivered.frame.sequence, 1);
+        drop(delivered);
+        assert_eq!(budget.reserved(), baseline);
+        assert_eq!(
+            budget.breakdown().class(MemoryClass::VoiceMedia).reserved,
+            0
+        );
+        drop(gate);
+        drop(coordinator);
+        assert_eq!(budget.reserved(), 0);
+    }
 }

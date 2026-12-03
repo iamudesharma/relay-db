@@ -1,0 +1,106 @@
+{
+  "sqlite-4800-p500-60s": [
+    {
+      "count": 227,
+      "first_due_us": 34830833,
+      "last_due_us": 34877916,
+      "max_lateness_us": 53412
+    },
+    {
+      "count": 3,
+      "first_due_us": 34878333,
+      "last_due_us": 34878750,
+      "max_lateness_us": 20422
+    },
+    {
+      "count": 148,
+      "first_due_us": 34880000,
+      "last_due_us": 34910625,
+      "max_lateness_us": 28813
+    },
+    {
+      "count": 4,
+      "first_due_us": 34911666,
+      "last_due_us": 34912291,
+      "max_lateness_us": 20762
+    },
+    {
+      "count": 6,
+      "first_due_us": 34913333,
+      "last_due_us": 34914375,
+      "max_lateness_us": 21144
+    },
+    {
+      "count": 3,
+      "first_due_us": 34916666,
+      "last_due_us": 34917083,
+      "max_lateness_us": 20498
+    },
+    {
+      "count": 172,
+      "first_due_us": 34918333,
+      "last_due_us": 34953958,
+      "max_lateness_us": 46104
+    }
+  ],
+  "sqlite-6400-p500": [
+    {
+      "count": 12,
+      "first_due_us": 2953750,
+      "last_due_us": 2955468,
+      "max_lateness_us": 21387
+    },
+    {
+      "count": 6,
+      "first_due_us": 2956250,
+      "last_due_us": 2957031,
+      "max_lateness_us": 20826
+    },
+    {
+      "count": 4,
+      "first_due_us": 2963750,
+      "last_due_us": 2964218,
+      "max_lateness_us": 20576
+    },
+    {
+      "count": 7,
+      "first_due_us": 2965000,
+      "last_due_us": 2965937,
+      "max_lateness_us": 20975
+    },
+    {
+      "count": 6,
+      "first_due_us": 2966250,
+      "last_due_us": 2967031,
+      "max_lateness_us": 20796
+    },
+    {
+      "count": 1,
+      "first_due_us": 2972500,
+      "last_due_us": 2972500,
+      "max_lateness_us": 20085
+    }
+  ],
+  "native-4800-p500": [
+    {
+      "count": 110,
+      "first_due_us": 8493333,
+      "last_due_us": 8516041,
+      "max_lateness_us": 31687
+    },
+    {
+      "count": 51,
+      "first_due_us": 8578333,
+      "last_due_us": 8588750,
+      "max_lateness_us": 24512
+    }
+  ],
+  "native-1300-p500": [
+    {
+      "count": 2,
+      "first_due_us": 375384,
+      "last_due_us": 376153,
+      "max_lateness_us": 20984
+    }
+  ]
+}

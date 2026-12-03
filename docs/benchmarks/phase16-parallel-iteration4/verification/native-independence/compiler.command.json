@@ -1,0 +1,7 @@
+{
+  "argv": [
+    "rustc",
+    "-vV"
+  ],
+  "exit_code": 0
+}

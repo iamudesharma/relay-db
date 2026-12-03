@@ -1,0 +1,26 @@
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Checking relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+    Checking relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+    Checking relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Checking relay-client-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client-native)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error: repeating `Vec::with_capacity` using `vec![x; n]`, which does not retain capacity
+  --> crates/relay-core/examples/phase15_memory_scale.rs:98:23
+   |
+98 |     let mut results = vec![Vec::<(usize, f64)>::with_capacity(11); HOLDOUTS];
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: only the last `Vec` will have the capacity
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#repeat_vec_with_capacity
+   = note: `-D clippy::repeat-vec-with-capacity` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::repeat_vec_with_capacity)]`
+help: if you intended to initialize multiple `Vec`s with an initial capacity, try
+   |
+98 -     let mut results = vec![Vec::<(usize, f64)>::with_capacity(11); HOLDOUTS];
+98 +     let mut results = (0..HOLDOUTS).map(|_| Vec::<(usize, f64)>::with_capacity(11)).collect::<Vec<_>>();
+   |
+
+error: could not compile `relay-core` (example "phase15_memory_scale") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

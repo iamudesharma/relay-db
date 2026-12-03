@@ -1,0 +1,10 @@
+{
+  "split": "holdout",
+  "source": "public Amazon ESCI product judgments and Qdrant-published vectors",
+  "query_count": 48,
+  "fixtures": {
+    "fixture.json": "df56f7aed2b546b03dad2ba07ccb68e6aa51709419ba893c01f5003033b0695d",
+    "projected-screen.json": "8eae5365839137ff2d4b59857920008c39a18fc50bf27d9869365b09b6adc963"
+  },
+  "driver_sha256": "47c723f4b34092fcc9b127731f9e89023cc95b7509b76b3572f900b5c3b17093"
+}

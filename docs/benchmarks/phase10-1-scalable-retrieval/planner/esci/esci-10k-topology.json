@@ -1,0 +1,19 @@
+{
+  "entry": 6333,
+  "highest_level": 5,
+  "rows_by_level": [
+    10000,
+    1250,
+    156,
+    20,
+    2,
+    1
+  ],
+  "mean_base_degree": 18.8927,
+  "min_degree": 12,
+  "max_degree": 24,
+  "reciprocal_fraction": 0.8438603270046102,
+  "reachable_from_entry": 9997,
+  "sample_edge_cosine": 0.854479644347162,
+  "sample_neighbor_pair_cosine": 0.8244344260881966
+}

@@ -1,0 +1,27 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0599]: no method named `uses_native_storage` found for reference `&relay_core::Database` in the current scope
+   --> crates/relay-core/examples/phase15_memory_scale/qualification.rs:296:17
+    |
+296 |     if database.uses_native_storage() {
+    |                 ^^^^^^^^^^^^^^^^^^^ method not found in `&relay_core::Database`
+
+error[E0061]: this function takes 5 arguments but 4 arguments were supplied
+   --> crates/relay-core/examples/phase15_memory_scale/qualification.rs:559:25
+    |
+559 |         let mut index = HnswIndex::new(dimension, distance, config, rows)?;
+    |                         ^^^^^^^^^^^^^^----------------------------------- argument #5 of type `usize` is missing
+    |
+note: associated function defined here
+   --> crates/relay-core/src/retrieval_vector/mod.rs:211:12
+    |
+211 |     pub fn new(
+    |            ^^^
+help: provide the argument
+    |
+559 |         let mut index = HnswIndex::new(dimension, distance, config, rows, /* usize */)?;
+    |                                                                         +++++++++++++
+
+Some errors have detailed explanations: E0061, E0599.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `relay-core` (example "phase15_memory_scale") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

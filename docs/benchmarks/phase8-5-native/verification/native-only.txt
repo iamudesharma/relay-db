@@ -1,0 +1,30 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-e734a3af91db5e2b)
+
+running 17 tests
+test native_adapter::event_codec::tests::compact_preserves_all_fields_and_rejects_invalid_encodings ... ok
+test native_adapter::voice_store::tests::native_voice_reply_keeps_its_decode_budget_until_delivery ... ok
+test native_adapter::tests::scheduler_group_reads_preceding_same_partition_state_and_syncs_once ... ok
+test native_resources::tests::completed_and_cancelled_worker_replies_release_decoded_memory ... ok
+test native_adapter::tests::full_document_batch_preserves_distinct_durable_event_ids ... ok
+test voice::budget_tests::frame_admission_owns_bytes_through_fanout_and_preserves_retry_sequence ... ok
+test write_worker::tests::scheduling_reserves_realtime_progress_and_services_bulk ... ok
+test write_worker::tests::voice_work_is_served_before_other_lanes ... ok
+test native_adapter::tests::mixed_outbox_retains_historical_delete_labels_and_idempotency_across_reopen ... ok
+test native_adapter::indexes::tests::interrupted_build_resumes_and_group_members_share_ordered_unique_state ... ok
+test sqlite::fault_tests::migration_failure_keeps_original_schema_and_allows_retry ... ok
+test sqlite::fault_tests::sqlite_full_rolls_back_records_events_and_receipts_and_allows_retry ... ok
+test native_adapter::tests::page_image_reuse_preserves_pinned_outbox_across_rolling_retention ... ok
+test sqlite::tests::independent_writer_workers_commit_while_other_shard_is_writing ... ok
+test rebalance::tests::startup_discards_a_copy_before_catalog_cutover ... ok
+test rebalance::tests::startup_discards_the_old_copy_after_catalog_cutover ... ok
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/native_compact_events.rs (target/debug/deps/native_compact_events-1d63c5957d4a1d89)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

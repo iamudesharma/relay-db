@@ -1,0 +1,25 @@
+cargo test --offline --locked -p relay-core --features native-shared-wal --lib
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.62s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-f03fa4c24fc80128)
+
+running 16 tests
+test native_adapter::tests::scheduler_group_reads_preceding_same_partition_state_and_syncs_once ... ok
+test native_adapter::voice_store::tests::native_voice_reply_keeps_its_decode_budget_until_delivery ... ok
+test native_resources::tests::completed_and_cancelled_worker_replies_release_decoded_memory ... ok
+test native_adapter::tests::full_document_batch_preserves_distinct_durable_event_ids ... ok
+test voice::budget_tests::frame_admission_owns_bytes_through_fanout_and_preserves_retry_sequence ... ok
+test write_worker::tests::scheduling_reserves_realtime_progress_and_services_bulk ... ok
+test write_worker::tests::voice_work_is_served_before_other_lanes ... ok
+test native_adapter::indexes::tests::interrupted_build_resumes_and_group_members_share_ordered_unique_state ... ok
+test sqlite::fault_tests::migration_failure_keeps_original_schema_and_allows_retry ... ok
+test sqlite::fault_tests::sqlite_full_rolls_back_records_events_and_receipts_and_allows_retry ... ok
+test sqlite::tests::independent_writer_workers_commit_while_other_shard_is_writing ... ok
+test rebalance::tests::startup_discards_a_copy_before_catalog_cutover ... ok
+test rebalance::tests::startup_discards_the_old_copy_after_catalog_cutover ... ok
+test database::shared_backup_tests::backup_waits_for_an_admitted_shared_commit_before_taking_its_snapshot ... ok
+test backup::tests::abrupt_shared_restore_preserves_the_archive_and_can_be_retried ... ok
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+

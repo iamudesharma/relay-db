@@ -1,0 +1,16 @@
+0c347461b7bfc3ede6881c7b88ca47fcc4dfe088
+Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: aarch64-apple-darwin
+release: 1.96.0
+LLVM version: 22.1.2
+cargo 1.96.0 (30a34c682 2026-05-25)
+Python 3.13.2
+Dart SDK version: 3.13.0 (stable) (Wed Aug 5 00:28:05 2026 -0700) on "macos_arm64"
+v23.11.0
+OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)
+features=graph,native-shared-wal,studio,workflow-runtime,remote-durable-workflows,reactive-shared-evaluation,optimizer-statistics,remote-relayql,derived-vector-hw-sha
+package_dir=/Users/udesh/Documents/Code/relay-db/target/phase16-iteration6-packages

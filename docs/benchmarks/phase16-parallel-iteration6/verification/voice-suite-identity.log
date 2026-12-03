@@ -1,0 +1,187 @@
+   Compiling voice-duplex v0.1.0 (/Users/udesh/Documents/Code/voice-duplex)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.42s
+     Running unittests src/lib.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/voice_duplex-103f3d06c4787d6d)
+
+running 92 tests
+test audio::resample::tests::chunks_preserve_continuity_and_stereo_layout ... ok
+test audio::resample::tests::downsampling_produces_the_expected_frame_count ... ok
+test audio::resample::tests::empty_and_odd_chunks_are_safe ... ok
+test audio::resample::tests::identity_rate_is_a_passthrough ... ok
+test audio::resample::tests::upsampling_produces_the_expected_frame_count ... ok
+test capabilities::tests::experimental_providers_are_refused_in_production ... ok
+test capabilities::tests::explicit_direct_on_a_local_backend_is_rejected ... ok
+test capabilities::tests::haru_requires_continuous_audio_and_does_not_negotiate_resume ... ok
+test capabilities::tests::mock_capabilities_are_reported ... ok
+test capabilities::tests::tool_requests_require_a_configured_tool ... ok
+test capabilities::tests::transport_selection_prefers_direct_then_honours_privacy ... ok
+test config::tests::gemini_validation_requires_credentials_and_native_sample_rates ... ok
+test config::tests::production_rejects_documented_defaults ... ok
+test config::tests::sample_rates_are_provider_specific ... ok
+test config::tests::session_validation_enforces_audio_constraints ... ok
+test config::tests::test_configuration_is_valid ... ok
+test config::tests::tool_policies_cannot_escalate_beyond_server_configuration ... ok
+test metrics::tests::histogram_buckets_are_cumulative ... ok
+test metrics::tests::prometheus_output_contains_core_counters ... ok
+test model::gemini_live::tests::cancelled_turn_starts_a_new_generation ... ok
+test model::gemini_live::tests::interruptions_invalidate_the_current_response ... ok
+test model::gemini_live::tests::maps_tool_calls ... ok
+test model::gemini_live::tests::setup_and_model_turn_map_to_streaming_events ... ok
+test model::gemini_live::tests::setup_uses_ga_shape_and_session_overrides ... ok
+test model::gemini_live::tests::transcriptions_preserve_speaker_roles ... ok
+test model::local::tests::maps_local_response_events ... ok
+test model::local_models::tests::energy_vad_detects_speech_and_silence_without_duplicating_trigger ... ok
+test model::local_models::tests::manual_vad_buffers_are_bounded ... ok
+test model::local_models::tests::pcm_conversion_and_rms_are_correct ... ok
+test model::local_models::tests::sentence_buffer_waits_for_a_minimum_phrase ... ok
+test model::local_models::tests::short_clause_flushes_after_four_words ... ok
+test model::local_models::tests::sse_parser_handles_utf8_split_across_lines ... ok
+test model::openai_realtime::tests::maps_ga_audio_and_transcript_events ... ok
+test model::openai_realtime::tests::maps_legacy_event_names_for_gateway_compatibility ... ok
+test model::openai_realtime::tests::maps_response_completion_and_cancellation_race ... ok
+test model::openai_realtime::tests::maps_tool_calls ... ok
+test model::openai_realtime::tests::session_update_uses_ga_shape_and_removes_beta ... ok
+test model::stt::tests::utterance_cap_is_positive ... ok
+test model::tests::interrupt_bypasses_a_full_audio_queue ... ok
+test model::tests::rustls_provider_is_selected ... ok
+test model::wav::tests::handles_headers_split_across_reads ... ok
+test model::wav::tests::parses_standard_and_metadata_headers ... ok
+test model::wav::tests::rejects_wrong_rate_and_enforces_size ... ok
+test protocol::audio::tests::audio_frame_round_trips ... ok
+test protocol::audio::tests::rejects_malformed_audio ... ok
+test protocol::messages::tests::client_messages_use_the_expected_tags ... ok
+test protocol::messages::tests::provider_names_are_stable ... ok
+test protocol::messages::tests::session_spec_is_backward_compatible ... ok
+test resilience::tests::circuit_opens_after_threshold_and_probes ... ok
+test resilience::tests::only_one_half_open_probe_is_admitted ... ok
+test resilience::tests::provider_limits_are_per_key ... ok
+test resilience::tests::readiness_survives_a_single_open_provider ... ok
+test security::quota::tests::minutes_count_toward_daily_quota ... ok
+test security::quota::tests::session_quota_is_enforced_per_principal ... ok
+test security::rate_limit::tests::limiter_enforces_burst_and_refills ... ok
+test security::rate_limit::tests::limiter_is_per_key ... ok
+test security::replay::tests::file_store_is_replay_safe_across_instances ... ok
+test security::replay::tests::file_store_rejects_path_traversal ... ok
+test security::replay::tests::memory_store_accepts_each_ticket_once ... ok
+test security::tickets::tests::epoch_change_invalidates_tickets ... ok
+test security::tickets::tests::expired_resume_tokens_are_rejected ... ok
+test security::tickets::tests::expired_tickets_are_rejected ... ok
+test security::tickets::tests::missing_scope_is_rejected ... ok
+test security::tickets::tests::oversized_tickets_are_rejected_before_decoding ... ok
+test security::tickets::tests::previous_secret_rotation_is_accepted ... ok
+test security::tickets::tests::production_config_is_detected ... ok
+test security::tickets::tests::resume_tokens_are_reusable_and_session_bound ... ok
+test security::tickets::tests::resume_tokens_cannot_cross_sessions ... ok
+test security::tickets::tests::tampered_tickets_are_rejected ... ok
+test security::tickets::tests::tickets_are_signed_and_single_use ... ok
+test server::tests::health_and_metrics_are_public ... ok
+test server::tests::session_creation_requires_authentication ... ok
+test server::tests::session_creation_returns_capabilities_and_resume_token ... ok
+test service::tests::readiness_reports_configuration_and_providers ... ok
+test service::tests::session_registry_enforces_principal_limits ... ok
+test session::runtime::tests::cancel_matching_prefers_response_id_then_generation ... ok
+test session::runtime::tests::close_reasons_fit_the_websocket_limit ... ok
+test session::state::tests::interrupted_response_audio_is_rejected ... ok
+test session::state::tests::response_completion_only_accepts_the_active_response ... ok
+test session::state::tests::sequence_tracker_handles_duplicates_gaps_and_stale_packets ... ok
+test textnorm::tests::expands_currency_and_percentages ... ok
+test textnorm::tests::expands_dsa_complexity_notation ... ok
+test textnorm::tests::expands_index_digits_and_identifiers ... ok
+test textnorm::tests::expands_operators ... ok
+test textnorm::tests::leaves_ordinary_prose_intact ... ok
+test tools::tests::private_endpoints_are_detected ... ok
+test tools::tests::provider_schemas_only_include_policy_tools ... ok
+test tools::tests::schema_validation_accepts_and_rejects_arguments ... ok
+test transcripts::tests::context_is_bounded_and_scoped ... ok
+test transcripts::tests::disabled_store_is_a_noop ... ok
+test transcripts::tests::path_components_are_sanitized ... ok
+test transcripts::tests::transcripts_round_trip_and_export ... ok
+
+test result: ok. 92 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src/main.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/voice_duplex-e071c9ec2ad5be2a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/direct_transport.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/direct_transport-08acc0f9d1143390)
+
+running 7 tests
+test auto_mode_falls_back_to_hairpin_when_minting_fails ... ok
+test default_gemini_stays_on_hairpin_even_when_direct_is_supported ... ok
+test direct_sessions_expose_an_idempotent_tool_bridge_and_endpoint ... ok
+test direct_sessions_reject_websocket_media_upgrades ... ok
+test explicit_direct_preference_fails_when_minting_fails ... ok
+test gemini_direct_ws_mints_an_ephemeral_token ... ok
+test openai_direct_webrtc_mints_a_client_secret ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/duplex_e2e.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/duplex_e2e-9001432ebb1645c8)
+
+running 8 tests
+test concurrent_mock_sessions_are_isolated ... ok
+test consented_transcripts_are_stored_and_exported ... ok
+test explicit_session_end_blocks_resume ... ok
+test mock_provider_streams_audio_and_supports_barge_in ... ok
+test rejected_tool_calls_are_not_executed ... ok
+test sessions_resume_with_a_signed_resume_token ... ok
+test tool_calls_require_approval_then_execute_server_side ... ok
+test transcript_storage_requires_consent_when_configured ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/gemini_live_smoke.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/gemini_live_smoke-b0c5c372fa8045f7)
+
+running 1 test
+test gemini_live_free_tier_smoke ... ignored, requires a Gemini API key and VOICE_DUPLEX_GEMINI_SAMPLE_PCM
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/local_models_benchmark.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/local_models_benchmark-09937110d54e0b0e)
+
+running 1 test
+test local_pipeline_latency_benchmark ... ignored, requires the configured local STT, LLM, and TTS services
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/local_models_smoke.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/local_models_smoke-1b00468251d74496)
+
+running 1 test
+test local_models_end_to_end_smoke ... ignored, requires the configured local STT, LLM, and TTS services
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/persistence_e2e.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/persistence_e2e-82af1a3d56bdc8db)
+
+running 1 test
+test sessions_and_usage_are_persisted_to_sqlite ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/store_contract.rs (/private/tmp/relaydb-voice-duplex-integration/target/debug/deps/store_contract-34c7d2f8658e04ae)
+
+running 14 tests
+test durable_operation_timings ... ignored, run against the disposable contract service
+test forget_audio_preference ... ignored, run after seed_audio_preference on the same development partition
+test independent_tenant_cannot_read_primary_session ... ignored, uses a second independently authorized partition
+test memory_correction_and_forgetting ... ignored, run with a fresh graph-capable RelayDB test service
+test memory_store_satisfies_the_contract ... ok
+test postcall_fixture ... ignored, requires the disposable workflow-enabled test service
+test postgres_store_satisfies_the_contract ... ignored, requires VOICE_DUPLEX_TEST_POSTGRES_URL
+test relaydb_recovered_contract_state ... ignored, run through scripts/test-relaydb-store.py
+test relaydb_rejects_misbound_credential ... ignored, run with a credential outside the configured tenant or partition
+test relaydb_rejects_revoked_credential ... ignored, run through scripts/test-relaydb-store.py
+test relaydb_store_satisfies_the_contract ... ignored, requires an empty, tenant-scoped RelayDB test partition
+test seed_audio_preference ... ignored, requires a fresh development partition
+test sqlite_store_satisfies_the_contract ... ok
+test unsupported_database_urls_are_rejected ... ok
+
+test result: ok. 3 passed; 0 failed; 11 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests voice_duplex
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

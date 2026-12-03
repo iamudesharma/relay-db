@@ -1,0 +1,2 @@
+{"budget":268435456,"corpus":"uniform-synthetic","count":100000,"dim":1536,"ef_construction":64,"event":"configuration","m":12,"queries":16,"reservation":627109488}
+{"admitted":false,"budget":268435456,"event":"admission","reason":"index memory budget","reservation":627109488}

@@ -1,0 +1,835 @@
+{
+  "native": {
+    "cases": {
+      "delete-1": {
+        "ack_p95_ms": 7.234125,
+        "ack_total_ms": 7.234125,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "delete-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.064042
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "delete-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.053417
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 435,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776830,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 157.266917,
+          "query_p50_ms": 31.64675,
+          "query_p95_ms": 38.855334,
+          "query_p99_ms": 39.567375,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43012844,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 4484.631584,
+          "query_p50_ms": 27.850083499999997,
+          "query_p95_ms": 35.794875,
+          "query_p99_ms": 43.089166,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "insert-1": {
+        "ack_p95_ms": 10.30425,
+        "ack_total_ms": 10.30425,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "insert-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.055916
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "insert-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0665830000003
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 429,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776401,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 160.044375,
+          "query_p50_ms": 28.859979000000003,
+          "query_p95_ms": 41.603834,
+          "query_p99_ms": 42.138667,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 4390.7564170000005,
+          "query_p50_ms": 28.139479,
+          "query_p95_ms": 34.723584,
+          "query_p99_ms": 36.552042,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-10": {
+        "ack_p95_ms": 10.808292,
+        "ack_total_ms": 10.808292,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-10",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0513340000002
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-10",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.073458
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 803,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7777198,
+          "p95_scanned_candidates": 16911,
+          "publication_ms": 157.380375,
+          "query_p50_ms": 29.195375,
+          "query_p95_ms": 40.452792,
+          "query_p99_ms": 43.704333,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42998759,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8040698,
+          "p95_scanned_candidates": 17558,
+          "publication_ms": 4422.062792000001,
+          "query_p50_ms": 30.285479,
+          "query_p95_ms": 37.544584,
+          "query_p99_ms": 49.749666999999995,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-100": {
+        "ack_p95_ms": 7.755166,
+        "ack_total_ms": 43.74275,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-100",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.04375
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-100",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.052584
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4453,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8045151,
+          "p95_scanned_candidates": 17658,
+          "publication_ms": 152.659833,
+          "query_p50_ms": 32.8125205,
+          "query_p95_ms": 40.304208,
+          "query_p99_ms": 49.806708,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42970454,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8022194,
+          "p95_scanned_candidates": 17582,
+          "publication_ms": 4267.856625,
+          "query_p50_ms": 32.075,
+          "query_p95_ms": 35.997041,
+          "query_p99_ms": 36.18375,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 7
+      },
+      "mixed-1000": {
+        "ack_p95_ms": 7.339208,
+        "ack_total_ms": 385.573582,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0400410000002
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0442500000001
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 4366.404708,
+          "query_p50_ms": 33.841229,
+          "query_p95_ms": 40.805667,
+          "query_p99_ms": 42.755916,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 4337.379875,
+          "query_p50_ms": 32.7737295,
+          "query_p95_ms": 39.383041,
+          "query_p99_ms": 39.9775,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 63
+      },
+      "successive-30-a": {
+        "ack_p95_ms": 6.9393329999999995,
+        "ack_total_ms": 13.790833,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "successive-30-a",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0469999999998
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 1614,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8888455,
+          "p95_scanned_candidates": 19745,
+          "publication_ms": 150.23429199999998,
+          "query_p50_ms": 34.3554995,
+          "query_p95_ms": 41.318917,
+          "query_p99_ms": 44.399833,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-b": {
+        "ack_p95_ms": 10.815708,
+        "ack_total_ms": 15.893542,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "successive-30-b",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0394579999997
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 2834,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8889675,
+          "p95_scanned_candidates": 19775,
+          "publication_ms": 155.570416,
+          "query_p50_ms": 34.4389375,
+          "query_p95_ms": 41.976541,
+          "query_p99_ms": 43.593291,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-c": {
+        "ack_p95_ms": 9.808417,
+        "ack_total_ms": 16.040834,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "successive-30-c",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.047834
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4054,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8890895,
+          "p95_scanned_candidates": 19805,
+          "publication_ms": 154.73141600000002,
+          "query_p50_ms": 36.889021,
+          "query_p95_ms": 52.489208000000005,
+          "query_p99_ms": 55.788292000000006,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "update-1": {
+        "ack_p95_ms": 7.070333,
+        "ack_total_ms": 7.070333,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "update-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0503749999998
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "update-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0430420000002
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 432,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776827,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 160.417833,
+          "query_p50_ms": 31.205687500000003,
+          "query_p95_ms": 36.210834,
+          "query_p99_ms": 41.385999999999996,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 4484.070625,
+          "query_p50_ms": 28.503917,
+          "query_p95_ms": 37.440791000000004,
+          "query_p99_ms": 38.677667,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      }
+    },
+    "native_reservations": {
+      "codec": "disk_ivf_int8",
+      "event": "native_reservations",
+      "index_work_current_bytes": 0,
+      "index_work_peak_bytes": 29460992,
+      "peak_bytes": 70127144
+    },
+    "reopen": {
+      "event": "mutation_reopen",
+      "ready_ms": 52.721167,
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 67108864,
+          "max_records": 101000,
+          "metric": "cosine",
+          "model": "esci-multilingual-e5-small",
+          "model_version": "1",
+          "source": "vectors",
+          "vector_storage": "disk_ivf_int8"
+        },
+        "indexed_watermark": "0c59ce07997e4ec4280329cad8eb19f5-101203",
+        "persistent_bytes": 42934439,
+        "ready": true,
+        "records": 100003,
+        "retained_bytes": 0,
+        "source_watermark": "0c59ce07997e4ec4280329cad8eb19f5-101203",
+        "vectors": 100003
+      },
+      "verify_ms": 137.26445800000002
+    },
+    "unchanged_expected_rankings": 144,
+    "unchanged_ordered_rankings": 144,
+    "unchanged_recall_32_probes": 0.95
+  },
+  "sqlite": {
+    "cases": {
+      "delete-1": {
+        "ack_p95_ms": 1.132583,
+        "ack_total_ms": 1.132583,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "delete-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0545829999999
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "delete-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.04575
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 437,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776832,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 158.10870899999998,
+          "query_p50_ms": 32.343791499999995,
+          "query_p95_ms": 43.264207999999996,
+          "query_p99_ms": 43.437875,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43012844,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 5720.417792,
+          "query_p50_ms": 29.586333000000003,
+          "query_p95_ms": 38.199875,
+          "query_p99_ms": 41.289041999999995,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "insert-1": {
+        "ack_p95_ms": 1.282334,
+        "ack_total_ms": 1.282334,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "insert-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.05625
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "insert-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.049792
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 431,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776403,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 158.397834,
+          "query_p50_ms": 29.828771000000003,
+          "query_p95_ms": 43.057667,
+          "query_p99_ms": 51.797250000000005,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 6308.030084,
+          "query_p50_ms": 30.4395415,
+          "query_p95_ms": 36.677541,
+          "query_p99_ms": 38.606916999999996,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-10": {
+        "ack_p95_ms": 1.66075,
+        "ack_total_ms": 1.66075,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-10",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.052458
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-10",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0524999999998
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 805,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7777200,
+          "p95_scanned_candidates": 16911,
+          "publication_ms": 164.234959,
+          "query_p50_ms": 30.7150215,
+          "query_p95_ms": 36.89575,
+          "query_p99_ms": 38.698417,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42998759,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8040698,
+          "p95_scanned_candidates": 17558,
+          "publication_ms": 5894.44825,
+          "query_p50_ms": 31.474625000000003,
+          "query_p95_ms": 39.305125000000004,
+          "query_p99_ms": 42.942625,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 1
+      },
+      "mixed-100": {
+        "ack_p95_ms": 2.6381669999999997,
+        "ack_total_ms": 9.388458,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-100",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0688750000002
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-100",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0636670000001
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4455,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8045153,
+          "p95_scanned_candidates": 17658,
+          "publication_ms": 160.11558300000002,
+          "query_p50_ms": 37.22702100000001,
+          "query_p95_ms": 47.322042,
+          "query_p99_ms": 47.620208999999996,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42970454,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8022194,
+          "p95_scanned_candidates": 17582,
+          "publication_ms": 6959.237667,
+          "query_p50_ms": 34.33081249999999,
+          "query_p95_ms": 51.813417,
+          "query_p99_ms": 55.505334000000005,
+          "recall_at_10": 0.9458333333333333,
+          "successful": 24
+        },
+        "transactions": 7
+      },
+      "mixed-1000": {
+        "ack_p95_ms": 2.247833,
+        "ack_total_ms": 80.349995,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0500419999998
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "mixed-1000",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0444590000002
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 5941.466834,
+          "query_p50_ms": 36.733853999999994,
+          "query_p95_ms": 48.507834,
+          "query_p99_ms": 54.351499999999994,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 42930385,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8886841,
+          "p95_scanned_candidates": 19715,
+          "publication_ms": 5939.352083,
+          "query_p50_ms": 34.575582999999995,
+          "query_p95_ms": 40.737125,
+          "query_p99_ms": 41.939416,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 63
+      },
+      "successive-30-a": {
+        "ack_p95_ms": 4.594791,
+        "ack_total_ms": 6.0166249999999994,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "successive-30-a",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.062417
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 1616,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8888457,
+          "p95_scanned_candidates": 19745,
+          "publication_ms": 163.126334,
+          "query_p50_ms": 36.212333,
+          "query_p95_ms": 45.040625,
+          "query_p99_ms": 45.15904200000001,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-b": {
+        "ack_p95_ms": 1.837375,
+        "ack_total_ms": 2.873042,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "successive-30-b",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0737499999998
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 2836,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8889677,
+          "p95_scanned_candidates": 19775,
+          "publication_ms": 151.93870800000002,
+          "query_p50_ms": 38.482,
+          "query_p95_ms": 51.652834,
+          "query_p99_ms": 52.669374999999995,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "successive-30-c": {
+        "ack_p95_ms": 1.698333,
+        "ack_total_ms": 2.814083,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "successive-30-c",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.065208
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 4056,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 8890897,
+          "p95_scanned_candidates": 19805,
+          "publication_ms": 155.45008399999998,
+          "query_p50_ms": 37.435604,
+          "query_p95_ms": 45.220499999999994,
+          "query_p99_ms": 48.290375000000004,
+          "recall_at_10": 0.9625,
+          "successful": 24
+        },
+        "transactions": 2
+      },
+      "update-1": {
+        "ack_p95_ms": 1.196625,
+        "ack_total_ms": 1.196625,
+        "concurrent": {
+          "normal": {
+            "arm": "normal",
+            "case": "update-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0822500000002
+          },
+          "release_then_full": {
+            "arm": "release_then_full",
+            "case": "update-1",
+            "error": "GraphOverload(Deadline)",
+            "event": "mutation_concurrent_query",
+            "ms": 2000.0833340000001
+          }
+        },
+        "normal": {
+          "derived_published_bytes": 434,
+          "incremental": true,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776829,
+          "p95_scanned_candidates": 16902,
+          "publication_ms": 156.86054199999998,
+          "query_p50_ms": 33.045666999999995,
+          "query_p95_ms": 43.411958,
+          "query_p99_ms": 55.102542,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "release_then_full": {
+          "derived_published_bytes": 43013267,
+          "incremental": false,
+          "ivf_queries": 24,
+          "offered": 24,
+          "p95_logical_candidate_bytes": 7776395,
+          "p95_scanned_candidates": 16901,
+          "publication_ms": 5904.472041,
+          "query_p50_ms": 30.851562,
+          "query_p95_ms": 38.124875,
+          "query_p99_ms": 44.655834,
+          "recall_at_10": 0.95,
+          "successful": 24
+        },
+        "transactions": 1
+      }
+    },
+    "reopen": {
+      "event": "mutation_reopen",
+      "ready_ms": 13.252417000000001,
+      "state": {
+        "definition": {
+          "dimensions": 384,
+          "hnsw": {
+            "ef_construction": 64,
+            "m": 12
+          },
+          "max_index_bytes": 67108864,
+          "max_records": 101000,
+          "metric": "cosine",
+          "model": "esci-multilingual-e5-small",
+          "model_version": "1",
+          "source": "vectors",
+          "vector_storage": "disk_ivf_int8"
+        },
+        "indexed_watermark": "e557bf3370702f91f9465119056a3f88-101203",
+        "persistent_bytes": 42934441,
+        "ready": true,
+        "records": 100003,
+        "retained_bytes": 0,
+        "source_watermark": "e557bf3370702f91f9465119056a3f88-101203",
+        "vectors": 100003
+      },
+      "verify_ms": 138.66079200000001
+    },
+    "unchanged_expected_rankings": 144,
+    "unchanged_ordered_rankings": 144,
+    "unchanged_recall_32_probes": 0.95
+  }
+}

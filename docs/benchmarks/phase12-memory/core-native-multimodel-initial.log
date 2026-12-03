@@ -1,0 +1,14 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0382]: use of moved value: `db`
+   --> crates/relay-core/tests/phase12_persistent_memory.rs:172:9
+    |
+ 65 |         let db = Database::open(options(&dir.path().join("live"), native))
+    |             -- move occurs because `db` has type `Database`, which does not implement the `Copy` trait
+...
+171 |         db.backup(backup.clone()).await.unwrap();
+    |         -- value moved here
+172 |         db.close().await.unwrap();
+    |         ^^ value used here after move
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `relay-core` (test "phase12_persistent_memory") due to 1 previous error

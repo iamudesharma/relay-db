@@ -1,0 +1,102 @@
+{
+  "command": [
+    "/Users/udesh/Documents/Code/relay-db/target/phase15-frozen/phase15_memory_scale",
+    "sqlite",
+    "100000"
+  ],
+  "exit": 0,
+  "seconds": 124.1529028750083,
+  "binary_sha256": "9a4be018c84b58ece3a9789a6abad8cfcbc00b1dc955c07c03db4271f763d11a",
+  "capture_sha256": "aefaf838494a2e4ed5d80270f32f8a86b378362e73b874080fa59a8c55e0c6d6",
+  "driver_sha256": "81abbb8e38f74df64ba728ce6deccb8fc9c496597ed2f24edb299ccedcc25eb5",
+  "max_rss_bytes": 15466496,
+  "cpu_user": 34.71095,
+  "cpu_system": 84.352693,
+  "block_reads": 0,
+  "block_writes": 0,
+  "plans": [
+    {
+      "rows": 1000,
+      "kind": "subject",
+      "queries": 24,
+      "exact_top1": 24,
+      "complete": 24,
+      "p95_ms": 0.113583,
+      "max_bytes": 660
+    },
+    {
+      "rows": 1000,
+      "kind": "lexical",
+      "queries": 24,
+      "exact_top1": 24,
+      "complete": 24,
+      "p95_ms": 0.776792,
+      "max_bytes": 692
+    },
+    {
+      "rows": 10000,
+      "kind": "subject",
+      "queries": 24,
+      "exact_top1": 24,
+      "complete": 24,
+      "p95_ms": 0.109583,
+      "max_bytes": 660
+    },
+    {
+      "rows": 10000,
+      "kind": "lexical",
+      "queries": 24,
+      "exact_top1": 24,
+      "complete": 24,
+      "p95_ms": 0.7060420000000001,
+      "max_bytes": 692
+    },
+    {
+      "rows": 100000,
+      "kind": "subject",
+      "queries": 24,
+      "exact_top1": 24,
+      "complete": 24,
+      "p95_ms": 0.22616699999999998,
+      "max_bytes": 660
+    },
+    {
+      "rows": 100000,
+      "kind": "lexical",
+      "queries": 24,
+      "exact_top1": 24,
+      "complete": 24,
+      "p95_ms": 0.827458,
+      "max_bytes": 692
+    }
+  ],
+  "seed": [
+    {
+      "event": "insert",
+      "inserted": 999,
+      "rows": 1000,
+      "seconds": 0.317785
+    },
+    {
+      "event": "insert",
+      "inserted": 9000,
+      "rows": 10000,
+      "seconds": 7.457901
+    },
+    {
+      "event": "insert",
+      "inserted": 90000,
+      "rows": 100000,
+      "seconds": 116.039253542
+    }
+  ],
+  "recovery": {
+    "authorization": true,
+    "event": "recovery",
+    "forgotten": true,
+    "history": [
+      2,
+      1
+    ]
+  }
+}

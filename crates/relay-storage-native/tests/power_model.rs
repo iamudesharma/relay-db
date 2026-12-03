@@ -1,12 +1,113 @@
 use std::{
     io,
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, mpsc},
+    thread,
+    time::{Duration, Instant},
 };
 
-use relay_storage_native::{CommitOptions, Config, Engine, Error, Vfs, WriteBatch};
+use relay_storage_native::{
+    CheckpointSchedule, CommitOptions, Config, Engine, Error, MemoryBudget, MemoryClass,
+    PreparedTransaction, Vfs, WriteBatch,
+};
+
+#[test]
+fn commit_without_page_images_reserves_wal_staging_through_the_append() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let budget = Arc::new(MemoryBudget::new(16 << 20));
+    let engine = Engine::open_with_vfs(
+        data,
+        wal.clone(),
+        Config {
+            cache_pages: 32,
+            memory_budget: Some(budget.clone()),
+            ..Config::default()
+        },
+    )
+    .unwrap();
+    let (entered, release) = wal.pause_next_write();
+    let sequence = engine.sequence();
+    thread::scope(|threads| {
+        let commit = threads.spawn(|| {
+            let mut batch = WriteBatch::new();
+            batch.delete(b"absent".as_slice());
+            engine.commit(batch, CommitOptions::default()).unwrap();
+        });
+        entered.recv_timeout(Duration::from_secs(5)).unwrap();
+        let staging = budget
+            .breakdown()
+            .classes
+            .into_iter()
+            .find(|usage| usage.class == MemoryClass::WalStaging)
+            .unwrap();
+        release.send(()).unwrap();
+        commit.join().unwrap();
+        assert!(staging.reserved >= 48);
+    });
+    assert_eq!(engine.working_set().tree_writes.page_images, 0);
+    assert_eq!(engine.sequence(), sequence + 1);
+}
+
+#[test]
+fn coalesced_dirty_images_keep_snapshot_and_replay_acknowledged_values() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let mut schedule = CheckpointSchedule::foreground_aware(1);
+    schedule.coalesce_dirty = true;
+    let config = Config {
+        dirty_cache_pages: 8,
+        checkpoint_bytes: u64::MAX,
+        checkpoint_transactions: u64::MAX,
+        checkpoint_schedule: schedule,
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    let mutate = |value| {
+        let mut batch = WriteBatch::new();
+        for key in 0u8..32 {
+            batch.put([key], vec![value; 400]);
+        }
+        engine.commit(batch, CommitOptions::default()).unwrap();
+    };
+    mutate(1);
+    let old = engine.snapshot();
+    for value in 2..=10 {
+        mutate(value);
+    }
+    assert_eq!(old.get(&[31]).unwrap(), Some(vec![1; 400]));
+    assert_eq!(engine.checkpoint_stats().idle_writeback_pages, 0);
+    assert!(engine.checkpoint_stats().pressure_writeback_pages > 0);
+    assert!(engine.working_set().tree_writes.local_page_edits > 0);
+    drop(old);
+    drop(engine);
+    data.crash();
+    wal.crash();
+    let reopened = Engine::open_with_vfs(data, wal, config).unwrap();
+    assert_eq!(reopened.get(&[31]).unwrap(), Some(vec![10; 400]));
+}
 
 #[derive(Default)]
-struct Disk(Mutex<DiskState>);
+struct Disk {
+    state: Mutex<DiskState>,
+    trace: Option<(FileKind, Arc<Mutex<Vec<Action>>>)>,
+    next_write_gate: Mutex<Option<(mpsc::Sender<()>, mpsc::Receiver<()>)>>,
+}
+
+#[derive(Clone, Copy)]
+enum FileKind {
+    Data,
+    Wal,
+}
+
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+enum Action {
+    TreeWrite,
+    FreeListWrite,
+    MetadataWrite,
+    DataSync,
+    WalReset,
+    WalSync,
+}
 
 #[derive(Default)]
 struct DiskState {
@@ -16,8 +117,15 @@ struct DiskState {
 }
 
 impl Disk {
+    fn pause_next_write(&self) -> (mpsc::Receiver<()>, mpsc::Sender<()>) {
+        let (notify, started) = mpsc::channel();
+        let (release, resume) = mpsc::channel();
+        *self.next_write_gate.lock().unwrap() = Some((notify, resume));
+        (started, release)
+    }
+
     fn crash(&self) {
-        let mut state = self.0.lock().unwrap();
+        let mut state = self.state.lock().unwrap();
         state.volatile = state.durable.clone();
         state.fail_sync = None;
     }
@@ -27,14 +135,14 @@ impl Disk {
     }
 
     fn fail_sync_after(&self, successful_syncs: usize, persists: bool) {
-        self.0.lock().unwrap().fail_sync = Some((successful_syncs, persists));
+        self.state.lock().unwrap().fail_sync = Some((successful_syncs, persists));
     }
 }
 
 impl Vfs for Disk {
     fn read_at(&self, offset: u64, buffer: &mut [u8]) -> io::Result<()> {
         let start = offset as usize;
-        let state = self.0.lock().unwrap();
+        let state = self.state.lock().unwrap();
         let bytes = state
             .volatile
             .get(start..start + buffer.len())
@@ -44,18 +152,39 @@ impl Vfs for Disk {
     }
 
     fn write_at(&self, offset: u64, buffer: &[u8]) -> io::Result<()> {
-        let mut state = self.0.lock().unwrap();
+        let gate = self.next_write_gate.lock().unwrap().take();
+        if let Some((notify, resume)) = gate {
+            notify.send(()).unwrap();
+            resume.recv_timeout(Duration::from_secs(5)).unwrap();
+        }
+        let mut state = self.state.lock().unwrap();
         let start = offset as usize;
         let end = start + buffer.len();
         if state.volatile.len() < end {
             state.volatile.resize(end, 0);
         }
         state.volatile[start..end].copy_from_slice(buffer);
+        if let Some((FileKind::Data, trace)) = &self.trace {
+            let mut events = trace.lock().unwrap();
+            for page in buffer.chunks_exact(relay_storage_native::PAGE_SIZE) {
+                events.push(match page[4] {
+                    1 => Action::MetadataWrite,
+                    2 => Action::FreeListWrite,
+                    _ => Action::TreeWrite,
+                });
+            }
+        }
         Ok(())
     }
 
     fn sync_all(&self) -> io::Result<()> {
-        let mut state = self.0.lock().unwrap();
+        if let Some((kind, trace)) = &self.trace {
+            trace.lock().unwrap().push(match kind {
+                FileKind::Data => Action::DataSync,
+                FileKind::Wal => Action::WalSync,
+            });
+        }
+        let mut state = self.state.lock().unwrap();
         let fails = match state.fail_sync {
             Some((0, persists)) => {
                 state.fail_sync = None;
@@ -77,11 +206,20 @@ impl Vfs for Disk {
     }
 
     fn len(&self) -> io::Result<u64> {
-        Ok(self.0.lock().unwrap().volatile.len() as u64)
+        Ok(self.state.lock().unwrap().volatile.len() as u64)
     }
 
     fn truncate(&self, length: u64) -> io::Result<()> {
-        self.0.lock().unwrap().volatile.resize(length as usize, 0);
+        if let Some((FileKind::Wal, trace)) = &self.trace
+            && length == 0
+        {
+            trace.lock().unwrap().push(Action::WalReset);
+        }
+        self.state
+            .lock()
+            .unwrap()
+            .volatile
+            .resize(length as usize, 0);
         Ok(())
     }
 }
@@ -141,41 +279,516 @@ fn acknowledged_data_survives_when_unsynchronized_bytes_are_lost() {
 
 #[test]
 fn crash_at_each_checkpoint_barrier_preserves_acknowledged_state() {
-    for stage in 0..4 {
-        for persists in [false, true] {
-            let data = Arc::new(Disk::default());
-            let wal = Arc::new(Disk::default());
-            let engine =
-                Engine::open_with_vfs(data.clone(), wal.clone(), Config::default()).unwrap();
-            for version in 1..=3 {
-                let mut batch = WriteBatch::new();
-                for key in 0..32u8 {
-                    batch.put([key], vec![version; 400]);
+    #[derive(Clone, Copy, Debug)]
+    enum Barrier {
+        ImagesAndFreeList,
+        Metadata,
+        TailTruncation,
+        WalReset,
+    }
+    for barrier in [
+        Barrier::ImagesAndFreeList,
+        Barrier::Metadata,
+        Barrier::TailTruncation,
+        Barrier::WalReset,
+    ] {
+        for during_recovery in [false, true] {
+            for persists in [false, true] {
+                let case = format!("{barrier:?}, recovery={during_recovery}, persists={persists}");
+                let data = Arc::new(Disk::default());
+                let wal = Arc::new(Disk::default());
+                let config = Config {
+                    dirty_cache_pages: 64,
+                    ..Config::default()
+                };
+                let open = || Engine::open_with_vfs(data.clone(), wal.clone(), config.clone());
+                let engine = open().unwrap();
+                for version in 1..=4u8 {
+                    let mut batch = WriteBatch::new();
+                    for key in 0..32u8 {
+                        batch.put([key], vec![version; 400]);
+                    }
+                    engine.commit(batch, CommitOptions::default()).unwrap();
+                    if version == 2 {
+                        engine.checkpoint().unwrap(); // Publish a previous, nonempty freelist.
+                    }
                 }
-                engine.commit(batch, CommitOptions::default()).unwrap();
-            }
-            assert!(engine.stats().free_pages > 1);
-            if stage < 3 {
-                data.fail_sync_after(stage, persists);
-            } else {
-                wal.fail_next_sync(persists);
-            }
-            assert!(
-                matches!(engine.checkpoint(), Err(Error::Io(_))),
-                "stage {stage}"
-            );
-            drop(engine);
-            data.crash();
-            wal.crash();
-            let reopened = Engine::open_with_vfs(data, wal, Config::default()).unwrap();
-            assert_eq!(reopened.sequence(), 3, "stage {stage}");
-            for key in 0..32u8 {
+                assert!(engine.stats().free_pages > 1);
+                let arm_fault = || match barrier {
+                    Barrier::ImagesAndFreeList => data.fail_next_sync(persists),
+                    Barrier::Metadata => data.fail_sync_after(1, persists),
+                    Barrier::TailTruncation => {
+                        // Model an unreachable partial page beyond the allocator high-water mark.
+                        data.write_at(256 * relay_storage_native::PAGE_SIZE as u64, &[0xaa])
+                            .unwrap();
+                        data.sync_all().unwrap();
+                        data.fail_sync_after(2, persists);
+                    }
+                    Barrier::WalReset => wal.fail_next_sync(persists),
+                };
+                if during_recovery {
+                    // Stop the writer with a complete, uncheckpointed WAL.
+                    wal.fail_next_sync(false);
+                    let mut unacknowledged = WriteBatch::new();
+                    unacknowledged.put(b"uncertain", b"lost");
+                    assert!(matches!(
+                        engine.commit(unacknowledged, CommitOptions::default()),
+                        Err(Error::Io(_))
+                    ));
+                    drop(engine);
+                    data.crash();
+                    wal.crash();
+                    arm_fault();
+                    assert!(matches!(open(), Err(Error::Io(_))), "{case}");
+                } else {
+                    arm_fault();
+                    assert!(matches!(engine.checkpoint(), Err(Error::Io(_))), "{case}");
+                    drop(engine);
+                }
+                data.crash();
+                wal.crash();
+                let reopened = open().unwrap();
                 assert_eq!(
-                    reopened.get(&[key]).unwrap(),
-                    Some(vec![3; 400]),
-                    "stage {stage}"
+                    data.len().unwrap() % relay_storage_native::PAGE_SIZE as u64,
+                    0,
+                    "{case}"
                 );
+                assert_eq!(reopened.sequence(), 4, "{case}");
+                assert_eq!(reopened.get(b"uncertain").unwrap(), None, "{case}");
+                for key in 0..32u8 {
+                    assert_eq!(reopened.get(&[key]).unwrap(), Some(vec![4; 400]), "{case}");
+                }
             }
         }
     }
+}
+
+#[test]
+fn wal_backed_pages_remain_pinned_and_recover_after_interrupted_flush() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let config = Config {
+        dirty_cache_pages: 64,
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    let initialized = data.len().unwrap();
+    let mut batch = WriteBatch::new();
+    batch.put(b"key", vec![1; 8192]);
+    engine.commit(batch, CommitOptions::default()).unwrap();
+    assert_eq!(data.len().unwrap(), initialized);
+    let pinned = engine.snapshot();
+    for version in 2..=8 {
+        let mut batch = WriteBatch::new();
+        batch.put(b"key", vec![version; 8192]);
+        engine.commit(batch, CommitOptions::default()).unwrap();
+    }
+    assert_eq!(pinned.get(b"key").unwrap(), Some(vec![1; 8192]));
+    assert_eq!(engine.get(b"key").unwrap(), Some(vec![8; 8192]));
+    drop(pinned);
+    data.fail_next_sync(false);
+    assert!(engine.checkpoint().is_err());
+    drop(engine);
+    data.crash();
+    wal.crash();
+    let recovered = Engine::open_with_vfs(data, wal, config).unwrap();
+    assert_eq!(recovered.sequence(), 8);
+    assert_eq!(recovered.get(b"key").unwrap(), Some(vec![8; 8192]));
+}
+
+#[test]
+fn recovery_under_original_budget_streams_a_log_larger_than_that_budget() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let budget = Arc::new(relay_storage_native::MemoryBudget::new(128 * 1024));
+    let config = Config {
+        memory_budget: Some(budget.clone()),
+        cache_pages: 16,
+        checkpoint_transactions: 8192,
+        ..Default::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    for value in 0..128u8 {
+        let mut batch = WriteBatch::new();
+        batch.put(b"key", [value]);
+        engine.commit(batch, CommitOptions::default()).unwrap();
+    }
+    assert!(wal.len().unwrap() > 3 * budget.capacity() as u64);
+    wal.fail_next_sync(false);
+    let mut uncertain = WriteBatch::new();
+    uncertain.put(b"key", [255]);
+    assert!(engine.commit(uncertain, CommitOptions::default()).is_err());
+    drop(engine);
+    data.crash();
+    wal.crash();
+    let recovered = Engine::open_with_vfs(data, wal, config).unwrap();
+    assert_eq!(recovered.sequence(), 128);
+    assert_eq!(recovered.get(b"key").unwrap().unwrap(), [127]);
+    assert!(budget.peak_reserved() <= budget.capacity());
+}
+
+#[test]
+fn checkpoint_covers_data_and_freelist_before_metadata_and_wal_reset() {
+    use Action::*;
+    for versions in [1, 21] {
+        let trace = Arc::new(Mutex::new(Vec::new()));
+        let disk = |kind| {
+            Arc::new(Disk {
+                trace: Some((kind, trace.clone())),
+                ..Disk::default()
+            })
+        };
+        let data = disk(FileKind::Data);
+        let wal = disk(FileKind::Wal);
+        let config = Config {
+            dirty_cache_pages: 64,
+            ..Default::default()
+        };
+        let db = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+        let write = |version: u8| {
+            let mut batch = WriteBatch::new();
+            batch.put(b"pinned", [version]);
+            db.commit(batch, CommitOptions::default()).unwrap();
+        };
+        write(0);
+        let pinned = db.snapshot();
+        for version in 1..versions {
+            write(version);
+        }
+        let retained = db.stats().snapshot_retained_pages;
+        assert_eq!(retained, usize::from(versions - 1));
+        let (before_data, before_wal) = db.file_io_stats();
+        trace.lock().unwrap().clear();
+        db.checkpoint().unwrap();
+        let (after_data, after_wal) = db.file_io_stats();
+        let mut events = trace.lock().unwrap().clone();
+        assert_eq!(events.iter().filter(|&&e| e == MetadataWrite).count(), 2);
+        events.dedup(); // Collapse adjacent page writes, preserving cross-file order.
+        let mut expected = vec![TreeWrite];
+        if retained != 0 {
+            expected.push(FreeListWrite);
+        }
+        expected.extend([DataSync, MetadataWrite, DataSync, WalReset, WalSync]);
+        let syncs = (
+            after_data.syncs - before_data.syncs,
+            after_wal.syncs - before_wal.syncs,
+        );
+        assert_eq!(
+            events, expected,
+            "{retained} pinned IDs; observed (data,WAL) syncs {syncs:?}"
+        );
+        assert_eq!(syncs, (2, 1));
+        assert_eq!(db.stats().free_pages, 0);
+        assert_eq!(pinned.get(b"pinned").unwrap(), Some(vec![0]));
+        drop(pinned);
+        assert_eq!(db.stats().free_pages, retained);
+        drop(db);
+        data.crash();
+        wal.crash();
+        let recovered = Engine::open_with_vfs(data, wal, config).unwrap();
+        assert_eq!(recovered.stats().free_pages, retained);
+        assert_eq!(recovered.get(b"pinned").unwrap(), Some(vec![versions - 1]));
+    }
+}
+
+fn await_checkpoint_work(mut occurred: impl FnMut() -> bool) {
+    let until = Instant::now() + Duration::from_secs(2);
+    while !occurred() {
+        assert!(Instant::now() < until, "checkpoint work did not arrive");
+        thread::yield_now();
+    }
+}
+
+#[test]
+fn idle_writeback_is_bounded_and_acknowledged_values_replay_if_it_is_lost() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let config = Config {
+        dirty_cache_pages: 8,
+        checkpoint_schedule: CheckpointSchedule {
+            idle_writeback_pages: 2,
+            ..CheckpointSchedule::default()
+        },
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    let write = |value| {
+        let mut batch = WriteBatch::new();
+        batch.put(b"key", [value]);
+        engine.commit(batch, CommitOptions::default()).unwrap();
+    };
+    write(1);
+    let pinned = engine.snapshot();
+    let initial_vfs = engine.file_io_stats().0;
+    for value in 2..=5 {
+        write(value);
+    }
+    await_checkpoint_work(|| engine.checkpoint_stats().idle_writeback_batches == 1);
+    let metrics = engine.checkpoint_stats();
+    assert_eq!(metrics.idle_writeback_pages, 2);
+    assert_eq!(metrics.completed, 0);
+    let working = engine.working_set();
+    assert_eq!(working.retired_pages, 4);
+    assert_eq!(working.dirty_cache_pages, 3);
+    assert_eq!(working.checkpoint_frontier, 0);
+    assert!(working.local_wal_bytes > 0);
+    assert_eq!(engine.file_io_stats().0.syncs, initial_vfs.syncs);
+    assert_eq!(
+        engine.file_io_stats().0.write_bytes - initial_vfs.write_bytes,
+        2 * relay_storage_native::PAGE_SIZE as u64,
+    );
+    assert_eq!(pinned.get(b"key").unwrap().unwrap(), [1]);
+    assert_eq!(engine.get(b"key").unwrap().unwrap(), [5]);
+    drop(pinned);
+
+    // Keep WAL durable and discard the unsynchronized incremental data writes.
+    data.fail_next_sync(false);
+    assert!(engine.checkpoint().is_err());
+    drop(engine);
+    data.crash();
+    wal.crash();
+    let reopened = Engine::open_with_vfs(data, wal, config).unwrap();
+    assert_eq!(reopened.working_set().checkpoint_frontier, 5);
+    assert_eq!(reopened.get(b"key").unwrap().unwrap(), [5]);
+}
+
+#[test]
+fn local_wal_limit_backpressures_before_append_and_checkpoint_allows_retry() {
+    let config = Config {
+        dirty_cache_pages: 16,
+        checkpoint_bytes: u64::MAX,
+        checkpoint_transactions: u64::MAX,
+        checkpoint_schedule: CheckpointSchedule {
+            max_wal_bytes: Some(10_000),
+            ..CheckpointSchedule::default()
+        },
+        ..Config::default()
+    };
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let engine = Engine::open_with_vfs(data, wal.clone(), config).unwrap();
+    let write = |value| {
+        let mut batch = WriteBatch::new();
+        batch.put(b"key", [value]);
+        engine.commit(batch, CommitOptions::default())
+    };
+    write(1).unwrap();
+    let pinned = engine.snapshot();
+    write(2).unwrap();
+    let bytes = engine.working_set().local_wal_bytes;
+    assert!(bytes < 10_000);
+    assert!(matches!(write(3), Err(Error::Overloaded)));
+    await_checkpoint_work(|| engine.checkpoint_stats().completed == 1);
+    let metrics = engine.checkpoint_stats();
+    assert_eq!(metrics.forced, 1);
+    assert_eq!(metrics.write_refusals, 1);
+    assert_eq!(metrics.wal_reclaimed_bytes, bytes);
+    assert_eq!(metrics.checkpoint_pinned_pages, 1);
+    assert_eq!(engine.working_set().checkpoint_frontier, 2);
+    assert_eq!(wal.len().unwrap(), 0);
+    assert_eq!(engine.get(b"key").unwrap().unwrap(), [2]);
+    assert_eq!(write(3).unwrap().sequence, 3);
+    assert_eq!(pinned.get(b"key").unwrap().unwrap(), [1]);
+}
+
+#[test]
+fn a_soft_checkpoint_yields_to_queued_work_then_serves_the_frontier() {
+    let trace = Arc::new(Mutex::new(Vec::new()));
+    let disk = |kind| {
+        Arc::new(Disk {
+            trace: Some((kind, trace.clone())),
+            ..Disk::default()
+        })
+    };
+    let data = disk(FileKind::Data);
+    let wal = disk(FileKind::Wal);
+    let config = Config {
+        dirty_cache_pages: 8,
+        max_group_entries: 1,
+        checkpoint_transactions: 1,
+        checkpoint_schedule: CheckpointSchedule {
+            max_deferral: Duration::from_millis(5),
+            ..CheckpointSchedule::default()
+        },
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data, wal, config).unwrap();
+    trace.lock().unwrap().clear();
+    let requests = (1..=3)
+        .map(|version| {
+            PreparedTransaction::new(CommitOptions::default(), 2048, move |_| {
+                if version == 2 {
+                    thread::sleep(Duration::from_millis(10));
+                }
+                let mut batch = WriteBatch::new();
+                batch.put(b"key", [version]);
+                Ok(Some(batch))
+            })
+        })
+        .collect();
+    for (index, result) in engine
+        .commit_prepared_group(requests)
+        .into_iter()
+        .enumerate()
+    {
+        assert_eq!(result.unwrap().unwrap().sequence, (index + 1) as u64);
+    }
+    let events = trace.lock().unwrap();
+    assert_eq!(&events[..2], &[Action::WalSync, Action::WalSync]);
+    let barrier = events
+        .iter()
+        .position(|event| *event == Action::DataSync)
+        .unwrap();
+    assert!(barrier >= 2);
+    drop(events);
+    let metrics = engine.checkpoint_stats();
+    assert!(metrics.deferred_ns >= 5_000_000);
+    assert_eq!(metrics.foreground_requests_at_start, 1);
+    assert_eq!(engine.get(b"key").unwrap().unwrap(), [3]);
+}
+
+#[test]
+fn snapshot_release_discards_dirty_images_during_checkpoint_writeback() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let config = Config {
+        dirty_cache_pages: 16,
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    let write = |value| {
+        let mut batch = WriteBatch::new();
+        batch.put(b"key", [value]);
+        engine.commit(batch, CommitOptions::default()).unwrap();
+    };
+    write(0);
+    engine.checkpoint().unwrap();
+    write(1);
+    let old = engine.snapshot();
+    write(2);
+    write(3);
+    assert_eq!(engine.working_set().dirty_cache_pages, 3);
+    assert_eq!(old.get(b"key").unwrap().unwrap(), [1]);
+
+    data.fail_next_sync(false);
+    let (started, release) = data.pause_next_write();
+    thread::scope(|scope| {
+        let checkpoint = scope.spawn(|| engine.checkpoint());
+        started.recv_timeout(Duration::from_secs(5)).unwrap();
+        drop(old);
+        let dirty = engine.working_set().dirty_cache_pages;
+        release.send(()).unwrap();
+        assert!(checkpoint.join().unwrap().is_err());
+        assert_eq!(dirty, 1);
+    });
+    drop(engine);
+    data.crash();
+    wal.crash();
+    let recovered = Engine::open_with_vfs(data, wal, config).unwrap();
+    assert_eq!(recovered.get(b"key").unwrap().unwrap(), [3]);
+}
+
+#[test]
+fn rolling_key_windows_reuse_empty_leaf_and_branch_pages() {
+    const KEEP: u32 = 128;
+    const BATCH: u32 = 16;
+    const ROUNDS: u32 = 128;
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let config = Config {
+        dirty_cache_pages: 64,
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    let key = |scope, sequence| format!("{scope}-{sequence:06}").into_bytes();
+    let payload = vec![0x12; 512];
+    // The middle namespace keeps its own increasing keys below the last one.
+    // This also exercises separators around the deleted and surviving leaves.
+    let keep = ["a", "middle", "z"];
+    let mut plateau = 0;
+    for round in 0..ROUNDS {
+        let first = round * BATCH;
+        let mut batch = WriteBatch::new();
+        for scope in keep {
+            for sequence in first..first + BATCH {
+                batch.put(key(scope, sequence), payload.clone());
+                if sequence >= KEEP {
+                    batch.delete(key(scope, sequence - KEEP));
+                }
+            }
+        }
+        engine.commit(batch, CommitOptions::default()).unwrap();
+        if round == 31 {
+            engine.checkpoint().unwrap();
+            plateau = engine.stats().next_page;
+        }
+    }
+    engine.checkpoint().unwrap();
+    assert!(
+        engine.stats().next_page <= plateau + 16,
+        "retained page pool grew from {plateau} to {} with a constant live set",
+        engine.stats().next_page
+    );
+    drop(engine);
+    let reopened = Engine::open_with_vfs(data, wal, config).unwrap();
+    let rows = reopened.snapshot().range(None, None, 1000).unwrap();
+    let end = ROUNDS * BATCH;
+    let expected = keep
+        .into_iter()
+        .flat_map(|scope| (end - KEEP..end).map(move |sequence| key(scope, sequence)))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        rows.iter().map(|(key, _)| key).collect::<Vec<_>>(),
+        expected.iter().collect::<Vec<_>>()
+    );
+    assert!(rows.into_iter().all(|(_, value)| value == payload));
+}
+
+#[test]
+fn pruning_an_entire_tree_preserves_pinned_overflow_and_recovers() {
+    let data = Arc::new(Disk::default());
+    let wal = Arc::new(Disk::default());
+    let config = Config {
+        dirty_cache_pages: 256,
+        ..Config::default()
+    };
+    let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+    let key = |sequence| format!("{sequence:04}-{}", "k".repeat(180)).into_bytes();
+    let overflow = vec![0x23; 8192];
+    let mut batch = WriteBatch::new();
+    for sequence in 0..320 {
+        batch.put(key(sequence), vec![0x34; 512]);
+    }
+    batch.put(key(320), overflow.clone());
+    engine.commit(batch, CommitOptions::default()).unwrap();
+    let old = engine.snapshot();
+
+    for parity in [0, 1] {
+        let mut batch = WriteBatch::new();
+        for sequence in (parity..=320).step_by(2) {
+            batch.delete(key(sequence));
+        }
+        engine.commit(batch, CommitOptions::default()).unwrap();
+    }
+    assert_eq!(engine.stats().root, None);
+    engine.checkpoint().unwrap();
+    assert_eq!(old.get(&key(320)).unwrap(), Some(overflow));
+    assert_eq!(old.range(None, None, 400).unwrap().len(), 321);
+
+    let mut batch = WriteBatch::new();
+    batch.put(b"replacement", b"new root");
+    engine.commit(batch, CommitOptions::default()).unwrap();
+    assert_eq!(old.get(b"replacement").unwrap(), None);
+    assert_eq!(engine.get(&key(0)).unwrap(), None);
+    drop(old);
+    data.fail_next_sync(false);
+    drop(engine);
+    data.crash();
+    wal.crash();
+
+    let recovered = Engine::open_with_vfs(data, wal, config).unwrap();
+    assert_eq!(
+        recovered.snapshot().range(None, None, 400).unwrap(),
+        vec![(b"replacement".to_vec(), b"new root".to_vec())]
+    );
 }

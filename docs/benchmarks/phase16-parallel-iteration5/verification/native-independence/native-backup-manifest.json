@@ -1,0 +1,52 @@
+{
+  "catalog": "5f43b4cb7531454656e0ca645e6b7afe329c9d9d305af5fad14bb8f05b0a0e63",
+  "durability": {
+    "durability": {
+      "kind": "global"
+    },
+    "shard_count": 4
+  },
+  "format": 4,
+  "native_catalog": {
+    "records": 17,
+    "source_sequence": 8
+  },
+  "shards": [
+    {
+      "id": 1,
+      "native": {
+        "generation": "7ccea83a3b369d7e256fe23707847804",
+        "records": 213,
+        "source_sequence": 26
+      },
+      "sha256": "dd2d953558b9343047001623612b576976a037c054b2ae23476bb48909862dda"
+    },
+    {
+      "id": 2,
+      "native": {
+        "generation": "bc65be94b728993989127951557d03d2",
+        "records": 3,
+        "source_sequence": 2
+      },
+      "sha256": "630901f440e4fe0c756813bd5b1ba48ec902a4fe4d0872f9c36af7cefbbb5754"
+    },
+    {
+      "id": 3,
+      "native": {
+        "generation": "44cb3cd9add9c760f468ecec5984bd12",
+        "records": 3,
+        "source_sequence": 2
+      },
+      "sha256": "35f99cb5cdc9c707898aca5b1f4f2a9f3e0127358e52a7954c390e12dddc160a"
+    },
+    {
+      "id": 4,
+      "native": {
+        "generation": "98fa50e606654530a7613aefbe8b23d9",
+        "records": 3,
+        "source_sequence": 2
+      },
+      "sha256": "38fa05aec7c727c1817b434ec6f0f30e3106689c4b47e0f0b67ef1c3d1360bee"
+    }
+  ]
+}

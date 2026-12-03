@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/private/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase15-2-archives-703a0uow/native/relaydb",
+    "--config",
+    "/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase11-6_6ra2lw/config.json",
+    "--data-dir",
+    "/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relaydb-phase11-6_6ra2lw/db",
+    "--native-storage",
+    "--global-wal",
+    "migrate"
+  ],
+  "exit_code": 1
+}

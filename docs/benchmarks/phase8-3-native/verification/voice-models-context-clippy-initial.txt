@@ -1,0 +1,21 @@
+cargo clippy --offline --locked --manifest-path experiments/native-storage/Cargo.toml --example phase83_mixed_models -- -D warnings
+    Checking relay-storage-native v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-storage-native)
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0425]: cannot find function `transaction_charge` in module `crate::native_resources`
+   --> /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_adapter.rs:323:54
+    |
+323 |             .reserve_memory(crate::native_resources::transaction_charge(
+    |                                                      ^^^^^^^^^^^^^^^^^^
+    |
+   ::: /Users/udesh/Documents/Code/relay-db/crates/relay-core/src/native_resources.rs:116:1
+    |
+116 | pub(crate) fn transaction_charges(retained: usize, payload: usize, idempotent: bool) -> [usize; 2] {
+    | -------------------------------------------------------------------------------------------------- similarly named function `transaction_charges` defined here
+    |
+help: a function with a similar name exists
+    |
+323 |             .reserve_memory(crate::native_resources::transaction_charges(
+    |                                                                        +
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `relay-core` (lib) due to 1 previous error

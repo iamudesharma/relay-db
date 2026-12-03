@@ -1,0 +1,45 @@
+[
+  {
+    "arm": "sqlite-manual",
+    "started_utc": "2026-12-02T12:59:51.839491+00:00",
+    "completed_utc": "2026-12-02T12:59:52.551171+00:00",
+    "command": [
+      "/usr/bin/time",
+      "-l",
+      "target/phase16-iteration4-dual/release/examples/phase16_workflows",
+      "sqlite",
+      "manual",
+      "64"
+    ],
+    "status": 1,
+    "peak_process_rss_bytes": null,
+    "jobs_completed": 256,
+    "jobs_per_second": 1389.642818369341,
+    "latency_ms": {
+      "claim": {
+        "count": 192,
+        "p50": 0.284625,
+        "p95": 0.502958,
+        "p99": 1.307958
+      },
+      "complete": {
+        "count": 192,
+        "p50": 0.19512500000000002,
+        "p95": 0.390583,
+        "p99": 1.492
+      },
+      "cycle": {
+        "count": 64,
+        "p50": 2.0037499999999997,
+        "p95": 3.634792,
+        "p99": 28.335417000000003
+      },
+      "enqueue": {
+        "count": 192,
+        "p50": 0.19375,
+        "p95": 0.435083,
+        "p99": 1.4675420000000001
+      }
+    }
+  }
+]

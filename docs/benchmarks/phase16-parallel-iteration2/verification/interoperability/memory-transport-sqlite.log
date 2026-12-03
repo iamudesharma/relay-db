@@ -1,0 +1,1 @@
+{"backend": "sqlite", "binary_sha256": "0c73bf2bbc3934c18de2c4aacc33aeee5ea1fd90de1808a27fae7ea50971ee39", "build_rows": 1, "verified_reuse": ["javascript", "dart"], "read_only": "FORBIDDEN"}

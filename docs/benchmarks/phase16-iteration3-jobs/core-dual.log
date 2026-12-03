@@ -1,0 +1,24 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0308]: mismatched types
+    --> crates/relay-core/src/persistent_memory/index.rs:1169:25
+     |
+1169 |                         result
+     |                         ^^^^^^ expected `Result<(Vec<...>, bool), ...>`, found `Result<DiscoveredMemory, Error>`
+     |
+     = note: expected enum `std::result::Result<(Vec<VersionedDocument>, bool), _>`
+                found enum `std::result::Result<DiscoveredMemory, _>`
+
+error[E0308]: mismatched types
+    --> crates/relay-core/src/persistent_memory/index.rs:1183:9
+     |
+1094 |     ) -> Result<DiscoveredMemory> {
+     |          ------------------------ expected `std::result::Result<DiscoveredMemory, Error>` because of return type
+...
+1183 |         result
+     |         ^^^^^^ expected `Result<DiscoveredMemory, Error>`, found `Result<(Vec<...>, bool), ...>`
+     |
+     = note: expected enum `std::result::Result<DiscoveredMemory, _>`
+                found enum `std::result::Result<(Vec<VersionedDocument>, bool), _>`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `relay-core` (lib) due to 2 previous errors

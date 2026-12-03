@@ -1,0 +1,47 @@
+0.00.140.417 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.140.438 W srv  llama_server: embeddings enabled with n_batch (2048) > n_ubatch (512)
+0.00.140.438 W srv  llama_server: setting n_batch = n_ubatch = 512 to avoid assertion failure
+0.00.144.316 I srv          init: The UI is disabled
+0.00.144.318 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.145.010 W srv  llama_server: -----------------
+0.00.145.012 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.145.012 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.145.012 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.145.012 W srv  llama_server: -----------------
+0.00.147.287 I srv    load_model: loading model '/Users/udesh/Documents/Code/voice_agents/models/embeddings/all-MiniLM-L6-v2-Q8_0.gguf'
+0.00.195.602 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.321.648 W srv    load_model: speculative decoding not supported by this context
+0.00.321.650 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'false'
+0.00.328.226 I srv  llama_server: model loaded
+0.00.328.231 I srv  llama_server: listening on http://127.0.0.1:50077
+0.01.368.818 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.01.368.823 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.01.378.996 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4, truncated = 0
+0.02.731.903 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.167 (> 0.100 thold), f_keep = 0.250
+0.02.731.906 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+0.02.777.142 I slot      release: id  0 | task 2 | stop processing: n_tokens = 6, truncated = 0
+0.02.782.295 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.400 (> 0.100 thold), f_keep = 0.333
+0.02.782.298 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+0.02.808.172 I slot      release: id  0 | task 4 | stop processing: n_tokens = 5, truncated = 0
+0.02.810.686 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.333 (> 0.100 thold), f_keep = 0.200
+0.02.810.692 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+0.02.812.697 I slot      release: id  0 | task 6 | stop processing: n_tokens = 3, truncated = 0
+0.02.815.195 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.02.815.197 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+0.02.817.105 I slot      release: id  0 | task 8 | stop processing: n_tokens = 3, truncated = 0
+0.02.819.340 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.02.819.343 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+0.02.821.449 I slot      release: id  0 | task 10 | stop processing: n_tokens = 3, truncated = 0
+0.03.167.629 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.143 (> 0.100 thold), f_keep = 0.333
+0.03.167.632 I slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+0.03.172.059 I slot      release: id  0 | task 12 | stop processing: n_tokens = 7, truncated = 0
+0.11.303.549 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 209973970516
+0.11.303.555 I slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+0.11.485.062 I slot      release: id  0 | task 14 | stop processing: n_tokens = 20, truncated = 0
+0.19.226.781 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.19.226.793 I slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+0.19.274.124 I slot      release: id  0 | task 16 | stop processing: n_tokens = 20, truncated = 0
+0.42.422.540 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.42.422.551 I slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+0.42.507.605 I slot      release: id  0 | task 18 | stop processing: n_tokens = 20, truncated = 0
+0.45.374.016 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,124 @@
+{
+  "run": {
+    "utc": "2026-12-01T03:07:58.804902+00:00",
+    "machine": "arm64",
+    "system": "Darwin",
+    "binary_sha256": "f7bbc03d12495740d700e95ce6f99ae0e5754c0163c494f4d45b61e98ebefcab",
+    "backend": "SQLite, one disposable shard",
+    "issuer": "disposable loopback HTTPS authorization server with fixture identity",
+    "resource": "separate loopback HTTPS reverse proxy to RelayDB MCP gateway",
+    "scope": "operations:read"
+  },
+  "reference": {
+    "status": "pass",
+    "protocol": "2025-11-25",
+    "authorized_tool_count": 2,
+    "one_use_code": true,
+    "incorrect_pkce_verifier_rejected": true,
+    "active_tls_validation": true
+  },
+  "codex": {
+    "status": "pass",
+    "version": "codex-cli 0.145.0",
+    "authentication": "client OAuth PKCE",
+    "native_oauth": {
+      "status": "pass",
+      "exit_code": 0,
+      "loopback_callback": true,
+      "diagnostic_indicators": [
+        "auth",
+        "browser"
+      ]
+    },
+    "observed": {
+      "authorized_tool_count": 2,
+      "protocol": "2025-06-18",
+      "requests": {
+        "mcp": 15,
+        "issuer_metadata": 3,
+        "registered": 1,
+        "authorized": 1,
+        "redeemed": 1,
+        "tls_failure": 2
+      },
+      "tls_failure_reasons": [
+        "SSLV3_ALERT_CERTIFICATE_UNKNOWN"
+      ],
+      "resource_indicator_at_authorize": true,
+      "resource_indicator_at_token": true
+    },
+    "tools": 2,
+    "server_version": "0.1.0",
+    "authenticated_resource_read": true
+  },
+  "opencode": {
+    "status": "pass",
+    "version": "1.18.33",
+    "authentication": "client OAuth PKCE",
+    "native_oauth": {
+      "status": "pass",
+      "exit_code": 0,
+      "loopback_callback": true,
+      "diagnostic_indicators": [
+        "auth",
+        "browser"
+      ]
+    },
+    "observed": {
+      "authorized_tool_count": 2,
+      "protocol": "2025-11-25",
+      "requests": {
+        "mcp": 13,
+        "issuer_metadata": 3,
+        "registered": 2,
+        "authorized": 1,
+        "redeemed": 1
+      },
+      "tls_failure_reasons": [],
+      "resource_indicator_at_authorize": true,
+      "resource_indicator_at_token": true
+    },
+    "client_reported_connected": true
+  },
+  "claude": {
+    "status": "pass",
+    "version": "2.1.197 (Claude Code)",
+    "authentication": "issuer access token",
+    "native_oauth": {
+      "status": "not attempted"
+    },
+    "observed": {
+      "authorized_tool_count": 2,
+      "protocol": "2025-11-25",
+      "requests": {
+        "mcp": 4
+      },
+      "tls_failure_reasons": [],
+      "resource_indicator_at_authorize": false,
+      "resource_indicator_at_token": false
+    },
+    "client_reported_connected": true
+  },
+  "cursor": {
+    "status": "pass",
+    "version": "3.27.14",
+    "authentication": "issuer access token",
+    "native_oauth": {
+      "status": "not attempted"
+    },
+    "observed": {
+      "authorized_tool_count": 2,
+      "protocol": "2025-11-25",
+      "requests": {
+        "mcp": 4,
+        "tls_failure": 2
+      },
+      "tls_failure_reasons": [
+        "UNEXPECTED_EOF_WHILE_READING"
+      ],
+      "resource_indicator_at_authorize": false,
+      "resource_indicator_at_token": false
+    },
+    "fixture_ca": "exact-origin verified TLS in isolated extension host"
+  }
+}

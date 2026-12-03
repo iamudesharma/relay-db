@@ -1,0 +1,62 @@
+--- scripts/phase12/verify_memory.py
++++ scripts/phase12/verify_memory.py
+@@ -1,9 +1,11 @@
+ """Exercise the versioned memory SDKs, scoped CLI/MCP, and installed skill."""
+ import argparse
+ import asyncio
++from contextlib import contextmanager
+ import json
+ import os
+ from pathlib import Path
++import signal
+ import subprocess as sp
+ import sys
+ import tempfile
+@@ -75,12 +77,28 @@
+     print('Installed memory skill assets and executed the documented scoped CLI read.',flush=True)
+ 
+ 
++@contextmanager
++def acknowledged_writes(db, crash):
++    killed = False
++    try:
++        with db.running():
++            yield
++            if crash:
++                db.process.send_signal(signal.SIGKILL)
++                killed = db.process.wait(timeout=10) == -signal.SIGKILL
++    except RuntimeError as error:
++        if not killed or str(error) != 'isolated server exited with -9':
++            raise
++    if crash:
++        assert killed
++
++
+ async def run(a):
+     binary = a.relaydb.resolve()
+     with database(binary,a.backend,tenants=('bench','outsider')) as db:
+         db.keys['reader'] = db.local('credential-issue','bench','default','--role','reader',
+                                      '--collection',COLLECTION)['api_key']
+-        with db.running():
++        with acknowledged_writes(db,a.crash_after_commit):
+             owner = db.clients['bench']
+             async def mem(request, scope='shared'):
+                 return await owner.persistent_memory(COLLECTION,request,scope=scope)
+@@ -125,7 +143,8 @@
+             mcp(binary,db.endpoint,scoped)
+             if a.backend=='sqlite':
+                 verify_skill(binary,db.endpoint,scoped)
+-            print(json.dumps({'backend':a.backend,'sha256':sha(binary),'verified':True}),flush=True)
++            print(json.dumps({'backend':a.backend,'sha256':sha(binary),'verified':True,
++                              'recovered_after_process_kill':a.crash_after_commit}),flush=True)
+ 
+ 
+ def main():
+@@ -134,6 +153,7 @@
+     p.add_argument('--rust-probe',type=Path,required=True)
+     p.add_argument('--dart',type=Path,required=True)
+     p.add_argument('--backend',choices=('sqlite','native'),required=True)
++    p.add_argument('--crash-after-commit',action='store_true')
+     asyncio.run(run(p.parse_args()))
+ 
+ 

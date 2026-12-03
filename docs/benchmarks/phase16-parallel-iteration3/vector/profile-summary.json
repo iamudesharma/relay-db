@@ -1,0 +1,62 @@
+{
+  "sqlite-portable": {
+    "recall": 0.975,
+    "latency_ms": {
+      "p50": 116.572416,
+      "p95": 146.183042,
+      "p99": 154.138334
+    },
+    "logical_bytes_p95": 38303855,
+    "rows_p95": 273513,
+    "stage_ms_p95": {
+      "authoritative_rerank_ms": 5.014667,
+      "centroid_and_selection_ms": 0.021333,
+      "directory_ms": 0.6882499999999999,
+      "overlay_ms": 0.00020800000000000001,
+      "posting_decode_score_and_heap_ms": 20.238611,
+      "posting_integrity_ms": 112.639248,
+      "posting_read_ms": 11.555945999999999
+    },
+    "host_new_swapouts": 0
+  },
+  "sqlite-accelerated": {
+    "recall": 0.975,
+    "latency_ms": {
+      "p50": 38.652625,
+      "p95": 47.573709,
+      "p99": 53.643625
+    },
+    "logical_bytes_p95": 38303855,
+    "rows_p95": 273513,
+    "stage_ms_p95": {
+      "authoritative_rerank_ms": 3.384875,
+      "centroid_and_selection_ms": 0.0245,
+      "directory_ms": 0.202875,
+      "overlay_ms": 0.000167,
+      "posting_decode_score_and_heap_ms": 19.652907,
+      "posting_integrity_ms": 18.04384,
+      "posting_read_ms": 10.077947
+    },
+    "host_new_swapouts": 0
+  },
+  "native-accelerated": {
+    "recall": 0.975,
+    "latency_ms": {
+      "p50": 37.302041,
+      "p95": 45.733625,
+      "p99": 46.4945
+    },
+    "logical_bytes_p95": 38303855,
+    "rows_p95": 273513,
+    "stage_ms_p95": {
+      "authoritative_rerank_ms": 2.7512499999999998,
+      "centroid_and_selection_ms": 0.020584,
+      "directory_ms": 0.172125,
+      "overlay_ms": 0.000125,
+      "posting_decode_score_and_heap_ms": 19.636103,
+      "posting_integrity_ms": 18.046633,
+      "posting_read_ms": 6.527429000000001
+    },
+    "host_new_swapouts": 0
+  }
+}

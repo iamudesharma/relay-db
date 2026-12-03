@@ -1,0 +1,167 @@
+{
+  "config": {
+    "kind": "configuration",
+    "backend": "generator",
+    "mode": "inline",
+    "rate": 60,
+    "duration_s": 2,
+    "warmup_s": 20,
+    "host_class": "shared",
+    "driver_sha256": "14ec5d7cd3c6d8b4e201a1bd6dfc9eae15df3c00a31cb89b61fe7aadc9151824",
+    "arrivals_sha256": "a79b56f986432bc2e861fbbff73efe3b0a11607af8a8f45842a3050ed75cd64f",
+    "fixture_sha256": "0bc09c3ae97d8c3fcc2d228905bfd576f937f40aef1dab85fb3670c52b621c22",
+    "mixed_sha256": "0b0116a08c10fe76d01a94a3fbd38a2d47e5b543800771d453180308e252c4c9",
+    "runtime_sha256": null,
+    "tenants": [
+      "amber",
+      "blue",
+      "coral",
+      "dusk"
+    ],
+    "sources_per_tenant": 80,
+    "shards": 4,
+    "pending_limit": 64,
+    "connections": 16,
+    "reuse": true,
+    "inline_sample": true,
+    "host": {
+      "cpu": "Apple M1 Pro",
+      "model": "MacBookPro18,3",
+      "architecture": "arm64",
+      "logical_cpus": 10,
+      "physical_ram_bytes": "17179869184",
+      "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+      "os_version": "27.2.1",
+      "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1831279384  26311872    99%    /System/Volumes/Data",
+      "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+      "host_load_1_5_15": [
+        10.3994140625,
+        7.7646484375,
+        7.435546875
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "storage": {
+        "FileSystemPersonality": null,
+        "FilesystemType": "apfs",
+        "BusProtocol": "Apple Fabric",
+        "MediaName": "",
+        "SolidState": true,
+        "Internal": true,
+        "TotalSize": 994662584320
+      }
+    }
+  },
+  "fingerprints": {
+    "operations": "f6ff6edad8a89412895c288efd99db1f49a9103601e4318d4aefa75e3dd60355",
+    "http": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "recovery": [],
+  "windows": {
+    "measured": {
+      "offered": 120,
+      "completed_in_window": 120,
+      "missed": 0,
+      "driver_refused": 0,
+      "throughput_in_window": 60.0,
+      "drain": 0,
+      "error_classes": {},
+      "error_reasons": {},
+      "passed": true,
+      "lane_latency_ms": {
+        "ann": {
+          "p50": 1.325833,
+          "p95": 2.214833,
+          "p99": 2.214833,
+          "p100": 2.214833
+        },
+        "context": {
+          "p50": 1.326001,
+          "p95": 2.195792,
+          "p99": 3.131084,
+          "p100": 3.131084
+        },
+        "graph": {
+          "p50": 0.873001,
+          "p95": 2.233209,
+          "p99": 2.233209,
+          "p100": 2.233209
+        },
+        "lexical": {
+          "p50": 1.447959,
+          "p95": 2.8905,
+          "p99": 2.8905,
+          "p100": 2.8905
+        },
+        "memory_read": {
+          "p50": 1.520084,
+          "p95": 2.391708,
+          "p99": 3.899084,
+          "p100": 3.899084
+        },
+        "memory_write": {
+          "p50": 0.553459,
+          "p95": 1.892875,
+          "p99": 1.892875,
+          "p100": 1.892875
+        },
+        "replay": {
+          "p50": 0.998834,
+          "p95": 2.250834,
+          "p99": 2.250834,
+          "p100": 2.250834
+        },
+        "turn": {
+          "p50": 1.216917,
+          "p95": 2.237792,
+          "p99": 2.237792,
+          "p100": 2.237792
+        },
+        "write": {
+          "p50": 0.647667,
+          "p95": 2.213083,
+          "p99": 2.213083,
+          "p100": 2.213083
+        }
+      },
+      "generator_lateness_ms": {
+        "p50": 1.073875,
+        "p95": 2.090667,
+        "p99": 2.110876,
+        "p100": 2.179209
+      },
+      "missed_offsets_ms": [],
+      "client_queue_ms": {
+        "p50": 0.124,
+        "p95": 0.223917,
+        "p99": 1.053875,
+        "p100": 2.666042
+      },
+      "http_calls": 0,
+      "http_calls_with_server_arrival": 0,
+      "reader_refusals": 0,
+      "http_phases_ms": {
+        "thread_wait_ns": null,
+        "pool_wait_ns": null,
+        "connect_ns": null,
+        "auth_ms": null,
+        "decode_ms": null,
+        "dispatch_ms": null,
+        "reader_queue_ms": null,
+        "reader_service_ms": null,
+        "writer_queue_ms": null,
+        "writer_service_ms": null,
+        "serialize_ms": null,
+        "headers_wait_ns": null,
+        "response_body_ns": null
+      },
+      "host_samples": 2,
+      "peak_pending": 0,
+      "server_rss_peak_bytes": 0,
+      "server_footprint_peak_bytes": 0,
+      "sampled_compiler_processes": [
+        3
+      ]
+    }
+  }
+}

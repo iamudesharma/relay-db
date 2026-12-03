@@ -6,7 +6,13 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+default = ["sqlite-backend"]
+sqlite-backend = ["relay-core/sqlite-backend"]
+graph = ["relay-core/native-multimodel"]
+reactive-subscriptions = ["relay-core/reactive-subscriptions"]
+
 [dependencies]
-relay-core = { path = "../relay-core" }
+relay-core = { path = "../relay-core", default-features = false }
 serde.workspace = true
 serde_json.workspace = true

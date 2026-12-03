@@ -1,0 +1,181 @@
+Linux 0446f853d584 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025 aarch64 GNU/Linux
+Python 3.12.16
+
+generator-before
+Wed Dec  2 13:02:28 UTC 2026
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 64675
+user_usec 8084
+system_usec 56591
+nr_periods 1
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.max
+8589934592
+memory.swap.max
+0
+memory.current
+2379776
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=188416 wbytes=0 rios=7 wios=0 dbytes=0 dios=0
+{"backend": "generator", "rate": 4800, "offered": 96000, "in_window": 95967, "outcomes": {"OK": 95968, "SCHEDULING_MISS": 32}}
+
+transport-16-before
+Wed Dec  2 13:02:49 UTC 2026
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 5650868
+user_usec 4953845
+system_usec 697023
+nr_periods 220
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.max
+8589934592
+memory.swap.max
+0
+memory.current
+4292608
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=2064384 wbytes=0 rios=81 wios=0 dbytes=0 dios=0
+{"backend": "transport", "rate": 4800, "offered": 96000, "in_window": 95911, "outcomes": {"OK": 95917, "SCHEDULING_MISS": 35, "DRIVER_QUEUE_DROP": 48}}
+
+transport-64-before
+Wed Dec  2 13:03:11 UTC 2026
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 19170886
+user_usec 15319792
+system_usec 3851094
+nr_periods 436
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.max
+8589934592
+memory.swap.max
+0
+memory.current
+24559616
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=2064384 wbytes=0 rios=81 wios=0 dbytes=0 dios=0
+{"backend": "transport", "rate": 4800, "offered": 96000, "in_window": 95706, "outcomes": {"OK": 95707, "SCHEDULING_MISS": 293}}
+
+sqlite-before
+Wed Dec  2 13:03:33 UTC 2026
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 33883874
+user_usec 26544398
+system_usec 7339476
+nr_periods 653
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.max
+8589934592
+memory.swap.max
+0
+memory.current
+24387584
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=2064384 wbytes=0 rios=81 wios=0 dbytes=0 dios=0
+{"backend": "sqlite", "rate": 4800, "offered": 96000, "in_window": 95140, "outcomes": {"OK": 95153, "SCHEDULING_MISS": 624, "DRIVER_QUEUE_DROP": 215, "OVERLOADED": 8}}
+
+native-before
+Wed Dec  2 13:03:56 UTC 2026
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 82370614
+user_usec 59458280
+system_usec 22912334
+nr_periods 886
+nr_throttled 1
+throttled_usec 37063
+nr_bursts 0
+burst_usec 0
+memory.max
+8589934592
+memory.swap.max
+0
+memory.current
+24367104
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=2064384 wbytes=2525192192 rios=81 wios=102120 dbytes=0 dios=0
+{"backend": "native", "rate": 4800, "offered": 96000, "in_window": 91440, "outcomes": {"OK": 91508, "OVERLOADED": 92, "SCHEDULING_MISS": 1319, "DRIVER_QUEUE_DROP": 3081}}
+
+finished
+Wed Dec  2 13:04:20 UTC 2026
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 135572182
+user_usec 94389867
+system_usec 41182315
+nr_periods 1121
+nr_throttled 3
+throttled_usec 120378
+nr_bursts 0
+burst_usec 0
+memory.max
+8589934592
+memory.swap.max
+0
+memory.current
+24322048
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+io.stat
+254:0 rbytes=2064384 wbytes=5742116864 rios=81 wios=271580 dbytes=0 dios=0

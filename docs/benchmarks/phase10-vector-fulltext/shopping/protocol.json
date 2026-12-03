@@ -1,0 +1,10 @@
+{
+  "selection": "Take the first 64 query rows sorted by SHA-256 of the ASCII string phase10-shopping-2026-v1/ followed by the decimal query_id. Include the union of every judged product for these 64 queries.",
+  "judgments": "Use publisher grades E=3, S=2, C=1, I=0. Report graded nDCG@10. Count E/S as relevant for binary precision, recall and MRR; also report exact-grade hit rate at one.",
+  "methods": ["bm25", "exact", "hnsw", "rrf", "normalized"],
+  "fields": "Use product title as lexical input, product_id as exact identifier, and the publisher's 384-dimensional multilingual-e5-small product embedding for ranking.",
+  "encoder": "Official intfloat/multilingual-e5-small ONNX model; prefix queries with query: , attention-mask mean pooling, L2 normalization. Encode outside the database. No fitting.",
+  "candidate_pools": ["the published judged product IDs for each query", "the complete union of this subset's products; other unjudged hits score zero"],
+  "index": "One collection per isolated four-shard database. Index budget 64 MiB. Explicit HNSW ef=64, fusion rank_window=32, k=10. Same data and query vectors on SQLite and native.",
+  "scope": "Independent real shopping judgments. The dataset contains no per-user histories, graph relations or time-sensitive constraints. Separate authored customer scenarios evaluate these behaviors."
+}

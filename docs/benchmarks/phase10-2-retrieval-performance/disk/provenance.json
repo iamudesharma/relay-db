@@ -1,0 +1,30 @@
+{
+  "base_revision": "0c347461b7bfc3ede6881c7b88ca47fcc4dfe088",
+  "base_source_archive_sha256": "87cce8333ddffe153f0404804c2ce6f874738a52e7795b3faec1eb0bf5fd22a0",
+  "disk_overlay_sha256": "519cfe725eb59ec0c7918407e79c567f7213b4d3fdfd28f48a1fab82abb11993",
+  "embedding_dimensions": 384,
+  "environment": "macOS 27.2.1 arm64, shared development host",
+  "executable_sha256": "ed4c0b35a9c46d51198b1ff67b12b2140040752c60598f49a1be8e1442fde737",
+  "known_contention": [
+    "current workspace verification",
+    "Phase 10.2 development embedding preparation and shared-host hybrid screen",
+    "concurrent matched million-vector disk arms"
+  ],
+  "matched_backend_queries": 24,
+  "model_metric": "cosine",
+  "native_durability": "global shared WAL",
+  "phase11_v3_mixed_protection": "completed before disk workload timing",
+  "probe_caps": [
+    1,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "query_deadline_ms": 2000,
+  "records_per_ingest_transaction": 16,
+  "release_command": "CARGO_INCREMENTAL=0 cargo build --locked --offline --release -j 1 -p relay-core --features native-multimodel,native-shared-wal --example phase10_1_disk_vectors",
+  "rerank_candidates_max": 128,
+  "sql_durability": "existing default SQLite settings"
+}

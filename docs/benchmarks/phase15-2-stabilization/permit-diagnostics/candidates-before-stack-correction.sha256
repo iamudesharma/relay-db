@@ -1,0 +1,4 @@
+07dac877fc19597b7175cf4f46e1cf3a8a4bde7a3584e21a5c13952b0483f7c9  target/phase15-2-permit-dual/release/relaydb
+2171fd828d450a328a6ba67122bddf8762a98e796b6e59bb1e225e60f5294cde  target/phase15-2-permit-native/release/relaydb
+14ec5d7cd3c6d8b4e201a1bd6dfc9eae15df3c00a31cb89b61fe7aadc9151824  scripts/phase15_1/measure.py
+a79b56f986432bc2e861fbbff73efe3b0a11607af8a8f45842a3050ed75cd64f  scripts/phase15_1/arrivals.py

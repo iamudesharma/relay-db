@@ -1,0 +1,5 @@
+{
+  "binary": "target/debug/deps/phase9_history_budget-be737bdebf22c67d",
+  "sha256": "5c6c85ed992004cf037e334c9ae8c58ca8122233fc1f90de6071ca4741dcded2",
+  "observation": "Shared-target invocation did not compile new v2 sources. Treat this executable as original reference only."
+}

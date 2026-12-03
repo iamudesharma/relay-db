@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/runtime.py", line 59, in running
+    raise RuntimeError(f'unexpected server startup output: {announced}')
+RuntimeError: unexpected server startup output: {"error":{"code":"OPERATION_FAILED","message":"Operation not permitted (os error 1)"}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase15_1/verify_lost_ack.py", line 94, in <module>
+    print(json.dumps(asyncio.run(verify(args.binary.resolve(), args.backend))))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase15_1/verify_lost_ack.py", line 35, in verify
+    with fixture.running():
+         ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/udesh/Documents/Code/relay-db/scripts/phase11/runtime.py", line 78, in running
+    raise RuntimeError(f'isolated server exited with {rc}')
+RuntimeError: isolated server exited with -2

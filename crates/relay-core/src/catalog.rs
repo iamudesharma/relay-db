@@ -1,17 +1,37 @@
 use std::path::{Path, PathBuf};
 
-use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
-use sha2::{Digest, Sha256};
-
 use crate::{
-    DEFAULT_PARTITION, Error, IssuedCredential, Result, Role, ShardId, StreamCursor,
-    credentials::{Grant, unix_seconds},
-    rebalance::PartitionMove,
-    sqlite,
-    storage::Scope,
+    Error, IssuedCredential, Result, Role, ShardId, StreamCursor, credentials::Grant,
+    rebalance::PartitionMove, storage::Scope,
 };
 
-pub(crate) struct Catalog(Connection);
+#[path = "agent_identity.rs"]
+pub(crate) mod agent_identity;
+#[cfg(feature = "native-storage")]
+mod native;
+#[cfg(feature = "native-storage")]
+mod records;
+#[cfg(feature = "sqlite-backend")]
+mod sqlite;
+
+use agent_identity::{AgentIdentity, AgentIdentityPage};
+
+#[cfg(feature = "sqlite-backend")]
+pub(crate) const APPLICATION_ID: u32 = 0x52444341;
+#[cfg(feature = "sqlite-backend")]
+pub(crate) const SCHEMA_VERSION: u32 = 8;
+pub(crate) const CATALOG_NATIVE_FILE: &str = "catalog.native";
+
+pub(crate) struct Catalog(Backend);
+
+enum Backend {
+    #[cfg(feature = "sqlite-backend")]
+    Sqlite(sqlite::SqliteCatalog),
+    #[cfg(feature = "native-storage")]
+    Native(native::NativeCatalog),
+    #[cfg(not(any(feature = "sqlite-backend", feature = "native-storage")))]
+    Unavailable,
+}
 
 #[derive(Clone)]
 pub(crate) struct Route {
@@ -22,214 +42,195 @@ pub(crate) struct Route {
     pub grant: Grant,
 }
 
+macro_rules! dispatch {
+    ($backend:expr, $operation:ident($($arg:expr),*)) => {
+        match $backend {
+            #[cfg(feature = "sqlite-backend")]
+            Backend::Sqlite(catalog) => catalog.$operation($($arg),*),
+            #[cfg(feature = "native-storage")]
+            Backend::Native(catalog) => {
+                catalog.ensure_available()?;
+                catalog.$operation($($arg),*)
+            },
+            #[cfg(not(any(feature = "sqlite-backend", feature = "native-storage")))]
+            Backend::Unavailable => {
+                let _ = ($($arg,)*);
+                Err(Error::Invalid("this build contains no storage backend"))
+            }
+        }
+    };
+}
+
 impl Catalog {
-    pub fn open(root: &Path) -> Result<Self> {
-        let path = root.join("catalog.db");
-        let shards = root.join("shards");
-        let has_shards = shards.try_exists()? && shards.read_dir()?.next().transpose()?.is_some();
-        if has_shards && !path.try_exists()? {
+    pub fn open(root: &Path, native: bool) -> Result<Self> {
+        #[cfg(feature = "native-storage")]
+        if native {
+            return Self::open_native_with_budget(root, None);
+        }
+        #[cfg(feature = "sqlite-backend")]
+        let has_native_catalog = Self::check_format_conflict(root)?;
+        #[cfg(feature = "sqlite-backend")]
+        if !native {
+            if has_native_catalog {
+                return Err(Error::Layout(
+                    "native catalog requires the native backend or offline conversion".into(),
+                ));
+            }
+            let catalog = Self(Backend::Sqlite(sqlite::SqliteCatalog::open(root)?));
+            catalog.root_identity()?;
+            return Ok(catalog);
+        }
+        let _ = (root, native);
+        Err(Error::Invalid(
+            "selected storage backend is absent from this build",
+        ))
+    }
+
+    #[cfg(feature = "native-storage")]
+    pub fn open_native_with_budget(
+        root: &Path,
+        budget: Option<std::sync::Arc<relay_storage_native::MemoryBudget>>,
+    ) -> Result<Self> {
+        Self::check_format_conflict(root)?;
+        let catalog = Self(Backend::Native(native::NativeCatalog::open(root, budget)?));
+        catalog.root_identity()?;
+        Ok(catalog)
+    }
+
+    fn check_format_conflict(root: &Path) -> Result<bool> {
+        let has_native_catalog = root.join(CATALOG_NATIVE_FILE).try_exists()?;
+        if has_native_catalog && root.join("catalog.db").try_exists()? {
             return Err(Error::Layout(
-                "catalog is absent while shard directories exist".into(),
+                "multiple catalog formats exist in the database root".into(),
             ));
         }
+        Ok(has_native_catalog)
+    }
 
-        let mut connection = sqlite::open_writer(&path)?;
-        sqlite::initialize(
-            &mut connection,
-            0x52444341,
-            !has_shards,
-            &[
-                "
-            CREATE TABLE shards (id INTEGER PRIMARY KEY);
-            CREATE TABLE tenants (
-                id TEXT PRIMARY KEY,
-                shard_id INTEGER NOT NULL REFERENCES shards(id),
-                key_hash BLOB NOT NULL UNIQUE
-            ) STRICT, WITHOUT ROWID;
-            CREATE INDEX tenants_by_shard ON tenants(shard_id);
-        ",
-                "
-            ALTER TABLE tenants RENAME TO tenants_v1;
-            CREATE TABLE tenants (id TEXT PRIMARY KEY) STRICT, WITHOUT ROWID;
-            CREATE TABLE partitions (
-                tenant_id TEXT NOT NULL REFERENCES tenants(id),
-                id TEXT NOT NULL,
-                user_id TEXT,
-                shard_id INTEGER NOT NULL REFERENCES shards(id),
-                key_hash BLOB NOT NULL UNIQUE CHECK (length(key_hash) = 32),
-                PRIMARY KEY (tenant_id, id)
-            ) STRICT, WITHOUT ROWID;
-            CREATE INDEX partitions_by_shard ON partitions(shard_id);
-            INSERT INTO tenants SELECT id FROM tenants_v1;
-            INSERT INTO partitions
-                SELECT id, 'default', NULL, shard_id, key_hash FROM tenants_v1;
-            DROP TABLE tenants_v1;",
-                "
-            CREATE TABLE credentials (
-                id TEXT PRIMARY KEY,
-                tenant_id TEXT NOT NULL,
-                partition_id TEXT NOT NULL,
-                key_hash BLOB NOT NULL UNIQUE,
-                role TEXT NOT NULL CHECK(role IN ('reader','writer','tenant_reader')),
-                collection TEXT,
-                expires_at INTEGER,
-                revoked_at INTEGER,
-                FOREIGN KEY (tenant_id, partition_id) REFERENCES partitions(tenant_id, id)
-            ) STRICT, WITHOUT ROWID;
-            INSERT INTO credentials
-              SELECT lower(hex(substr(key_hash, 1, 16))), tenant_id, id, key_hash, 'writer',
-                     NULL, NULL, NULL FROM partitions;
-            CREATE TABLE signing_key (key BLOB NOT NULL CHECK(length(key) = 32)) STRICT;
-            INSERT INTO signing_key VALUES (randomblob(32));
-            CREATE TABLE subscription_checkpoints (
-                credential_id TEXT NOT NULL REFERENCES credentials(id),
-                consumer TEXT NOT NULL,
-                filter_hash TEXT NOT NULL,
-                stream_id TEXT NOT NULL,
-                sequence INTEGER NOT NULL,
-                cursor TEXT NOT NULL,
-                resume_id TEXT,
-                PRIMARY KEY (credential_id, consumer)
-            ) STRICT, WITHOUT ROWID;",
-                crate::rebalance::CATALOG_MIGRATION,
-            ],
-        )?;
-        let mut check = connection.prepare("PRAGMA foreign_key_check")?;
-        if check.exists([])? {
-            return Err(Error::Layout("catalog contains invalid references".into()));
+    pub fn is_native(&self) -> bool {
+        match &self.0 {
+            #[cfg(feature = "native-storage")]
+            Backend::Native(_) => true,
+            #[cfg(any(feature = "sqlite-backend", not(feature = "native-storage")))]
+            _ => false,
         }
-        drop(check);
-        Ok(Self(connection))
+    }
+
+    #[cfg(feature = "native-storage")]
+    pub fn backup_native(&self, archive_file: &Path) -> Result<relay_storage_native::BackupInfo> {
+        match &self.0 {
+            Backend::Native(catalog) => catalog.backup(archive_file),
+            #[cfg(feature = "sqlite-backend")]
+            Backend::Sqlite(_) => Err(Error::Invalid("backup requires the native catalog")),
+        }
+    }
+
+    #[cfg(feature = "native-storage")]
+    pub fn restore_native(
+        archive_file: &Path,
+        root: &Path,
+    ) -> Result<relay_storage_native::BackupInfo> {
+        native::NativeCatalog::restore(archive_file, root)
+    }
+
+    #[cfg(all(feature = "sqlite-backend", feature = "native-storage"))]
+    pub fn transfer_to(&self, target: &mut Self) -> Result<()> {
+        match (&self.0, &mut target.0) {
+            (Backend::Sqlite(source), Backend::Native(target)) => target.import_from(source),
+            (Backend::Native(source), Backend::Sqlite(target)) => target.import_from(source),
+            _ => Err(Error::Invalid(
+                "catalog transfer requires different storage backends",
+            )),
+        }
+    }
+
+    #[cfg(feature = "native-storage")]
+    pub fn validate_native(&self) -> Result<()> {
+        match &self.0 {
+            Backend::Native(catalog) => catalog.validate(),
+            #[cfg(feature = "sqlite-backend")]
+            Backend::Sqlite(_) => Err(Error::Invalid("validation requires the native catalog")),
+        }
+    }
+
+    pub fn root_identity(&self) -> Result<[u8; 16]> {
+        dispatch!(&self.0, root_identity())
+    }
+
+    pub fn recovery_fence(&self) -> Option<std::sync::Arc<std::sync::atomic::AtomicBool>> {
+        match &self.0 {
+            #[cfg(feature = "native-storage")]
+            Backend::Native(catalog) => Some(catalog.recovery_fence()),
+            #[cfg(any(feature = "sqlite-backend", not(feature = "native-storage")))]
+            _ => None,
+        }
+    }
+
+    #[cfg(feature = "native-storage")]
+    pub fn rotate_signing_key(&self) -> Result<()> {
+        dispatch!(&self.0, rotate_signing_key())
     }
 
     pub fn shard_ids(&self) -> Result<Vec<ShardId>> {
-        let mut statement = self.0.prepare("SELECT id FROM shards ORDER BY id")?;
-        let rows = statement.query_map([], |row| row.get(0))?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+        dispatch!(&self.0, shard_ids())
     }
-
     pub fn publish_shard(&self, id: ShardId) -> Result<()> {
-        self.0
-            .execute("INSERT INTO shards (id) VALUES (?1)", [id])?;
-        Ok(())
+        dispatch!(&self.0, publish_shard(id))
     }
-
     pub fn pending_moves(&self) -> Result<Vec<PartitionMove>> {
-        let mut statement = self
-            .0
-            .prepare("SELECT tenant_id, partition_id, source, target FROM partition_moves")?;
-        let rows = statement.query_map([], |row| {
-            Ok(PartitionMove {
-                scope: Scope {
-                    tenant: row.get(0)?,
-                    partition: row.get(1)?,
-                },
-                source: row.get(2)?,
-                target: row.get(3)?,
-            })
-        })?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+        dispatch!(&self.0, pending_moves())
     }
-
+    #[cfg(feature = "sqlite-backend")]
     pub fn begin_move(&self, record: &PartitionMove) -> Result<()> {
-        self.0.execute(
-            "INSERT INTO partition_moves VALUES (?1,?2,?3,?4)",
-            params![
-                record.scope.tenant,
-                record.scope.partition,
-                record.source,
-                record.target
-            ],
-        )?;
-        Ok(())
+        dispatch!(&self.0, begin_move(record))
     }
-
+    #[cfg(feature = "sqlite-backend")]
     pub fn cut_over(&mut self, record: &PartitionMove) -> Result<()> {
-        let tx = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if tx.execute(
-            "UPDATE partitions SET shard_id=?4 WHERE tenant_id=?1 AND id=?2 AND shard_id=?3",
-            params![
-                record.scope.tenant,
-                record.scope.partition,
-                record.source,
-                record.target
-            ],
-        )? != 1
-        {
-            return Err(Error::Conflict);
-        }
-        audit(
-            &tx,
-            "partition_move",
-            &record.scope.tenant,
-            &record.scope.partition,
-            &format!("{} to {}", record.source, record.target),
-        )?;
-        tx.commit()?;
-        Ok(())
+        dispatch!(&mut self.0, cut_over(record))
     }
-
+    #[cfg(feature = "sqlite-backend")]
     pub fn finish_move(&self, scope: &Scope) -> Result<()> {
-        self.0.execute(
-            "DELETE FROM partition_moves WHERE tenant_id=?1 AND partition_id=?2",
-            params![scope.tenant, scope.partition],
-        )?;
-        Ok(())
+        dispatch!(&self.0, finish_move(scope))
     }
-
+    #[cfg(feature = "sqlite-backend")]
     pub fn credential_ids(&self, tenant: &str, partition: Option<&str>) -> Result<Vec<String>> {
-        let mut statement = self.0.prepare(
-            "SELECT id FROM credentials WHERE tenant_id=?1 AND (?2 IS NULL OR partition_id=?2)",
-        )?;
-        let rows = statement.query_map(params![tenant, partition], |row| row.get(0))?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+        let mut ids = Vec::new();
+        self.visit_credential_ids(tenant, partition, |id| ids.push(id))?;
+        Ok(ids)
     }
-
-    pub fn pending_purges(&self) -> Result<Vec<String>> {
-        let mut statement = self.0.prepare("SELECT tenant_id FROM tenant_purges")?;
-        let rows = statement.query_map([], |row| row.get(0))?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    pub fn visit_credential_ids(
+        &self,
+        tenant: &str,
+        partition: Option<&str>,
+        visit: impl FnMut(String),
+    ) -> Result<()> {
+        dispatch!(&self.0, visit_credential_ids(tenant, partition, visit))
     }
-
-    pub fn all_partitions(&self, tenant: &str) -> Result<Vec<(String, ShardId)>> {
-        let mut statement = self
-            .0
-            .prepare("SELECT id, shard_id FROM partitions WHERE tenant_id=?1")?;
-        let rows = statement.query_map([tenant], |row| Ok((row.get(0)?, row.get(1)?)))?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    pub fn credential_page(
+        &self,
+        tenant: &str,
+        partition: &str,
+        after: &str,
+        limit: u32,
+    ) -> Result<crate::CredentialPage> {
+        dispatch!(&self.0, credential_page(tenant, partition, after, limit))
     }
-
+    pub fn next_pending_purge(&self) -> Result<Option<String>> {
+        dispatch!(&self.0, next_pending_purge())
+    }
+    pub fn visit_partitions(
+        &self,
+        tenant: &str,
+        visit: impl FnMut(String, ShardId) -> Result<()>,
+    ) -> Result<()> {
+        dispatch!(&self.0, visit_partitions(tenant, visit))
+    }
     pub fn begin_purge(&self, tenant: &str) -> Result<()> {
-        let changed = self.0.execute(
-            "INSERT INTO tenant_purges SELECT id FROM tenants WHERE id=?1 ON CONFLICT DO NOTHING",
-            [tenant],
-        )?;
-        if changed == 0 {
-            return Err(Error::NotFound);
-        }
-        Ok(())
+        dispatch!(&self.0, begin_purge(tenant))
     }
-
     pub fn finish_purge(&mut self, tenant: &str) -> Result<()> {
-        let tx = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        tx.execute(
-            "DELETE FROM subscription_checkpoints WHERE credential_id IN (SELECT id FROM credentials WHERE tenant_id=?1)",
-            [tenant],
-        )?;
-        tx.execute("DELETE FROM admin_audit WHERE tenant=?1", [tenant])?;
-        tx.execute("DELETE FROM credentials WHERE tenant_id=?1", [tenant])?;
-        tx.execute("DELETE FROM partitions WHERE tenant_id=?1", [tenant])?;
-        tx.execute("DELETE FROM tenant_purges WHERE tenant_id=?1", [tenant])?;
-        tx.execute("DELETE FROM tenants WHERE id=?1", [tenant])?;
-        audit(&tx, "tenant_purge", "", "", "")?;
-        tx.commit()?;
-        Ok(())
+        dispatch!(&mut self.0, finish_purge(tenant))
     }
-
     pub fn record_admin(
         &self,
         action: &str,
@@ -237,184 +238,42 @@ impl Catalog {
         resource: &str,
         detail: &str,
     ) -> Result<()> {
-        audit(&self.0, action, tenant, resource, detail)
+        dispatch!(&self.0, record_admin(action, tenant, resource, detail))
     }
-
     pub fn set_weight(&mut self, shard: ShardId, weight: u32) -> Result<()> {
-        let tx = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if tx.execute(
-            "UPDATE shards SET weight=?2 WHERE id=?1",
-            params![shard, weight],
-        )? != 1
-        {
-            return Err(Error::NotFound);
-        }
-        audit(
-            &tx,
-            "shard_weight",
-            "",
-            &shard.to_string(),
-            &weight.to_string(),
-        )?;
-        tx.commit()?;
-        Ok(())
+        dispatch!(&mut self.0, set_weight(shard, weight))
     }
-
     pub fn placement(&self) -> Result<Vec<crate::ShardPlacement>> {
-        let mut statement = self.0.prepare(
-            "SELECT s.id,s.weight,count(p.id) FROM shards s
-             LEFT JOIN partitions p ON p.shard_id=s.id GROUP BY s.id ORDER BY s.id",
-        )?;
-        let rows = statement.query_map([], |row| {
-            Ok(crate::ShardPlacement {
-                shard: row.get(0)?,
-                weight: row.get(1)?,
-                partitions: row.get(2)?,
-            })
-        })?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+        dispatch!(&self.0, placement())
     }
-
+    pub fn agent_token_issued(
+        &self,
+        credential: &str,
+        scopes: &str,
+        expires_at: u64,
+    ) -> Result<()> {
+        dispatch!(&self.0, agent_token_issued(credential, scopes, expires_at))
+    }
     pub fn audit_entries(&self, after: i64, limit: u32) -> Result<Vec<crate::AuditEntry>> {
-        let mut statement = self.0.prepare(
-            "SELECT id,occurred_at,action,tenant,resource,detail FROM admin_audit
-             WHERE id>?1 ORDER BY id LIMIT ?2",
-        )?;
-        let rows = statement.query_map(params![after, limit], |row| {
-            Ok(crate::AuditEntry {
-                id: row.get(0)?,
-                occurred_at: row.get(1)?,
-                action: row.get(2)?,
-                tenant: row.get(3)?,
-                resource: row.get(4)?,
-                detail: row.get(5)?,
-            })
-        })?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+        dispatch!(&self.0, audit_entries(after, limit))
     }
-
     pub fn provision(&mut self, tenant: &str) -> Result<(ShardId, String)> {
-        let transaction = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let changed = transaction.execute(
-            "INSERT INTO tenants (id) VALUES (?1) ON CONFLICT(id) DO NOTHING",
-            [tenant],
-        )?;
-        if changed == 0 {
-            return Err(Error::Conflict);
-        }
-        Self::insert_partition(transaction, tenant, DEFAULT_PARTITION, None)
+        dispatch!(&mut self.0, provision(tenant))
     }
-
     pub fn provision_partition(
         &mut self,
         tenant: &str,
         partition: &str,
         user: &str,
     ) -> Result<(ShardId, String)> {
-        let transaction = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if !transaction.query_row(
-            "SELECT EXISTS (SELECT 1 FROM tenants WHERE id = ?1 AND id NOT IN (SELECT tenant_id FROM tenant_purges))",
-            [tenant],
-            |r| r.get::<_, bool>(0),
-        )? {
-            return Err(Error::NotFound);
-        }
-        Self::insert_partition(transaction, tenant, partition, Some(user))
+        dispatch!(&mut self.0, provision_partition(tenant, partition, user))
     }
-
-    fn insert_partition(
-        transaction: Transaction<'_>,
-        tenant: &str,
-        partition: &str,
-        user: Option<&str>,
-    ) -> Result<(ShardId, String)> {
-        let mut secret = [0; 32];
-        getrandom::fill(&mut secret).map_err(|_| Error::Random)?;
-        let token = hex::encode(secret);
-        let hash = Sha256::digest(token.as_bytes());
-        let shard = transaction.query_row(
-            "SELECT s.id FROM shards s LEFT JOIN partitions p ON p.shard_id = s.id
-             GROUP BY s.id ORDER BY 1.0 * count(p.id) / s.weight, s.id LIMIT 1",
-            [],
-            |row| row.get(0),
-        )?;
-        let changed = transaction.execute(
-            "INSERT INTO partitions (tenant_id, id, user_id, shard_id, key_hash)
-             VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(tenant_id, id) DO NOTHING",
-            params![tenant, partition, user, shard, hash.as_slice()],
-        )?;
-        if changed == 0 {
-            return Err(Error::Conflict);
-        }
-        transaction.execute(
-            "INSERT INTO credentials VALUES (?1, ?2, ?3, ?4, 'writer', NULL, NULL, NULL)",
-            params![hex::encode(&hash[..16]), tenant, partition, hash.as_slice()],
-        )?;
-        transaction.commit()?;
-        Ok((shard, token))
-    }
-
     pub fn authenticate(&self, hash: [u8; 32]) -> Result<Route> {
-        self.route("c.key_hash", &hash.as_slice())
+        dispatch!(&self.0, authenticate(hash))
     }
-
     pub fn authenticate_id(&self, id: &str) -> Result<Route> {
-        self.route("c.id", &id)
+        dispatch!(&self.0, authenticate_id(id))
     }
-
-    fn route(&self, column: &str, key: &dyn rusqlite::ToSql) -> Result<Route> {
-        let query = format!(
-            "SELECT c.tenant_id, c.partition_id, p.user_id, p.shard_id,
-                    c.id, c.role, c.collection, c.expires_at
-             FROM credentials c JOIN partitions p
-                ON p.tenant_id=c.tenant_id AND p.id=c.partition_id
-             WHERE {column}=?1 AND c.revoked_at IS NULL
-               AND c.tenant_id NOT IN (SELECT tenant_id FROM tenant_purges)
-               AND (c.expires_at IS NULL OR c.expires_at > ?2)"
-        );
-        let now = unix_seconds()? as i64;
-        let (tenant, partition, user, shard, id, role, collection, expiry) = self
-            .0
-            .query_row(&query, params![key, now], |r| {
-                Ok((
-                    r.get(0)?,
-                    r.get(1)?,
-                    r.get(2)?,
-                    r.get(3)?,
-                    r.get(4)?,
-                    r.get::<_, String>(5)?,
-                    r.get(6)?,
-                    r.get::<_, Option<i64>>(7)?,
-                ))
-            })
-            .optional()?
-            .ok_or(Error::Unauthorized)?;
-        let role = match role.as_str() {
-            "writer" => Role::Writer,
-            "reader" => Role::Reader,
-            "tenant_reader" => Role::TenantReader,
-            _ => return Err(Error::Layout("stored credential has unknown role".into())),
-        };
-        Ok(Route {
-            tenant,
-            partition,
-            user,
-            shard,
-            grant: Grant {
-                id,
-                role,
-                collection,
-                expires_at: expiry.map(|expiry| expiry as u64),
-            },
-        })
-    }
-
     pub fn issue(
         &mut self,
         tenant: &str,
@@ -423,91 +282,58 @@ impl Catalog {
         collection: Option<&str>,
         ttl_secs: u64,
     ) -> Result<IssuedCredential> {
-        let mut bytes = [0; 32];
-        getrandom::fill(&mut bytes).map_err(|_| Error::Random)?;
-        let api_key = hex::encode(bytes);
-        let hash = Sha256::digest(api_key.as_bytes());
-        let id = hex::encode(&hash[..16]);
-        let expires_at = unix_seconds()? + ttl_secs;
-        let tx = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let changed = tx.execute(
-            "INSERT INTO credentials (id, tenant_id, partition_id, key_hash, role, collection, expires_at)
-             SELECT ?1, tenant_id, id, ?4, ?5, ?6, ?7 FROM partitions WHERE tenant_id=?2 AND id=?3
-               AND tenant_id NOT IN (SELECT tenant_id FROM tenant_purges)",
-            params![id, tenant, partition, hash.as_slice(), role.as_str(), collection, expires_at as i64],
-        )?;
-        if changed == 0 {
-            return Err(Error::NotFound);
-        }
-        audit(&tx, "credential_issue", tenant, &id, role.as_str())?;
-        tx.commit()?;
-        Ok(IssuedCredential {
-            id,
-            api_key,
-            expires_at,
-        })
+        dispatch!(
+            &mut self.0,
+            issue(tenant, partition, role, collection, ttl_secs)
+        )
     }
-
     pub fn revoke(&mut self, id: &str) -> Result<()> {
-        let tx = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let tenant = tx.query_row(
-            "UPDATE credentials SET revoked_at=coalesce(revoked_at,?2) WHERE id=?1 RETURNING tenant_id",
-            params![id, unix_seconds()? as i64],
-            |row| row.get::<_, String>(0),
-        ).optional()?.ok_or(Error::NotFound)?;
-        audit(&tx, "credential_revoke", &tenant, id, "")?;
-        tx.commit()?;
-        Ok(())
+        dispatch!(&mut self.0, revoke(id))
     }
-
     pub fn signing_key(&self) -> Result<[u8; 32]> {
-        let data: Vec<u8> = self
-            .0
-            .query_row("SELECT key FROM signing_key", [], |r| r.get(0))?;
-        data.try_into()
-            .map_err(|_| Error::Layout("invalid signing key".into()))
+        dispatch!(&self.0, signing_key())
     }
-
     pub fn partitions(&self, tenant: &str, after: &str) -> Result<Vec<(String, ShardId)>> {
-        let mut query = self.0.prepare(
-            "SELECT id, shard_id FROM partitions WHERE tenant_id=?1 AND id>?2 ORDER BY id LIMIT 32",
-        )?;
-        let rows = query.query_map(params![tenant, after], |row| Ok((row.get(0)?, row.get(1)?)))?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
+        dispatch!(&self.0, partitions(tenant, after))
     }
-
     pub fn partition_shard(&self, tenant: &str, partition: &str) -> Result<ShardId> {
-        self.0
-            .query_row(
-                "SELECT shard_id FROM partitions WHERE tenant_id=?1 AND id=?2",
-                params![tenant, partition],
-                |row| row.get(0),
-            )
-            .optional()?
-            .ok_or(Error::NotFound)
+        dispatch!(&self.0, partition_shard(tenant, partition))
     }
-
+    #[cfg(feature = "native-multimodel")]
+    pub fn set_graph_catalog_access(
+        &mut self,
+        tenant: &str,
+        credential: &str,
+        partition: &str,
+        collection: &str,
+        allow: bool,
+    ) -> Result<()> {
+        dispatch!(
+            &mut self.0,
+            set_graph_catalog_access(tenant, credential, partition, collection, allow)
+        )
+    }
+    #[cfg(feature = "native-multimodel")]
+    pub fn check_graph_catalog_access(
+        &self,
+        tenant: &str,
+        credential: &str,
+        partitions: &[String],
+        collection: &str,
+    ) -> Result<()> {
+        dispatch!(
+            &self.0,
+            check_graph_catalog_access(tenant, credential, partitions, collection)
+        )
+    }
     pub fn checkpoint(
         &self,
         credential: &str,
         consumer: &str,
         filter_hash: &str,
     ) -> Result<Option<StreamCursor>> {
-        let saved: Option<(String,String)> = self.0.query_row(
-            "SELECT filter_hash, cursor FROM subscription_checkpoints WHERE credential_id=?1 AND consumer=?2",
-            params![credential, consumer], |r| Ok((r.get(0)?, r.get(1)?)),
-        ).optional()?;
-        match saved {
-            Some((hash, cursor)) if hash == filter_hash => Ok(Some(serde_json::from_str(&cursor)?)),
-            Some(_) => Err(Error::Conflict),
-            None => Ok(None),
-        }
+        dispatch!(&self.0, checkpoint(credential, consumer, filter_hash))
     }
-
     pub fn save_checkpoint(
         &self,
         credential: &str,
@@ -515,44 +341,11 @@ impl Catalog {
         filter_hash: &str,
         cursor: &StreamCursor,
     ) -> Result<(StreamCursor, String)> {
-        let existing = self.checkpoint(credential, consumer, filter_hash)?;
-        let mut cursor = cursor.clone();
-        if let Some(existing) = &existing
-            && existing.stream_id == cursor.stream_id
-            && existing.sequence >= cursor.sequence
-        {
-            cursor = existing.clone();
-        }
-        if existing.is_none() {
-            let count: u32 = self.0.query_row(
-                "SELECT count(*) FROM subscription_checkpoints WHERE credential_id=?1",
-                [credential],
-                |r| r.get(0),
-            )?;
-            if count >= 128 {
-                return Err(Error::Overloaded);
-            }
-        }
-        let mut bytes = [0; 16];
-        getrandom::fill(&mut bytes).map_err(|_| Error::Random)?;
-        let nonce = hex::encode(bytes);
-        self.0.execute(
-            "INSERT INTO subscription_checkpoints VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-             ON CONFLICT(credential_id, consumer) DO UPDATE SET stream_id=excluded.stream_id,
-                 sequence=excluded.sequence, cursor=excluded.cursor, resume_id=excluded.resume_id",
-            params![
-                credential,
-                consumer,
-                filter_hash,
-                cursor.stream_id,
-                cursor.sequence,
-                serde_json::to_string(&cursor)?,
-                nonce
-            ],
-        )?;
-        Ok((cursor, nonce))
+        dispatch!(
+            &self.0,
+            save_checkpoint(credential, consumer, filter_hash, cursor)
+        )
     }
-
     pub fn consume_resume(
         &self,
         credential: &str,
@@ -560,15 +353,46 @@ impl Catalog {
         filter_hash: &str,
         nonce: &str,
     ) -> Result<()> {
-        let changed = self.0.execute(
-            "UPDATE subscription_checkpoints SET resume_id=NULL
-             WHERE credential_id=?1 AND consumer=?2 AND filter_hash=?3 AND resume_id=?4",
-            params![credential, consumer, filter_hash, nonce],
-        )?;
-        if changed != 1 {
-            return Err(Error::Unauthorized);
-        }
-        Ok(())
+        dispatch!(
+            &self.0,
+            consume_resume(credential, consumer, filter_hash, nonce)
+        )
+    }
+    pub fn create_agent_identity(
+        &mut self,
+        scope: Scope,
+        adopt: Option<String>,
+    ) -> Result<AgentIdentity> {
+        dispatch!(&mut self.0, create_agent_identity(scope, adopt))
+    }
+    pub fn agent_identities(
+        &self,
+        scope: Scope,
+        after: &str,
+        limit: u32,
+    ) -> Result<AgentIdentityPage> {
+        dispatch!(&self.0, agent_identities(scope, after, limit))
+    }
+    pub fn issue_agent_identity_credential(
+        &mut self,
+        scope: Scope,
+        id: &str,
+        role: Role,
+        collection: Option<&str>,
+        ttl_secs: u64,
+    ) -> Result<(IssuedCredential, Vec<String>)> {
+        dispatch!(
+            &mut self.0,
+            issue_agent_identity_credential(scope, id, role, collection, ttl_secs)
+        )
+    }
+    pub fn set_agent_identity_enabled(
+        &mut self,
+        scope: Scope,
+        id: &str,
+        enabled: bool,
+    ) -> Result<Vec<String>> {
+        dispatch!(&mut self.0, set_agent_identity_enabled(scope, id, enabled))
     }
 }
 
@@ -576,10 +400,4 @@ pub(crate) fn shard_path(root: &Path, id: ShardId) -> PathBuf {
     root.join("shards")
         .join(format!("shard-{id:06}"))
         .join("data.db")
-}
-
-fn audit(db: &Connection, action: &str, tenant: &str, resource: &str, detail: &str) -> Result<()> {
-    db.execute("INSERT INTO admin_audit(occurred_at,action,tenant,resource,detail) VALUES (?1,?2,?3,?4,?5)",
-        params![unix_seconds()? as i64, action, tenant, resource, detail])?;
-    Ok(())
 }

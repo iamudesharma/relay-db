@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.21s
+     Running tests/graph_scope_voice.rs (target/debug/deps/graph_scope_voice-99980eba631eff76)
+
+running 3 tests
+test deleting_derived_voice_memory_removes_text_and_embedding_in_both_adapters ... ok
+test finalized_turn_facts_require_an_authorized_current_committed_turn ... ok
+test graph_partition_references_respect_actor_and_tenant_collection_grants ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+

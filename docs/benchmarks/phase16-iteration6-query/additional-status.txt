@@ -1,0 +1,2 @@
+native_normal_sqlite_free=0
+clippy_network=0

@@ -1,0 +1,2 @@
+      270.25 real        80.96 user       107.56 sys
+time: sysctl kern.clockrate: Operation not permitted

@@ -1,0 +1,11 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.87s
+     Running unittests src/lib.rs (target/debug/deps/relay_core-f03fa4c24fc80128)
+
+running 3 tests
+test database::shared_backup_tests::backup_waits_for_an_admitted_shared_commit_before_taking_its_snapshot ... ok
+test backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths ... ok
+test backup::tests::abrupt_shared_restore_preserves_the_archive_and_can_be_retried ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 1.14s
+

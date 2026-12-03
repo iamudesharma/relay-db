@@ -1,0 +1,1 @@
+{"error":{"code":"OPERATION_FAILED","message":"invalid input: this maintenance operation requires SQLite shards"}}

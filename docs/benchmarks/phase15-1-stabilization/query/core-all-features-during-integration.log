@@ -1,0 +1,19 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0425]: cannot find function `native_shard_path` in module `crate::catalog`
+   --> crates/relay-core/src/lifecycle.rs:104:30
+    |
+104 |             &crate::catalog::native_shard_path(&self.options.data_dir, self.id),
+    |                              ^^^^^^^^^^^^^^^^^ not found in `crate::catalog`
+    |
+help: consider importing this function
+    |
+  1 + use crate::database::native_shard_path;
+    |
+help: if you import `native_shard_path`, refer to it directly
+    |
+104 -             &crate::catalog::native_shard_path(&self.options.data_dir, self.id),
+104 +             &native_shard_path(&self.options.data_dir, self.id),
+    |
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `relay-core` (lib) due to 1 previous error

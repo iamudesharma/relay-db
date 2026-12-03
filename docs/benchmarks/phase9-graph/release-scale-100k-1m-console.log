@@ -1,0 +1,4 @@
+    Finished `release` profile [optimized] target(s) in 0.16s
+2026-12-01T07:22:29.502090+00:00 sqlite/scale/100000/1000000 exit 0
+2026-12-01T07:24:47.114038+00:00 native/scale/100000/1000000 exit 1
+failed graph fixtures: native/scale/100000/1000000

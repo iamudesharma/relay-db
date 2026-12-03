@@ -1,0 +1,200 @@
+{
+  "documents_per_write": 32,
+  "point_reads_per_stage": 16,
+  "redb": {
+    "batch_delete": {
+      "operations": 4,
+      "operations_per_second": 121.77394189860796,
+      "p50_us": 8365.292,
+      "p95_us": 8454.75,
+      "p99_us": 8454.75,
+      "rows": 128,
+      "rows_per_second": 3896.7661407554547,
+      "seconds": 0.03284775
+    },
+    "batch_insert": {
+      "operations": 4,
+      "operations_per_second": 92.18731623754893,
+      "p50_us": 9409.625,
+      "p95_us": 12917.083,
+      "p99_us": 12917.083,
+      "rows": 128,
+      "rows_per_second": 2949.9941196015657,
+      "seconds": 0.043389917
+    },
+    "closed_shard_after_delete_bytes": 274432,
+    "indexed_reads": {
+      "full_paged_scan": {
+        "filtered_index_sum": 780,
+        "filtered_rows": 13,
+        "index_sum": 8128,
+        "pages": {
+          "operations": 3,
+          "operations_per_second": 49046.05424493599,
+          "p50_us": 11.917,
+          "p95_us": 38.542,
+          "p99_us": 38.542,
+          "rows": 128,
+          "rows_per_second": 2092631.6477839355,
+          "seconds": 0.000061167
+        },
+        "rows_visited": 128
+      },
+      "point_hits": {
+        "operations": 16,
+        "operations_per_second": 368519.2436142525,
+        "p50_us": 1.875,
+        "p95_us": 10.25,
+        "p99_us": 10.25,
+        "rows": 16,
+        "rows_per_second": 368519.2436142525,
+        "seconds": 0.000043417
+      },
+      "point_misses": {
+        "operations": 1,
+        "operations_per_second": 585480.093676815,
+        "p50_us": 1.292,
+        "p95_us": 1.292,
+        "p99_us": 1.292,
+        "rows": 0,
+        "rows_per_second": 0.0,
+        "seconds": 1.708e-6
+      },
+      "random_range_pages": {
+        "operations": 1,
+        "operations_per_second": 11054.854186473282,
+        "p50_us": 83.0,
+        "p95_us": 83.0,
+        "p99_us": 83.0,
+        "rows": 100,
+        "rows_per_second": 1105485.4186473282,
+        "seconds": 0.000090458
+      }
+    },
+    "mixed": {
+      "combined_requests_per_second": 543.1670763187493,
+      "commits": {
+        "operations": 4,
+        "operations_per_second": 109.03552598233443,
+        "p50_us": 8922.417,
+        "p95_us": 10043.458,
+        "p99_us": 10043.458,
+        "rows": 128,
+        "rows_per_second": 3489.136831434702,
+        "seconds": 0.036685291
+      },
+      "configured_readers": 4,
+      "point_reads": {
+        "operations": 16,
+        "operations_per_second": 86311.53068105193,
+        "p50_us": 10.292,
+        "p95_us": 36.542,
+        "p99_us": 36.542,
+        "rows": 16,
+        "rows_per_second": 86311.53068105193,
+        "seconds": 0.000185375
+      },
+      "seconds": 0.036821083
+    },
+    "open_shard_before_delete_bytes": 282624
+  },
+  "rows_per_engine": 128,
+  "rows_per_range_page": 100,
+  "sqlite": {
+    "batch_delete": {
+      "operations": 4,
+      "operations_per_second": 1683.1765244003789,
+      "p50_us": 590.042,
+      "p95_us": 638.333,
+      "p99_us": 638.333,
+      "rows": 128,
+      "rows_per_second": 53861.648780812124,
+      "seconds": 0.002376459
+    },
+    "batch_insert": {
+      "operations": 4,
+      "operations_per_second": 606.4779731748728,
+      "p50_us": 648.75,
+      "p95_us": 4653.292,
+      "p99_us": 4653.292,
+      "rows": 128,
+      "rows_per_second": 19407.29514159593,
+      "seconds": 0.006595458
+    },
+    "closed_shard_after_delete_bytes": 135168,
+    "indexed_reads": {
+      "full_paged_scan": {
+        "filtered_index_sum": 780,
+        "filtered_rows": 13,
+        "index_sum": 8128,
+        "pages": {
+          "operations": 3,
+          "operations_per_second": 19763.887424897228,
+          "p50_us": 38.625,
+          "p95_us": 86.083,
+          "p99_us": 86.083,
+          "rows": 128,
+          "rows_per_second": 843259.196795615,
+          "seconds": 0.000151792
+        },
+        "rows_visited": 128
+      },
+      "point_hits": {
+        "operations": 16,
+        "operations_per_second": 41739.166729710196,
+        "p50_us": 15.209,
+        "p95_us": 116.958,
+        "p99_us": 116.958,
+        "rows": 16,
+        "rows_per_second": 41739.166729710196,
+        "seconds": 0.000383333
+      },
+      "point_misses": {
+        "operations": 1,
+        "operations_per_second": 75001.87504687617,
+        "p50_us": 12.958,
+        "p95_us": 12.958,
+        "p99_us": 12.958,
+        "rows": 0,
+        "rows_per_second": 0.0,
+        "seconds": 0.000013333
+      },
+      "random_range_pages": {
+        "operations": 1,
+        "operations_per_second": 9367.681498829039,
+        "p50_us": 99.333,
+        "p95_us": 99.333,
+        "p99_us": 99.333,
+        "rows": 100,
+        "rows_per_second": 936768.1498829039,
+        "seconds": 0.00010675
+      }
+    },
+    "mixed": {
+      "combined_requests_per_second": 6579.036098842123,
+      "commits": {
+        "operations": 4,
+        "operations_per_second": 1381.9508239709046,
+        "p50_us": 668.292,
+        "p95_us": 861.417,
+        "p99_us": 861.417,
+        "rows": 128,
+        "rows_per_second": 44222.42636706895,
+        "seconds": 0.002894459
+      },
+      "configured_readers": 4,
+      "point_reads": {
+        "operations": 16,
+        "operations_per_second": 56206.02317795881,
+        "p50_us": 35.458,
+        "p95_us": 86.334,
+        "p99_us": 86.334,
+        "rows": 16,
+        "rows_per_second": 56206.02317795881,
+        "seconds": 0.000284667
+      },
+      "seconds": 0.003039959
+    },
+    "open_shard_before_delete_bytes": 135168
+  }
+}

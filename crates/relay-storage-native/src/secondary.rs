@@ -180,7 +180,7 @@ impl SecondaryIndex {
         })
     }
 
-    fn key_prefix(&self, components: &[Component<'_>]) -> Result<Vec<u8>> {
+    pub fn key_prefix(&self, components: &[Component<'_>]) -> Result<Vec<u8>> {
         if components.len() > MAX_PARTS {
             return Err(Error::KeyTooLarge);
         }
@@ -222,7 +222,7 @@ impl SecondaryIndex {
         Ok(key)
     }
 
-    fn record_key(&self, parts: &[Component<'_>], row: &[u8]) -> Result<Vec<u8>> {
+    pub fn record_key(&self, parts: &[Component<'_>], row: &[u8]) -> Result<Vec<u8>> {
         if row.is_empty() || row.len() > 128 {
             return Err(Error::KeyTooLarge);
         }

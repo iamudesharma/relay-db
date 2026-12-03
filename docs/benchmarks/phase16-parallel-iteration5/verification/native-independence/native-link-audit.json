@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "412599940ebf4432ee00992f261ef2775bf9043cd69c7be5568d0b132b756ebf",
+  "cargo_fingerprint": "release/.fingerprint/relay-cli-63498626af6b8c53/bin-relaydb.json",
+  "dependency_matches": [],
+  "dynamic_library_matches": [],
+  "features": [
+    "derived-vector-hw-sha",
+    "durable-jobs",
+    "durable-workflows",
+    "graph",
+    "native-shared-wal",
+    "native-storage",
+    "optimizer-statistics",
+    "reactive-shared-evaluation",
+    "relayql",
+    "studio",
+    "workflow-runtime"
+  ],
+  "release_artifact_matches": [],
+  "requested_features": [
+    "derived-vector-hw-sha",
+    "graph",
+    "native-shared-wal",
+    "optimizer-statistics",
+    "reactive-shared-evaluation",
+    "relayql",
+    "studio",
+    "workflow-runtime"
+  ],
+  "symbol_matches": [],
+  "target_directory": "/Users/udesh/Documents/Code/relay-db/target/phase16-iteration5-native"
+}

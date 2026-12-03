@@ -1,0 +1,12 @@
+{
+  "hw.ncpu": null,
+  "hw.memsize": null,
+  "hw.model": null,
+  "machdep.cpu.brand_string": null,
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "mach_tick_to_ns": [
+    125,
+    3
+  ],
+  "logical_cpus": 10
+}

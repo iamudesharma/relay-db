@@ -1,0 +1,51 @@
+[
+  {
+    "bytes": 1273,
+    "path": "backup-manifest.json",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 1746,
+    "path": "catalog.archive",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 0,
+    "path": "runtime.lock",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 72650,
+    "path": "shards/shard-000001/shard.archive",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 96,
+    "path": "shards/shard-000002/shard.archive",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 96,
+    "path": "shards/shard-000003/shard.archive",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  },
+  {
+    "bytes": 96,
+    "path": "shards/shard-000004/shard.archive",
+    "sqlite_database_name": false,
+    "sqlite_format": null,
+    "sqlite_sidecar_name": false
+  }
+]

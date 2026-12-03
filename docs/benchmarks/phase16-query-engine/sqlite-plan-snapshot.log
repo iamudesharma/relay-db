@@ -1,0 +1,25 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.61s
+     Running unittests src/lib.rs (target/phase16-query-check/debug/deps/relay_core-7149e4b561586044)
+
+running 4 tests
+test sqlite::structured_documents::tests::declared_numeric_index_limits_the_cursor_before_primary_id_sort ... FAILED
+test sqlite::structured_documents::tests::declared_postings_and_hydration_share_the_same_sqlite_snapshot ... ok
+test sqlite::structured_documents::tests::empty_plan_does_not_open_a_document_cursor ... ok
+test sqlite::structured_documents::tests::sql_plan_seeks_the_scoped_id_range_with_typed_predicates ... ok
+
+failures:
+
+---- sqlite::structured_documents::tests::declared_numeric_index_limits_the_cursor_before_primary_id_sort stdout ----
+
+thread 'sqlite::structured_documents::tests::declared_numeric_index_limits_the_cursor_before_primary_id_sort' (5784686) panicked at crates/relay-core/src/document_query_sqlite.rs:390:9:
+SEARCH documents USING COVERING INDEX relaydb_document_number_616d6f756e74 (tenant_id=? AND partition_id=? AND collection=? AND <expr>>? AND <expr><?)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sqlite::structured_documents::tests::declared_numeric_index_limits_the_cursor_before_primary_id_sort
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 81 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p relay-core --lib`

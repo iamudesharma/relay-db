@@ -1,0 +1,32 @@
+19:57  up 2 days,  9:23, 1 user, load averages: 4.46 4.48 10.99
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4860.
+Pages active:                                 170212.
+Pages inactive:                               168284.
+Pages speculative:                              1039.
+Pages throttled:                                   0.
+Pages wired down:                             206154.
+Pages purgeable:                                   2.
+"Translation faults":                     8271338242.
+Pages copy-on-write:                       133389141.
+Pages zero filled:                        1455652625.
+Pages reactivated:                        3343941568.
+Pages purged:                               59626944.
+File-backed pages:                            118073.
+Anonymous pages:                              221462.
+Pages stored in compressor:                   989682.
+Pages occupied by compressor:                 445831.
+Decompressions:                           3568081797.
+Compressions:                             3778734628.
+Pageins:                                   126992801.
+Pageouts:                                    7608133.
+Swapins:                                    64925998.
+Swapouts:                                   70097477.
+vm.swapusage: total = 13312.00M  used = 12591.31M  free = 720.69M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   861Gi    29Gi    97%    8.4M  300M    3%   /System/Volumes/Data
+Process inventory by executable family (unrelated session titles omitted)
+Cargo or rustc 0
+RelayDB or Phase 16 process 0
+PostgreSQL process or session 370
+Other matching process 0

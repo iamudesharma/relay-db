@@ -1,0 +1,102 @@
+{
+  "environment": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "binary_sha256": "49f4d6f4b9b607789dcf67a50048637dec89677ff143689fbf134137647d0f83",
+  "backend": "sqlite",
+  "scenarios": [
+    {
+      "scenario": "discover_empty_project",
+      "success": true,
+      "tool_calls": 2,
+      "elapsed_us": 42666
+    },
+    {
+      "scenario": "create_and_traverse_graph",
+      "success": true,
+      "tool_calls": 2,
+      "elapsed_us": 46220
+    },
+    {
+      "scenario": "store_architectural_and_customer_knowledge",
+      "success": true,
+      "tool_calls": 2,
+      "elapsed_us": 61789
+    },
+    {
+      "scenario": "second_agent_recalls_decision",
+      "success": true,
+      "tool_calls": 1,
+      "elapsed_us": 8395
+    },
+    {
+      "scenario": "voice_agent_reads_preference",
+      "success": true,
+      "tool_calls": 1,
+      "elapsed_us": 8368
+    },
+    {
+      "scenario": "graph_and_vector_hybrid",
+      "success": true,
+      "tool_calls": 4,
+      "elapsed_us": 50345
+    },
+    {
+      "scenario": "read_only_write_denied",
+      "success": true,
+      "tool_calls": 1,
+      "elapsed_us": 7382
+    },
+    {
+      "scenario": "recover_interrupted_receipt",
+      "success": true,
+      "tool_calls": 5,
+      "elapsed_us": 58846
+    },
+    {
+      "scenario": "concurrent_project_reads",
+      "success": true,
+      "tool_calls": 16,
+      "elapsed_us": 61216
+    },
+    {
+      "scenario": "bounded_context",
+      "success": true,
+      "tool_calls": 1,
+      "elapsed_us": 9116
+    }
+  ],
+  "latency": {
+    "python_urllib_http_new_connection": {
+      "samples": 30,
+      "p50_us": 11439,
+      "p95_us": 14959
+    },
+    "rust_cli_fresh_process": {
+      "samples": 30,
+      "p50_us": 11396,
+      "p95_us": 19069
+    },
+    "mcp_stdio_warm_session": {
+      "samples": 30,
+      "p50_us": 427,
+      "p95_us": 1247
+    },
+    "python_sdk_event_loop_warm": {
+      "samples": 30,
+      "p50_us": 773,
+      "p95_us": 2476
+    }
+  },
+  "direct_websocket_voice_advance": {
+    "voice_only": {
+      "samples": 16,
+      "p50_us": 5222,
+      "p95_us": 9885
+    },
+    "with_graph_and_hybrid_reads": {
+      "samples": 16,
+      "p50_us": 4086,
+      "p95_us": 11086
+    }
+  }
+}

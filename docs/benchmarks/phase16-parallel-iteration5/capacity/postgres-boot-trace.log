@@ -1,0 +1,260 @@
++ set -euo pipefail
+++ cd docs/benchmarks/phase16-parallel-iteration5/capacity/smoke-trace
+++ pwd
++ out=/Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase16-parallel-iteration5/capacity/smoke-trace
++++ dirname target/phase16-iteration4-linux/release/examples/phase16_capacity
+++ cd target/phase16-iteration4-linux/release/examples
+++ pwd
+++ basename target/phase16-iteration4-linux/release/examples/phase16_capacity
++ sqlite=/Users/udesh/Documents/Code/relay-db/target/phase16-iteration4-linux/release/examples/phase16_capacity
++ mode=smoke
++ case "$mode" in
++ rate=128
++ seconds=1
+++ ls -A /Users/udesh/Documents/Code/relay-db/docs/benchmarks/phase16-parallel-iteration5/capacity/smoke-trace
++ test -z ''
++ app_image=mem3-pc121-c:test
++ pg_image=postgres:16-alpine
++ volume=relaydb-i5-pg-2123-37134
++ postgres=relaydb-i5-pg-2123-37134-db
++ trap cleanup EXIT
++ docker image inspect mem3-pc121-c:test postgres:16-alpine --format '{{.Id}} {{.Architecture}} {{.Os}}'
++ docker volume create relaydb-i5-pg-2123-37134
++ docker run --rm --network none -v relaydb-i5-pg-2123-37134:/socket --entrypoint /bin/sh postgres:16-alpine -ec 'chmod 777 /socket'
++ docker run -d --name relaydb-i5-pg-2123-37134-db --network none --cpuset-cpus 0-3 --memory 5g --memory-swap 5g -e POSTGRES_HOST_AUTH_METHOD=trust -v relaydb-i5-pg-2123-37134:/socket postgres:16-alpine -c listen_addresses= -c unix_socket_directories=/socket
++ ready
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ for _ in '{1..60}'
++ docker exec relaydb-i5-pg-2123-37134-db /bin/sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -h /socket -U postgres'
++ sleep 1
++ docker logs relaydb-i5-pg-2123-37134-db
+********************************************************************************
+WARNING: POSTGRES_HOST_AUTH_METHOD has been set to "trust". This will allow
+         anyone with access to the Postgres port to access your database without
+         a password, even if POSTGRES_PASSWORD is set. See PostgreSQL
+         documentation about "trust":
+         https://www.postgresql.org/docs/current/auth-trust.html
+         In Docker's default configuration, this is effectively any other
+         container on the same system.
+
+         It is not recommended to use POSTGRES_HOST_AUTH_METHOD=trust. Replace
+         it with "-e POSTGRES_PASSWORD=password" instead to set a password in
+         "docker run".
+********************************************************************************
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-12-02 14:02:12.071 UTC [43] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-02 14:02:13.656 UTC [63] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-02 14:02:13.663 UTC [63] LOG:  listening on Unix socket "/socket/.s.PGSQL.5432"
+2026-12-02 14:02:13.688 UTC [66] LOG:  database system was shut down at 2026-12-02 14:02:12 UTC
+2026-12-02 14:02:13.700 UTC [63] LOG:  database system is ready to accept connections
+ done
+server started
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
++ return 1
++ cleanup
++ docker rm -fv relaydb-i5-pg-2123-37134-db
++ docker volume rm relaydb-i5-pg-2123-37134

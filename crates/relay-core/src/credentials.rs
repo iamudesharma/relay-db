@@ -28,12 +28,45 @@ pub struct IssuedCredential {
     pub expires_at: u64,
 }
 
-#[derive(Clone)]
-pub(crate) struct Grant {
+/// Owner-visible credential metadata. Secret keys are disclosed only on issuance.
+#[derive(Serialize)]
+pub struct CredentialSummary {
     pub id: String,
     pub role: Role,
     pub collection: Option<String>,
     pub expires_at: Option<u64>,
+    pub revoked_at: Option<u64>,
+}
+
+#[derive(Serialize)]
+pub struct CredentialPage {
+    pub credentials: Vec<CredentialSummary>,
+    pub next_after: Option<String>,
+}
+
+#[derive(Clone)]
+pub(crate) struct Grant {
+    pub id: String,
+    pub agent_id: Option<String>,
+    pub role: Role,
+    pub collection: Option<String>,
+    pub expires_at: Option<u64>,
+}
+
+/// Grant liveness is shared by the admission and worker execution boundaries.
+pub(crate) fn check_live(
+    live: &std::sync::atomic::AtomicBool,
+    expires_at: Option<u64>,
+) -> Result<()> {
+    if !live.load(std::sync::atomic::Ordering::Acquire) {
+        return Err(Error::Unauthorized);
+    }
+    if let Some(expiry) = expires_at
+        && unix_seconds()? >= expiry
+    {
+        return Err(Error::Unauthorized);
+    }
+    Ok(())
 }
 
 pub(crate) fn unix_seconds() -> Result<u64> {

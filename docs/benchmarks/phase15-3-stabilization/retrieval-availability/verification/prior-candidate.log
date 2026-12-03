@@ -1,0 +1,6 @@
+target/phase15-3-cont-dual/release/relaydb: OK
+target/phase15-3-cont-native/release/relaydb: OK
+target/phase15-3-cont-dual/release/examples/phase10_1_disk_vectors: OK
+target/phase15-3-cont-dual/release/examples/phase15_memory_scale: OK
+target/phase15-3-dual/release/relaydb-studio: OK
+target/phase15-1-frozen/phase12_memory: OK

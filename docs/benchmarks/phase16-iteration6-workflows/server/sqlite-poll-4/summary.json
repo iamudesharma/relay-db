@@ -1,0 +1,38 @@
+{
+  "backend": "sqlite",
+  "mode": "poll",
+  "active_scopes": 4,
+  "completed_workflows": 8,
+  "completed_jobs": 32,
+  "elapsed_s": 14.945245665992843,
+  "jobs_per_second": 2.141149146367958,
+  "verified_events": 32,
+  "enqueue_ms": {
+    "p50": 2.2061250056140125,
+    "p95": 4.268374992534518,
+    "p99": 4.268374992534518
+  },
+  "first_progress_recorded_ms": {
+    "p50": 789,
+    "p95": 2002,
+    "p99": 2002
+  },
+  "first_progress_observed_after_ack_ms": {
+    "p50": 788.1821249902714,
+    "p95": 2002.532374986913,
+    "p99": 2002.532374986913
+  },
+  "terminal_observed_after_ack_ms": {
+    "p50": 6786.622333980631,
+    "p95": 8001.041833980707,
+    "p99": 8001.041833980707
+  },
+  "foreground_get_ms": {
+    "p50": 2.164749981602654,
+    "p95": 2.8963329968973994,
+    "p99": 4.6580420166719705
+  },
+  "peak_sampled_rss_bytes": 22953984,
+  "live_bytes_before": 717000,
+  "live_bytes_after": 2661160
+}

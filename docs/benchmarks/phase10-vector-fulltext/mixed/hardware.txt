@@ -1,0 +1,4 @@
+sysctl -n machdep.cpu.brand_string hw.memsize hw.model
+Apple M1 Pro
+17179869184
+MacBookPro18,3

@@ -1,0 +1,6206 @@
+{
+  "closed_hold_peak_by_arm_pool": {
+    "burst.context": 2,
+    "burst.foreground": 2,
+    "paced.context": 1,
+    "paced.foreground": 1
+  },
+  "configuration": {
+    "backend": "sqlite",
+    "binary_sha256": "898f929834686a2de9ad56d8dc979052a5786cffe9fe93ffbb863ad987a4299d",
+    "cases": [
+      "context",
+      "mixed"
+    ],
+    "drain_seconds": 0.25,
+    "driver_sha256": "da5b51f779497cef576e4b3a89d1a73660f72aa140dc903a7e7119937e791488",
+    "kind": "configuration",
+    "pace_requests_per_second": 60,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "private_loopback": true,
+    "repeats": 4,
+    "sources_per_tenant": 80,
+    "tenants": [
+      "amber",
+      "blue",
+      "coral",
+      "dusk"
+    ],
+    "width": 16
+  },
+  "durations_ms": {
+    "burst.context.context_graph": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.109958,
+          "p50": 0.661666,
+          "p95": 1.109958,
+          "p99": 1.109958
+        },
+        "samples": 6
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.032084,
+          "p50": 0.008667,
+          "p95": 0.032084,
+          "p99": 0.032084
+        },
+        "samples": 10
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.087834,
+          "p50": 0.027541,
+          "p95": 0.087834,
+          "p99": 0.087834
+        },
+        "samples": 10
+      }
+    },
+    "burst.context.context_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 2.992917,
+          "p50": 1.685083,
+          "p95": 2.582625,
+          "p99": 2.992917
+        },
+        "samples": 20
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.0735,
+          "p50": 0.009709,
+          "p95": 0.03,
+          "p99": 0.054583
+        },
+        "samples": 219
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.13725,
+          "p50": 0.031792,
+          "p95": 0.076584,
+          "p99": 0.104291
+        },
+        "samples": 219
+      }
+    },
+    "burst.context.context_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.811791,
+          "p50": 0.724583,
+          "p95": 1.811791,
+          "p99": 1.811791
+        },
+        "samples": 6
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.09925,
+          "p50": 0.009125,
+          "p95": 0.03275,
+          "p99": 0.09925
+        },
+        "samples": 40
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.11475,
+          "p50": 0.02825,
+          "p95": 0.078334,
+          "p99": 0.11475
+        },
+        "samples": 40
+      }
+    },
+    "burst.foreground.graph_neighbors": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.287208,
+          "p50": 0.089417,
+          "p95": 0.217458,
+          "p99": 0.287208
+        },
+        "samples": 92
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.023,
+          "p50": 0.002417,
+          "p95": 0.005167,
+          "p99": 0.023
+        },
+        "samples": 92
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.138375,
+          "p50": 0.008458,
+          "p95": 0.05675,
+          "p99": 0.138375
+        },
+        "samples": 92
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.270458,
+          "p50": 0.073209,
+          "p95": 0.162125,
+          "p99": 0.270458
+        },
+        "samples": 92
+      }
+    },
+    "burst.foreground.memory_recall": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.401416,
+          "p50": 0.169791,
+          "p95": 0.401416,
+          "p99": 0.401416
+        },
+        "samples": 8
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.099417,
+          "p50": 0.02,
+          "p95": 0.099417,
+          "p99": 0.099417
+        },
+        "samples": 8
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.223417,
+          "p50": 0.087292,
+          "p95": 0.223417,
+          "p99": 0.223417
+        },
+        "samples": 8
+      }
+    },
+    "burst.foreground.search_hnsw": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.24325,
+          "p50": 0.151833,
+          "p95": 0.24325,
+          "p99": 0.24325
+        },
+        "samples": 9
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.016917,
+          "p50": 0.006417,
+          "p95": 0.016917,
+          "p99": 0.016917
+        },
+        "samples": 9
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.042625,
+          "p50": 0.01225,
+          "p95": 0.042625,
+          "p99": 0.042625
+        },
+        "samples": 9
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.199167,
+          "p50": 0.125166,
+          "p95": 0.199167,
+          "p99": 0.199167
+        },
+        "samples": 9
+      }
+    },
+    "burst.foreground.search_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.417041,
+          "p50": 0.181666,
+          "p95": 0.417041,
+          "p99": 0.417041
+        },
+        "samples": 19
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.014875,
+          "p50": 0.006292,
+          "p95": 0.014875,
+          "p99": 0.014875
+        },
+        "samples": 19
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.212875,
+          "p50": 0.010208,
+          "p95": 0.212875,
+          "p99": 0.212875
+        },
+        "samples": 19
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.381584,
+          "p50": 0.154167,
+          "p95": 0.381584,
+          "p99": 0.381584
+        },
+        "samples": 19
+      }
+    },
+    "burst.foreground.search_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.183417,
+          "p50": 0.141375,
+          "p95": 0.183417,
+          "p99": 0.183417
+        },
+        "samples": 5
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.016,
+          "p50": 0.004459,
+          "p95": 0.016,
+          "p99": 0.016
+        },
+        "samples": 5
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.073417,
+          "p50": 0.02525,
+          "p95": 0.073417,
+          "p99": 0.073417
+        },
+        "samples": 5
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.13825,
+          "p50": 0.092542,
+          "p95": 0.13825,
+          "p99": 0.13825
+        },
+        "samples": 5
+      }
+    },
+    "burst.foreground.search_status": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.173875,
+          "p50": 0.042959,
+          "p95": 0.126333,
+          "p99": 0.173875
+        },
+        "samples": 57
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.029708,
+          "p50": 0.00775,
+          "p95": 0.01775,
+          "p99": 0.029708
+        },
+        "samples": 57
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.146833,
+          "p50": 0.011041,
+          "p95": 0.058167,
+          "p99": 0.146833
+        },
+        "samples": 57
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.089708,
+          "p50": 0.019458,
+          "p95": 0.058708,
+          "p99": 0.089708
+        },
+        "samples": 57
+      }
+    },
+    "paced.context.context_graph": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 3.362709,
+          "p50": 1.264791,
+          "p95": 3.362709,
+          "p99": 3.362709
+        },
+        "samples": 12
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.018917,
+          "p50": 0.0105,
+          "p95": 0.0185,
+          "p99": 0.018917
+        },
+        "samples": 24
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.106709,
+          "p50": 0.044125,
+          "p95": 0.106167,
+          "p99": 0.106709
+        },
+        "samples": 24
+      }
+    },
+    "paced.context.context_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 5.552334,
+          "p50": 1.898375,
+          "p95": 4.0725,
+          "p99": 5.552334
+        },
+        "samples": 84
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.273208,
+          "p50": 0.009416,
+          "p95": 0.029042,
+          "p99": 0.088542
+        },
+        "samples": 988
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.894,
+          "p50": 0.04025,
+          "p95": 0.125916,
+          "p99": 0.235125
+        },
+        "samples": 988
+      }
+    },
+    "paced.context.context_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 3.47575,
+          "p50": 1.566416,
+          "p95": 3.47575,
+          "p99": 3.47575
+        },
+        "samples": 8
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.144667,
+          "p50": 0.013125,
+          "p95": 0.02375,
+          "p99": 0.144667
+        },
+        "samples": 64
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.550667,
+          "p50": 0.047041,
+          "p95": 0.161375,
+          "p99": 0.550667
+        },
+        "samples": 64
+      }
+    },
+    "paced.foreground.graph_neighbors": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.226958,
+          "p50": 0.08725,
+          "p95": 0.266334,
+          "p99": 0.537833
+        },
+        "samples": 384
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.416708,
+          "p50": 0.002667,
+          "p95": 0.006916,
+          "p99": 0.010792
+        },
+        "samples": 384
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.144417,
+          "p50": 0.008125,
+          "p95": 0.018708,
+          "p99": 0.028042
+        },
+        "samples": 384
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.190791,
+          "p50": 0.071792,
+          "p95": 0.235375,
+          "p99": 0.4005
+        },
+        "samples": 384
+      }
+    },
+    "paced.foreground.memory_recall": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.477708,
+          "p50": 0.425792,
+          "p95": 1.477708,
+          "p99": 1.477708
+        },
+        "samples": 12
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.057333,
+          "p50": 0.022,
+          "p95": 0.057333,
+          "p99": 0.057333
+        },
+        "samples": 12
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.85175,
+          "p50": 0.188291,
+          "p95": 0.85175,
+          "p99": 0.85175
+        },
+        "samples": 12
+      }
+    },
+    "paced.foreground.search_hnsw": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.520167,
+          "p50": 0.24,
+          "p95": 1.520167,
+          "p99": 1.520167
+        },
+        "samples": 12
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.028959,
+          "p50": 0.017584,
+          "p95": 0.028959,
+          "p99": 0.028959
+        },
+        "samples": 12
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.040542,
+          "p50": 0.020167,
+          "p95": 0.040542,
+          "p99": 0.040542
+        },
+        "samples": 12
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.442833,
+          "p50": 0.205584,
+          "p95": 1.442833,
+          "p99": 1.442833
+        },
+        "samples": 12
+      }
+    },
+    "paced.foreground.search_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.920208,
+          "p50": 0.272541,
+          "p95": 0.662833,
+          "p99": 0.920208
+        },
+        "samples": 84
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.024584,
+          "p50": 0.006833,
+          "p95": 0.014916,
+          "p99": 0.024584
+        },
+        "samples": 84
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.199875,
+          "p50": 0.009583,
+          "p95": 0.022958,
+          "p99": 0.199875
+        },
+        "samples": 84
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.894334,
+          "p50": 0.225083,
+          "p95": 0.629125,
+          "p99": 0.894334
+        },
+        "samples": 84
+      }
+    },
+    "paced.foreground.search_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.056333,
+          "p50": 0.29075,
+          "p95": 1.056333,
+          "p99": 1.056333
+        },
+        "samples": 8
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.009666,
+          "p50": 0.007709,
+          "p95": 0.009666,
+          "p99": 0.009666
+        },
+        "samples": 8
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.016208,
+          "p50": 0.011458,
+          "p95": 0.016208,
+          "p99": 0.016208
+        },
+        "samples": 8
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.032375,
+          "p50": 0.265417,
+          "p95": 1.032375,
+          "p99": 1.032375
+        },
+        "samples": 8
+      }
+    },
+    "paced.foreground.search_status": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.511166,
+          "p50": 0.053167,
+          "p95": 0.192625,
+          "p99": 0.386708
+        },
+        "samples": 208
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.327333,
+          "p50": 0.010042,
+          "p95": 0.035916,
+          "p99": 0.104
+        },
+        "samples": 208
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.292583,
+          "p50": 0.00975,
+          "p95": 0.032917,
+          "p99": 0.047083
+        },
+        "samples": 208
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.311125,
+          "p50": 0.029292,
+          "p95": 0.108875,
+          "p99": 0.153792
+        },
+        "samples": 208
+      }
+    }
+  },
+  "header_counts_by_arm": {
+    "burst": {
+      "requests": 128,
+      "traced": 128
+    },
+    "paced": {
+      "requests": 128,
+      "traced": 128
+    }
+  },
+  "ordering": "Holders require a recorded acquisition and later release in the same pool's transition order. Cross-request ages and stage positions use shared wall anchors and are approximate. Untraced work and incomplete responses can leave occupants unidentified. Availability is sampled immediately after the transition and can reflect concurrent untraced work.",
+  "overloaded_requests_without_recorded_permit_reject": [],
+  "problems": [],
+  "raw_sha256": "ebb6cb1b9b0b3ceca836b125dbe01bf6c5dd332d26c525d4db14c8c08f42eac5",
+  "rejected_events": [
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.040917,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1219,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "ann",
+            "operation": "search",
+            "reason": null,
+            "repeat": 1,
+            "serial": 23,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "search_hnsw"
+        },
+        {
+          "age_ms_approx": 0.016833,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1220,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "ann",
+            "operation": "search",
+            "reason": null,
+            "repeat": 1,
+            "serial": 29,
+            "slot": 13,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "search_hnsw"
+        }
+      ],
+      "order": 1221,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "memory_read",
+        "operation": "persistent_memory",
+        "reason": null,
+        "repeat": 1,
+        "serial": 30,
+        "slot": 14,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181313124447125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "memory_recall"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.140958,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1219,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "ann",
+            "operation": "search",
+            "reason": null,
+            "repeat": 1,
+            "serial": 23,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "search_hnsw"
+        },
+        {
+          "age_ms_approx": 0.116874,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1220,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "ann",
+            "operation": "search",
+            "reason": null,
+            "repeat": 1,
+            "serial": 29,
+            "slot": 13,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "search_hnsw"
+        }
+      ],
+      "order": 1222,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "search_slots",
+        "repeat": 1,
+        "serial": 28,
+        "slot": 12,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181313124547166,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "graph_neighbors"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.193667,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1219,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "ann",
+            "operation": "search",
+            "reason": null,
+            "repeat": 1,
+            "serial": 23,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "search_hnsw"
+        },
+        {
+          "age_ms_approx": 0.169583,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1220,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "ann",
+            "operation": "search",
+            "reason": null,
+            "repeat": 1,
+            "serial": 29,
+            "slot": 13,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "search_hnsw"
+        }
+      ],
+      "order": 1223,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "memory_read",
+        "operation": "persistent_memory",
+        "reason": null,
+        "repeat": 1,
+        "serial": 24,
+        "slot": 8,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181313124599875,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "memory_recall"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.03325,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1234,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 19,
+            "slot": 3,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "graph_neighbors"
+        },
+        {
+          "age_ms_approx": 0.016083,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1235,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "graph_neighbors"
+        }
+      ],
+      "order": 1236,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "memory_read",
+        "operation": "persistent_memory",
+        "reason": null,
+        "repeat": 1,
+        "serial": 18,
+        "slot": 2,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181313125002250,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "memory_recall"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.142459,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1255,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 2,
+            "serial": 40,
+            "slot": 8,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "memory_recall"
+        },
+        {
+          "age_ms_approx": 0.015251,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1256,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "search_status"
+        }
+      ],
+      "order": 1257,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": null,
+        "repeat": 2,
+        "serial": 44,
+        "slot": 12,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181313401092167,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "search_status"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.192876,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1255,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 2,
+            "serial": 40,
+            "slot": 8,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "memory_recall"
+        },
+        {
+          "age_ms_approx": 0.065668,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1256,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "search_status"
+        }
+      ],
+      "order": 1258,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": null,
+        "repeat": 2,
+        "serial": 47,
+        "slot": 15,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181313401142584,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "search_status"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.217875,
+          "last_stage_approx": "worker_end",
+          "permit_id": 1255,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 2,
+            "serial": 40,
+            "slot": 8,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "memory_recall"
+        },
+        {
+          "age_ms_approx": 0.090667,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1256,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "search_status"
+        }
+      ],
+      "order": 1259,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "ann",
+        "operation": "search",
+        "reason": null,
+        "repeat": 2,
+        "serial": 33,
+        "slot": 1,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181313401167583,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "search_hnsw"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.109459,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1269,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "graph_neighbors"
+        },
+        {
+          "age_ms_approx": 0.009667,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1271,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 2,
+            "serial": 34,
+            "slot": 2,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "memory_recall"
+        }
+      ],
+      "order": 1272,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "ann",
+        "operation": "search",
+        "reason": null,
+        "repeat": 2,
+        "serial": 39,
+        "slot": 7,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181313402129042,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "search_hnsw"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.007042,
+          "last_stage_approx": "spawn_submit",
+          "permit_id": 1567,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "search_status"
+        },
+        {
+          "age_ms_approx": 0.003625,
+          "last_stage_approx": "spawn_submit",
+          "permit_id": 1568,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 59,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "search_lexical"
+        }
+      ],
+      "order": 1569,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "ann",
+        "operation": "search",
+        "reason": null,
+        "repeat": 3,
+        "serial": 49,
+        "slot": 1,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181314734097375,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "search_hnsw"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.021834,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1604,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 3,
+            "serial": 62,
+            "slot": 14,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "memory_recall"
+        },
+        {
+          "age_ms_approx": 0.017125,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1605,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 3,
+            "serial": 50,
+            "slot": 2,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "memory_recall"
+        }
+      ],
+      "order": 1606,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "lexical",
+        "operation": "graph_rag",
+        "reason": null,
+        "repeat": 3,
+        "serial": 53,
+        "slot": 5,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181314738026792,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "search_status"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.032041,
+          "last_stage_approx": "worker_start",
+          "permit_id": 1623,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 73,
+            "slot": 9,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "search_status"
+        },
+        {
+          "age_ms_approx": 0.027166,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 1624,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "memory_read",
+            "operation": "persistent_memory",
+            "reason": null,
+            "repeat": 4,
+            "serial": 66,
+            "slot": 2,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "memory_recall"
+        }
+      ],
+      "order": 1625,
+      "pool": "foreground",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "memory_read",
+        "operation": "persistent_memory",
+        "reason": null,
+        "repeat": 4,
+        "serial": 78,
+        "slot": 14,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181315013764458,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "memory_recall"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.170083,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.01325,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 35,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 16,
+        "slot": 0,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181309886805875,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.184625,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.027792,
+          "last_stage_approx": "worker_start",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 36,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 25,
+        "slot": 9,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181309886820417,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.291958,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.135125,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 37,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 20,
+        "slot": 4,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181309886927750,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.312541,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.155708,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 38,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 29,
+        "slot": 13,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181309886948333,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.420041,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.263208,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 39,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 24,
+        "slot": 8,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181309887055833,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.476333,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.3195,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 40,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 18,
+        "slot": 2,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181309887112125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.948541,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.791708,
+          "last_stage_approx": "worker_start",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 41,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 22,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181309887584333,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.608167,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.451334,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 42,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 30,
+        "slot": 14,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181309888243959,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.633375,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.476542,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 43,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 21,
+        "slot": 5,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181309888269167,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.726042,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.569209,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 44,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 17,
+        "slot": 1,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181309888361834,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.814916,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.658083,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 45,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 28,
+        "slot": 12,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181309888450708,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.882458,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.725625,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 46,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 23,
+        "slot": 7,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181309888518250,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.914583,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.75775,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 47,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 19,
+        "slot": 3,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181309888550375,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 2.3485,
+          "last_stage_approx": "worker_end",
+          "permit_id": 33,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 31,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 2.191667,
+          "last_stage_approx": "worker_end",
+          "permit_id": 34,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 27,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 48,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 26,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181309888984292,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.233666,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.018249,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 53,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 46,
+        "slot": 14,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181310170281041,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.281875,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.066458,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 54,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 33,
+        "slot": 1,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181310170329250,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.303458,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.088041,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 55,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 36,
+        "slot": 4,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181310170350833,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.38075,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.165333,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 56,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 40,
+        "slot": 8,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181310170428125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.39075,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.175333,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 57,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 32,
+        "slot": 0,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181310170438125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.427458,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.212041,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 58,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 38,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181310170474833,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.45575,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.240333,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 59,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 34,
+        "slot": 2,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181310170503125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.50075,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.285333,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 60,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 44,
+        "slot": 12,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181310170548125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.525042,
+          "last_stage_approx": "worker_start",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.309625,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 61,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 37,
+        "slot": 5,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181310170572417,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.564708,
+          "last_stage_approx": "worker_start",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.349291,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 62,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 43,
+        "slot": 11,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181310170612083,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.579417,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.364,
+          "last_stage_approx": "worker_end",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 63,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 45,
+        "slot": 13,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181310170626792,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.136375,
+          "last_stage_approx": "worker_end",
+          "permit_id": 51,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 47,
+            "slot": 15,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.920958,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 52,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 42,
+            "slot": 10,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "coral"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 64,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 39,
+        "slot": 7,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181310171183750,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.224876,
+          "last_stage_approx": "worker_end",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.048126,
+          "last_stage_approx": "worker_start",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 137,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 60,
+        "slot": 12,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181311509713417,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.242543,
+          "last_stage_approx": "worker_end",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.065793,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 138,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 62,
+        "slot": 14,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311509731084,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.292334,
+          "last_stage_approx": "worker_end",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.115584,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 139,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 53,
+        "slot": 5,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181311509780875,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.347001,
+          "last_stage_approx": "worker_end",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.170251,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 140,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 50,
+        "slot": 2,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311509835542,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.405626,
+          "last_stage_approx": "worker_end",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.228876,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 141,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 63,
+        "slot": 15,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311509894167,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.498918,
+          "last_stage_approx": "worker_start",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.322168,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 142,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 58,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311509987459,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.674668,
+          "last_stage_approx": "worker_start",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.497918,
+          "last_stage_approx": "worker_start",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 143,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 59,
+        "slot": 11,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311510163209,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.725959,
+          "last_stage_approx": "worker_start",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.549209,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 144,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 57,
+        "slot": 9,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181311510214500,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.736376,
+          "last_stage_approx": "worker_start",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.559626,
+          "last_stage_approx": "worker_end",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 145,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 56,
+        "slot": 8,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181311510224917,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.091584,
+          "last_stage_approx": "worker_end",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.914834,
+          "last_stage_approx": "worker_start",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 146,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 51,
+        "slot": 3,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311510580125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.116376,
+          "last_stage_approx": "worker_start",
+          "permit_id": 135,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 49,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.939626,
+          "last_stage_approx": "worker_start",
+          "permit_id": 136,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 55,
+            "slot": 7,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 147,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 54,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311510604917,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.0565,
+          "last_stage_approx": "worker_end",
+          "permit_id": 150,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 61,
+            "slot": 13,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.175042,
+          "last_stage_approx": "worker_end",
+          "permit_id": 151,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 48,
+            "slot": 0,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 152,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 52,
+        "slot": 4,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181311513156208,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.324375,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.300708,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 157,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 72,
+        "slot": 8,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181311794785125,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.376209,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.352542,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 158,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 74,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311794836959,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.491791,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.468124,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 159,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 66,
+        "slot": 2,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311794952541,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.524167,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.5005,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 160,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 71,
+        "slot": 7,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311794984917,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.581167,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.5575,
+          "last_stage_approx": "worker_start",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 161,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 75,
+        "slot": 11,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311795041917,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.872084,
+          "last_stage_approx": "worker_start",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.848417,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 162,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 78,
+        "slot": 14,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311795332834,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.922166,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.898499,
+          "last_stage_approx": "worker_start",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 163,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 70,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181311795382916,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.959333,
+          "last_stage_approx": "worker_start",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.935666,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 164,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 68,
+        "slot": 4,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181311795420083,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.163958,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.140291,
+          "last_stage_approx": "worker_start",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 165,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 67,
+        "slot": 3,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311795624708,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.364667,
+          "last_stage_approx": "worker_start",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.341,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 166,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 79,
+        "slot": 15,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181311795825417,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.587958,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.564291,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 167,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 77,
+        "slot": 13,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181311796048708,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.755958,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.732291,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 168,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 69,
+        "slot": 5,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181311796216708,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.801208,
+          "last_stage_approx": "worker_end",
+          "permit_id": 155,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 65,
+            "slot": 1,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 1.777541,
+          "last_stage_approx": "worker_end",
+          "permit_id": 156,
+          "request": {
+            "arm": "burst",
+            "case": "context",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 76,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 169,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "context",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 64,
+        "slot": 0,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181311796261958,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.391459,
+          "last_stage_approx": "worker_end",
+          "permit_id": 226,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": "search_slots",
+            "repeat": 1,
+            "serial": 28,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.204626,
+          "last_stage_approx": "worker_end",
+          "permit_id": 227,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 228,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 31,
+        "slot": 15,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181313123889334,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_graph"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.495375,
+          "last_stage_approx": "worker_end",
+          "permit_id": 226,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": "search_slots",
+            "repeat": 1,
+            "serial": 28,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.308542,
+          "last_stage_approx": "worker_end",
+          "permit_id": 227,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 229,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 25,
+        "slot": 9,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181313123993250,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_graph"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.635459,
+          "last_stage_approx": "worker_end",
+          "permit_id": 226,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": "search_slots",
+            "repeat": 1,
+            "serial": 28,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.448626,
+          "last_stage_approx": "worker_end",
+          "permit_id": 227,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 230,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 26,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181313124133334,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.671291,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 226,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": "search_slots",
+            "repeat": 1,
+            "serial": 28,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.484458,
+          "last_stage_approx": "worker_start",
+          "permit_id": 227,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 231,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 22,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181313124169166,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.885958,
+          "last_stage_approx": "worker_start",
+          "permit_id": 226,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": "search_slots",
+            "repeat": 1,
+            "serial": 28,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.699125,
+          "last_stage_approx": "worker_end",
+          "permit_id": 227,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 232,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "lexical",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 21,
+        "slot": 5,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181313124383833,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_lexical"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.946792,
+          "last_stage_approx": "worker_start",
+          "permit_id": 226,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": "search_slots",
+            "repeat": 1,
+            "serial": 28,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.759959,
+          "last_stage_approx": "worker_end",
+          "permit_id": 227,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 1,
+            "serial": 20,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 233,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 1,
+        "serial": 16,
+        "slot": 0,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181313124444667,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.024334,
+          "last_stage_approx": "worker_start",
+          "permit_id": 240,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.009792,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 241,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 44,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 242,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 42,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181313400995417,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.118417,
+          "last_stage_approx": "worker_end",
+          "permit_id": 240,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.103875,
+          "last_stage_approx": "worker_end",
+          "permit_id": 241,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 44,
+            "slot": 12,
+            "status": "OVERLOADED",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 243,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 32,
+        "slot": 0,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181313401089500,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.781833,
+          "last_stage_approx": "worker_end",
+          "permit_id": 240,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.485041,
+          "last_stage_approx": "worker_end",
+          "permit_id": 247,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 37,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 248,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 38,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181313401752916,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.058084,
+          "last_stage_approx": "worker_end",
+          "permit_id": 240,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 36,
+            "slot": 4,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.761292,
+          "last_stage_approx": "worker_end",
+          "permit_id": 247,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 2,
+            "serial": 37,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 249,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 2,
+        "serial": 41,
+        "slot": 9,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181313402029167,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_graph"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.18275,
+          "last_stage_approx": null,
+          "permit_id": 296,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 59,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_lexical"
+        },
+        {
+          "age_ms_approx": 0.104501,
+          "last_stage_approx": "worker_end",
+          "permit_id": 297,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 298,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 58,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181314734098292,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.940833,
+          "last_stage_approx": "worker_end",
+          "permit_id": 296,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 59,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_lexical"
+        },
+        {
+          "age_ms_approx": 0.862584,
+          "last_stage_approx": "worker_start",
+          "permit_id": 297,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 299,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 52,
+        "slot": 4,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181314734856375,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.047708,
+          "last_stage_approx": "worker_end",
+          "permit_id": 296,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 59,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_lexical"
+        },
+        {
+          "age_ms_approx": 0.969459,
+          "last_stage_approx": "worker_end",
+          "permit_id": 297,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 300,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 54,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181314734963250,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.105666,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 296,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 59,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_lexical"
+        },
+        {
+          "age_ms_approx": 1.027417,
+          "last_stage_approx": "worker_start",
+          "permit_id": 297,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 301,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 48,
+        "slot": 0,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181314735021208,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 1.110333,
+          "last_stage_approx": "worker_submit",
+          "permit_id": 296,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 59,
+            "slot": 11,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_lexical"
+        },
+        {
+          "age_ms_approx": 1.032084,
+          "last_stage_approx": "worker_end",
+          "permit_id": 297,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        }
+      ],
+      "order": 302,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 57,
+        "slot": 9,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "blue"
+      },
+      "time_unix_ns": 1796181314735025875,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_graph"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 2.021293,
+          "last_stage_approx": "worker_end",
+          "permit_id": 297,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "context",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 60,
+            "slot": 12,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "amber"
+          },
+          "work": "context_hybrid"
+        },
+        {
+          "age_ms_approx": 0.140209,
+          "last_stage_approx": null,
+          "permit_id": 304,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 3,
+            "serial": 51,
+            "slot": 3,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "dusk"
+          },
+          "work": "context_graph"
+        }
+      ],
+      "order": 305,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 3,
+        "serial": 63,
+        "slot": 15,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181314736015084,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_graph"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.181292,
+          "last_stage_approx": null,
+          "permit_id": 310,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 73,
+            "slot": 9,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_graph"
+        },
+        {
+          "age_ms_approx": 0.011251,
+          "last_stage_approx": null,
+          "permit_id": 311,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 69,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 312,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "lexical",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 75,
+        "slot": 11,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181315013096584,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_lexical"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.342667,
+          "last_stage_approx": null,
+          "permit_id": 310,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 73,
+            "slot": 9,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_graph"
+        },
+        {
+          "age_ms_approx": 0.172626,
+          "last_stage_approx": null,
+          "permit_id": 311,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 69,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 313,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 70,
+        "slot": 6,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181315013257959,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.452875,
+          "last_stage_approx": null,
+          "permit_id": 310,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 73,
+            "slot": 9,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_graph"
+        },
+        {
+          "age_ms_approx": 0.282834,
+          "last_stage_approx": null,
+          "permit_id": 311,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 69,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 314,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 74,
+        "slot": 10,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "coral"
+      },
+      "time_unix_ns": 1796181315013368167,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.50725,
+          "last_stage_approx": null,
+          "permit_id": 310,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 73,
+            "slot": 9,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_graph"
+        },
+        {
+          "age_ms_approx": 0.337209,
+          "last_stage_approx": null,
+          "permit_id": 311,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 69,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 315,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "context",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 76,
+        "slot": 12,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "amber"
+      },
+      "time_unix_ns": 1796181315013422542,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_hybrid"
+    },
+    {
+      "available": 0,
+      "available_plus_known": 2,
+      "capacity": 2,
+      "known_holders": [
+        {
+          "age_ms_approx": 0.850333,
+          "last_stage_approx": "worker_end",
+          "permit_id": 310,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "graph",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 73,
+            "slot": 9,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_graph"
+        },
+        {
+          "age_ms_approx": 0.680292,
+          "last_stage_approx": "worker_start",
+          "permit_id": 311,
+          "request": {
+            "arm": "burst",
+            "case": "mixed",
+            "lane": "lexical",
+            "operation": "graph_rag",
+            "reason": null,
+            "repeat": 4,
+            "serial": 69,
+            "slot": 5,
+            "status": "ok",
+            "suboperation": null,
+            "tenant": "blue"
+          },
+          "work": "context_lexical"
+        }
+      ],
+      "order": 316,
+      "pool": "context",
+      "request": {
+        "arm": "burst",
+        "case": "mixed",
+        "lane": "graph",
+        "operation": "graph_rag",
+        "reason": "context_slots",
+        "repeat": 4,
+        "serial": 67,
+        "slot": 3,
+        "status": "OVERLOADED",
+        "suboperation": null,
+        "tenant": "dusk"
+      },
+      "time_unix_ns": 1796181315013765625,
+      "unidentified_at_availability_observation_lower_bound": 0,
+      "work": "context_graph"
+    }
+  ],
+  "trace_limits": [],
+  "transitions_by_arm": {
+    "burst": {
+      "context.acquire": 32,
+      "context.reject": 72,
+      "context.release": 32,
+      "foreground.acquire": 190,
+      "foreground.reject": 11,
+      "foreground.release": 190
+    },
+    "paced": {
+      "context.acquire": 104,
+      "context.release": 104,
+      "foreground.acquire": 708,
+      "foreground.release": 708
+    }
+  },
+  "valid_capture": true,
+  "waves": [
+    {
+      "arm": "burst",
+      "case": "context",
+      "client_send_spread_ms": 2.189375,
+      "dispatch_lateness_ms": {
+        "p100": 9.318292,
+        "p50": 7.25225,
+        "p95": 9.318292,
+        "p99": 9.318292
+      },
+      "repeat": 1,
+      "requests": 16,
+      "server_arrival_spread_ms": 2.117,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 14,
+        "ok": 2
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "context",
+      "client_send_spread_ms": 250.703125,
+      "dispatch_lateness_ms": {
+        "p100": 2.205,
+        "p50": 0.649959,
+        "p95": 2.205,
+        "p99": 2.205
+      },
+      "repeat": 1,
+      "requests": 16,
+      "server_arrival_spread_ms": 250.913,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "context",
+      "client_send_spread_ms": 0.70475,
+      "dispatch_lateness_ms": {
+        "p100": 8.292542,
+        "p50": 6.366417,
+        "p95": 8.292542,
+        "p99": 8.292542
+      },
+      "repeat": 2,
+      "requests": 16,
+      "server_arrival_spread_ms": 0.737,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 12,
+        "ok": 4
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "context",
+      "client_send_spread_ms": 249.262,
+      "dispatch_lateness_ms": {
+        "p100": 2.129792,
+        "p50": 1.688,
+        "p95": 2.129792,
+        "p99": 2.129792
+      },
+      "repeat": 2,
+      "requests": 16,
+      "server_arrival_spread_ms": 249.216,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "context",
+      "client_send_spread_ms": 2.02725,
+      "dispatch_lateness_ms": {
+        "p100": 6.651875,
+        "p50": 4.707542,
+        "p95": 6.651875,
+        "p99": 6.651875
+      },
+      "repeat": 3,
+      "requests": 16,
+      "server_arrival_spread_ms": 1.928,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 12,
+        "ok": 4
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "context",
+      "client_send_spread_ms": 249.857083,
+      "dispatch_lateness_ms": {
+        "p100": 2.251126,
+        "p50": 1.166084,
+        "p95": 2.251126,
+        "p99": 2.251126
+      },
+      "repeat": 3,
+      "requests": 16,
+      "server_arrival_spread_ms": 249.881,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "context",
+      "client_send_spread_ms": 2.114875,
+      "dispatch_lateness_ms": {
+        "p100": 6.715792,
+        "p50": 4.725875,
+        "p95": 6.715792,
+        "p99": 6.715792
+      },
+      "repeat": 4,
+      "requests": 16,
+      "server_arrival_spread_ms": 1.922,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 13,
+        "ok": 3
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "context",
+      "client_send_spread_ms": 247.360625,
+      "dispatch_lateness_ms": {
+        "p100": 2.174916,
+        "p50": 0.612791,
+        "p95": 2.174916,
+        "p99": 2.174916
+      },
+      "repeat": 4,
+      "requests": 16,
+      "server_arrival_spread_ms": 247.103,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "mixed",
+      "client_send_spread_ms": 1.283625,
+      "dispatch_lateness_ms": {
+        "p100": 5.010417,
+        "p50": 4.409667,
+        "p95": 5.010417,
+        "p99": 5.010417
+      },
+      "repeat": 1,
+      "requests": 16,
+      "server_arrival_spread_ms": 1.185,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 10,
+        "ok": 6
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "mixed",
+      "client_send_spread_ms": 250.217208,
+      "dispatch_lateness_ms": {
+        "p100": 1.69825,
+        "p50": 0.592709,
+        "p95": 1.69825,
+        "p99": 1.69825
+      },
+      "repeat": 1,
+      "requests": 16,
+      "server_arrival_spread_ms": 251.511,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "mixed",
+      "client_send_spread_ms": 1.583834,
+      "dispatch_lateness_ms": {
+        "p100": 1.69925,
+        "p50": 1.25525,
+        "p95": 1.69925,
+        "p99": 1.69925
+      },
+      "repeat": 2,
+      "requests": 16,
+      "server_arrival_spread_ms": 1.536,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 8,
+        "ok": 8
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "mixed",
+      "client_send_spread_ms": 249.962375,
+      "dispatch_lateness_ms": {
+        "p100": 5.450584,
+        "p50": 1.859709,
+        "p95": 5.450584,
+        "p99": 5.450584
+      },
+      "repeat": 2,
+      "requests": 16,
+      "server_arrival_spread_ms": 250.317,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "mixed",
+      "client_send_spread_ms": 2.289375,
+      "dispatch_lateness_ms": {
+        "p100": 5.11525,
+        "p50": 3.141792,
+        "p95": 5.11525,
+        "p99": 5.11525
+      },
+      "repeat": 3,
+      "requests": 16,
+      "server_arrival_spread_ms": 2.276,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 8,
+        "ok": 8
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "mixed",
+      "client_send_spread_ms": 249.945875,
+      "dispatch_lateness_ms": {
+        "p100": 2.128083,
+        "p50": 1.02775,
+        "p95": 2.128083,
+        "p99": 2.128083
+      },
+      "repeat": 3,
+      "requests": 16,
+      "server_arrival_spread_ms": 250.048,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    },
+    {
+      "arm": "burst",
+      "case": "mixed",
+      "client_send_spread_ms": 2.656625,
+      "dispatch_lateness_ms": {
+        "p100": 1.332167,
+        "p50": 0.596542,
+        "p95": 1.332167,
+        "p99": 1.332167
+      },
+      "repeat": 4,
+      "requests": 16,
+      "server_arrival_spread_ms": 2.594,
+      "server_arrivals": 16,
+      "statuses": {
+        "OVERLOADED": 6,
+        "ok": 10
+      }
+    },
+    {
+      "arm": "paced",
+      "case": "mixed",
+      "client_send_spread_ms": 248.880708,
+      "dispatch_lateness_ms": {
+        "p100": 2.267834,
+        "p50": 1.165792,
+        "p95": 2.267834,
+        "p99": 2.267834
+      },
+      "repeat": 4,
+      "requests": 16,
+      "server_arrival_spread_ms": 248.827,
+      "server_arrivals": 16,
+      "statuses": {
+        "ok": 16
+      }
+    }
+  ]
+}

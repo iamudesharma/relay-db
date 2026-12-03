@@ -1,0 +1,30 @@
+{
+  "isolated_tenants": true,
+  "reopen": {
+    "acknowledged_docs_verified": 1,
+    "last_acknowledged_turn_verified": true,
+    "last_memory_version": 2,
+    "replayed": 2,
+    "tenant": "probe"
+  },
+  "restore_rejected_original_cursor": true,
+  "restored": {
+    "acknowledged_docs_verified": 1,
+    "last_acknowledged_turn_verified": true,
+    "last_memory_version": 2,
+    "replayed": 2,
+    "tenant": "probe"
+  },
+  "structured_queries": true,
+  "workflows": [
+    "write",
+    "turn",
+    "ann",
+    "lexical",
+    "graph",
+    "context",
+    "memory_read",
+    "memory_write",
+    "replay"
+  ]
+}

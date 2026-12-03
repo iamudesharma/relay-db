@@ -1,0 +1,5 @@
+eafcdc79b01775cad612669bab7b71b4b12a2e9c4b9b8cee557a500f33e03cdc  target/phase10-1-disk-clustered/clustered.f32
+ecc4d566974c503e093cb3750aac2aa882f33d8f7f10bfe7bd195b1fbc3b4afe  target/phase10-vector-data/esci-products.f32
+ca0df8a571a0bd29504a58545ed9567058985298b24cdf332c05491ebef07c6f  target/phase10-vector-data/esci-heldout.f32
+574142ce26c6da4928681465036bf3f34600a530253eb4181627f3ddf1f9d32f  target/phase10-2-disk-fixtures/clustered-holdout.f32
+b91186c4501a5f30ccb1d072638721b7ac23d0f04df19a0663f1a4c0450d9ddf  target/phase10-2-disk-fixtures/esci-holdout.f32

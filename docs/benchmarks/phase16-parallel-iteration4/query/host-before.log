@@ -1,0 +1,27 @@
+Darwin Udesh-truetech.local 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000 arm64
+18:30  up 2 days,  7:55, 1 user, load averages: 4.13 5.76 12.18
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4077.
+Pages active:                                 207124.
+Pages inactive:                               204888.
+Pages speculative:                              1348.
+Pages throttled:                                   0.
+Pages wired down:                             162528.
+Pages purgeable:                                   2.
+"Translation faults":                     8025044144.
+Pages copy-on-write:                       129717873.
+Pages zero filled:                        1393765349.
+Pages reactivated:                        3241316466.
+Pages purged:                               57665392.
+File-backed pages:                            139077.
+Anonymous pages:                              274283.
+Pages stored in compressor:                   902275.
+Pages occupied by compressor:                 416415.
+Decompressions:                           3472487015.
+Compressions:                             3674247480.
+Pageins:                                   121699922.
+Pageouts:                                    7583920.
+Swapins:                                    63654045.
+Swapouts:                                   68769256.
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   836Gi    54Gi    94%    8.4M  565M    1%   /System/Volumes/Data

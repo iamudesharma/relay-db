@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RelayDB Studio Operator</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="operator.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> RelayDB <span class="studio-name">Studio Operator</span></div>
+    <button id="disconnect" type="button" hidden>Disconnect</button>
+  </header>
+  <main>
+    <section id="connect-panel" class="connect">
+      <h1>Connect as operator</h1>
+      <p>Use the operator key configured on this database host.</p>
+      <form id="connect" autocomplete="off">
+        <label for="operator-key">Operator key</label>
+        <input id="operator-key" type="password" spellcheck="false" required>
+        <button class="primary" type="submit">Connect</button>
+      </form>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="operator" class="operator" hidden>
+      <section class="inspector" aria-labelledby="metrics-heading">
+        <div class="result-header">
+          <h1 id="metrics-heading">Database metrics</h1>
+          <button id="refresh-metrics" type="button">Refresh metrics</button>
+        </div>
+        <dl class="metrics">
+          <div><dt>Uptime</dt><dd id="uptime"></dd></div>
+          <div><dt>WebSocket event samples</dt><dd id="samples"></dd></div>
+          <div><dt>Event delivery p95</dt><dd id="delivery"></dd></div>
+        </dl>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Shard</th><th scope="col">State</th><th scope="col">Leases</th><th scope="col">Queued writes</th><th scope="col">Refused writes</th></tr></thead>
+            <tbody id="shards"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="inspector" aria-labelledby="credentials-heading">
+        <h2 id="credentials-heading">Partition credentials</h2>
+        <form id="credential-search" autocomplete="off">
+          <div class="field-pair">
+            <label for="tenant-name">Tenant
+              <input id="tenant-name" required maxlength="128" spellcheck="false">
+            </label>
+            <label for="partition-name">Partition
+              <input id="partition-name" required maxlength="128" value="default" spellcheck="false">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit">List credentials</button>
+            <button id="next-credentials" type="button" hidden>Next page</button>
+          </div>
+        </form>
+        <p id="credential-scope"></p>
+        <div id="credential-results" class="table-wrap" hidden>
+          <table>
+            <thead><tr><th scope="col">Credential ID</th><th scope="col">Role</th><th scope="col">Collection</th><th scope="col">Expiry</th><th scope="col">State</th><th scope="col">Action</th></tr></thead>
+            <tbody id="credentials"></tbody>
+          </table>
+        </div>
+        <details id="issue-panel">
+          <summary>Issue credential</summary>
+          <form id="issue" autocomplete="off">
+            <div class="field-pair">
+              <label for="role">Role
+                <select id="role"><option value="reader">Reader</option><option value="writer">Writer</option><option value="tenant_reader">Tenant reader</option></select>
+              </label>
+              <label for="ttl">Lifetime in hours
+                <input id="ttl" type="number" min="1" max="720" step="1" required value="24">
+              </label>
+            </div>
+            <label for="collection">Collection restriction
+              <input id="collection" maxlength="128" spellcheck="false" placeholder="Optional">
+            </label>
+            <label><input id="confirm-issue" type="checkbox" required> Approve issuance for the tenant and partition above</label>
+            <div class="actions"><button type="submit" class="primary">Issue credential</button></div>
+          </form>
+        </details>
+        <section id="issued" class="completion" aria-labelledby="issued-heading" hidden>
+          <h3 id="issued-heading">Credential issued</h3>
+          <p id="issued-summary"></p>
+          <label for="issued-key">API key available for this session</label>
+          <input id="issued-key" type="password" readonly autocomplete="off">
+          <div class="actions">
+            <button type="button" id="reveal-key" aria-pressed="false">Show key</button>
+            <button type="button" id="clear-key">Clear key</button>
+          </div>
+        </section>
+        <form id="revoke" class="completion" autocomplete="off" hidden>
+          <p id="revoke-target"></p>
+          <label for="confirm-id">Enter the credential ID to confirm revocation</label>
+          <input id="confirm-id" required maxlength="128" spellcheck="false">
+          <div class="actions">
+            <button type="submit" class="destructive">Revoke credential</button>
+            <button type="button" id="cancel-revoke">Cancel</button>
+          </div>
+        </form>
+      </section>
+      <section class="inspector" aria-labelledby="backups-heading">
+        <div class="result-header">
+          <h2 id="backups-heading">Managed backups</h2>
+          <button id="refresh-backups" type="button">Refresh backups</button>
+        </div>
+        <p id="backup-status" aria-live="polite"></p>
+        <p id="backup-inventory-note" hidden></p>
+        <div class="table-wrap" id="backup-results" hidden>
+          <table>
+            <thead><tr><th scope="col">Archive ID</th><th scope="col">State</th></tr></thead>
+            <tbody id="archives"></tbody>
+          </table>
+        </div>
+        <form id="backup" hidden>
+          <label><input id="confirm-backup" type="checkbox" required> Approve a coordinated backup. Database work pauses during the snapshot.</label>
+          <div class="actions"><button type="submit" class="primary">Create backup</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

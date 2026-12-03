@@ -1,0 +1,5 @@
+{
+  "authenticated_document": true,
+  "replayed": 1,
+  "sqlite_durability": "strict"
+}

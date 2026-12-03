@@ -1,0 +1,20 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0618]: expected function, found `CoreWrapper<CtVariableCoreWrapper<Sha256VarCore, UInt<..., ...>, ...>>`
+   --> crates/relay-core/src/persistent_memory/store.rs:537:21
+    |
+ 69 | fn hash(kind: &str, parts: &[&str]) -> String {
+    | --------------------------------------------- this function of the same name is available here, but it's shadowed by the local binding
+...
+458 |         let mut hash = Sha256::new();
+    |             -------- `hash` has type `CoreWrapper<CtVariableCoreWrapper<Sha256VarCore, UInt<..., ...>, ...>>`
+...
+537 |                     hash("id", &[&id]),
+    |                     ^^^^--------------
+    |                     |
+    |                     call expression requires function
+    |
+    = note: the full name for the type has been written to '/Users/udesh/Documents/Code/relay-db/target/phase10-1-disk/debug/deps/relay_core-60b344eab78a0cfb.long-type-8052797504229355888.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0618`.
+error: could not compile `relay-core` (lib) due to 1 previous error

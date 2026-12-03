@@ -1,0 +1,342 @@
+{
+  "offered": 96000,
+  "dispatched": 87895,
+  "in_window": 87740,
+  "drain_ok": 155,
+  "outcomes": {
+    "OK": 87895,
+    "DRIVER_QUEUE_DROP": 7596,
+    "SCHEDULING_MISS": 509
+  },
+  "queue_peak": 256,
+  "workers": 64,
+  "queue_limit": 256,
+  "samples": [
+    {
+      "issued_us": 2578,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 54,
+        "nonvoluntary_ctxt_switches": 6,
+        "resident_bytes": 30347264,
+        "virtual_bytes": 115834880
+      }
+    },
+    {
+      "issued_us": 1000498,
+      "queue": 213,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 120,
+        "nonvoluntary_ctxt_switches": 382,
+        "resident_bytes": 33624064,
+        "virtual_bytes": 119304192
+      }
+    },
+    {
+      "issued_us": 2001239,
+      "queue": 201,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 192,
+        "nonvoluntary_ctxt_switches": 564,
+        "resident_bytes": 35852288,
+        "virtual_bytes": 121466880
+      }
+    },
+    {
+      "issued_us": 3001109,
+      "queue": 256,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 234,
+        "nonvoluntary_ctxt_switches": 798,
+        "resident_bytes": 36507648,
+        "virtual_bytes": 122142720
+      }
+    },
+    {
+      "issued_us": 4001923,
+      "queue": 38,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 263,
+        "nonvoluntary_ctxt_switches": 1226,
+        "resident_bytes": 37294080,
+        "virtual_bytes": 122953728
+      }
+    },
+    {
+      "issued_us": 5001335,
+      "queue": 160,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 325,
+        "nonvoluntary_ctxt_switches": 1734,
+        "resident_bytes": 37556224,
+        "virtual_bytes": 123224064
+      }
+    },
+    {
+      "issued_us": 6000033,
+      "queue": 227,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 430,
+        "nonvoluntary_ctxt_switches": 1927,
+        "resident_bytes": 38080512,
+        "virtual_bytes": 123629568
+      }
+    },
+    {
+      "issued_us": 7000652,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 495,
+        "nonvoluntary_ctxt_switches": 2108,
+        "resident_bytes": 38473728,
+        "virtual_bytes": 124035072
+      }
+    },
+    {
+      "issued_us": 8000731,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 579,
+        "nonvoluntary_ctxt_switches": 2291,
+        "resident_bytes": 38559744,
+        "virtual_bytes": 124256256
+      }
+    },
+    {
+      "issued_us": 9000161,
+      "queue": 173,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 722,
+        "nonvoluntary_ctxt_switches": 2622,
+        "resident_bytes": 38555648,
+        "virtual_bytes": 124301312
+      }
+    },
+    {
+      "issued_us": 10001696,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 884,
+        "nonvoluntary_ctxt_switches": 2769,
+        "resident_bytes": 38875136,
+        "virtual_bytes": 124416000
+      }
+    },
+    {
+      "issued_us": 11000326,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1034,
+        "nonvoluntary_ctxt_switches": 2914,
+        "resident_bytes": 39059456,
+        "virtual_bytes": 124628992
+      }
+    },
+    {
+      "issued_us": 12004039,
+      "queue": 256,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1165,
+        "nonvoluntary_ctxt_switches": 3062,
+        "resident_bytes": 39059456,
+        "virtual_bytes": 124628992
+      }
+    },
+    {
+      "issued_us": 13000971,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1213,
+        "nonvoluntary_ctxt_switches": 3122,
+        "resident_bytes": 39059456,
+        "virtual_bytes": 124628992
+      }
+    },
+    {
+      "issued_us": 14000015,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1299,
+        "nonvoluntary_ctxt_switches": 3400,
+        "resident_bytes": 39190528,
+        "virtual_bytes": 124764160
+      }
+    },
+    {
+      "issued_us": 15003075,
+      "queue": 47,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1341,
+        "nonvoluntary_ctxt_switches": 3613,
+        "resident_bytes": 39211008,
+        "virtual_bytes": 124764160
+      }
+    },
+    {
+      "issued_us": 16000141,
+      "queue": 251,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1382,
+        "nonvoluntary_ctxt_switches": 3803,
+        "resident_bytes": 39100416,
+        "virtual_bytes": 124628992
+      }
+    },
+    {
+      "issued_us": 17000099,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1411,
+        "nonvoluntary_ctxt_switches": 3859,
+        "resident_bytes": 39231488,
+        "virtual_bytes": 124764160
+      }
+    },
+    {
+      "issued_us": 18000957,
+      "queue": 0,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1479,
+        "nonvoluntary_ctxt_switches": 4213,
+        "resident_bytes": 39231488,
+        "virtual_bytes": 124764160
+      }
+    },
+    {
+      "issued_us": 19000366,
+      "queue": 207,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1595,
+        "nonvoluntary_ctxt_switches": 4392,
+        "resident_bytes": 39186432,
+        "virtual_bytes": 124788736
+      }
+    },
+    {
+      "issued_us": 20000034,
+      "queue": 82,
+      "server_process": {
+        "Threads": 2,
+        "voluntary_ctxt_switches": 1661,
+        "nonvoluntary_ctxt_switches": 4544,
+        "resident_bytes": 38846464,
+        "virtual_bytes": 124416000
+      }
+    }
+  ],
+  "lateness_limit_us": 20000,
+  "in_window_per_second": 4387.0,
+  "generator_cpu_seconds": 8.38561,
+  "generator_max_rss_native_units": 53880,
+  "timings": {
+    "generator_lateness_us": {
+      "p50": 414,
+      "p95": 3207,
+      "p99": 10055
+    },
+    "client_queue_us": {
+      "p50": 23667,
+      "p95": 81303,
+      "p99": 143279
+    },
+    "write_us": {
+      "p50": 46571,
+      "p95": 130488,
+      "p99": 184557
+    },
+    "write_transport_us": {
+      "p50": 16133,
+      "p95": 75178,
+      "p99": 122658
+    },
+    "read_us": {
+      "p50": 35540,
+      "p95": 102769,
+      "p99": 161040
+    },
+    "read_transport_us": {
+      "p50": 9061,
+      "p95": 19934,
+      "p99": 55818
+    }
+  },
+  "backend": "postgres",
+  "duration_s": 20,
+  "rate": 4800,
+  "tenant_policy": 500,
+  "host_before": {
+    "cpu": null,
+    "model": null,
+    "architecture": "aarch64",
+    "logical_cpus": 10,
+    "physical_ram_bytes": 14639280128,
+    "os": "Linux 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025",
+    "os_version": null,
+    "scratch_mount": "Filesystem     1024-blocks      Used Available Capacity Mounted on\noverlay         1055761844 146429160 855629260      15% /",
+    "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+    "host_load_1_5_15": [
+      1.92919921875,
+      1.83251953125,
+      1.984375
+    ],
+    "storage": "overlay overlay",
+    "vm_stat": null
+  },
+  "host_after": {
+    "cpu": null,
+    "model": null,
+    "architecture": "aarch64",
+    "logical_cpus": 10,
+    "physical_ram_bytes": 14639280128,
+    "os": "Linux 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025",
+    "os_version": null,
+    "scratch_mount": "Filesystem     1024-blocks      Used Available Capacity Mounted on\noverlay         1055761844 147390348 854668072      15% /",
+    "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+    "host_load_1_5_15": [
+      3.8017578125,
+      2.2548828125,
+      2.119140625
+    ],
+    "storage": "overlay overlay",
+    "vm_stat": null
+  },
+  "binary_sha256": "9f376309c35ee79385e6d497f2c8e48547a556f06df7e5c9f3f3ef3f6473a85d",
+  "native_before": null,
+  "writer_before": null,
+  "postgres_durability": {
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on"
+  },
+  "postgres_counts": {
+    "documents": 32768,
+    "receipts": 17558,
+    "events": 561856
+  },
+  "postgres_relation_bytes": {
+    "fixture_documents": 57614336,
+    "fixture_receipts": 2760704,
+    "fixture_events": 319709184
+  },
+  "fixture_exit": 0
+}

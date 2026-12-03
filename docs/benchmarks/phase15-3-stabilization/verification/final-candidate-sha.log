@@ -1,0 +1,5 @@
+target/phase15-3-dual/release/relaydb: OK
+target/phase15-3-native/release/relaydb: OK
+target/phase15-3-dual/release/relaydb-studio: OK
+target/phase15-3-dual/release/examples/phase10_1_disk_vectors: OK
+target/phase15-3-package/native/relaydb-0.1.0-aarch64-apple-darwin.zip: OK

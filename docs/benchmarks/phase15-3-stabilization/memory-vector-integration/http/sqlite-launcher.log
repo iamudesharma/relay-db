@@ -1,0 +1,1 @@
+The SQLite benchmark completed its two windows and four reopen verifications. Its launcher exited before saving child status because zsh reserves its status variable. The original capture and empty child stderr are preserved.

@@ -1,0 +1,8 @@
+Native overview verified separate agent and operator access.
+Native document first and next pages and record lookup verified.
+Native memory inspector, versioned evidence and temporal history verified.
+Native read-only tool discovery, schema, query, and write restriction verified.
+Native scoped credential inventory, issuance and revocation verified.
+Native SQLite backup confirmation and creation verified.
+Native session disconnect verified.
+SQLite archive manifest verified.

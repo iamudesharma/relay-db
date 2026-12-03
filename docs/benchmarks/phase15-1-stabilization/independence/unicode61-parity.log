@@ -1,0 +1,10 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.80s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-8ac23fa4c30803a5)
+
+running 2 tests
+test retrieval_text::tokenizer::tests::compound_sequences_and_folded_token_capacity_match_fts ... ok
+test retrieval_text::tokenizer::tests::every_unicode_scalar_matches_fts_positions_alone_and_inside_words ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 5.48s
+

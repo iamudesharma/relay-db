@@ -1,0 +1,8 @@
+relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+└── relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+    ├── relay-cli feature "default" (command-line)
+    ├── relay-cli feature "relayql" (command-line)
+    └── relay-cli feature "sqlite-backend"
+        └── relay-cli feature "default" (command-line)
+└── relay-server feature "sqlite-backend"
+    └── relay-cli feature "sqlite-backend" (*)

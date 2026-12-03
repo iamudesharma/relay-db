@@ -1,0 +1,105 @@
+{
+  "utc": "2026-12-01T07:50:59.049348+00:00",
+  "status": "timed_series_finished_with_native_first_admission_refusals",
+  "v2_archive_sha256": "a7919ff98b8ccc2690450d6230c0dfcc687ca18f2330e05d3114efa57e5a4674",
+  "release_binary_sha256": "9701ced2f48845801925ae3a7f30f35a37ddee766c4de1400701df313318c1c4",
+  "diagnostic_fixture_archive_sha256": "fbfc4f1e7b3f335ab2e89726d7bdf8b74e4652d7936581847b454b29b4e32f2a",
+  "diagnostic_binary_sha256": "275ac6eba83ff3f0c23edb26913e967ca20981e3f4e6c9549c8f7725af7a910d",
+  "raw_paths": [
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-history-probe.jsonl",
+      "sha256": "82f72b478cc2f0fda97063296edb45facff9ec8fde6f21e4bb123479740e7d88",
+      "case_exits": {
+        "native/history_probe/16/16": 0,
+        "sqlite/history_probe/16/16": 0
+      }
+    },
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-quality.jsonl",
+      "sha256": "4f4737fbf1aa07468023077a9fdd990f6f4d2fba4cb2ebf3dae1fbf519cdeab4",
+      "case_exits": {
+        "sqlite/quality/16/16": 0,
+        "native/quality/16/16": 0
+      }
+    },
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-voice.jsonl",
+      "sha256": "0eb847c3512256ffcaa3b34899ffdd71b9f9d510db2fe141a8bfb17077aee083",
+      "case_exits": {
+        "native/voice/16/16": 0,
+        "sqlite/voice/16/16": 0
+      }
+    },
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-mixed.jsonl",
+      "sha256": "e3da30389ef0f2e6e23a8b9fb7c97dc4c85c9ad5458974ca173c834e7f8246f5",
+      "case_exits": {
+        "sqlite/mixed/16/16": 0,
+        "native/mixed/16/16": 0
+      }
+    },
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-scale-10k-100k.jsonl",
+      "sha256": "d5c58a3a28e98a2338ebdb55bbd7d3d40389d60f29422b6dfd049c3c438eb6de",
+      "case_exits": {
+        "native/scale/10000/100000": 0,
+        "sqlite/scale/10000/100000": 0
+      }
+    },
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-scale-100k-1m.jsonl",
+      "sha256": "2a46c03f661762c15110ec42f8ad1a887f267715890393d18a4b2ef01590b6b0",
+      "case_exits": {
+        "sqlite/scale/100000/1000000": 0,
+        "native/scale/100000/1000000": 1
+      }
+    },
+    {
+      "suite": "v2",
+      "raw": "docs/benchmarks/phase9-graph/release-scale-1m-1m.jsonl",
+      "sha256": "1f00c3a7a95aaf2e8b5eb3e1516e09393e06217c9e03e4081a44d7ef0a9f83ab",
+      "case_exits": {
+        "native/scale/1000000/1000000": 1,
+        "sqlite/scale/1000000/1000000": 0
+      }
+    },
+    {
+      "suite": "retry fixture",
+      "raw": "docs/benchmarks/phase9-graph/scale-retry/medium.jsonl",
+      "sha256": "818cd55413997a841390330d6789ae7d78096345a88add2307b571977f56aac2",
+      "case_exits": {
+        "sqlite/scale/100000/1000000": 0,
+        "native/scale/100000/1000000": 0
+      }
+    },
+    {
+      "suite": "retry fixture",
+      "raw": "docs/benchmarks/phase9-graph/scale-retry/large.jsonl",
+      "sha256": "84830de519a3990e45036ca109c158c4f02cbf156d249801935cb08e2bdc87f6",
+      "case_exits": {
+        "native/scale/1000000/1000000": 0,
+        "sqlite/scale/1000000/1000000": 0
+      }
+    },
+    {
+      "suite": "AGE",
+      "raw": "docs/benchmarks/phase9-graph/age/private-postgres.jsonl",
+      "sha256": "50debef8f84bc0bca44b8f028188cfafa63f3f23257127c60f29905ccc3a1e7b",
+      "status": 0
+    },
+    {
+      "suite": "initial AGE shared-memory sandbox refusal",
+      "raw": "docs/benchmarks/phase9-graph/age/result.jsonl",
+      "sha256": "7d1c98cc6affe4521b8542afbce7b1b085ca110cfb0269fe9011b13304ddeff8",
+      "status": 1
+    }
+  ],
+  "attempts": "docs/benchmarks/phase9-graph/scale-retry/attempts.jsonl",
+  "diagnostic_ingest_completed": true
+}

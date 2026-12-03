@@ -1,0 +1,832 @@
+{
+  "closed_hold_peak_by_arm_pool": {
+    "measured.context": 1,
+    "measured.foreground": 1,
+    "measured.maintenance": 1,
+    "warmup.context": 1,
+    "warmup.foreground": 1
+  },
+  "configuration": {
+    "backend": "native",
+    "base_driver_sha256": "14ec5d7cd3c6d8b4e201a1bd6dfc9eae15df3c00a31cb89b61fe7aadc9151824",
+    "connections": 16,
+    "consolidation_review": true,
+    "driver_sha256": "f6ce2d5ed5cf147b5776b5a162af6f196fdd202624d44b1b6564db51bd368e0b",
+    "duration_s": 65,
+    "host": {
+      "architecture": "arm64",
+      "cpu": "Apple M1 Pro",
+      "host_load_1_5_15": [
+        2.67626953125,
+        4.15673828125,
+        5.57763671875
+      ],
+      "logical_cpus": 10,
+      "model": "MacBookPro18,3",
+      "os": "Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+      "os_version": "27.2.1",
+      "page_cache": "OS cache is uncontrolled. Cases use fresh copies of closed seeded fixtures.",
+      "physical_ram_bytes": "17179869184",
+      "power": "Now drawing from 'AC Power'",
+      "scratch_mount": "Filesystem   512-blocks       Used Available Capacity  Mounted on\n/dev/disk3s1 1942700360 1825350912  30140664    99%    /System/Volumes/Data",
+      "storage": {
+        "BusProtocol": "Apple Fabric",
+        "FileSystemPersonality": null,
+        "FilesystemType": "apfs",
+        "Internal": true,
+        "MediaName": "",
+        "SolidState": true,
+        "TotalSize": 994662584320
+      },
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "host_class": "shared",
+    "kind": "configuration",
+    "operations_sha256": "18e4cbc776398f553a2485294200aaebd18b2b27b66f19f286ab6d61b54903a2",
+    "pending_limit": 64,
+    "rate": 60,
+    "runtime_sha256": "1308fa94c7d4bd1e9bd651dc8900c7c6553be9ad4fd82a2aad35df40ae24e26c",
+    "shards": 4,
+    "sources_per_tenant": 80,
+    "tenants": [
+      "amber",
+      "blue",
+      "coral",
+      "dusk"
+    ],
+    "warmup_s": 5
+  },
+  "durations_ms": {
+    "measured.context.context_graph": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 12.448916,
+          "p50": 0.845209,
+          "p95": 2.089833,
+          "p99": 4.206458
+        },
+        "samples": 312
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.22175,
+          "p50": 0.012792,
+          "p95": 0.029209,
+          "p99": 0.063708
+        },
+        "samples": 624
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.065167,
+          "p50": 0.023208,
+          "p95": 0.103417,
+          "p99": 0.24175
+        },
+        "samples": 624
+      }
+    },
+    "measured.context.context_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 8.675916,
+          "p50": 1.885459,
+          "p95": 3.711791,
+          "p99": 5.073333
+        },
+        "samples": 702
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 1.550125,
+          "p50": 0.011791,
+          "p95": 0.03475,
+          "p99": 0.108459
+        },
+        "samples": 8284
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 3.659917,
+          "p50": 0.019416,
+          "p95": 0.066667,
+          "p99": 0.150458
+        },
+        "samples": 8284
+      }
+    },
+    "measured.context.context_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 4.959708,
+          "p50": 1.118125,
+          "p95": 2.272292,
+          "p99": 3.4935
+        },
+        "samples": 390
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 1.49925,
+          "p50": 0.011917,
+          "p95": 0.026333,
+          "p99": 0.102417
+        },
+        "samples": 3120
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.552584,
+          "p50": 0.0195,
+          "p95": 0.073542,
+          "p99": 0.161334
+        },
+        "samples": 3120
+      }
+    },
+    "measured.foreground.graph_neighbors": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 4.349417,
+          "p50": 0.05075,
+          "p95": 0.179875,
+          "p99": 0.347417
+        },
+        "samples": 4056
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.587791,
+          "p50": 0.003042,
+          "p95": 0.007208,
+          "p99": 0.015959
+        },
+        "samples": 4056
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 4.107,
+          "p50": 0.00975,
+          "p95": 0.022708,
+          "p99": 0.089083
+        },
+        "samples": 4056
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 4.303,
+          "p50": 0.032333,
+          "p95": 0.137542,
+          "p99": 0.253333
+        },
+        "samples": 4056
+      }
+    },
+    "measured.foreground.memory_inspect": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 3.995417,
+          "p50": 0.2185,
+          "p95": 0.478458,
+          "p99": 0.665875
+        },
+        "samples": 312
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 2.342375,
+          "p50": 0.016916,
+          "p95": 0.053625,
+          "p99": 0.136
+        },
+        "samples": 624
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 3.61025,
+          "p50": 0.027916,
+          "p95": 0.109375,
+          "p99": 0.217167
+        },
+        "samples": 624
+      }
+    },
+    "measured.foreground.memory_recall": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 2.263417,
+          "p50": 0.296375,
+          "p95": 0.604834,
+          "p99": 0.977125
+        },
+        "samples": 780
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 1.9465,
+          "p50": 0.024292,
+          "p95": 0.0645,
+          "p99": 0.214792
+        },
+        "samples": 780
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.484083,
+          "p50": 0.118375,
+          "p95": 0.236916,
+          "p99": 0.436833
+        },
+        "samples": 780
+      }
+    },
+    "measured.foreground.native_model_node": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.256916,
+          "p50": 0.035209,
+          "p95": 0.256916,
+          "p99": 0.256916
+        },
+        "samples": 6
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.042042,
+          "p50": 0.0135,
+          "p95": 0.042042,
+          "p99": 0.042042
+        },
+        "samples": 6
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.212583,
+          "p50": 0.01775,
+          "p95": 0.212583,
+          "p99": 0.212583
+        },
+        "samples": 6
+      }
+    },
+    "measured.foreground.search_hnsw": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 2.737791,
+          "p50": 0.277958,
+          "p95": 0.697709,
+          "p99": 1.427166
+        },
+        "samples": 546
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.821583,
+          "p50": 0.026917,
+          "p95": 0.050625,
+          "p99": 0.239
+        },
+        "samples": 546
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 2.583042,
+          "p50": 0.027334,
+          "p95": 0.067625,
+          "p99": 0.279875
+        },
+        "samples": 546
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.713291,
+          "p50": 0.211,
+          "p95": 0.5055,
+          "p99": 0.823709
+        },
+        "samples": 546
+      }
+    },
+    "measured.foreground.search_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 7.108833,
+          "p50": 0.23975,
+          "p95": 0.5835,
+          "p99": 1.464292
+        },
+        "samples": 702
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.505417,
+          "p50": 0.00775,
+          "p95": 0.014959,
+          "p99": 0.03775
+        },
+        "samples": 702
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 1.8475,
+          "p50": 0.012167,
+          "p95": 0.029083,
+          "p99": 0.159
+        },
+        "samples": 702
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 7.06475,
+          "p50": 0.217459,
+          "p95": 0.511625,
+          "p99": 1.160209
+        },
+        "samples": 702
+      }
+    },
+    "measured.foreground.search_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.959584,
+          "p50": 0.171792,
+          "p95": 0.356792,
+          "p99": 0.785542
+        },
+        "samples": 390
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.06175,
+          "p50": 0.008459,
+          "p95": 0.014084,
+          "p99": 0.020125
+        },
+        "samples": 390
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.413292,
+          "p50": 0.011375,
+          "p95": 0.029459,
+          "p99": 0.065667
+        },
+        "samples": 390
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.931083,
+          "p50": 0.148792,
+          "p95": 0.312708,
+          "p99": 0.738125
+        },
+        "samples": 390
+      }
+    },
+    "measured.foreground.search_status": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 7.118875,
+          "p50": 0.046708,
+          "p95": 0.149125,
+          "p99": 0.37425
+        },
+        "samples": 2808
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 1.161709,
+          "p50": 0.012334,
+          "p95": 0.037458,
+          "p99": 0.1015
+        },
+        "samples": 2808
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 4.77525,
+          "p50": 0.013334,
+          "p95": 0.041667,
+          "p99": 0.138667
+        },
+        "samples": 2808
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 1.48175,
+          "p50": 0.015292,
+          "p95": 0.041583,
+          "p99": 0.133333
+        },
+        "samples": 2808
+      }
+    },
+    "measured.maintenance.search_rebuild": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 12.967625,
+          "p50": 12.513209,
+          "p95": 12.967625,
+          "p99": 12.967625
+        },
+        "samples": 6
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.026458,
+          "p50": 0.012459,
+          "p95": 0.026458,
+          "p99": 0.026458
+        },
+        "samples": 6
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.04225,
+          "p50": 0.019917,
+          "p95": 0.04225,
+          "p99": 0.04225
+        },
+        "samples": 6
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 12.923792,
+          "p50": 12.477125,
+          "p95": 12.923792,
+          "p99": 12.923792
+        },
+        "samples": 6
+      }
+    },
+    "warmup.context.context_graph": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.47675,
+          "p50": 0.77375,
+          "p95": 1.341958,
+          "p99": 1.47675
+        },
+        "samples": 24
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.0725,
+          "p50": 0.010958,
+          "p95": 0.02625,
+          "p99": 0.0725
+        },
+        "samples": 48
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.120666,
+          "p50": 0.022084,
+          "p95": 0.0785,
+          "p99": 0.120666
+        },
+        "samples": 48
+      }
+    },
+    "warmup.context.context_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 3.461417,
+          "p50": 1.751083,
+          "p95": 3.097666,
+          "p99": 3.461417
+        },
+        "samples": 54
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.751792,
+          "p50": 0.011083,
+          "p95": 0.034917,
+          "p99": 0.081459
+        },
+        "samples": 634
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.326167,
+          "p50": 0.020041,
+          "p95": 0.064542,
+          "p99": 0.088375
+        },
+        "samples": 634
+      }
+    },
+    "warmup.context.context_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 1.900792,
+          "p50": 1.11,
+          "p95": 1.866792,
+          "p99": 1.900792
+        },
+        "samples": 30
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.133333,
+          "p50": 0.012041,
+          "p95": 0.024584,
+          "p99": 0.039708
+        },
+        "samples": 240
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.154666,
+          "p50": 0.020667,
+          "p95": 0.07325,
+          "p99": 0.097333
+        },
+        "samples": 240
+      }
+    },
+    "warmup.foreground.graph_neighbors": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.577916,
+          "p50": 0.049875,
+          "p95": 0.165333,
+          "p99": 0.259375
+        },
+        "samples": 312
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.193375,
+          "p50": 0.003042,
+          "p95": 0.007375,
+          "p99": 0.019791
+        },
+        "samples": 312
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.131625,
+          "p50": 0.009291,
+          "p95": 0.022667,
+          "p99": 0.051
+        },
+        "samples": 312
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.356958,
+          "p50": 0.031041,
+          "p95": 0.12625,
+          "p99": 0.239833
+        },
+        "samples": 312
+      }
+    },
+    "warmup.foreground.memory_inspect": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.376917,
+          "p50": 0.173291,
+          "p95": 0.320375,
+          "p99": 0.376917
+        },
+        "samples": 24
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.044667,
+          "p50": 0.013708,
+          "p95": 0.038334,
+          "p99": 0.044667
+        },
+        "samples": 48
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.136666,
+          "p50": 0.020167,
+          "p95": 0.07975,
+          "p99": 0.136666
+        },
+        "samples": 48
+      }
+    },
+    "warmup.foreground.memory_recall": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.6555,
+          "p50": 0.262375,
+          "p95": 0.46825,
+          "p99": 0.6555
+        },
+        "samples": 60
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.069833,
+          "p50": 0.0235,
+          "p95": 0.060583,
+          "p99": 0.069833
+        },
+        "samples": 60
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.331208,
+          "p50": 0.098375,
+          "p95": 0.195167,
+          "p99": 0.331208
+        },
+        "samples": 60
+      }
+    },
+    "warmup.foreground.search_hnsw": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.434708,
+          "p50": 0.263459,
+          "p95": 0.414666,
+          "p99": 0.434708
+        },
+        "samples": 42
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.075542,
+          "p50": 0.024708,
+          "p95": 0.052334,
+          "p99": 0.075542
+        },
+        "samples": 42
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.128917,
+          "p50": 0.023459,
+          "p95": 0.042583,
+          "p99": 0.128917
+        },
+        "samples": 42
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.338084,
+          "p50": 0.200333,
+          "p95": 0.322041,
+          "p99": 0.338084
+        },
+        "samples": 42
+      }
+    },
+    "warmup.foreground.search_hybrid": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.488875,
+          "p50": 0.233625,
+          "p95": 0.420875,
+          "p99": 0.488875
+        },
+        "samples": 54
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.019917,
+          "p50": 0.007458,
+          "p95": 0.013875,
+          "p99": 0.019917
+        },
+        "samples": 54
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.036833,
+          "p50": 0.011292,
+          "p95": 0.022416,
+          "p99": 0.036833
+        },
+        "samples": 54
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.459959,
+          "p50": 0.203458,
+          "p95": 0.395666,
+          "p99": 0.459959
+        },
+        "samples": 54
+      }
+    },
+    "warmup.foreground.search_lexical": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.276833,
+          "p50": 0.188958,
+          "p95": 0.273125,
+          "p99": 0.276833
+        },
+        "samples": 30
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.022042,
+          "p50": 0.008666,
+          "p95": 0.019708,
+          "p99": 0.022042
+        },
+        "samples": 30
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.093208,
+          "p50": 0.011666,
+          "p95": 0.024208,
+          "p99": 0.093208
+        },
+        "samples": 30
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.24325,
+          "p50": 0.161625,
+          "p95": 0.236291,
+          "p99": 0.24325
+        },
+        "samples": 30
+      }
+    },
+    "warmup.foreground.search_status": {
+      "permit_held": {
+        "quantiles": {
+          "p100": 0.184584,
+          "p50": 0.047,
+          "p95": 0.144916,
+          "p99": 0.176667
+        },
+        "samples": 216
+      },
+      "spawn_queue": {
+        "quantiles": {
+          "p100": 0.123583,
+          "p50": 0.012417,
+          "p95": 0.037334,
+          "p99": 0.084583
+        },
+        "samples": 216
+      },
+      "worker_queue": {
+        "quantiles": {
+          "p100": 0.0955,
+          "p50": 0.012333,
+          "p95": 0.040416,
+          "p99": 0.056125
+        },
+        "samples": 216
+      },
+      "worker_service": {
+        "quantiles": {
+          "p100": 0.142417,
+          "p50": 0.015416,
+          "p95": 0.044417,
+          "p99": 0.058334
+        },
+        "samples": 216
+      }
+    }
+  },
+  "header_counts_by_arm": {
+    "measured": {
+      "requests": 4866,
+      "traced": 4866
+    },
+    "warmup": {
+      "requests": 372,
+      "traced": 372
+    }
+  },
+  "ordering": "Holders require a recorded acquisition and later release in the same pool's transition order. Cross-request ages and stage positions use shared wall anchors and are approximate. Untraced work and incomplete responses can leave occupants unidentified. Availability is sampled immediately after the transition and can reflect concurrent untraced work.",
+  "overloaded_requests_without_recorded_permit_reject": [],
+  "problems": [],
+  "raw_sha256": "53a39ee59f01ce114c901f2558c6861cf6507f5f0d3c5f513c1cc5b5aae04059",
+  "rejected_events": [],
+  "trace_limits": [],
+  "transitions_by_arm": {
+    "measured": {
+      "context.acquire": 1404,
+      "context.release": 1404,
+      "foreground.acquire": 9600,
+      "foreground.release": 9600,
+      "maintenance.acquire": 6,
+      "maintenance.release": 6
+    },
+    "warmup": {
+      "context.acquire": 108,
+      "context.release": 108,
+      "foreground.acquire": 738,
+      "foreground.release": 738
+    }
+  },
+  "valid_capture": true,
+  "waves": []
+}

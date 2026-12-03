@@ -1,0 +1,41 @@
+2026-12-01T01:55:52Z operational source inspection; no concurrent load benchmark
+2026-12-01T01:58:08Z compiling incremental operational CLI (one Cargo job)
+2026-12-01T01:59:21Z phase9 graph store incremental cargo check starts (jobs=1)
+2026-12-01T02:00:12Z phase9 graph store lightweight check ended
+2026-12-01T02:01:38Z small backend conversion integration and cancellation/crash regressions (-j1)
+2026-12-01T02:02:00Z phase9 graph adapter check passed (4.95s)
+2026-12-01T02:02:29.921117+00:00 phase9 scope, voice and transport test build starts (one compiler job)
+2026-12-01T02:03:36Z small authenticated TCP admission smoke, two disposable processes serially
+2026-12-01T02:04:15Z phase9 graph storage targeted tests start jobs=1
+2026-12-01T02:05:20Z graph-inclusive round-trip correctness build (-j1)
+2026-12-01T02:05:48Z phase9 graph-only deterministic fault and backfill tests queued jobs=1
+2026-12-01T02:06:36Z first graph storage cross-backend write tests passed (3 integration plus existing native model test)
+2026-12-01T02:07:38Z graph storage fault injection, interrupted legacy upgrade and ambiguous recovery 3 tests passed (0.20s cases)
+2026-12-01T02:08:06Z incremental check opt-in paced transport harness (-j1)
+2026-12-01T02:08:42Z phase9 graph targeted Clippy/tests for wire and transaction boundaries (-j1)
+2026-12-01T02:10:08Z targeted native shared-WAL graph backup check jobs=1
+2026-12-01T02:11:09Z final incremental storage suite after writer cleanup (-j1)
+2026-12-01T02:11:25Z rerunning format 1/2/3 archive and process recovery regressions (-j1)
+2026-12-01T02:13:01Z Linux functional image ready on local OrbStack ARM64 VM; restored Docker CLI default context to desktop-linux; future tests use explicit VM context
+2026-12-01T02:13:49Z incremental matched semantic runtime example build (-j1)
+2026-12-01T02:15:22Z starting serial 2-second semantic controls smoke (debug, explicit 100 requests/s)
+2026-12-01T02:16:21Z operational local checks passed; paced network and virtual Linux tests awaiting coordinated idle slot
+2026-12-01T02:17:07Z phase9 storage/cutoff and final targeted strict Clippy (one job)
+2026-12-01T02:17:18Z checking constructed v4 catalog/v9 SQLite shard conversion compatibility
+2026-12-01T02:19:04Z frozen-source debug semantic fixture (three serial 2s controls)
+2026-12-01T02:19:44Z checking pruned stream retention across both conversion directions (-j1)
+2026-12-01T02:21:20Z final authenticated semantic runtime compile + three 2s smoke profiles, one build job
+2026-12-01T02:21:53Z final identity-audit/retention/legacy migration regressions (-j1)
+2026-12-01T02:23:46Z six scoped migration tests from frozen Phase 9 snapshot (-j1)
+2026-12-01T02:25:15Z checking queued revocation, property shape and durable replay audit (-j1)
+2026-12-01T02:25:46Z six final frozen-source conversion tests passed in 9.03s
+2026-12-01T02:17Z onward independent MCP/agent SDK and Studio changes appeared in the shared checkout; exact host task utilization is unavailable. Phase 9 switched to a private six-crate source snapshot.
+2026-12-01T02:25Z one-job Phase 9 workspace compilation check; frozen storage process sampled at ~31m36s elapsed, 42,496 KiB RSS.
+2026-12-01T02:34Z host process inventory showed concurrent Cargo builds and tests for RelayDB graph and relay-mcp, plus a separate workspace test build in target/agent-verify. The qualification binary and its data root remained separate. This is a shared developer machine.
+2026-12-01T02:38Z one-job incremental graph fixture compile and small functional checks (64 nodes, 96 edges maximum); full graph performance workloads scheduled after frozen controls.
+2026-12-01T02:53Z original PID 88678 at 59m42s elapsed, 45,120 KiB RSS. This is a single ps observation; the run's own samples provide the memory series.
+2026-12-01T05:54:25Z all seven frozen cases reconciled. Verified the 193-file archive and started a single-job private release build for the production HTTP comparison. Build exited at 05:58:35Z.
+2026-12-01T05:58:57Z paced authenticated HTTP series started on disposable loopback listeners, one profile at a time.
+2026-12-01T06:02:34Z all six paced authenticated transport cases exited and wrote their traces. All 234,000 scheduled request rows reconcile. The OrbStack socket was unavailable for the first Linux launch.
+2026-12-01T06:03:45Z restarted OrbStack exited mid-compile. Its VM manager reported that its data image had been deleted and requested a clean stop. Restored the pre-run Docker context desktop-linux. Proceeding through the independent running Docker Desktop daemon using the same image digest and container limits.
+2026-12-01T06:08:19Z Docker Desktop ARM64 Linux suite exited zero. All 18 selected tests passed. The operational slot marker was atomically published and the next timed series owner was notified.

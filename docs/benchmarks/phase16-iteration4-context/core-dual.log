@@ -1,0 +1,390 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error[E0425]: cannot find function `compare_number` in this scope
+   --> crates/relay-core/src/document_query/execute.rs:157:47
+    |
+157 | ...                   .is_none_or(|min| compare_number(number, min).is_lt())
+    |                                         ^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  3 + use crate::document_query::plan::compare_number;
+    |
+
+error[E0425]: cannot find function `compare_number` in this scope
+   --> crates/relay-core/src/document_query/execute.rs:164:47
+    |
+164 | ...                   .is_none_or(|max| compare_number(number, max).is_gt())
+    |                                         ^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  3 + use crate::document_query::plan::compare_number;
+    |
+
+error[E0422]: cannot find struct, variant or union type `FullDocumentAggregate` in this scope
+   --> crates/relay-core/src/document_query/execute.rs:204:46
+    |
+204 |                     values: complete.then(|| FullDocumentAggregate {
+    |                                              ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this struct
+    |
+  3 + use crate::document_query::FullDocumentAggregate;
+    |
+
+warning: unused import: `btree_map::Entry`
+ --> crates/relay-core/src/document_query/execute.rs:3:34
+  |
+3 | use std::collections::{BTreeMap, btree_map::Entry};
+  |                                  ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `DocumentAggregateGroup`
+ --> crates/relay-core/src/document_query/execute.rs:6:21
+  |
+6 |     DocumentAccess, DocumentAggregateGroup, DocumentGroupKey, DocumentPlan, DocumentQueryData,
+  |                     ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `count` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:141:22
+    |
+141 |                 self.count += 1;
+    |                      ^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+141 |                 self.aggregate.count += 1;
+    |                      ++++++++++
+
+error[E0609]: no field `sum` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:145:26
+    |
+145 |                     self.sum += number.as_f64().expect("finite JSON number");
+    |                          ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+145 |                     self.aggregate.sum += number.as_f64().expect("finite JSON number");
+    |                          ++++++++++
+
+error[E0609]: no field `sum` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:146:30
+    |
+146 |                     if !self.sum.is_finite() {
+    |                              ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+146 |                     if !self.aggregate.sum.is_finite() {
+    |                              ++++++++++
+
+error[E0609]: no field `sum_values` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:149:26
+    |
+149 |                     self.sum_values += 1;
+    |                          ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `min` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:155:30
+    |
+155 | ...                   .min
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `min` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:159:34
+    |
+159 | ...                   self.min = Some(number.clone());
+    |                            ^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `max` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:162:30
+    |
+162 | ...                   .max
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `max` on type `&mut database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:166:34
+    |
+166 | ...                   self.max = Some(number.clone());
+    |                            ^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `count` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:199:33
+    |
+199 |                     count: self.count,
+    |                                 ^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+199 |                     count: self.aggregate.count,
+    |                                 ++++++++++
+
+error[E0609]: no field `sum_values` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:200:32
+    |
+200 |                     sum: (self.sum_values != 0).then_some(self.sum),
+    |                                ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `sum` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:200:64
+    |
+200 |                     sum: (self.sum_values != 0).then_some(self.sum),
+    |                                                                ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+200 |                     sum: (self.sum_values != 0).then_some(self.aggregate.sum),
+    |                                                                ++++++++++
+
+error[E0609]: no field `sum_values` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:201:38
+    |
+201 |                     sum_values: self.sum_values,
+    |                                      ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `count` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:205:37
+    |
+205 |                         count: self.count,
+    |                                     ^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+205 |                         count: self.aggregate.count,
+    |                                     ++++++++++
+
+error[E0609]: no field `sum_values` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:206:45
+    |
+206 |                         numeric_count: self.sum_values,
+    |                                             ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `sum_values` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:207:36
+    |
+207 |                         sum: (self.sum_values != 0).then_some(self.sum),
+    |                                    ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `sum` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:207:68
+    |
+207 |                         sum: (self.sum_values != 0).then_some(self.sum),
+    |                                                                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+207 |                         sum: (self.sum_values != 0).then_some(self.aggregate.sum),
+    |                                                                    ++++++++++
+
+error[E0609]: no field `min` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:208:35
+    |
+208 |                         min: self.min,
+    |                                   ^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `max` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:209:35
+    |
+209 |                         max: self.max,
+    |                                   ^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `sum_values` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:210:36
+    |
+210 |                         avg: (self.sum_values != 0).then(|| self.sum / f64::from(self.sum_values)),
+    |                                    ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0609]: no field `sum` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:210:66
+    |
+210 |                         avg: (self.sum_values != 0).then(|| self.sum / f64::from(self.sum_values)),
+    |                                                                  ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+210 |                         avg: (self.sum_values != 0).then(|| self.aggregate.sum / f64::from(self.sum_values)),
+    |                                                                  ++++++++++
+
+error[E0609]: no field `sum_values` on type `database::document_query::execute::QueryPage<'a>`
+   --> crates/relay-core/src/document_query/execute.rs:210:87
+    |
+210 |                         avg: (self.sum_values != 0).then(|| self.sum / f64::from(self.sum_values)),
+    |                                                                                       ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `plan`, `deadline`, `scanned`, `last`, `records` ... and 7 others
+
+error[E0061]: this function takes 3 arguments but 2 arguments were supplied
+   --> crates/relay-core/src/native_indexes.rs:429:9
+    |
+429 |           choose_index_candidates(plan, |field, condition, limit| {
+    |  _________^^^^^^^^^^^^^^^^^^^^^^^_______-
+430 | |             for active in &schema.active {
+...   |
+455 | |             Ok(None)
+456 | |         })
+    | |_________- argument #2 of type `std::option::Option<(std::string::String, Vec<std::string::String>)>` is missing
+    |
+note: function defined here
+   --> crates/relay-core/src/document_query/plan.rs:125:15
+    |
+125 | pub(crate) fn choose_index_candidates(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+126 |     plan: &DocumentPlan,
+127 |     first: Option<(String, Vec<String>)>,
+    |     ------------------------------------
+help: provide the argument
+    |
+429 ~         choose_index_candidates(
+430 +         plan,
+431 +         /* std::option::Option<(std::string::String, Vec<std::string::String>)> */,
+432 +         |field, condition, limit| {
+433 +             for active in &schema.active {
+434 +                 // An index omits any document with a missing/null component.
+435 +                 // A prefix on a sparse composite does not prove full coverage.
+436 +                 if !matches!(active.definition.fields.as_slice(), [indexed] if indexed.field == field)
+437 +                 {
+438 +                     continue;
+439 +                 }
+440 +                 deadline.map_or(Ok(()), RequestDeadline::check)?;
+441 +                 let index = active.index(scope, collection)?;
+442 +                 let Some((start, end)) = active.typed_bounds(&index, &condition)? else {
+443 +                     continue;
+444 +                 };
+445 +                 let (rows, _charge) = snapshot
+446 +                     .range_charged(Some(&start), Some(&end), limit as usize)
+447 +                     .map_err(map_native)?;
+448 +                 let ids = rows
+449 +                     .into_iter()
+450 +                     .map(|(_, id)| {
+451 +                         deadline.map_or(Ok(()), RequestDeadline::check)?;
+452 +                         String::from_utf8(id)
+453 +                             .map_err(|_| Error::Layout("invalid indexed document ID".into()))
+454 +                     })
+455 +                     .collect::<Result<_>>()?;
+456 +                 return Ok(Some((active.definition.name.clone(), ids)));
+457 +             }
+458 +             Ok(None)
+459 +         },
+460 +         )
+    |
+
+error[E0061]: this function takes 3 arguments but 2 arguments were supplied
+   --> crates/relay-core/src/document_query_sqlite.rs:306:5
+    |
+306 |       choose_index_candidates(plan, |field, condition, limit| {
+    |  _____^^^^^^^^^^^^^^^^^^^^^^^_______-
+307 | |         page.check()?;
+308 | |         let (name, expression, declaration) = field_index(field, &condition);
+309 | |         let installed: Option<String> = db.query_row(
+...   |
+335 | |         Ok(Some((name, ids)))
+336 | |     })
+    | |_____- argument #2 of type `std::option::Option<(std::string::String, Vec<std::string::String>)>` is missing
+    |
+note: function defined here
+   --> crates/relay-core/src/document_query/plan.rs:125:15
+    |
+125 | pub(crate) fn choose_index_candidates(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+126 |     plan: &DocumentPlan,
+127 |     first: Option<(String, Vec<String>)>,
+    |     ------------------------------------
+help: provide the argument
+    |
+306 ~     choose_index_candidates(
+307 +     plan,
+308 +     /* std::option::Option<(std::string::String, Vec<std::string::String>)> */,
+309 +     |field, condition, limit| {
+310 +         page.check()?;
+311 +         let (name, expression, declaration) = field_index(field, &condition);
+312 +         let installed: Option<String> = db.query_row(
+313 +             "SELECT sql FROM sqlite_schema WHERE type='index' AND tbl_name='documents' AND name=?1",
+314 +             [&name],
+315 +             |row| row.get(0),
+316 +         ).optional()?;
+317 +         if installed.as_deref() != Some(&declaration) {
+318 +             return Ok(None);
+319 +         }
+320 +         let (sql, mut bindings) = field_statement(
+321 +             &name,
+322 +             &expression,
+323 +             condition,
+324 +             vec![
+325 +                 SqliteValue::Text(scope.tenant.clone()),
+326 +                 SqliteValue::Text(scope.partition.clone()),
+327 +                 SqliteValue::Text(collection.to_owned()),
+328 +             ],
+329 +         );
+330 +         bindings.push(SqliteValue::Integer(i64::from(limit)));
+331 +         let mut statement = db.prepare_cached(&sql)?;
+332 +         let mut rows = statement.query(params_from_iter(bindings))?;
+333 +         let mut ids = Vec::new();
+334 +         while let Some(row) = rows.next()? {
+335 +             page.check()?;
+336 +             ids.push(row.get(0)?);
+337 +         }
+338 +         Ok(Some((name, ids)))
+339 +     },
+340 +     )
+    |
+
+error[E0382]: borrow of moved value: `index`
+   --> crates/relay-core/src/document_query/plan.rs:408:35
+    |
+385 |         index: Option<IndexWork>,
+    |         ----- move occurs because `index` has type `std::option::Option<plan::IndexWork>`, which does not implement the `Copy` trait
+...
+407 |             index: index.map(|work| work.name),
+    |                          --------------------- `index` moved due to this method call
+408 |             estimated_candidates: index.as_ref().filter(|work| !work.exhausted).map(|work| work.interval_count),
+    |                                   ^^^^^ value borrowed here after move
+    |
+note: `std::option::Option::<T>::map` takes ownership of the receiver `self`, which moves `index`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/option.rs:1160:27
+help: consider calling `.as_ref()` to borrow the value's contents
+    |
+407 |             index: index.as_ref().map(|work| work.name),
+    |                         +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+    |
+407 |             index: index.as_mut().map(|work| work.name),
+    |                         +++++++++
+help: you could `clone` the value and consume it, if the `plan::IndexWork: Clone` trait bound could be satisfied
+    |
+407 |             index: index.clone().map(|work| work.name),
+    |                         ++++++++
+help: consider annotating `plan::IndexWork` with `#[derive(Clone)]`
+    |
+116 + #[derive(Clone)]
+117 | pub(super) struct IndexWork {
+    |
+
+Some errors have detailed explanations: E0061, E0382, E0422, E0425, E0609.
+For more information about an error, try `rustc --explain E0061`.
+warning: `relay-core` (lib test) generated 2 warnings
+error: could not compile `relay-core` (lib test) due to 27 previous errors; 2 warnings emitted

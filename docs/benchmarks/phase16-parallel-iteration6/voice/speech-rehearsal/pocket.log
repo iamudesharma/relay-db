@@ -1,0 +1,8 @@
+INFO: Loading model from config at english_18m_2026-10.yaml...
+INFO: Loading TTSModel weights from hf://kyutai/pocket-tts/languages/english_18m_2026-10/model.safetensors@db04f0e653473e5c7333c69686ac92b7460b0c1d
+INFO: Loading sentencepiece tokenizer from hf://kyutai/pocket-tts-without-voice-cloning/languages/english_18m_2026-10/tokenizer.model@08ffc58775e62aad9409511b9591c9af626270f3
+INFO: Started server process [78746]
+INFO: Server running on http://127.0.0.1:49976 (Press CTRL+C to quit)
+INFO: Prompting text took 4 ms
+INFO: Average generation step time: 0 ms
+INFO: Generated: 1120 ms of audio in 34 ms so 32.94x faster than real-time

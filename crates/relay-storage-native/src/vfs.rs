@@ -8,7 +8,14 @@ use std::{
     },
 };
 
-use crate::Result;
+use crate::{Priority, Result};
+
+/// Time spent submitting and synchronizing an atomic WAL append.
+#[derive(Clone, Copy, Debug)]
+pub struct WalIoTiming {
+    pub append: std::time::Duration,
+    pub sync: std::time::Duration,
+}
 
 /// Platform-aware positioned file interface. Implementations must not reorder
 /// a write that has been followed by `sync_all` on the same handle.
@@ -18,6 +25,50 @@ pub trait Vfs: Send + Sync {
     fn sync_all(&self) -> io::Result<()>;
     fn len(&self) -> io::Result<u64>;
     fn truncate(&self, length: u64) -> io::Result<()>;
+
+    /// Append and synchronize the contents before acknowledging. A shared
+    /// implementation may take ownership of the staging buffer. It may return
+    /// `Error::Overloaded` only when no bytes of this append reached storage.
+    fn durable_append(
+        &self,
+        offset: u64,
+        staged: &mut Vec<u8>,
+        _transactions: usize,
+        _priority: Priority,
+    ) -> Result<WalIoTiming> {
+        let start = std::time::Instant::now();
+        self.write_at(offset, staged)?;
+        let append = start.elapsed();
+        let start = std::time::Instant::now();
+        self.sync_all()?;
+        Ok(WalIoTiming {
+            append,
+            sync: start.elapsed(),
+        })
+    }
+
+    /// Bound the size of a single atomic append if the backend has framing limits.
+    fn wal_append_limit(&self) -> Option<usize> {
+        None
+    }
+
+    /// Reset a WAL after the data and checkpoint metadata are durable.
+    /// A shared WAL can defer reclaiming covered segments. Local WALs still
+    /// synchronize the reset before returning.
+    fn reset_wal(&self, _defer_reclaim: bool) -> io::Result<()> {
+        self.truncate(0)?;
+        self.sync_all()
+    }
+
+    /// Shared-WAL frame number through the latest completed append.
+    fn wal_checkpoint_position(&self) -> Option<u64> {
+        None
+    }
+
+    /// Report a checkpoint that has made an exact shared prefix durable.
+    fn publish_wal_checkpoint(&self, _position: u64) -> io::Result<()> {
+        Err(io::ErrorKind::Unsupported.into())
+    }
 
     fn is_empty(&self) -> io::Result<bool> {
         Ok(self.len()? == 0)
@@ -223,6 +274,32 @@ impl Vfs for Arc<dyn Vfs> {
     fn truncate(&self, length: u64) -> io::Result<()> {
         (**self).truncate(length)
     }
+
+    fn durable_append(
+        &self,
+        offset: u64,
+        staged: &mut Vec<u8>,
+        transactions: usize,
+        priority: Priority,
+    ) -> Result<WalIoTiming> {
+        (**self).durable_append(offset, staged, transactions, priority)
+    }
+
+    fn wal_append_limit(&self) -> Option<usize> {
+        (**self).wal_append_limit()
+    }
+
+    fn reset_wal(&self, defer_reclaim: bool) -> io::Result<()> {
+        (**self).reset_wal(defer_reclaim)
+    }
+
+    fn wal_checkpoint_position(&self) -> Option<u64> {
+        (**self).wal_checkpoint_position()
+    }
+
+    fn publish_wal_checkpoint(&self, position: u64) -> io::Result<()> {
+        (**self).publish_wal_checkpoint(position)
+    }
 }
 
 pub(crate) fn open_file(path: &Path) -> Result<Arc<dyn Vfs>> {
@@ -290,6 +367,9 @@ mod tests {
 /// Successful file operations observed at the VFS boundary.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct FileIoStats {
+    pub reads: u64,
+    pub writes: u64,
+    pub resizes: u64,
     pub read_bytes: u64,
     pub write_bytes: u64,
     pub syncs: u64,
@@ -298,6 +378,9 @@ pub struct FileIoStats {
 
 #[derive(Default)]
 pub(crate) struct FileIoCounters {
+    reads: AtomicU64,
+    writes: AtomicU64,
+    resizes: AtomicU64,
     read_bytes: AtomicU64,
     write_bytes: AtomicU64,
     syncs: AtomicU64,
@@ -308,6 +391,9 @@ impl FileIoCounters {
     pub fn snapshot(&self) -> FileIoStats {
         let order = Ordering::Relaxed;
         FileIoStats {
+            reads: self.reads.load(order),
+            writes: self.writes.load(order),
+            resizes: self.resizes.load(order),
             read_bytes: self.read_bytes.load(order),
             write_bytes: self.write_bytes.load(order),
             syncs: self.syncs.load(order),
@@ -337,6 +423,7 @@ impl MeteredVfs {
 impl Vfs for MeteredVfs {
     fn read_at(&self, offset: u64, buffer: &mut [u8]) -> io::Result<()> {
         self.inner.read_at(offset, buffer)?;
+        self.counters.reads.fetch_add(1, Ordering::Relaxed);
         self.counters
             .read_bytes
             .fetch_add(buffer.len() as u64, Ordering::Relaxed);
@@ -345,6 +432,7 @@ impl Vfs for MeteredVfs {
 
     fn write_at(&self, offset: u64, buffer: &[u8]) -> io::Result<()> {
         self.inner.write_at(offset, buffer)?;
+        self.counters.writes.fetch_add(1, Ordering::Relaxed);
         self.counters
             .write_bytes
             .fetch_add(buffer.len() as u64, Ordering::Relaxed);
@@ -366,6 +454,53 @@ impl Vfs for MeteredVfs {
     }
 
     fn truncate(&self, length: u64) -> io::Result<()> {
-        self.inner.truncate(length)
+        self.inner.truncate(length)?;
+        self.counters.resizes.fetch_add(1, Ordering::Relaxed);
+        Ok(())
+    }
+
+    fn durable_append(
+        &self,
+        offset: u64,
+        staged: &mut Vec<u8>,
+        transactions: usize,
+        priority: Priority,
+    ) -> Result<WalIoTiming> {
+        let bytes = staged.len();
+        let timing = self
+            .inner
+            .durable_append(offset, staged, transactions, priority)?;
+        self.counters.writes.fetch_add(1, Ordering::Relaxed);
+        self.counters
+            .write_bytes
+            .fetch_add(bytes as u64, Ordering::Relaxed);
+        self.counters.syncs.fetch_add(1, Ordering::Relaxed);
+        self.counters
+            .sync_ns
+            .fetch_add(timing.sync.as_nanos() as u64, Ordering::Relaxed);
+        Ok(timing)
+    }
+
+    fn wal_append_limit(&self) -> Option<usize> {
+        self.inner.wal_append_limit()
+    }
+
+    fn reset_wal(&self, defer_reclaim: bool) -> io::Result<()> {
+        let started = std::time::Instant::now();
+        self.inner.reset_wal(defer_reclaim)?;
+        self.counters.resizes.fetch_add(1, Ordering::Relaxed);
+        self.counters.syncs.fetch_add(1, Ordering::Relaxed);
+        self.counters
+            .sync_ns
+            .fetch_add(started.elapsed().as_nanos() as u64, Ordering::Relaxed);
+        Ok(())
+    }
+
+    fn wal_checkpoint_position(&self) -> Option<u64> {
+        self.inner.wal_checkpoint_position()
+    }
+
+    fn publish_wal_checkpoint(&self, position: u64) -> io::Result<()> {
+        self.inner.publish_wal_checkpoint(position)
     }
 }

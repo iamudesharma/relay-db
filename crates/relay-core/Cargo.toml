@@ -7,19 +7,70 @@ license.workspace = true
 repository.workspace = true
 
 [features]
-native-storage = ["dep:relay-storage-native"]
+default = ["sqlite-backend"]
+sqlite-backend = ["dep:rusqlite"]
+native-storage = ["dep:relay-storage-native", "relay-storage-native/secondary-index-research", "serde_json/raw_value"]
+native-multimodel = ["native-storage"]
+native-shared-wal = ["native-storage", "relay-storage-native/shared-wal-research"]
+durable-jobs = []
+durable-workflows = ["durable-jobs"]
+workflow-runtime = ["durable-workflows"]
+workflow-event-triggers = ["workflow-runtime"]
+reactive-subscriptions = []
+derived-vector-hw-sha = ["dep:sha2_accelerated"]
+advanced-document-query = []
+optimizer-statistics = ["advanced-document-query"]
+materialized-queries = ["advanced-document-query", "reactive-subscriptions"]
+relayql = ["advanced-document-query"]
 
 [dependencies]
 relay-storage-native = { path = "../relay-storage-native", optional = true }
 fs2 = "0.4.3"
 getrandom = "0.3"
 hex = "0.4"
-rusqlite = { version = "=0.42.0", default-features = false, features = ["bundled", "hooks", "limits", "backup", "cache"] }
+rusqlite = { version = "=0.42.0", default-features = false, features = ["bundled", "hooks", "limits", "backup", "cache"], optional = true }
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.10"
+sha2_accelerated = { package = "sha2", version = "0.11.2", optional = true }
 thiserror = "2"
 tokio.workspace = true
 
 [dev-dependencies]
 tempfile = "3"
+
+[[example]]
+name = "phase82_models"
+required-features = ["native-multimodel"]
+
+[[example]]
+name = "phase10_1_disk_vectors"
+required-features = ["native-multimodel"]
+
+[[example]]
+name = "phase15_2_catalog"
+required-features = ["sqlite-backend", "native-shared-wal"]
+
+[[example]]
+name = "phase16_jobs"
+required-features = ["durable-jobs"]
+
+[[example]]
+name = "phase16_workflows"
+required-features = ["durable-workflows"]
+
+[[example]]
+name = "phase16_workflow_runtime"
+required-features = ["workflow-runtime"]
+
+[[example]]
+name = "phase16_advanced_query"
+required-features = ["advanced-document-query"]
+
+[[example]]
+name = "phase16_covering_projection"
+required-features = ["advanced-document-query"]
+
+[[example]]
+name = "phase16_materialized_query"
+required-features = ["materialized-queries"]

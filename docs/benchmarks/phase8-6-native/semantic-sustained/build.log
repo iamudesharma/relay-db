@@ -1,0 +1,11 @@
+   Compiling libsqlite3-sys v0.40.0
+   Compiling redb v5.0.0
+   Compiling rustix v1.1.6
+   Compiling anyhow v1.0.105
+   Compiling serde_json v1.0.154
+   Compiling rusqlite v0.42.0
+   Compiling relay-storage-native v0.1.0 (/private/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relay-semantic-build-9qg7suas/crates/relay-storage-native)
+   Compiling relay-core v0.1.0 (/private/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relay-semantic-build-9qg7suas/crates/relay-core)
+   Compiling tempfile v3.27.0
+   Compiling relay-native-storage-research v0.1.0 (/private/var/folders/h2/5xfc511d539gsq8z1g9jvlq00000gp/T/relay-semantic-build-9qg7suas/experiments/native-storage)
+    Finished `release` profile [optimized] target(s) in 2m 08s

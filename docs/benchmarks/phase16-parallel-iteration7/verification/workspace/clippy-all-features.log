@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on build directory
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Checking relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+    Checking relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+    Checking relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Checking relay-mcp v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-mcp)
+    Checking relay-studio v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-studio)
+    Checking relay-cli v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-cli)
+error[E0063]: missing field `prepared_relayql` in initializer of `App`
+   --> crates/relay-server/src/agent/models.rs:346:19
+    |
+346 |         let app = crate::App {
+    |                   ^^^^^^^^^^ missing `prepared_relayql`
+
+error[E0063]: missing field `prepared_relayql` in initializer of `App`
+  --> crates/relay-server/src/permit_trace_tests.rs:27:19
+   |
+27 |         let app = App {
+   |                   ^^^ missing `prepared_relayql`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `relay-server` (lib test) due to 2 previous errors

@@ -1,0 +1,13 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling relay-protocol v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-protocol)
+   Compiling relay-client v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-client)
+   Compiling relay-server v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.82s
+     Running unittests src/lib.rs (target/phase16-iteration3-tests/debug/deps/relay_server-5bdcb4782fb7e1b0)
+
+running 2 tests
+test workflow_runtime::tests::scheduled_server_runtime_runs_only_under_the_scoped_writer_grant ... ok
+test workflow_runtime::tests::wakeups_require_system_events_and_live_writer_scope ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.07s
+

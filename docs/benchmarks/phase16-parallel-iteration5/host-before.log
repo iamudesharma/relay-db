@@ -1,0 +1,36 @@
+Darwin 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000
+19:56  up 2 days,  9:21, 1 user, load averages: 2.59 4.37 11.61
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4478.
+Pages active:                                 218524.
+Pages inactive:                               222889.
+Pages speculative:                                69.
+Pages throttled:                                   0.
+Pages wired down:                             206353.
+Pages purgeable:                                 437.
+"Translation faults":                     8266961634.
+Pages copy-on-write:                       133316684.
+Pages zero filled:                        1455115469.
+Pages reactivated:                        3342012232.
+Pages purged:                               59616045.
+File-backed pages:                             90113.
+Anonymous pages:                              351369.
+Pages stored in compressor:                   741345.
+Pages occupied by compressor:                 344067.
+Decompressions:                           3566299439.
+Compressions:                             3776746926.
+Pageins:                                   126893070.
+Pageouts:                                    7607447.
+Swapins:                                    64820949.
+Swapouts:                                   70050808.
+vm.swapusage: total = 14336.00M  used = 13533.75M  free = 802.25M  (encrypted)
+hw.model: MacBookPro18,3
+hw.ncpu: 10
+hw.memsize: 17179869184
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   926Gi   861Gi    28Gi    97%    8.4M  289M    3%   /System/Volumes/Data
+Process inventory by executable family (unrelated session titles omitted)
+Cargo or rustc 0
+RelayDB or Phase 16 process 0
+PostgreSQL process or session 370
+Other matching process 0

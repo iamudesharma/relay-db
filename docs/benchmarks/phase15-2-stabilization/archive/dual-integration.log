@@ -1,0 +1,25 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.23s
+     Running tests/backup.rs (target/phase10-runtime-qa/debug/deps/backup-f173f7ad80e105e0)
+
+running 5 tests
+test valid_native_archives_cannot_be_swapped_between_catalog_shards ... ok
+test interrupted_native_restore_can_be_quarantined_and_retried ... ok
+test native_catalog_restores_routes_overflow_receipts_events_and_rotates_generation ... ok
+test corrupt_backups_are_rejected_and_partial_restores_cannot_open ... ok
+test restores_routes_data_versions_and_idempotency_from_multiple_shards ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+     Running tests/layout_conversion.rs (target/phase10-runtime-qa/debug/deps/layout_conversion-e72234229459d4d9)
+
+running 6 tests
+test unmapped_native_index_is_rejected_without_publishing_a_partial_sqlite_root ... ok
+test stock_sqlite_shard_v9_catalog_v4_backup_converts_without_modifying_its_old_formats ... ok
+test sqlite_custom_constraint_and_corrupt_backup_fail_before_cutover ... ok
+test pruned_stream_and_partition_retention_survive_interleaved_shard_sequences ... ok
+test cross_backend_roundtrip_preserves_graph_history_lookup_adjacency_alias_vectors_and_receipts ... ok
+test cross_backend_roundtrip_preserves_identity_receipts_events_memory_voice_and_new_writes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+

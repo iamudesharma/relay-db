@@ -1,0 +1,31 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+warning: unused import: `PersistentMemoryRequest`
+  --> crates/relay-core/tests/phase10_1_disk.rs:91:54
+   |
+91 |     use relay_core::persistent_memory::{MemoryScope, PersistentMemoryRequest};
+   |                                                      ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `relay-core` (test "phase10_1_disk") generated 1 warning (run `cargo fix --test "phase10_1_disk" -p relay-core` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 43.52s
+     Running tests/phase10_1_disk.rs (target/phase16-foundation-tests/debug/deps/phase10_1_disk-515b55b72dde6ad4)
+
+running 1 test
+test gated_runtime_composes_with_foreground_and_index_work ... FAILED
+
+failures:
+
+---- gated_runtime_composes_with_foreground_and_index_work stdout ----
+
+thread 'gated_runtime_composes_with_foreground_and_index_work' (6014986) panicked at crates/relay-core/tests/phase10_1_disk.rs:181:17:
+called `Result::unwrap()` on an `Err` value: Overloaded
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    gated_runtime_composes_with_foreground_and_index_work
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.08s
+
+error: test failed, to rerun pass `-p relay-core --test phase10_1_disk`

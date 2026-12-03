@@ -1,0 +1,18 @@
+{
+  "dataset": "https://huggingface.co/datasets/Qdrant/esci-products-multilingual-e5-small-embeddings",
+  "revision": "5bbbfa8bef61f9e3603205bb0ef2916e78ff1aa7",
+  "license": "Apache-2.0 on dataset card",
+  "model": "intfloat/multilingual-e5-small",
+  "dim": 384,
+  "train_rows": 164772,
+  "holdout_rows": 128,
+  "train": "ordered first 164772 corpus rows",
+  "holdout": "final 128 disjoint corpus rows",
+  "input_sha256": "ed264bd7e101428dfcd405f9e13739657402ee4be8957d23c661ffc41e927c83",
+  "ground_truth": "exact cosine on the tested train prefix",
+  "files": {
+    "esci-products.f32": "ecc4d566974c503e093cb3750aac2aa882f33d8f7f10bfe7bd195b1fbc3b4afe",
+    "esci-heldout.f32": "ca0df8a571a0bd29504a58545ed9567058985298b24cdf332c05491ebef07c6f",
+    "esci-product-ids.txt": "073e537aa49e99d4ac2dc79d22dd507f014e746104e3119ca5f886e382ee1844"
+  }
+}

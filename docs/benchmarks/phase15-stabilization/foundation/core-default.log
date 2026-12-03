@@ -1,0 +1,33 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.76s
+     Running unittests src/lib.rs (target/phase15-foundation-qa/debug/deps/relay_core-8ac23fa4c30803a5)
+
+running 24 tests
+test database::document_query::tests::sql_plan_seeks_the_scoped_id_range_even_with_a_json_filter ... ok
+test retrieval_text::tests::missing_required_token_revalidates_authority_before_an_empty_reply ... ok
+test retrieval_text::tests::positions_unicode_exact_identifiers_filters_and_bm25 ... ok
+test database::request_deadline_tests::dropping_scoped_request_cancels_its_queued_write ... ok
+test retrieval_text::tests::replace_delete_and_refused_replacement_preserve_consistent_indexes ... ok
+test retrieval_text::tests::scratch_and_cancelled_build_fail_before_publication ... ok
+test retrieval_text::tests::verification_detects_missing_positions_and_orphan_postings ... ok
+test retrieval_text::tests::visit_budget_bounds_lexical_and_exact_identifier_postings ... ok
+test sqlite::fault_tests::migration_failure_keeps_original_schema_and_allows_retry ... ok
+test sqlite::fault_tests::sqlite_full_rolls_back_records_events_and_receipts_and_allows_retry ... ok
+test database::request_deadline_tests::byte_budget_is_shared_by_shards_and_reserves_voice_capacity ... ok
+test sqlite::tests::balanced_is_local_to_the_writer_connection_and_reopen_defaults_strict ... ok
+test worker::tests::queued_cancelled_reads_release_work_while_catalog_mutations_still_run ... ok
+test write_worker::tests::scheduling_reserves_realtime_progress_and_services_bulk ... ok
+test write_worker::tests::voice_work_is_served_before_other_lanes ... ok
+test rebalance::tests::startup_discards_a_copy_before_catalog_cutover ... ok
+test database::persistent_memory::index::tests::backfill_resumes_after_reopen_and_indexes_an_old_scope ... ok
+test rebalance::tests::startup_discards_the_old_copy_after_catalog_cutover ... ok
+test database::request_deadline_tests::expired_queued_write_leaves_no_document_event_or_receipt ... ok
+test sqlite::tests::independent_writer_workers_commit_while_other_shard_is_writing ... ok
+test database::request_deadline_tests::entered_write_reports_unknown_on_timeout_and_remains_atomic_after_reopen ... ok
+test retrieval_text::tests::phrases_and_required_terms_visit_the_shortest_posting_list ... ok
+test retrieval_text::tests::query_bounds_fail_closed_and_check_execution_throughout_common_postings ... ok
+test retrieval_text::tests::incremental_stream_matches_clean_rebuild_after_updates_and_deletes ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+

@@ -1,0 +1,25 @@
+    Blocking waiting for file lock on build directory
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.01s
+     Running unittests src/lib.rs (target/phase16-iteration3-tests/debug/deps/relay_core-2334ca0762bb47bc)
+
+running 3 tests
+test database::materialized_query::tests::archive_restore_preserves_current_state_and_conversion_fences_the_old_source ... FAILED
+test database::materialized_query::tests::concurrent_source_change_stays_stale_and_abandoned_claim_recovers_after_reopen ... ok
+test database::materialized_query::tests::persisted_definition_enforces_access_and_exposes_only_current_aggregates ... ok
+
+failures:
+
+---- database::materialized_query::tests::archive_restore_preserves_current_state_and_conversion_fences_the_old_source stdout ----
+
+thread 'database::materialized_query::tests::archive_restore_preserves_current_state_and_conversion_fences_the_old_source' (6751151) panicked at crates/relay-core/src/materialized_query.rs:671:13:
+assertion failed: matches!(state.state, MaterializedQueryState::Current { .. })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    database::materialized_query::tests::archive_restore_preserves_current_state_and_conversion_fences_the_old_source
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.52s
+
+error: test failed, to rerun pass `-p relay-core --lib`

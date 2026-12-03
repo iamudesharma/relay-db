@@ -1,0 +1,38 @@
+    Blocking waiting for file lock on build directory
+    Checking hybrid-array v0.4.15
+    Checking getrandom v0.4.3
+    Checking tokio v1.54.1
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+    Checking digest v0.11.3
+    Checking num-traits v0.2.19
+    Checking crypto-bigint v0.7.11
+    Checking signature v3.0.0
+    Checking getrandom v0.2.17
+    Checking sec1 v0.8.1
+    Checking ring v0.17.14
+    Checking sha2 v0.11.2
+    Checking hmac v0.13.0
+    Checking hyper v1.13.0
+    Checking primefield v0.14.0
+    Checking elliptic-curve v0.14.3
+    Checking rustls-webpki v0.103.17
+    Checking hyper-util v0.1.21
+    Checking rustls v0.23.46
+    Checking wnaf v0.14.1
+    Checking rfc6979 v0.6.0
+    Checking tower v0.5.3
+    Checking tungstenite v0.29.0
+    Checking tokio-rustls v0.26.6
+    Checking ecdsa v0.17.0
+    Checking primeorder v0.14.0
+    Checking num-integer v0.1.47
+    Checking relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+error: couldn't read `crates/relay-core/src/durable_jobs/workflow_schedule.rs`: No such file or directory (os error 2)
+  --> crates/relay-core/src/durable_jobs/workflow.rs:13:1
+   |
+13 | mod schedule;
+   | ^^^^^^^^^^^^^
+
+error: could not compile `relay-core` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

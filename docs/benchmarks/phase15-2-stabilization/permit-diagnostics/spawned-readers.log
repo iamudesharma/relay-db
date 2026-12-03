@@ -1,0 +1,22 @@
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 23s
+     Running unittests src/lib.rs (target/phase10-runtime-qa/debug/deps/relay_core-7149e4b561586044)
+
+running 1 test
+test database::graph_tenant::tests::spawned_graph_and_retrieval_readers_keep_request_and_permit_timing ... FAILED
+
+failures:
+
+---- database::graph_tenant::tests::spawned_graph_and_retrieval_readers_keep_request_and_permit_timing stdout ----
+
+thread 'database::graph_tenant::tests::spawned_graph_and_retrieval_readers_keep_request_and_permit_timing' (4970987) panicked at crates/relay-core/src/graph_tenant.rs:171:60:
+called `Result::unwrap()` on an `Err` value: NotFound
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    database::graph_tenant::tests::spawned_graph_and_retrieval_readers_keep_request_and_permit_timing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 67 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p relay-core --lib`

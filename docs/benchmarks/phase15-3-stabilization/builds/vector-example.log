@@ -1,0 +1,14 @@
+   Compiling syn v3.0.10
+   Compiling getrandom v0.3.4
+   Compiling smallvec v1.16.6
+   Compiling rusqlite v0.42.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling relay-core v0.1.0 (/Users/udesh/Documents/Code/relay-db/crates/relay-core)
+   Compiling tempfile v3.27.0
+    Finished `release` profile [optimized] target(s) in 51.25s
