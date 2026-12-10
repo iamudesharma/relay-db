@@ -34,11 +34,13 @@ WebSocket. A socket may hold one durable and one ephemeral subscription.
   the reconstructed snapshot.
 - Unknown request and command fields are rejected. Unsupported versions return
   `UNSUPPORTED_VERSION`. Typical errors include `UNAUTHORIZED`,
-  `RATE_LIMITED`, `OVERLOADED`, `RESYNC_REQUIRED` and `EPHEMERAL_GAP`.
+  `OVERLOADED`, `RESYNC_REQUIRED` and `EPHEMERAL_GAP`.
 
-The server caps accepted sockets, limits requests to 512 KiB, rate-limits
-commands by authenticated tenant, sets command and send deadlines, and issues
-WebSocket heartbeat pings. Timeout bounds apply to the transport and dispatcher.
+The server caps accepted sockets, limits requests to 512 KiB, sets command
+and send deadlines, and issues WebSocket heartbeat pings. The application
+or gateway owns request-rate quotas. RelayDB can return `OVERLOADED` when
+resource admission reaches capacity. Timeout bounds apply to the transport
+and dispatcher.
 A connected Rust SDK supports sending correlated commands and reading events.
 Automatic reconnect, browser authentication and public TLS deployment are
 tracked for later work.

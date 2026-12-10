@@ -8,6 +8,8 @@ repository = "https://github.com/iamudesharma/relay-db"
 description = "Experimental native Rust storage kernel for RelayDB"
 
 [features]
+benchmark-trace = []
+bounded-pressure-writeback = []
 shared-wal-research = ["dep:miniz_oxide"]
 secondary-index-research = []
 

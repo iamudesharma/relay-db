@@ -194,6 +194,7 @@ struct Candidate {
     historical: bool,
     forced_match: bool,
     lexical_enabled: bool,
+    graph_supported: bool,
 }
 
 type SubjectKey = (Option<String>, String, String);
@@ -253,6 +254,50 @@ fn relevance(left: &RecallRecord, right: &RecallRecord) -> std::cmp::Ordering {
                 .unwrap_or(-2.0)
                 .total_cmp(&right.similarity.unwrap_or(-2.0))
         })
+}
+
+struct EvidenceRanking {
+    lexical_plan: MemoryLexicalPlan,
+    max_lexical: f64,
+}
+
+impl EvidenceRanking {
+    fn new(groups: &Groups, lexical_plan: MemoryLexicalPlan) -> Self {
+        let mut rank = Self {
+            lexical_plan,
+            max_lexical: 1.0,
+        };
+        rank.max_lexical = groups
+            .values()
+            .flatten()
+            .filter(|candidate| candidate.matched)
+            .map(|candidate| rank.lexical(&candidate.hit))
+            .fold(0.0, f64::max);
+        rank
+    }
+
+    fn lexical(&self, hit: &RecallRecord) -> f64 {
+        match self.lexical_plan {
+            MemoryLexicalPlan::Bm25 => hit.bm25_score.unwrap_or(0.0),
+            MemoryLexicalPlan::TokenOverlap => hit.lexical_matches as f64,
+            MemoryLexicalPlan::None => 0.0,
+        }
+    }
+
+    fn score(&self, candidate: &Candidate) -> f64 {
+        let hit = &candidate.hit;
+        let lexical = if self.max_lexical > 0.0 {
+            self.lexical(hit) / self.max_lexical
+        } else {
+            0.0
+        };
+        let semantic = hit.similarity.unwrap_or(0.0).clamp(0.0, 1.0);
+        let graph = f64::from(u8::from(candidate.graph_supported));
+        let verified = f64::from(u8::from(
+            hit.record.source_verification != SourceVerification::Supplied,
+        ));
+        0.40 * semantic + 0.25 * lexical + 0.25 * graph + 0.10 * verified
+    }
 }
 
 fn candidate_order(left: &Candidate, right: &Candidate) -> std::cmp::Ordering {
@@ -476,6 +521,7 @@ async fn assemble(
             historical,
             forced_match,
             lexical_enabled,
+            graph_supported: membership & Graph.bit() != 0,
         });
     }
 
@@ -484,6 +530,19 @@ async fn assemble(
         context.lexical_plan = rank_lexical(store.tenant, &mut groups, text, deadline)?;
     }
 
+    // Reorder fact groups before selection consumes the response budget.
+    // Revisions, conflicts and deduplication still use existing precedence.
+    let evidence_rank = match store.context_plan.as_ref().and_then(|plan| plan.ranking) {
+        Some(IntelligentContextRanking::EvidenceBalanced) => {
+            Some(EvidenceRanking::new(&groups, context.lexical_plan))
+        }
+        None => None,
+    };
+    let score = |candidate: &Candidate| {
+        evidence_rank
+            .as_ref()
+            .map_or(0.0, |rank| rank.score(candidate))
+    };
     let mut groups: Vec<_> = groups
         .into_iter()
         .filter_map(|(key, group)| {
@@ -493,15 +552,18 @@ async fn assemble(
                 .max_by(|a, b| {
                     (prefer_history && a.historical)
                         .cmp(&(prefer_history && b.historical))
+                        .then_with(|| score(a).total_cmp(&score(b)))
                         .then_with(|| relevance(&a.hit, &b.hit))
                 })?;
             let historical = prefer_history && best.historical;
             let hit = best.hit.clone();
-            Some((key, group, hit, historical))
+            let weighted_score = score(best);
+            Some((key, group, hit, historical, weighted_score))
         })
         .collect();
     groups.sort_by(|a, b| {
         b.3.cmp(&a.3)
+            .then_with(|| b.4.total_cmp(&a.4))
             .then_with(|| relevance(&b.2, &a.2))
             .then_with(|| precedence(&b.2).cmp(&precedence(&a.2)))
             .then_with(|| a.0.cmp(&b.0))
@@ -512,7 +574,7 @@ async fn assemble(
 
     let response = diagnostics.as_ref().map(|_| Instant::now());
     attach_voice(store.tenant, &mut context, query).await?;
-    for ((subject, category, key), records, _, _) in groups {
+    for ((subject, category, key), records, _, _, _) in groups {
         let prior = diagnostics.as_ref().map(|_| {
             records
                 .iter()

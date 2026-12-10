@@ -1,0 +1,2099 @@
+{
+  "clock": "clock_uptime_raw",
+  "benchmark_start_active_ns": 386298096553333,
+  "window": {
+    "window_index": 4,
+    "start_s": 40,
+    "end_s": 50,
+    "offered": 13000,
+    "scheduled_writes": 2600,
+    "successful_writes_in_load": 2574,
+    "successful_writes_tail_count_ge_50ms": 125,
+    "last_successful_tail_completion_us": 47609180,
+    "write_p99_pass": false,
+    "write_p99_us": 193816,
+    "write_p99_from_issue_us": 189946,
+    "write_p99_from_worker_start_us": 187526,
+    "tail_writes_from_issue_ge_50ms": 117,
+    "tail_writes_from_worker_start_ge_50ms": 116,
+    "outcomes": {
+      "OK": 12872,
+      "SCHEDULING_MISS": 126,
+      "OVERLOADED": 2
+    },
+    "write_outcomes": {
+      "OK": 2574,
+      "SCHEDULING_MISS": 26
+    }
+  },
+  "context_start_active_ns": 386336096553333,
+  "context_end_active_ns": 386350096553333,
+  "confirmed_p99_threshold_miss": true,
+  "earliest_slow_offer": {
+    "request": 54565,
+    "outcome": "OK",
+    "offer_to_response_us": 70699,
+    "offer_to_issue_us": 12890,
+    "issue_to_worker_start_us": 7528,
+    "worker_start_to_response_us": 50281,
+    "scheduled_offer_active_ns": 386340069629333,
+    "issue_active_ns": 386340082519333,
+    "worker_start_active_ns": 386340090047333,
+    "completion_active_ns": 386340140328333
+  },
+  "tail_writes_by_offer": [
+    {
+      "request": 54565,
+      "outcome": "OK",
+      "offer_to_response_us": 70699,
+      "offer_to_issue_us": 12890,
+      "issue_to_worker_start_us": 7528,
+      "worker_start_to_response_us": 50281,
+      "scheduled_offer_active_ns": 386340069629333,
+      "issue_active_ns": 386340082519333,
+      "worker_start_active_ns": 386340090047333,
+      "completion_active_ns": 386340140328333
+    },
+    {
+      "request": 54570,
+      "outcome": "OK",
+      "offer_to_response_us": 66863,
+      "offer_to_issue_us": 16773,
+      "issue_to_worker_start_us": 80,
+      "worker_start_to_response_us": 50010,
+      "scheduled_offer_active_ns": 386340073476333,
+      "issue_active_ns": 386340090249333,
+      "worker_start_active_ns": 386340090329333,
+      "completion_active_ns": 386340140339333
+    },
+    {
+      "request": 54575,
+      "outcome": "OK",
+      "offer_to_response_us": 64399,
+      "offer_to_issue_us": 12935,
+      "issue_to_worker_start_us": 270,
+      "worker_start_to_response_us": 51194,
+      "scheduled_offer_active_ns": 386340077322333,
+      "issue_active_ns": 386340090257333,
+      "worker_start_active_ns": 386340090527333,
+      "completion_active_ns": 386340141721333
+    },
+    {
+      "request": 54580,
+      "outcome": "OK",
+      "offer_to_response_us": 57973,
+      "offer_to_issue_us": 9471,
+      "issue_to_worker_start_us": 2833,
+      "worker_start_to_response_us": 45669,
+      "scheduled_offer_active_ns": 386340081168333,
+      "issue_active_ns": 386340090639333,
+      "worker_start_active_ns": 386340093472333,
+      "completion_active_ns": 386340139141333
+    },
+    {
+      "request": 54585,
+      "outcome": "OK",
+      "offer_to_response_us": 67595,
+      "offer_to_issue_us": 8670,
+      "issue_to_worker_start_us": 121,
+      "worker_start_to_response_us": 58804,
+      "scheduled_offer_active_ns": 386340085014333,
+      "issue_active_ns": 386340093684333,
+      "worker_start_active_ns": 386340093805333,
+      "completion_active_ns": 386340152609333
+    },
+    {
+      "request": 54590,
+      "outcome": "OK",
+      "offer_to_response_us": 50294,
+      "offer_to_issue_us": 4833,
+      "issue_to_worker_start_us": 353,
+      "worker_start_to_response_us": 45108,
+      "scheduled_offer_active_ns": 386340088860333,
+      "issue_active_ns": 386340093693333,
+      "worker_start_active_ns": 386340094046333,
+      "completion_active_ns": 386340139154333
+    },
+    {
+      "request": 54605,
+      "outcome": "OK",
+      "offer_to_response_us": 52305,
+      "offer_to_issue_us": 2561,
+      "issue_to_worker_start_us": 2967,
+      "worker_start_to_response_us": 46777,
+      "scheduled_offer_active_ns": 386340100399333,
+      "issue_active_ns": 386340102960333,
+      "worker_start_active_ns": 386340105927333,
+      "completion_active_ns": 386340152704333
+    },
+    {
+      "request": 59540,
+      "outcome": "OK",
+      "offer_to_response_us": 63026,
+      "offer_to_issue_us": 41,
+      "issue_to_worker_start_us": 25,
+      "worker_start_to_response_us": 62960,
+      "scheduled_offer_active_ns": 386343896553333,
+      "issue_active_ns": 386343896594333,
+      "worker_start_active_ns": 386343896619333,
+      "completion_active_ns": 386343959579333
+    },
+    {
+      "request": 59550,
+      "outcome": "OK",
+      "offer_to_response_us": 55559,
+      "offer_to_issue_us": 4442,
+      "issue_to_worker_start_us": 68,
+      "worker_start_to_response_us": 51049,
+      "scheduled_offer_active_ns": 386343904245333,
+      "issue_active_ns": 386343908687333,
+      "worker_start_active_ns": 386343908755333,
+      "completion_active_ns": 386343959804333
+    },
+    {
+      "request": 59555,
+      "outcome": "OK",
+      "offer_to_response_us": 51913,
+      "offer_to_issue_us": 896,
+      "issue_to_worker_start_us": 80,
+      "worker_start_to_response_us": 50937,
+      "scheduled_offer_active_ns": 386343908091333,
+      "issue_active_ns": 386343908987333,
+      "worker_start_active_ns": 386343909067333,
+      "completion_active_ns": 386343960004333
+    },
+    {
+      "request": 59565,
+      "outcome": "OK",
+      "offer_to_response_us": 68065,
+      "offer_to_issue_us": 18551,
+      "issue_to_worker_start_us": 10809,
+      "worker_start_to_response_us": 38705,
+      "scheduled_offer_active_ns": 386343915783333,
+      "issue_active_ns": 386343934334333,
+      "worker_start_active_ns": 386343945143333,
+      "completion_active_ns": 386343983848333
+    },
+    {
+      "request": 59580,
+      "outcome": "OK",
+      "offer_to_response_us": 56545,
+      "offer_to_issue_us": 19109,
+      "issue_to_worker_start_us": 89,
+      "worker_start_to_response_us": 37347,
+      "scheduled_offer_active_ns": 386343927322333,
+      "issue_active_ns": 386343946431333,
+      "worker_start_active_ns": 386343946520333,
+      "completion_active_ns": 386343983867333
+    },
+    {
+      "request": 59585,
+      "outcome": "OK",
+      "offer_to_response_us": 52022,
+      "offer_to_issue_us": 15610,
+      "issue_to_worker_start_us": 845,
+      "worker_start_to_response_us": 35567,
+      "scheduled_offer_active_ns": 386343931168333,
+      "issue_active_ns": 386343946778333,
+      "worker_start_active_ns": 386343947623333,
+      "completion_active_ns": 386343983190333
+    },
+    {
+      "request": 59595,
+      "outcome": "OK",
+      "offer_to_response_us": 112349,
+      "offer_to_issue_us": 14986,
+      "issue_to_worker_start_us": 1949,
+      "worker_start_to_response_us": 95414,
+      "scheduled_offer_active_ns": 386343938860333,
+      "issue_active_ns": 386343953846333,
+      "worker_start_active_ns": 386343955795333,
+      "completion_active_ns": 386344051209333
+    },
+    {
+      "request": 59605,
+      "outcome": "OK",
+      "offer_to_response_us": 104957,
+      "offer_to_issue_us": 11202,
+      "issue_to_worker_start_us": 651,
+      "worker_start_to_response_us": 93104,
+      "scheduled_offer_active_ns": 386343946553333,
+      "issue_active_ns": 386343957755333,
+      "worker_start_active_ns": 386343958406333,
+      "completion_active_ns": 386344051510333
+    },
+    {
+      "request": 59610,
+      "outcome": "OK",
+      "offer_to_response_us": 101143,
+      "offer_to_issue_us": 8175,
+      "issue_to_worker_start_us": 97,
+      "worker_start_to_response_us": 92871,
+      "scheduled_offer_active_ns": 386343950399333,
+      "issue_active_ns": 386343958574333,
+      "worker_start_active_ns": 386343958671333,
+      "completion_active_ns": 386344051542333
+    },
+    {
+      "request": 59615,
+      "outcome": "OK",
+      "offer_to_response_us": 96987,
+      "offer_to_issue_us": 4337,
+      "issue_to_worker_start_us": 643,
+      "worker_start_to_response_us": 92007,
+      "scheduled_offer_active_ns": 386343954245333,
+      "issue_active_ns": 386343958582333,
+      "worker_start_active_ns": 386343959225333,
+      "completion_active_ns": 386344051232333
+    },
+    {
+      "request": 59620,
+      "outcome": "OK",
+      "offer_to_response_us": 93429,
+      "offer_to_issue_us": 1251,
+      "issue_to_worker_start_us": 667,
+      "worker_start_to_response_us": 91511,
+      "scheduled_offer_active_ns": 386343958091333,
+      "issue_active_ns": 386343959342333,
+      "worker_start_active_ns": 386343960009333,
+      "completion_active_ns": 386344051520333
+    },
+    {
+      "request": 59625,
+      "outcome": "OK",
+      "offer_to_response_us": 89285,
+      "offer_to_issue_us": 329,
+      "issue_to_worker_start_us": 176,
+      "worker_start_to_response_us": 88780,
+      "scheduled_offer_active_ns": 386343961937333,
+      "issue_active_ns": 386343962266333,
+      "worker_start_active_ns": 386343962442333,
+      "completion_active_ns": 386344051222333
+    },
+    {
+      "request": 59630,
+      "outcome": "OK",
+      "offer_to_response_us": 85461,
+      "offer_to_issue_us": 71,
+      "issue_to_worker_start_us": 61,
+      "worker_start_to_response_us": 85329,
+      "scheduled_offer_active_ns": 386343965783333,
+      "issue_active_ns": 386343965854333,
+      "worker_start_active_ns": 386343965915333,
+      "completion_active_ns": 386344051244333
+    },
+    {
+      "request": 59635,
+      "outcome": "OK",
+      "offer_to_response_us": 104184,
+      "offer_to_issue_us": 12039,
+      "issue_to_worker_start_us": 139,
+      "worker_start_to_response_us": 92006,
+      "scheduled_offer_active_ns": 386343969629333,
+      "issue_active_ns": 386343981668333,
+      "worker_start_active_ns": 386343981807333,
+      "completion_active_ns": 386344073813333
+    },
+    {
+      "request": 59640,
+      "outcome": "OK",
+      "offer_to_response_us": 77780,
+      "offer_to_issue_us": 8851,
+      "issue_to_worker_start_us": 57,
+      "worker_start_to_response_us": 68872,
+      "scheduled_offer_active_ns": 386343973476333,
+      "issue_active_ns": 386343982327333,
+      "worker_start_active_ns": 386343982384333,
+      "completion_active_ns": 386344051256333
+    },
+    {
+      "request": 59645,
+      "outcome": "OK",
+      "offer_to_response_us": 106011,
+      "offer_to_issue_us": 5017,
+      "issue_to_worker_start_us": 616,
+      "worker_start_to_response_us": 100378,
+      "scheduled_offer_active_ns": 386343977322333,
+      "issue_active_ns": 386343982339333,
+      "worker_start_active_ns": 386343982955333,
+      "completion_active_ns": 386344083333333
+    },
+    {
+      "request": 59650,
+      "outcome": "OK",
+      "offer_to_response_us": 102141,
+      "offer_to_issue_us": 1923,
+      "issue_to_worker_start_us": 145,
+      "worker_start_to_response_us": 100073,
+      "scheduled_offer_active_ns": 386343981168333,
+      "issue_active_ns": 386343983091333,
+      "worker_start_active_ns": 386343983236333,
+      "completion_active_ns": 386344083309333
+    },
+    {
+      "request": 59655,
+      "outcome": "OK",
+      "offer_to_response_us": 89265,
+      "offer_to_issue_us": 573,
+      "issue_to_worker_start_us": 2923,
+      "worker_start_to_response_us": 85769,
+      "scheduled_offer_active_ns": 386343985014333,
+      "issue_active_ns": 386343985587333,
+      "worker_start_active_ns": 386343988510333,
+      "completion_active_ns": 386344074279333
+    },
+    {
+      "request": 59660,
+      "outcome": "OK",
+      "offer_to_response_us": 95251,
+      "offer_to_issue_us": 76,
+      "issue_to_worker_start_us": 1453,
+      "worker_start_to_response_us": 93722,
+      "scheduled_offer_active_ns": 386343988860333,
+      "issue_active_ns": 386343988936333,
+      "worker_start_active_ns": 386343990389333,
+      "completion_active_ns": 386344084111333
+    },
+    {
+      "request": 59665,
+      "outcome": "OK",
+      "offer_to_response_us": 121765,
+      "offer_to_issue_us": 747,
+      "issue_to_worker_start_us": 11254,
+      "worker_start_to_response_us": 109764,
+      "scheduled_offer_active_ns": 386343992706333,
+      "issue_active_ns": 386343993453333,
+      "worker_start_active_ns": 386344004707333,
+      "completion_active_ns": 386344114471333
+    },
+    {
+      "request": 59670,
+      "outcome": "OK",
+      "offer_to_response_us": 77581,
+      "offer_to_issue_us": 9038,
+      "issue_to_worker_start_us": 7133,
+      "worker_start_to_response_us": 61410,
+      "scheduled_offer_active_ns": 386343996553333,
+      "issue_active_ns": 386344005591333,
+      "worker_start_active_ns": 386344012724333,
+      "completion_active_ns": 386344074134333
+    },
+    {
+      "request": 59675,
+      "outcome": "OK",
+      "offer_to_response_us": 114167,
+      "offer_to_issue_us": 12781,
+      "issue_to_worker_start_us": 4590,
+      "worker_start_to_response_us": 96796,
+      "scheduled_offer_active_ns": 386344000399333,
+      "issue_active_ns": 386344013180333,
+      "worker_start_active_ns": 386344017770333,
+      "completion_active_ns": 386344114566333
+    },
+    {
+      "request": 59725,
+      "outcome": "OK",
+      "offer_to_response_us": 75717,
+      "offer_to_issue_us": 19307,
+      "issue_to_worker_start_us": 907,
+      "worker_start_to_response_us": 55503,
+      "scheduled_offer_active_ns": 386344038860333,
+      "issue_active_ns": 386344058167333,
+      "worker_start_active_ns": 386344059074333,
+      "completion_active_ns": 386344114577333
+    },
+    {
+      "request": 59730,
+      "outcome": "OK",
+      "offer_to_response_us": 71650,
+      "offer_to_issue_us": 16672,
+      "issue_to_worker_start_us": 369,
+      "worker_start_to_response_us": 54609,
+      "scheduled_offer_active_ns": 386344042706333,
+      "issue_active_ns": 386344059378333,
+      "worker_start_active_ns": 386344059747333,
+      "completion_active_ns": 386344114356333
+    },
+    {
+      "request": 59735,
+      "outcome": "OK",
+      "offer_to_response_us": 83785,
+      "offer_to_issue_us": 12918,
+      "issue_to_worker_start_us": 1372,
+      "worker_start_to_response_us": 69495,
+      "scheduled_offer_active_ns": 386344046553333,
+      "issue_active_ns": 386344059471333,
+      "worker_start_active_ns": 386344060843333,
+      "completion_active_ns": 386344130338333
+    },
+    {
+      "request": 59740,
+      "outcome": "OK",
+      "offer_to_response_us": 80039,
+      "offer_to_issue_us": 11072,
+      "issue_to_worker_start_us": 4239,
+      "worker_start_to_response_us": 64728,
+      "scheduled_offer_active_ns": 386344050399333,
+      "issue_active_ns": 386344061471333,
+      "worker_start_active_ns": 386344065710333,
+      "completion_active_ns": 386344130438333
+    },
+    {
+      "request": 59745,
+      "outcome": "OK",
+      "offer_to_response_us": 75956,
+      "offer_to_issue_us": 15478,
+      "issue_to_worker_start_us": 1026,
+      "worker_start_to_response_us": 59452,
+      "scheduled_offer_active_ns": 386344054245333,
+      "issue_active_ns": 386344069723333,
+      "worker_start_active_ns": 386344070749333,
+      "completion_active_ns": 386344130201333
+    },
+    {
+      "request": 59750,
+      "outcome": "OK",
+      "offer_to_response_us": 72265,
+      "offer_to_issue_us": 11642,
+      "issue_to_worker_start_us": 1444,
+      "worker_start_to_response_us": 59179,
+      "scheduled_offer_active_ns": 386344058091333,
+      "issue_active_ns": 386344069733333,
+      "worker_start_active_ns": 386344071177333,
+      "completion_active_ns": 386344130356333
+    },
+    {
+      "request": 59755,
+      "outcome": "OK",
+      "offer_to_response_us": 198137,
+      "offer_to_issue_us": 9383,
+      "issue_to_worker_start_us": 129,
+      "worker_start_to_response_us": 188625,
+      "scheduled_offer_active_ns": 386344061937333,
+      "issue_active_ns": 386344071320333,
+      "worker_start_active_ns": 386344071449333,
+      "completion_active_ns": 386344260074333
+    },
+    {
+      "request": 59765,
+      "outcome": "OK",
+      "offer_to_response_us": 60878,
+      "offer_to_issue_us": 4470,
+      "issue_to_worker_start_us": 500,
+      "worker_start_to_response_us": 55908,
+      "scheduled_offer_active_ns": 386344069629333,
+      "issue_active_ns": 386344074099333,
+      "worker_start_active_ns": 386344074599333,
+      "completion_active_ns": 386344130507333
+    },
+    {
+      "request": 59770,
+      "outcome": "OK",
+      "offer_to_response_us": 56749,
+      "offer_to_issue_us": 1293,
+      "issue_to_worker_start_us": 92,
+      "worker_start_to_response_us": 55364,
+      "scheduled_offer_active_ns": 386344073476333,
+      "issue_active_ns": 386344074769333,
+      "worker_start_active_ns": 386344074861333,
+      "completion_active_ns": 386344130225333
+    },
+    {
+      "request": 59775,
+      "outcome": "OK",
+      "offer_to_response_us": 53202,
+      "offer_to_issue_us": 196,
+      "issue_to_worker_start_us": 229,
+      "worker_start_to_response_us": 52777,
+      "scheduled_offer_active_ns": 386344077322333,
+      "issue_active_ns": 386344077518333,
+      "worker_start_active_ns": 386344077747333,
+      "completion_active_ns": 386344130524333
+    },
+    {
+      "request": 59780,
+      "outcome": "OK",
+      "offer_to_response_us": 99957,
+      "offer_to_issue_us": 77,
+      "issue_to_worker_start_us": 21,
+      "worker_start_to_response_us": 99859,
+      "scheduled_offer_active_ns": 386344081168333,
+      "issue_active_ns": 386344081245333,
+      "worker_start_active_ns": 386344081266333,
+      "completion_active_ns": 386344181125333
+    },
+    {
+      "request": 59785,
+      "outcome": "OK",
+      "offer_to_response_us": 193816,
+      "offer_to_issue_us": 2625,
+      "issue_to_worker_start_us": 599,
+      "worker_start_to_response_us": 190592,
+      "scheduled_offer_active_ns": 386344085014333,
+      "issue_active_ns": 386344087639333,
+      "worker_start_active_ns": 386344088238333,
+      "completion_active_ns": 386344278830333
+    },
+    {
+      "request": 59790,
+      "outcome": "OK",
+      "offer_to_response_us": 190025,
+      "offer_to_issue_us": 79,
+      "issue_to_worker_start_us": 301,
+      "worker_start_to_response_us": 189645,
+      "scheduled_offer_active_ns": 386344088860333,
+      "issue_active_ns": 386344088939333,
+      "worker_start_active_ns": 386344089240333,
+      "completion_active_ns": 386344278885333
+    },
+    {
+      "request": 59795,
+      "outcome": "OK",
+      "offer_to_response_us": 88445,
+      "offer_to_issue_us": 1974,
+      "issue_to_worker_start_us": 3916,
+      "worker_start_to_response_us": 82555,
+      "scheduled_offer_active_ns": 386344092706333,
+      "issue_active_ns": 386344094680333,
+      "worker_start_active_ns": 386344098596333,
+      "completion_active_ns": 386344181151333
+    },
+    {
+      "request": 59800,
+      "outcome": "OK",
+      "offer_to_response_us": 182659,
+      "offer_to_issue_us": 8005,
+      "issue_to_worker_start_us": 266,
+      "worker_start_to_response_us": 174388,
+      "scheduled_offer_active_ns": 386344096553333,
+      "issue_active_ns": 386344104558333,
+      "worker_start_active_ns": 386344104824333,
+      "completion_active_ns": 386344279212333
+    },
+    {
+      "request": 59805,
+      "outcome": "OK",
+      "offer_to_response_us": 250990,
+      "offer_to_issue_us": 4344,
+      "issue_to_worker_start_us": 843,
+      "worker_start_to_response_us": 245803,
+      "scheduled_offer_active_ns": 386344100399333,
+      "issue_active_ns": 386344104743333,
+      "worker_start_active_ns": 386344105586333,
+      "completion_active_ns": 386344351389333
+    },
+    {
+      "request": 59810,
+      "outcome": "OK",
+      "offer_to_response_us": 52072,
+      "offer_to_issue_us": 1614,
+      "issue_to_worker_start_us": 78,
+      "worker_start_to_response_us": 50380,
+      "scheduled_offer_active_ns": 386344104245333,
+      "issue_active_ns": 386344105859333,
+      "worker_start_active_ns": 386344105937333,
+      "completion_active_ns": 386344156317333
+    },
+    {
+      "request": 59815,
+      "outcome": "OK",
+      "offer_to_response_us": 170762,
+      "offer_to_issue_us": 6605,
+      "issue_to_worker_start_us": 188,
+      "worker_start_to_response_us": 163969,
+      "scheduled_offer_active_ns": 386344108091333,
+      "issue_active_ns": 386344114696333,
+      "worker_start_active_ns": 386344114884333,
+      "completion_active_ns": 386344278853333
+    },
+    {
+      "request": 59820,
+      "outcome": "OK",
+      "offer_to_response_us": 237705,
+      "offer_to_issue_us": 3092,
+      "issue_to_worker_start_us": 232,
+      "worker_start_to_response_us": 234381,
+      "scheduled_offer_active_ns": 386344111937333,
+      "issue_active_ns": 386344115029333,
+      "worker_start_active_ns": 386344115261333,
+      "completion_active_ns": 386344349642333
+    },
+    {
+      "request": 59825,
+      "outcome": "OK",
+      "offer_to_response_us": 233298,
+      "offer_to_issue_us": 106,
+      "issue_to_worker_start_us": 29,
+      "worker_start_to_response_us": 233163,
+      "scheduled_offer_active_ns": 386344115783333,
+      "issue_active_ns": 386344115889333,
+      "worker_start_active_ns": 386344115918333,
+      "completion_active_ns": 386344349081333
+    },
+    {
+      "request": 59830,
+      "outcome": "OK",
+      "offer_to_response_us": 180727,
+      "offer_to_issue_us": 372,
+      "issue_to_worker_start_us": 55,
+      "worker_start_to_response_us": 180300,
+      "scheduled_offer_active_ns": 386344119629333,
+      "issue_active_ns": 386344120001333,
+      "worker_start_active_ns": 386344120056333,
+      "completion_active_ns": 386344300356333
+    },
+    {
+      "request": 59835,
+      "outcome": "OK",
+      "offer_to_response_us": 225686,
+      "offer_to_issue_us": 108,
+      "issue_to_worker_start_us": 36,
+      "worker_start_to_response_us": 225542,
+      "scheduled_offer_active_ns": 386344123476333,
+      "issue_active_ns": 386344123584333,
+      "worker_start_active_ns": 386344123620333,
+      "completion_active_ns": 386344349162333
+    },
+    {
+      "request": 59840,
+      "outcome": "OK",
+      "offer_to_response_us": 151541,
+      "offer_to_issue_us": 86,
+      "issue_to_worker_start_us": 33,
+      "worker_start_to_response_us": 151422,
+      "scheduled_offer_active_ns": 386344127322333,
+      "issue_active_ns": 386344127408333,
+      "worker_start_active_ns": 386344127441333,
+      "completion_active_ns": 386344278863333
+    },
+    {
+      "request": 59845,
+      "outcome": "OK",
+      "offer_to_response_us": 253578,
+      "offer_to_issue_us": 63,
+      "issue_to_worker_start_us": 33,
+      "worker_start_to_response_us": 253482,
+      "scheduled_offer_active_ns": 386344131168333,
+      "issue_active_ns": 386344131231333,
+      "worker_start_active_ns": 386344131264333,
+      "completion_active_ns": 386344384746333
+    },
+    {
+      "request": 59850,
+      "outcome": "OK",
+      "offer_to_response_us": 249979,
+      "offer_to_issue_us": 4995,
+      "issue_to_worker_start_us": 32,
+      "worker_start_to_response_us": 244952,
+      "scheduled_offer_active_ns": 386344135014333,
+      "issue_active_ns": 386344140009333,
+      "worker_start_active_ns": 386344140041333,
+      "completion_active_ns": 386344384993333
+    },
+    {
+      "request": 59855,
+      "outcome": "OK",
+      "offer_to_response_us": 245926,
+      "offer_to_issue_us": 1164,
+      "issue_to_worker_start_us": 295,
+      "worker_start_to_response_us": 244467,
+      "scheduled_offer_active_ns": 386344138860333,
+      "issue_active_ns": 386344140024333,
+      "worker_start_active_ns": 386344140319333,
+      "completion_active_ns": 386344384786333
+    },
+    {
+      "request": 59860,
+      "outcome": "OK",
+      "offer_to_response_us": 156962,
+      "offer_to_issue_us": 10849,
+      "issue_to_worker_start_us": 105,
+      "worker_start_to_response_us": 146008,
+      "scheduled_offer_active_ns": 386344142706333,
+      "issue_active_ns": 386344153555333,
+      "worker_start_active_ns": 386344153660333,
+      "completion_active_ns": 386344299668333
+    },
+    {
+      "request": 59865,
+      "outcome": "OK",
+      "offer_to_response_us": 128094,
+      "offer_to_issue_us": 7434,
+      "issue_to_worker_start_us": 79,
+      "worker_start_to_response_us": 120581,
+      "scheduled_offer_active_ns": 386344146553333,
+      "issue_active_ns": 386344153987333,
+      "worker_start_active_ns": 386344154066333,
+      "completion_active_ns": 386344274647333
+    },
+    {
+      "request": 59870,
+      "outcome": "OK",
+      "offer_to_response_us": 124382,
+      "offer_to_issue_us": 3597,
+      "issue_to_worker_start_us": 457,
+      "worker_start_to_response_us": 120328,
+      "scheduled_offer_active_ns": 386344150399333,
+      "issue_active_ns": 386344153996333,
+      "worker_start_active_ns": 386344154453333,
+      "completion_active_ns": 386344274781333
+    },
+    {
+      "request": 59875,
+      "outcome": "OK",
+      "offer_to_response_us": 194882,
+      "offer_to_issue_us": 410,
+      "issue_to_worker_start_us": 148,
+      "worker_start_to_response_us": 194324,
+      "scheduled_offer_active_ns": 386344154245333,
+      "issue_active_ns": 386344154655333,
+      "worker_start_active_ns": 386344154803333,
+      "completion_active_ns": 386344349127333
+    },
+    {
+      "request": 59880,
+      "outcome": "OK",
+      "offer_to_response_us": 226707,
+      "offer_to_issue_us": 38,
+      "issue_to_worker_start_us": 38,
+      "worker_start_to_response_us": 226631,
+      "scheduled_offer_active_ns": 386344158091333,
+      "issue_active_ns": 386344158129333,
+      "worker_start_active_ns": 386344158167333,
+      "completion_active_ns": 386344384798333
+    },
+    {
+      "request": 59885,
+      "outcome": "OK",
+      "offer_to_response_us": 131505,
+      "offer_to_issue_us": 275,
+      "issue_to_worker_start_us": 269,
+      "worker_start_to_response_us": 130961,
+      "scheduled_offer_active_ns": 386344161937333,
+      "issue_active_ns": 386344162212333,
+      "worker_start_active_ns": 386344162481333,
+      "completion_active_ns": 386344293442333
+    },
+    {
+      "request": 59890,
+      "outcome": "OK",
+      "offer_to_response_us": 183366,
+      "offer_to_issue_us": 98,
+      "issue_to_worker_start_us": 32,
+      "worker_start_to_response_us": 183236,
+      "scheduled_offer_active_ns": 386344165783333,
+      "issue_active_ns": 386344165881333,
+      "worker_start_active_ns": 386344165913333,
+      "completion_active_ns": 386344349149333
+    },
+    {
+      "request": 59895,
+      "outcome": "OK",
+      "offer_to_response_us": 218350,
+      "offer_to_issue_us": 1893,
+      "issue_to_worker_start_us": 517,
+      "worker_start_to_response_us": 215940,
+      "scheduled_offer_active_ns": 386344169629333,
+      "issue_active_ns": 386344171522333,
+      "worker_start_active_ns": 386344172039333,
+      "completion_active_ns": 386344387979333
+    },
+    {
+      "request": 59900,
+      "outcome": "OK",
+      "offer_to_response_us": 120088,
+      "offer_to_issue_us": 238,
+      "issue_to_worker_start_us": 61,
+      "worker_start_to_response_us": 119789,
+      "scheduled_offer_active_ns": 386344173476333,
+      "issue_active_ns": 386344173714333,
+      "worker_start_active_ns": 386344173775333,
+      "completion_active_ns": 386344293564333
+    },
+    {
+      "request": 59905,
+      "outcome": "OK",
+      "offer_to_response_us": 300757,
+      "offer_to_issue_us": 118,
+      "issue_to_worker_start_us": 50,
+      "worker_start_to_response_us": 300589,
+      "scheduled_offer_active_ns": 386344177322333,
+      "issue_active_ns": 386344177440333,
+      "worker_start_active_ns": 386344177490333,
+      "completion_active_ns": 386344478079333
+    },
+    {
+      "request": 59910,
+      "outcome": "OK",
+      "offer_to_response_us": 112289,
+      "offer_to_issue_us": 130,
+      "issue_to_worker_start_us": 29,
+      "worker_start_to_response_us": 112130,
+      "scheduled_offer_active_ns": 386344181168333,
+      "issue_active_ns": 386344181298333,
+      "worker_start_active_ns": 386344181327333,
+      "completion_active_ns": 386344293457333
+    },
+    {
+      "request": 59915,
+      "outcome": "OK",
+      "offer_to_response_us": 221779,
+      "offer_to_issue_us": 136,
+      "issue_to_worker_start_us": 26,
+      "worker_start_to_response_us": 221617,
+      "scheduled_offer_active_ns": 386344185014333,
+      "issue_active_ns": 386344185150333,
+      "worker_start_active_ns": 386344185176333,
+      "completion_active_ns": 386344406793333
+    },
+    {
+      "request": 59920,
+      "outcome": "OK",
+      "offer_to_response_us": 288197,
+      "offer_to_issue_us": 108,
+      "issue_to_worker_start_us": 29,
+      "worker_start_to_response_us": 288060,
+      "scheduled_offer_active_ns": 386344188860333,
+      "issue_active_ns": 386344188968333,
+      "worker_start_active_ns": 386344188997333,
+      "completion_active_ns": 386344477057333
+    },
+    {
+      "request": 59925,
+      "outcome": "OK",
+      "offer_to_response_us": 192103,
+      "offer_to_issue_us": 2885,
+      "issue_to_worker_start_us": 40093,
+      "worker_start_to_response_us": 149125,
+      "scheduled_offer_active_ns": 386344192706333,
+      "issue_active_ns": 386344195591333,
+      "worker_start_active_ns": 386344235684333,
+      "completion_active_ns": 386344384809333
+    },
+    {
+      "request": 59930,
+      "outcome": "OK",
+      "offer_to_response_us": 281328,
+      "offer_to_issue_us": 36,
+      "issue_to_worker_start_us": 50856,
+      "worker_start_to_response_us": 230436,
+      "scheduled_offer_active_ns": 386344196553333,
+      "issue_active_ns": 386344196589333,
+      "worker_start_active_ns": 386344247445333,
+      "completion_active_ns": 386344477881333
+    },
+    {
+      "request": 59965,
+      "outcome": "OK",
+      "offer_to_response_us": 161343,
+      "offer_to_issue_us": 16882,
+      "issue_to_worker_start_us": 14290,
+      "worker_start_to_response_us": 130171,
+      "scheduled_offer_active_ns": 386344223476333,
+      "issue_active_ns": 386344240358333,
+      "worker_start_active_ns": 386344254648333,
+      "completion_active_ns": 386344384819333
+    },
+    {
+      "request": 59970,
+      "outcome": "OK",
+      "offer_to_response_us": 179495,
+      "offer_to_issue_us": 13212,
+      "issue_to_worker_start_us": 19958,
+      "worker_start_to_response_us": 146325,
+      "scheduled_offer_active_ns": 386344227322333,
+      "issue_active_ns": 386344240534333,
+      "worker_start_active_ns": 386344260492333,
+      "completion_active_ns": 386344406817333
+    },
+    {
+      "request": 59975,
+      "outcome": "OK",
+      "offer_to_response_us": 216051,
+      "offer_to_issue_us": 9372,
+      "issue_to_worker_start_us": 21500,
+      "worker_start_to_response_us": 185179,
+      "scheduled_offer_active_ns": 386344231168333,
+      "issue_active_ns": 386344240540333,
+      "worker_start_active_ns": 386344262040333,
+      "completion_active_ns": 386344447219333
+    },
+    {
+      "request": 59980,
+      "outcome": "OK",
+      "offer_to_response_us": 243047,
+      "offer_to_issue_us": 5605,
+      "issue_to_worker_start_us": 21980,
+      "worker_start_to_response_us": 215462,
+      "scheduled_offer_active_ns": 386344235014333,
+      "issue_active_ns": 386344240619333,
+      "worker_start_active_ns": 386344262599333,
+      "completion_active_ns": 386344478061333
+    },
+    {
+      "request": 59985,
+      "outcome": "OK",
+      "offer_to_response_us": 208371,
+      "offer_to_issue_us": 1849,
+      "issue_to_worker_start_us": 23866,
+      "worker_start_to_response_us": 182656,
+      "scheduled_offer_active_ns": 386344238860333,
+      "issue_active_ns": 386344240709333,
+      "worker_start_active_ns": 386344264575333,
+      "completion_active_ns": 386344447231333
+    },
+    {
+      "request": 59990,
+      "outcome": "OK",
+      "offer_to_response_us": 235385,
+      "offer_to_issue_us": 1733,
+      "issue_to_worker_start_us": 23538,
+      "worker_start_to_response_us": 210114,
+      "scheduled_offer_active_ns": 386344242706333,
+      "issue_active_ns": 386344244439333,
+      "worker_start_active_ns": 386344267977333,
+      "completion_active_ns": 386344478091333
+    },
+    {
+      "request": 59995,
+      "outcome": "OK",
+      "offer_to_response_us": 200688,
+      "offer_to_issue_us": 63,
+      "issue_to_worker_start_us": 23855,
+      "worker_start_to_response_us": 176770,
+      "scheduled_offer_active_ns": 386344246553333,
+      "issue_active_ns": 386344246616333,
+      "worker_start_active_ns": 386344270471333,
+      "completion_active_ns": 386344447241333
+    },
+    {
+      "request": 60000,
+      "outcome": "OK",
+      "offer_to_response_us": 256661,
+      "offer_to_issue_us": 19771,
+      "issue_to_worker_start_us": 1085,
+      "worker_start_to_response_us": 235805,
+      "scheduled_offer_active_ns": 386344250399333,
+      "issue_active_ns": 386344270170333,
+      "worker_start_active_ns": 386344271255333,
+      "completion_active_ns": 386344507060333
+    },
+    {
+      "request": 60005,
+      "outcome": "OK",
+      "offer_to_response_us": 193037,
+      "offer_to_issue_us": 15935,
+      "issue_to_worker_start_us": 4606,
+      "worker_start_to_response_us": 172496,
+      "scheduled_offer_active_ns": 386344254245333,
+      "issue_active_ns": 386344270180333,
+      "worker_start_active_ns": 386344274786333,
+      "completion_active_ns": 386344447282333
+    },
+    {
+      "request": 60010,
+      "outcome": "OK",
+      "offer_to_response_us": 220020,
+      "offer_to_issue_us": 15230,
+      "issue_to_worker_start_us": 2163,
+      "worker_start_to_response_us": 202627,
+      "scheduled_offer_active_ns": 386344258091333,
+      "issue_active_ns": 386344273321333,
+      "worker_start_active_ns": 386344275484333,
+      "completion_active_ns": 386344478111333
+    },
+    {
+      "request": 60015,
+      "outcome": "OK",
+      "offer_to_response_us": 144893,
+      "offer_to_issue_us": 11390,
+      "issue_to_worker_start_us": 4760,
+      "worker_start_to_response_us": 128743,
+      "scheduled_offer_active_ns": 386344261937333,
+      "issue_active_ns": 386344273327333,
+      "worker_start_active_ns": 386344278087333,
+      "completion_active_ns": 386344406830333
+    },
+    {
+      "request": 60020,
+      "outcome": "OK",
+      "offer_to_response_us": 141058,
+      "offer_to_issue_us": 13250,
+      "issue_to_worker_start_us": 223,
+      "worker_start_to_response_us": 127585,
+      "scheduled_offer_active_ns": 386344265783333,
+      "issue_active_ns": 386344279033333,
+      "worker_start_active_ns": 386344279256333,
+      "completion_active_ns": 386344406841333
+    },
+    {
+      "request": 60025,
+      "outcome": "OK",
+      "offer_to_response_us": 178142,
+      "offer_to_issue_us": 10174,
+      "issue_to_worker_start_us": 136,
+      "worker_start_to_response_us": 167832,
+      "scheduled_offer_active_ns": 386344269629333,
+      "issue_active_ns": 386344279803333,
+      "worker_start_active_ns": 386344279939333,
+      "completion_active_ns": 386344447771333
+    },
+    {
+      "request": 60030,
+      "outcome": "OK",
+      "offer_to_response_us": 233620,
+      "offer_to_issue_us": 6335,
+      "issue_to_worker_start_us": 1872,
+      "worker_start_to_response_us": 225413,
+      "scheduled_offer_active_ns": 386344273476333,
+      "issue_active_ns": 386344279811333,
+      "worker_start_active_ns": 386344281683333,
+      "completion_active_ns": 386344507096333
+    },
+    {
+      "request": 60035,
+      "outcome": "OK",
+      "offer_to_response_us": 170665,
+      "offer_to_issue_us": 4695,
+      "issue_to_worker_start_us": 169,
+      "worker_start_to_response_us": 165801,
+      "scheduled_offer_active_ns": 386344277322333,
+      "issue_active_ns": 386344282017333,
+      "worker_start_active_ns": 386344282186333,
+      "completion_active_ns": 386344447987333
+    },
+    {
+      "request": 60040,
+      "outcome": "OK",
+      "offer_to_response_us": 126004,
+      "offer_to_issue_us": 2702,
+      "issue_to_worker_start_us": 78,
+      "worker_start_to_response_us": 123224,
+      "scheduled_offer_active_ns": 386344281168333,
+      "issue_active_ns": 386344283870333,
+      "worker_start_active_ns": 386344283948333,
+      "completion_active_ns": 386344407172333
+    },
+    {
+      "request": 60045,
+      "outcome": "OK",
+      "offer_to_response_us": 163034,
+      "offer_to_issue_us": 4991,
+      "issue_to_worker_start_us": 130,
+      "worker_start_to_response_us": 157913,
+      "scheduled_offer_active_ns": 386344285014333,
+      "issue_active_ns": 386344290005333,
+      "worker_start_active_ns": 386344290135333,
+      "completion_active_ns": 386344448048333
+    },
+    {
+      "request": 60050,
+      "outcome": "OK",
+      "offer_to_response_us": 189241,
+      "offer_to_issue_us": 1537,
+      "issue_to_worker_start_us": 178,
+      "worker_start_to_response_us": 187526,
+      "scheduled_offer_active_ns": 386344288860333,
+      "issue_active_ns": 386344290397333,
+      "worker_start_active_ns": 386344290575333,
+      "completion_active_ns": 386344478101333
+    },
+    {
+      "request": 60055,
+      "outcome": "OK",
+      "offer_to_response_us": 114480,
+      "offer_to_issue_us": 880,
+      "issue_to_worker_start_us": 15,
+      "worker_start_to_response_us": 113585,
+      "scheduled_offer_active_ns": 386344292706333,
+      "issue_active_ns": 386344293586333,
+      "worker_start_active_ns": 386344293601333,
+      "completion_active_ns": 386344407186333
+    },
+    {
+      "request": 60060,
+      "outcome": "OK",
+      "offer_to_response_us": 212230,
+      "offer_to_issue_us": 477,
+      "issue_to_worker_start_us": 279,
+      "worker_start_to_response_us": 211474,
+      "scheduled_offer_active_ns": 386344296553333,
+      "issue_active_ns": 386344297030333,
+      "worker_start_active_ns": 386344297309333,
+      "completion_active_ns": 386344508783333
+    },
+    {
+      "request": 60065,
+      "outcome": "OK",
+      "offer_to_response_us": 188777,
+      "offer_to_issue_us": 137,
+      "issue_to_worker_start_us": 34,
+      "worker_start_to_response_us": 188606,
+      "scheduled_offer_active_ns": 386344300399333,
+      "issue_active_ns": 386344300536333,
+      "worker_start_active_ns": 386344300570333,
+      "completion_active_ns": 386344489176333
+    },
+    {
+      "request": 60070,
+      "outcome": "OK",
+      "offer_to_response_us": 185111,
+      "offer_to_issue_us": 46,
+      "issue_to_worker_start_us": 44,
+      "worker_start_to_response_us": 185021,
+      "scheduled_offer_active_ns": 386344304245333,
+      "issue_active_ns": 386344304291333,
+      "worker_start_active_ns": 386344304335333,
+      "completion_active_ns": 386344489356333
+    },
+    {
+      "request": 60075,
+      "outcome": "OK",
+      "offer_to_response_us": 188510,
+      "offer_to_issue_us": 1240,
+      "issue_to_worker_start_us": 3477,
+      "worker_start_to_response_us": 183793,
+      "scheduled_offer_active_ns": 386344308091333,
+      "issue_active_ns": 386344309331333,
+      "worker_start_active_ns": 386344312808333,
+      "completion_active_ns": 386344496601333
+    },
+    {
+      "request": 60080,
+      "outcome": "OK",
+      "offer_to_response_us": 196762,
+      "offer_to_issue_us": 1422,
+      "issue_to_worker_start_us": 57,
+      "worker_start_to_response_us": 195283,
+      "scheduled_offer_active_ns": 386344311937333,
+      "issue_active_ns": 386344313359333,
+      "worker_start_active_ns": 386344313416333,
+      "completion_active_ns": 386344508699333
+    },
+    {
+      "request": 60085,
+      "outcome": "OK",
+      "offer_to_response_us": 173409,
+      "offer_to_issue_us": 149,
+      "issue_to_worker_start_us": 37,
+      "worker_start_to_response_us": 173223,
+      "scheduled_offer_active_ns": 386344315783333,
+      "issue_active_ns": 386344315932333,
+      "worker_start_active_ns": 386344315969333,
+      "completion_active_ns": 386344489192333
+    },
+    {
+      "request": 60090,
+      "outcome": "OK",
+      "offer_to_response_us": 158608,
+      "offer_to_issue_us": 192,
+      "issue_to_worker_start_us": 110,
+      "worker_start_to_response_us": 158306,
+      "scheduled_offer_active_ns": 386344319629333,
+      "issue_active_ns": 386344319821333,
+      "worker_start_active_ns": 386344319931333,
+      "completion_active_ns": 386344478237333
+    },
+    {
+      "request": 60095,
+      "outcome": "OK",
+      "offer_to_response_us": 185237,
+      "offer_to_issue_us": 75,
+      "issue_to_worker_start_us": 112,
+      "worker_start_to_response_us": 185050,
+      "scheduled_offer_active_ns": 386344323476333,
+      "issue_active_ns": 386344323551333,
+      "worker_start_active_ns": 386344323663333,
+      "completion_active_ns": 386344508713333
+    },
+    {
+      "request": 60100,
+      "outcome": "OK",
+      "offer_to_response_us": 180137,
+      "offer_to_issue_us": 197,
+      "issue_to_worker_start_us": 252,
+      "worker_start_to_response_us": 179688,
+      "scheduled_offer_active_ns": 386344327322333,
+      "issue_active_ns": 386344327519333,
+      "worker_start_active_ns": 386344327771333,
+      "completion_active_ns": 386344507459333
+    },
+    {
+      "request": 60105,
+      "outcome": "OK",
+      "offer_to_response_us": 158149,
+      "offer_to_issue_us": 37,
+      "issue_to_worker_start_us": 96,
+      "worker_start_to_response_us": 158016,
+      "scheduled_offer_active_ns": 386344331168333,
+      "issue_active_ns": 386344331205333,
+      "worker_start_active_ns": 386344331301333,
+      "completion_active_ns": 386344489317333
+    },
+    {
+      "request": 60110,
+      "outcome": "OK",
+      "offer_to_response_us": 173715,
+      "offer_to_issue_us": 304,
+      "issue_to_worker_start_us": 106,
+      "worker_start_to_response_us": 173305,
+      "scheduled_offer_active_ns": 386344335014333,
+      "issue_active_ns": 386344335318333,
+      "worker_start_active_ns": 386344335424333,
+      "completion_active_ns": 386344508729333
+    },
+    {
+      "request": 60115,
+      "outcome": "OK",
+      "offer_to_response_us": 150471,
+      "offer_to_issue_us": 68,
+      "issue_to_worker_start_us": 64,
+      "worker_start_to_response_us": 150339,
+      "scheduled_offer_active_ns": 386344338860333,
+      "issue_active_ns": 386344338928333,
+      "worker_start_active_ns": 386344338992333,
+      "completion_active_ns": 386344489331333
+    },
+    {
+      "request": 60120,
+      "outcome": "OK",
+      "offer_to_response_us": 147172,
+      "offer_to_issue_us": 476,
+      "issue_to_worker_start_us": 51,
+      "worker_start_to_response_us": 146645,
+      "scheduled_offer_active_ns": 386344342706333,
+      "issue_active_ns": 386344343182333,
+      "worker_start_active_ns": 386344343233333,
+      "completion_active_ns": 386344489878333
+    },
+    {
+      "request": 60125,
+      "outcome": "OK",
+      "offer_to_response_us": 161983,
+      "offer_to_issue_us": 656,
+      "issue_to_worker_start_us": 480,
+      "worker_start_to_response_us": 160847,
+      "scheduled_offer_active_ns": 386344346553333,
+      "issue_active_ns": 386344347209333,
+      "worker_start_active_ns": 386344347689333,
+      "completion_active_ns": 386344508536333
+    },
+    {
+      "request": 60130,
+      "outcome": "OK",
+      "offer_to_response_us": 146130,
+      "offer_to_issue_us": 1008,
+      "issue_to_worker_start_us": 206,
+      "worker_start_to_response_us": 144916,
+      "scheduled_offer_active_ns": 386344350399333,
+      "issue_active_ns": 386344351407333,
+      "worker_start_active_ns": 386344351613333,
+      "completion_active_ns": 386344496529333
+    },
+    {
+      "request": 60135,
+      "outcome": "OK",
+      "offer_to_response_us": 142365,
+      "offer_to_issue_us": 6910,
+      "issue_to_worker_start_us": 580,
+      "worker_start_to_response_us": 134875,
+      "scheduled_offer_active_ns": 386344354245333,
+      "issue_active_ns": 386344361155333,
+      "worker_start_active_ns": 386344361735333,
+      "completion_active_ns": 386344496610333
+    },
+    {
+      "request": 60140,
+      "outcome": "OK",
+      "offer_to_response_us": 131255,
+      "offer_to_issue_us": 10241,
+      "issue_to_worker_start_us": 4808,
+      "worker_start_to_response_us": 116206,
+      "scheduled_offer_active_ns": 386344358091333,
+      "issue_active_ns": 386344368332333,
+      "worker_start_active_ns": 386344373140333,
+      "completion_active_ns": 386344489346333
+    },
+    {
+      "request": 60145,
+      "outcome": "OK",
+      "offer_to_response_us": 127519,
+      "offer_to_issue_us": 14930,
+      "issue_to_worker_start_us": 126,
+      "worker_start_to_response_us": 112463,
+      "scheduled_offer_active_ns": 386344361937333,
+      "issue_active_ns": 386344376867333,
+      "worker_start_active_ns": 386344376993333,
+      "completion_active_ns": 386344489456333
+    },
+    {
+      "request": 60150,
+      "outcome": "OK",
+      "offer_to_response_us": 130768,
+      "offer_to_issue_us": 11094,
+      "issue_to_worker_start_us": 326,
+      "worker_start_to_response_us": 119348,
+      "scheduled_offer_active_ns": 386344365783333,
+      "issue_active_ns": 386344376877333,
+      "worker_start_active_ns": 386344377203333,
+      "completion_active_ns": 386344496551333
+    },
+    {
+      "request": 60155,
+      "outcome": "OK",
+      "offer_to_response_us": 139248,
+      "offer_to_issue_us": 8140,
+      "issue_to_worker_start_us": 474,
+      "worker_start_to_response_us": 130634,
+      "scheduled_offer_active_ns": 386344369629333,
+      "issue_active_ns": 386344377769333,
+      "worker_start_active_ns": 386344378243333,
+      "completion_active_ns": 386344508877333
+    },
+    {
+      "request": 60160,
+      "outcome": "OK",
+      "offer_to_response_us": 123145,
+      "offer_to_issue_us": 4693,
+      "issue_to_worker_start_us": 2937,
+      "worker_start_to_response_us": 115515,
+      "scheduled_offer_active_ns": 386344373476333,
+      "issue_active_ns": 386344378169333,
+      "worker_start_active_ns": 386344381106333,
+      "completion_active_ns": 386344496621333
+    },
+    {
+      "request": 60165,
+      "outcome": "OK",
+      "offer_to_response_us": 119309,
+      "offer_to_issue_us": 858,
+      "issue_to_worker_start_us": 4271,
+      "worker_start_to_response_us": 114180,
+      "scheduled_offer_active_ns": 386344377322333,
+      "issue_active_ns": 386344378180333,
+      "worker_start_active_ns": 386344382451333,
+      "completion_active_ns": 386344496631333
+    },
+    {
+      "request": 60170,
+      "outcome": "OK",
+      "offer_to_response_us": 152846,
+      "offer_to_issue_us": 2311,
+      "issue_to_worker_start_us": 183,
+      "worker_start_to_response_us": 150352,
+      "scheduled_offer_active_ns": 386344381168333,
+      "issue_active_ns": 386344383479333,
+      "worker_start_active_ns": 386344383662333,
+      "completion_active_ns": 386344534014333
+    },
+    {
+      "request": 60175,
+      "outcome": "OK",
+      "offer_to_response_us": 111629,
+      "offer_to_issue_us": 64,
+      "issue_to_worker_start_us": 30,
+      "worker_start_to_response_us": 111535,
+      "scheduled_offer_active_ns": 386344385014333,
+      "issue_active_ns": 386344385078333,
+      "worker_start_active_ns": 386344385108333,
+      "completion_active_ns": 386344496643333
+    },
+    {
+      "request": 60180,
+      "outcome": "OK",
+      "offer_to_response_us": 107795,
+      "offer_to_issue_us": 69,
+      "issue_to_worker_start_us": 64,
+      "worker_start_to_response_us": 107662,
+      "scheduled_offer_active_ns": 386344388860333,
+      "issue_active_ns": 386344388929333,
+      "worker_start_active_ns": 386344388993333,
+      "completion_active_ns": 386344496655333
+    },
+    {
+      "request": 60185,
+      "outcome": "OK",
+      "offer_to_response_us": 141536,
+      "offer_to_issue_us": 4578,
+      "issue_to_worker_start_us": 351,
+      "worker_start_to_response_us": 136607,
+      "scheduled_offer_active_ns": 386344392706333,
+      "issue_active_ns": 386344397284333,
+      "worker_start_active_ns": 386344397635333,
+      "completion_active_ns": 386344534242333
+    },
+    {
+      "request": 60190,
+      "outcome": "OK",
+      "offer_to_response_us": 100010,
+      "offer_to_issue_us": 770,
+      "issue_to_worker_start_us": 6511,
+      "worker_start_to_response_us": 92729,
+      "scheduled_offer_active_ns": 386344396553333,
+      "issue_active_ns": 386344397323333,
+      "worker_start_active_ns": 386344403834333,
+      "completion_active_ns": 386344496563333
+    },
+    {
+      "request": 60195,
+      "outcome": "OK",
+      "offer_to_response_us": 96174,
+      "offer_to_issue_us": 6837,
+      "issue_to_worker_start_us": 13490,
+      "worker_start_to_response_us": 75847,
+      "scheduled_offer_active_ns": 386344400399333,
+      "issue_active_ns": 386344407236333,
+      "worker_start_active_ns": 386344420726333,
+      "completion_active_ns": 386344496573333
+    },
+    {
+      "request": 60235,
+      "outcome": "OK",
+      "offer_to_response_us": 102866,
+      "offer_to_issue_us": 17966,
+      "issue_to_worker_start_us": 903,
+      "worker_start_to_response_us": 83997,
+      "scheduled_offer_active_ns": 386344431168333,
+      "issue_active_ns": 386344449134333,
+      "worker_start_active_ns": 386344450037333,
+      "completion_active_ns": 386344534034333
+    },
+    {
+      "request": 60245,
+      "outcome": "OK",
+      "offer_to_response_us": 60966,
+      "offer_to_issue_us": 19098,
+      "issue_to_worker_start_us": 961,
+      "worker_start_to_response_us": 40907,
+      "scheduled_offer_active_ns": 386344438860333,
+      "issue_active_ns": 386344457958333,
+      "worker_start_active_ns": 386344458919333,
+      "completion_active_ns": 386344499826333
+    },
+    {
+      "request": 60250,
+      "outcome": "OK",
+      "offer_to_response_us": 73056,
+      "offer_to_issue_us": 18754,
+      "issue_to_worker_start_us": 1076,
+      "worker_start_to_response_us": 53226,
+      "scheduled_offer_active_ns": 386344442706333,
+      "issue_active_ns": 386344461460333,
+      "worker_start_active_ns": 386344462536333,
+      "completion_active_ns": 386344515762333
+    },
+    {
+      "request": 60255,
+      "outcome": "OK",
+      "offer_to_response_us": 72326,
+      "offer_to_issue_us": 15118,
+      "issue_to_worker_start_us": 1236,
+      "worker_start_to_response_us": 55972,
+      "scheduled_offer_active_ns": 386344446553333,
+      "issue_active_ns": 386344461671333,
+      "worker_start_active_ns": 386344462907333,
+      "completion_active_ns": 386344518879333
+    },
+    {
+      "request": 60270,
+      "outcome": "OK",
+      "offer_to_response_us": 59401,
+      "offer_to_issue_us": 7976,
+      "issue_to_worker_start_us": 1454,
+      "worker_start_to_response_us": 49971,
+      "scheduled_offer_active_ns": 386344458091333,
+      "issue_active_ns": 386344466067333,
+      "worker_start_active_ns": 386344467521333,
+      "completion_active_ns": 386344517492333
+    },
+    {
+      "request": 60280,
+      "outcome": "OK",
+      "offer_to_response_us": 52394,
+      "offer_to_issue_us": 2944,
+      "issue_to_worker_start_us": 1570,
+      "worker_start_to_response_us": 47880,
+      "scheduled_offer_active_ns": 386344465783333,
+      "issue_active_ns": 386344468727333,
+      "worker_start_active_ns": 386344470297333,
+      "completion_active_ns": 386344518177333
+    },
+    {
+      "request": 60285,
+      "outcome": "OK",
+      "offer_to_response_us": 64417,
+      "offer_to_issue_us": 3182,
+      "issue_to_worker_start_us": 94,
+      "worker_start_to_response_us": 61141,
+      "scheduled_offer_active_ns": 386344469629333,
+      "issue_active_ns": 386344472811333,
+      "worker_start_active_ns": 386344472905333,
+      "completion_active_ns": 386344534046333
+    },
+    {
+      "request": 61825,
+      "outcome": "OK",
+      "offer_to_response_us": 51488,
+      "offer_to_issue_us": 39,
+      "issue_to_worker_start_us": 26,
+      "worker_start_to_response_us": 51423,
+      "scheduled_offer_active_ns": 386345654245333,
+      "issue_active_ns": 386345654284333,
+      "worker_start_active_ns": 386345654310333,
+      "completion_active_ns": 386345705733333
+    }
+  ],
+  "largest_observed_progress_gaps": {
+    "issued": [
+      {
+        "duration_us": 37885,
+        "start_active_ns": 386344013187333,
+        "end_active_ns": 386344051072333,
+        "before_request": [
+          59679,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59680,
+          "write",
+          "SCHEDULING_MISS"
+        ]
+      },
+      {
+        "duration_us": 37273,
+        "start_active_ns": 386344407243333,
+        "end_active_ns": 386344444516333,
+        "before_request": [
+          60199,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60200,
+          "write",
+          "SCHEDULING_MISS"
+        ]
+      },
+      {
+        "duration_us": 36277,
+        "start_active_ns": 386344200016333,
+        "end_active_ns": 386344236293333,
+        "before_request": [
+          59934,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59935,
+          "write",
+          "SCHEDULING_MISS"
+        ]
+      },
+      {
+        "duration_us": 24352,
+        "start_active_ns": 386343908989333,
+        "end_active_ns": 386343933341333,
+        "before_request": [
+          59556,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59557,
+          "read",
+          "SCHEDULING_MISS"
+        ]
+      },
+      {
+        "duration_us": 23317,
+        "start_active_ns": 386344246616333,
+        "end_active_ns": 386344269933333,
+        "before_request": [
+          59995,
+          "write",
+          "OK"
+        ],
+        "after_request": [
+          59996,
+          "read",
+          "SCHEDULING_MISS"
+        ]
+      },
+      {
+        "duration_us": 19725,
+        "start_active_ns": 386340062129333,
+        "end_active_ns": 386340081854333,
+        "before_request": [
+          54555,
+          "write",
+          "OK"
+        ],
+        "after_request": [
+          54556,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 14250,
+        "start_active_ns": 386343967398333,
+        "end_active_ns": 386343981648333,
+        "before_request": [
+          59632,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59633,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 13126,
+        "start_active_ns": 386344140418333,
+        "end_active_ns": 386344153544333,
+        "before_request": [
+          59857,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59858,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 11948,
+        "start_active_ns": 386343993629333,
+        "end_active_ns": 386344005577333,
+        "before_request": [
+          59666,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59667,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 11615,
+        "start_active_ns": 386343934339333,
+        "end_active_ns": 386343945954333,
+        "before_request": [
+          59567,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59568,
+          "read",
+          "SCHEDULING_MISS"
+        ]
+      },
+      {
+        "duration_us": 10437,
+        "start_active_ns": 386340115368333,
+        "end_active_ns": 386340125805333,
+        "before_request": [
+          54623,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          54624,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 9901,
+        "start_active_ns": 386344397325333,
+        "end_active_ns": 386344407226333,
+        "before_request": [
+          60191,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60192,
+          "read",
+          "OK"
+        ]
+      }
+    ],
+    "worker_start": [
+      {
+        "duration_us": 36436,
+        "start_active_ns": 386344021514333,
+        "end_active_ns": 386344057950333,
+        "before_request": [
+          59679,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59716,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 27841,
+        "start_active_ns": 386344207211333,
+        "end_active_ns": 386344235052333,
+        "before_request": [
+          59922,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59923,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 25367,
+        "start_active_ns": 386343909187333,
+        "end_active_ns": 386343934554333,
+        "before_request": [
+          59556,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59564,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 17575,
+        "start_active_ns": 386344421166333,
+        "end_active_ns": 386344438741333,
+        "before_request": [
+          60197,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60198,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 17402,
+        "start_active_ns": 386344189809333,
+        "end_active_ns": 386344207211333,
+        "before_request": [
+          59921,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59922,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 12849,
+        "start_active_ns": 386340069500333,
+        "end_active_ns": 386340082349333,
+        "before_request": [
+          54555,
+          "write",
+          "OK"
+        ],
+        "after_request": [
+          54556,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 12674,
+        "start_active_ns": 386344140319333,
+        "end_active_ns": 386344152993333,
+        "before_request": [
+          59855,
+          "write",
+          "OK"
+        ],
+        "after_request": [
+          59856,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 11585,
+        "start_active_ns": 386344409141333,
+        "end_active_ns": 386344420726333,
+        "before_request": [
+          60194,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60195,
+          "write",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 10589,
+        "start_active_ns": 386343934554333,
+        "end_active_ns": 386343945143333,
+        "before_request": [
+          59564,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59565,
+          "write",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 10348,
+        "start_active_ns": 386340115168333,
+        "end_active_ns": 386340125516333,
+        "before_request": [
+          54617,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          54618,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 9917,
+        "start_active_ns": 386344439304333,
+        "end_active_ns": 386344449221333,
+        "before_request": [
+          60199,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60233,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 9560,
+        "start_active_ns": 386338482436333,
+        "end_active_ns": 386338491996333,
+        "before_request": [
+          52501,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          52502,
+          "read",
+          "OK"
+        ]
+      }
+    ],
+    "completed": [
+      {
+        "duration_us": 38091,
+        "start_active_ns": 386344407209333,
+        "end_active_ns": 386344445300333,
+        "before_request": [
+          60184,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60188,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 34634,
+        "start_active_ns": 386344200229333,
+        "end_active_ns": 386344234863333,
+        "before_request": [
+          59872,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59909,
+          "read",
+          "OVERLOADED"
+        ]
+      },
+      {
+        "duration_us": 31562,
+        "start_active_ns": 386343914729333,
+        "end_active_ns": 386343946291333,
+        "before_request": [
+          59554,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59549,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 29450,
+        "start_active_ns": 386344021720333,
+        "end_active_ns": 386344051170333,
+        "before_request": [
+          59657,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59662,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 24516,
+        "start_active_ns": 386343990757333,
+        "end_active_ns": 386344015273333,
+        "before_request": [
+          59659,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59653,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 23679,
+        "start_active_ns": 386340058067333,
+        "end_active_ns": 386340081746333,
+        "before_request": [
+          54549,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          54530,
+          "write",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 18958,
+        "start_active_ns": 386344181271333,
+        "end_active_ns": 386344200229333,
+        "before_request": [
+          59893,
+          "read",
+          "OVERLOADED"
+        ],
+        "after_request": [
+          59872,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 18202,
+        "start_active_ns": 386344051592333,
+        "end_active_ns": 386344069794333,
+        "before_request": [
+          59679,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59719,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 16021,
+        "start_active_ns": 386343967114333,
+        "end_active_ns": 386343983135333,
+        "before_request": [
+          59631,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59600,
+          "write",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 14217,
+        "start_active_ns": 386344448881333,
+        "end_active_ns": 386344463098333,
+        "before_request": [
+          60199,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          60233,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 13132,
+        "start_active_ns": 386344140004333,
+        "end_active_ns": 386344153136333,
+        "before_request": [
+          59842,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59849,
+          "read",
+          "OK"
+        ]
+      },
+      {
+        "duration_us": 13082,
+        "start_active_ns": 386344159989333,
+        "end_active_ns": 386344173071333,
+        "before_request": [
+          59882,
+          "read",
+          "OK"
+        ],
+        "after_request": [
+          59899,
+          "read",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "non_ok_issued_in_context": {
+    "SCHEDULING_MISS": 126,
+    "OVERLOADED": 2
+  },
+  "semantics": "A gap is between recorded driver markers. Worker start precedes encoding and socket IO. These boundaries localize candidate delays but do not identify the cause."
+}

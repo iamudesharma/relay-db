@@ -8,10 +8,51 @@ use serde_json::{Value, json};
 
 #[path = "durable_jobs/batch.rs"]
 mod batch;
+#[cfg(feature = "agent-context-checkpoints")]
+#[path = "durable_jobs/context_checkpoint.rs"]
+mod context_checkpoint;
+#[cfg(feature = "agent-declarative-execution")]
+#[path = "durable_jobs/declarative.rs"]
+mod declarative;
+#[cfg(feature = "agent-declarative-execution")]
+pub use declarative::{
+    DeclaredExecution, DeclaredStepEvidence, DeclaredStepReceipt, DeclaredTaskDefinition,
+    DeclaredTaskStep,
+};
+#[cfg(feature = "agent-inbox")]
+#[path = "durable_jobs/inbox.rs"]
+mod inbox;
+#[cfg(feature = "agent-task-checkpoints")]
+#[path = "durable_jobs/task_checkpoint.rs"]
+mod task_checkpoint;
+#[cfg(feature = "agent-tool-execution")]
+#[path = "durable_jobs/tool_execution.rs"]
+mod tool_execution;
 #[path = "durable_jobs/workflow.rs"]
 mod workflow;
 #[cfg(feature = "workflow-runtime")]
 pub use crate::events::WORKFLOW_STATUS_TOPIC;
+#[cfg(feature = "agent-context-checkpoints")]
+pub(crate) use context_checkpoint::ContextReferences;
+#[cfg(feature = "agent-context-checkpoints")]
+pub use context_checkpoint::{ContextCheckpoint, ContextCheckpointRequest};
+#[cfg(feature = "agent-inbox")]
+pub use inbox::{
+    AgentInboxCapabilities, AgentInboxMessage, AgentInboxRequest, AgentInboxResult,
+    AgentInboxState, InboxDelivery,
+};
+#[cfg(feature = "agent-task-checkpoints")]
+pub use task_checkpoint::{
+    AgentTask, AgentTaskAction, AgentTaskCapabilities, AgentTaskRequest, AgentTaskState,
+    ToolOutcome, ToolReference,
+};
+#[cfg(feature = "agent-declarative-execution")]
+pub use tool_execution::ToolRetentionPage;
+#[cfg(feature = "agent-tool-execution")]
+pub use tool_execution::{
+    AgentExecutionPolicy, ToolExecution, ToolExecutionAction, ToolExecutionRequest,
+    ToolExecutionResponse, ToolExecutionState, ToolReconciliation,
+};
 pub use workflow::{
     Workflow, WorkflowCapabilities, WorkflowSpec, WorkflowState, WorkflowStep, WorkflowStepSpec,
 };
@@ -49,6 +90,8 @@ pub const MAX_BATCH_REQUEST_BYTES: usize = MAX_BATCH * MAX_REQUEST_BYTES;
 #[cfg(feature = "native-storage")]
 const DECODED_JOB_BOUND: usize = 128 * 1024;
 pub(super) const REQUEST_SLOTS: usize = 4;
+#[cfg(feature = "agent-inbox")]
+pub(super) const INBOX_WAIT_SLOTS: usize = 8;
 pub(super) const WORKER_SLOTS: usize = 1;
 
 pub(super) fn public_collection(namespace: &str) -> Option<&str> {
@@ -242,6 +285,18 @@ pub enum JobRequest {
     WorkflowCancel {
         id: String,
     },
+    #[cfg(feature = "agent-task-checkpoints")]
+    TaskCheckpoint {
+        request: AgentTaskRequest,
+    },
+    #[cfg(feature = "agent-tool-execution")]
+    ToolExecution {
+        request: ToolExecutionRequest,
+    },
+    #[cfg(feature = "agent-inbox")]
+    AgentInbox {
+        request: AgentInboxRequest,
+    },
 }
 
 impl JobRequest {
@@ -257,6 +312,18 @@ impl JobRequest {
     }
 
     fn write(&self) -> bool {
+        #[cfg(feature = "agent-tool-execution")]
+        if let Self::ToolExecution { request } = self {
+            return !matches!(request, ToolExecutionRequest::Inspect { .. });
+        }
+        #[cfg(feature = "agent-task-checkpoints")]
+        if let Self::TaskCheckpoint { request } = self {
+            return request.is_write();
+        }
+        #[cfg(feature = "agent-inbox")]
+        if let Self::AgentInbox { request } = self {
+            return request.is_write();
+        }
         !matches!(
             self,
             Self::Inspect { .. } | Self::List { .. } | Self::WorkflowInspect { .. }
@@ -293,10 +360,33 @@ pub enum JobResponse {
     Workflow {
         workflow: Box<Workflow>,
     },
+    #[cfg(feature = "agent-task-checkpoints")]
+    TaskCheckpoint {
+        checkpoint: Box<AgentTask>,
+    },
+    #[cfg(feature = "agent-tool-execution")]
+    ToolExecution {
+        #[serde(flatten)]
+        response: Box<ToolExecutionResponse>,
+    },
+    #[cfg(feature = "agent-inbox")]
+    AgentInbox {
+        result: Box<AgentInboxResult>,
+    },
 }
 
 fn record(job: Job) -> JobResponse {
     JobResponse::Record { job: Box::new(job) }
+}
+
+#[cfg(feature = "agent-declarative-execution")]
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct AgentDeclarativeCapabilities {
+    pub version: u8,
+    pub max_steps: usize,
+    pub max_attempts_per_step: u8,
+    pub max_delegations: u8,
+    pub max_ttl_seconds: u32,
 }
 
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -315,6 +405,12 @@ pub struct JobCapabilities {
     pub job_types: [&'static str; 3],
     #[serde(skip_serializing_if = "Option::is_none")]
     pub workflows: Option<WorkflowCapabilities>,
+    #[cfg(feature = "agent-task-checkpoints")]
+    pub agent_task_checkpoints: AgentTaskCapabilities,
+    #[cfg(feature = "agent-declarative-execution")]
+    pub agent_declarative_execution: AgentDeclarativeCapabilities,
+    #[cfg(feature = "agent-inbox")]
+    pub agent_inbox: AgentInboxCapabilities,
 }
 
 pub fn capabilities() -> JobCapabilities {
@@ -332,6 +428,18 @@ pub fn capabilities() -> JobCapabilities {
         request_slots: REQUEST_SLOTS,
         job_types: ["verify", "purge_expired_memory", "external"],
         workflows: cfg!(feature = "durable-workflows").then(workflow::capabilities),
+        #[cfg(feature = "agent-task-checkpoints")]
+        agent_task_checkpoints: task_checkpoint::capabilities(),
+        #[cfg(feature = "agent-declarative-execution")]
+        agent_declarative_execution: AgentDeclarativeCapabilities {
+            version: 1,
+            max_steps: declarative::MAX_STEPS,
+            max_attempts_per_step: declarative::MAX_ATTEMPTS,
+            max_delegations: 1,
+            max_ttl_seconds: declarative::MAX_TTL_SECONDS,
+        },
+        #[cfg(feature = "agent-inbox")]
+        agent_inbox: inbox::capabilities(),
     }
 }
 
@@ -504,8 +612,42 @@ impl Tenant<'_> {
         } else {
             MAX_REQUEST_BYTES
         };
+        #[cfg(feature = "agent-task-checkpoints")]
+        let byte_limit = match &request {
+            JobRequest::TaskCheckpoint { .. } => task_checkpoint::MAX_TASK_REQUEST,
+            _ => byte_limit,
+        };
         if encoded_size(&request)? > byte_limit {
             return Err(Error::Invalid("durable job request exceeds its byte limit"));
+        }
+        #[cfg(feature = "agent-inbox")]
+        if let JobRequest::AgentInbox {
+            request:
+                AgentInboxRequest::Watch {
+                    task_id,
+                    after,
+                    limit,
+                },
+        } = request
+        {
+            let _admission = self
+                .db
+                .inbox_waiters
+                .try_acquire()
+                .map_err(|_| Error::Overloaded)?;
+            #[cfg(feature = "native-storage")]
+            let _reserved =
+                self.reserve_native_request((MAX_PAGE as usize + 1) * DECODED_JOB_BOUND)?;
+            let result = Store {
+                tenant: self,
+                collection: &collection,
+            }
+            .watch_inbox(&task_id, after.as_deref(), limit)
+            .await?;
+            self.check_live()?;
+            return Ok(JobResponse::AgentInbox {
+                result: Box::new(result),
+            });
         }
         let _admission = self
             .db
@@ -513,14 +655,15 @@ impl Tenant<'_> {
             .try_acquire()
             .map_err(|_| Error::Overloaded)?;
         #[cfg(feature = "native-storage")]
-        let _reserved =
-            self.reserve_native_request(if matches!(&request, JobRequest::List { .. }) {
-                (MAX_PAGE as usize + 1) * DECODED_JOB_BOUND
-            } else if workflow {
-                (workflow::MAX_STEPS + 1) * DECODED_JOB_BOUND
-            } else {
-                (batch_size.unwrap_or(1) + 1) * DECODED_JOB_BOUND
-            })?;
+        let _reserved = self.reserve_native_request(if request.is_retention_page() {
+            5 * DECODED_JOB_BOUND
+        } else if request.is_page() {
+            (MAX_PAGE as usize + 1) * DECODED_JOB_BOUND
+        } else if workflow {
+            (workflow::MAX_STEPS + 1) * DECODED_JOB_BOUND
+        } else {
+            (batch_size.unwrap_or(1) + 1) * DECODED_JOB_BOUND
+        })?;
         let result = Store {
             tenant: self,
             collection: &collection,
@@ -529,6 +672,34 @@ impl Tenant<'_> {
         .await?;
         self.check_live()?;
         Ok(result)
+    }
+}
+
+#[cfg(feature = "native-storage")]
+impl JobRequest {
+    fn is_retention_page(&self) -> bool {
+        #[cfg(feature = "agent-declarative-execution")]
+        {
+            matches!(
+                self,
+                Self::ToolExecution {
+                    request: ToolExecutionRequest::RetirePage { .. }
+                }
+            )
+        }
+        #[cfg(not(feature = "agent-declarative-execution"))]
+        false
+    }
+
+    fn is_page(&self) -> bool {
+        #[cfg(feature = "agent-inbox")]
+        if let Self::AgentInbox { request } = self {
+            return matches!(
+                request,
+                AgentInboxRequest::List { .. } | AgentInboxRequest::SweepExpired { .. }
+            );
+        }
+        matches!(self, Self::List { .. })
     }
 }
 
@@ -1278,6 +1449,18 @@ impl Store<'_, '_> {
             JobRequest::WorkflowCancel { id } => Ok(workflow::response(
                 self.advance_workflow(id, now, true).await?,
             )),
+            #[cfg(feature = "agent-task-checkpoints")]
+            JobRequest::TaskCheckpoint { request } => Ok(JobResponse::TaskCheckpoint {
+                checkpoint: Box::new(Box::pin(self.task_checkpoint(request, now)).await?),
+            }),
+            #[cfg(feature = "agent-tool-execution")]
+            JobRequest::ToolExecution { request } => Ok(JobResponse::ToolExecution {
+                response: Box::new(Box::pin(self.tool_execution(request, now)).await?),
+            }),
+            #[cfg(feature = "agent-inbox")]
+            JobRequest::AgentInbox { request } => Ok(JobResponse::AgentInbox {
+                result: Box::new(self.agent_inbox(request, now).await?),
+            }),
         }
     }
 }

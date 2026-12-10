@@ -238,6 +238,8 @@ pub(crate) fn snapshot(
     serde_json::to_writer_pretty(&mut file, &manifest)?;
     file.write_all(b"\n")?;
     file.sync_all()?;
+    #[cfg(all(test, feature = "native-storage"))]
+    tests::interrupt("backup-before-publish");
     complete_destination(destination, ids.iter().copied())
 }
 
@@ -382,6 +384,8 @@ pub(crate) fn restore(source: &Path, destination: &Path) -> Result<()> {
                                  UPDATE shard_identity SET generation = lower(hex(randomblob(16)));")?;
         }
     }
+    #[cfg(all(test, feature = "native-storage"))]
+    tests::interrupt("restore-before-publish");
     complete_destination(destination, manifest.shards.iter().map(|entry| entry.id))
 }
 
@@ -1086,6 +1090,17 @@ mod tests {
                         .await
                         .unwrap()
                 }
+                Ok("backup-before-publish") => Database::open(native(&root.join("live")))
+                    .await
+                    .unwrap()
+                    .backup(root.join("late-backup"))
+                    .await
+                    .unwrap(),
+                Ok("restore-before-publish") => {
+                    Database::restore_backup(root.join("late-backup"), root.join("late-restore"))
+                        .await
+                        .unwrap()
+                }
                 _ => panic!("unknown interruption"),
             }
             panic!("child completed before the interruption");
@@ -1095,7 +1110,16 @@ mod tests {
         let db = Database::open(native(&root.join("live"))).await.unwrap();
         let (placement, key) = db.provision_tenant("restart".into()).await.unwrap();
         db.close().await.unwrap();
-        for (stage, destination) in [("backup-shard", "backup"), ("restore-shard", "restore")] {
+        for (stage, name, source) in [
+            ("backup-shard", "backup", None),
+            ("restore-shard", "restore", Some("backup")),
+            ("backup-before-publish", "late-backup", None),
+            (
+                "restore-before-publish",
+                "late-restore",
+                Some("late-backup"),
+            ),
+        ] {
             const TEST: &str =
                 "backup::tests::abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths";
             let child = std::process::Command::new(std::env::current_exe().unwrap())
@@ -1110,28 +1134,35 @@ mod tests {
                 "{}",
                 String::from_utf8_lossy(&child.stderr)
             );
-            let destination = root.join(destination);
+            let destination = root.join(name);
             assert!(destination.join(INCOMPLETE).is_file());
+            if source.is_none() {
+                assert!(!backup_is_published(&destination).unwrap());
+                assert!(read_manifest(&destination).is_err());
+                assert_eq!(destination.join(MANIFEST).is_file(), name == "late-backup");
+            }
             assert!(Database::open(native(&destination)).await.is_err());
             let preserved = Database::quarantine_interrupted_backup(destination.clone())
                 .await
                 .unwrap();
             assert!(preserved.join(INCOMPLETE).is_file());
-            match stage {
-                "backup-shard" => Database::open(native(&root.join("live")))
+            if let Some(source) = source {
+                Database::restore_backup(root.join(source), destination.clone())
+                    .await
+                    .unwrap();
+                let db = Database::open(native(&destination)).await.unwrap();
+                assert_eq!(db.authenticate(&key).await.unwrap().shard_id(), placement);
+                db.close().await.unwrap();
+            } else {
+                Database::open(native(&root.join("live")))
                     .await
                     .unwrap()
-                    .backup(destination)
+                    .backup(destination.clone())
                     .await
-                    .unwrap(),
-                _ => Database::restore_backup(root.join("backup"), destination)
-                    .await
-                    .unwrap(),
+                    .unwrap();
+                assert!(backup_is_published(&destination).unwrap());
             }
         }
-        let db = Database::open(native(&root.join("restore"))).await.unwrap();
-        assert_eq!(db.authenticate(&key).await.unwrap().shard_id(), placement);
-        db.close().await.unwrap();
     }
 
     #[cfg(all(feature = "native-shared-wal", unix))]

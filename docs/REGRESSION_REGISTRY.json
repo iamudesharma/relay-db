@@ -1,0 +1,1374 @@
+{
+  "schema_version": 1,
+  "audit_basis_commit": "94f7e6d",
+  "scope": "Original ledger and selected additional cases. A correctness contract describes the failure mode exercised by a test, even where no per-fix commit survives.",
+  "entries": [
+    {
+      "id": "RDB-R001",
+      "subsystem": "native-allocator",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/PHASE8_2.md#recovery-findings",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Snapshot-pinned retired pages were omitted at checkpoint.",
+      "minimal_counterexample": "Checkpoint while one retired page remains reachable from a pinned root, then reopen.",
+      "generalized_invariant": "Pinned roots retain all referenced pages while the live allocator and checkpoint advance.",
+      "regression_tests": [
+        "crates/relay-storage-native/tests/model.rs",
+        "crates/relay-storage-native/tests/power_model.rs#wal_barrier_orders_live_publication_snapshot_pins_and_recovery"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "relay-storage-native default tests"
+      ],
+      "verification_method": "Generated operation sequences against an independent model; production WAL append/sync gates and a pinned-map oracle across old/new overflow allocation, checkpoint and simulated power loss",
+      "current_status": "generated-property",
+      "remaining_assumptions": "Small ordered maps, up to two simultaneous pins and configured checkpoint progress. Full fanout and arbitrary page reuse schedules remain open."
+    },
+    {
+      "id": "RDB-R002",
+      "subsystem": "wal-recovery",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/PHASE8_2.md#recovery-findings",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Reopen exceeded the runtime memory reservation.",
+      "minimal_counterexample": "Replay one valid WAL whose on-disk size exceeds the recovery budget.",
+      "generalized_invariant": "Recovery can stream a long valid log when outstanding replay metadata fits.",
+      "regression_tests": [
+        "crates/relay-storage-native/tests/power_model.rs",
+        "crates/relay-storage-native/tests/power_model.rs#oversized_recovery_matches_accepted_batches_at_multiple_memory_limits"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "relay-storage-native default tests"
+      ],
+      "verification_method": "Fixed oversized-log reproduction plus three seeded map histories at three memory budgets and three batch widths with failed-sync and power-model restart.",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Test disks discard an unsynchronized frame. Small seeded key ranges and configured memory budgets leave additional writeback and transaction-group shapes open."
+    },
+    {
+      "id": "RDB-R003",
+      "subsystem": "native-allocator",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/PHASE8_2.md#recovery-findings",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Images of an uncommitted overflow transaction advanced the allocator.",
+      "minimal_counterexample": "Cut the final commit frame after at least one complete overflow image.",
+      "generalized_invariant": "A proper prefix of one uncommitted transaction preserves checkpoint root, sequence, and allocator frontier.",
+      "regression_tests": [
+        "crates/relay-storage-native/tests/recovery.rs#complete_images_without_a_commit_do_not_consume_new_page_ids",
+        "crates/relay-storage-native/src/wal.rs#every_wal_byte_prefix_publishes_exactly_the_completed_commits"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "relay-storage-native default tests"
+      ],
+      "verification_method": "Engine allocator recovery cut at frame boundaries and all 8,413 byte prefixes of a three-transaction production WAL, with 4,120 one-bit payload corruption controls.",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Valid preceding checkpoint, one bounded WAL layout, and committed redo metadata that fits. Complete frame-header mutation and arbitrary device corruption remain open."
+    },
+    {
+      "id": "RDB-R004",
+      "subsystem": "native-allocator",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/native/RUNTIME_MEMORY_PROFILE.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Empty branches retained obsolete pointers after pruning.",
+      "minimal_counterexample": "Fully prune a key interval that still has a pinned old root.",
+      "generalized_invariant": "The new root drops obsolete branches while pinned roots retain reachable pages.",
+      "regression_tests": [
+        "crates/relay-storage-native/tests/power_model.rs"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "relay-storage-native default tests"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Rolling windows and full prune cases. Arbitrary allocation schedules remain open."
+    },
+    {
+      "id": "RDB-R005",
+      "subsystem": "wal-recovery",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase8-4-native/verification/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Commit frames without page images could escape sufficient staging accounting.",
+      "minimal_counterexample": "Stage an empty-image commit and fail the remaining reservation.",
+      "generalized_invariant": "Append retains the full charge for every encoded frame, even when only a commit frame exists.",
+      "regression_tests": [
+        "crates/relay-storage-native/tests/power_model.rs"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "relay-storage-native default tests"
+      ],
+      "verification_method": "Fault injection or replay across explicit interruption points",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "The specific reservation and append boundaries are covered."
+    },
+    {
+      "id": "RDB-R006",
+      "subsystem": "graph-adjacency",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/PHASE8_6.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Current relationship queries exhausted their budget as history accumulated.",
+      "minimal_counterexample": "Grow a relationship history until a head query exceeds its intended bound.",
+      "generalized_invariant": "Current-view traversal bounds retained history work and returns the authoritative head after reopen.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase9_history_budget.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "native-multimodel"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Generated temporal histories and filter combinations remain open."
+    },
+    {
+      "id": "RDB-R007",
+      "subsystem": "mutation-identity",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/TRANSACTIONS.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "An abandoned acknowledgement could cause duplicate publication on retry.",
+      "minimal_counterexample": "Commit a batch, lose its response, reopen, and submit the same identity again.",
+      "generalized_invariant": "An identical request reuses the durable receipt and publishes records and events at most once.",
+      "regression_tests": [
+        "crates/relay-core/tests/events.rs#failed_batch_positions_and_retries_match_the_committed_event_model"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Finite-domain property or sequence enumeration",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Conflict positions across batches of one through four plus separate process-termination evidence. Fingerprint identity assumes collision resistance."
+    },
+    {
+      "id": "RDB-R008",
+      "subsystem": "request-admission",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/TRANSACTIONS.md",
+          "kind": "historical_evidence"
+        },
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration13/mechanical/result.json",
+          "kind": "bounded_mechanical_execution"
+        }
+      ],
+      "original_failure": "A queued deadline or cancellation could be confused with an admitted write.",
+      "minimal_counterexample": "Race cancellation with the write-started transition.",
+      "generalized_invariant": "Cancellation prevents later admission; a cancellation that follows admission reports an unknown outcome.",
+      "regression_tests": [
+        "crates/relay-core/src/request_deadline.rs#admission_and_cancellation_agree_on_whether_any_worker_entered",
+        "scripts/phase16/run_iteration13_mechanical.sh"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Real-thread races and 13270 exhaustive bounded schedules of production gate code, including comparisons, retries, cancellation and the oracle-rejected negative control.",
+      "current_status": "bounded-production-linked-mechanical",
+      "remaining_assumptions": "Enumerated atomic-action schedules order clock samples explicitly and inject at most one spurious comparison failure. ARM memory ordering, Tokio task lifetime and real time between sample and CAS remain separate."
+    },
+    {
+      "id": "RDB-R009",
+      "subsystem": "authorization",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/native/NATIVE_INDEPENDENCE.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Cached routes and grants could survive Native catalog recovery.",
+      "minimal_counterexample": "Recover a failed catalog after loading a cached route and an active grant.",
+      "generalized_invariant": "Recovery invalidates both cached authority and active grants tied to the prior catalog instance.",
+      "regression_tests": [
+        "crates/relay-core/src/request_deadline_tests.rs#native_catalog_recovery_fences_cached_and_active_credentials"
+      ],
+      "applicable_profiles": [
+        "Native",
+        "native-storage or native-shared-wal where the test configures a domain"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Exhaustive recovery and credential renewal races remain open."
+    },
+    {
+      "id": "RDB-R010",
+      "subsystem": "lexical",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase10-vector-fulltext/text/scifact-final/timed-text-source.patch",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "An empty required-term result bypassed final authorization.",
+      "minimal_counterexample": "Remove the only required term while authority changes during the request.",
+      "generalized_invariant": "All required-term outcomes, including empty results, require the terminal authority check.",
+      "regression_tests": [
+        "crates/relay-core/src/retrieval_text/tests.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Finite-domain property or sequence enumeration",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Missing sole, first, middle and final required term across both required-term modes."
+    },
+    {
+      "id": "RDB-R011",
+      "subsystem": "lexical",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/fulltext/SCALABILITY.md#phrase-position-matching",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Duplicate reverse aliases concealed an orphan forward posting.",
+      "minimal_counterexample": "Reverse aliases repeat an existing edge while omitting a different forward edge.",
+      "generalized_invariant": "Every reverse edge is unique and the two directions are equivalent as sets.",
+      "regression_tests": [
+        "crates/relay-core/src/retrieval_text/tests.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Finite-domain property or sequence enumeration",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Bounded alias collisions and duplicate-update cases."
+    },
+    {
+      "id": "RDB-R012",
+      "subsystem": "derived-index",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/vector/CONSISTENCY.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Published derived state could lag an acknowledged write after process exit.",
+      "minimal_counterexample": "Acknowledge a source write, terminate the process, then rebuild the index.",
+      "generalized_invariant": "Derived publication is grounded in authoritative committed revisions after reopen.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase10_recovery.rs",
+        "crates/relay-core/src/derived_vector_files/frame.rs#final_publication_fence_keeps_the_previous_derived_generation",
+        "crates/relay-core/tests/phase10_1_disk.rs#changed_watermark_and_failed_build_never_publish_old_results"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "native-multimodel"
+      ],
+      "verification_method": "Fault injection or replay across explicit interruption points",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Local cancellation and changed source fences are covered in addition to acknowledged process-exit reopens. Unmodeled cuts include filesystem loss after rename without a surviving directory sync."
+    },
+    {
+      "id": "RDB-R013",
+      "subsystem": "authorization",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase11-graphrag/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Delegated voice evidence could cross the caller's authority boundary.",
+      "minimal_counterexample": "Retrieve a finalized turn outside the granted source scope via a delegated join.",
+      "generalized_invariant": "Evidence must refer to a current finalized turn authorized for the caller.",
+      "regression_tests": [
+        "crates/relay-core/tests/graph_scope_voice.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "native-multimodel"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Generated principal, lifecycle and epoch combinations remain open."
+    },
+    {
+      "id": "RDB-R014",
+      "subsystem": "mutation-identity",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase11-graphrag/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Caller-chosen identities could collide with managed GraphRAG receipts.",
+      "minimal_counterexample": "Use a reserved managed key from ordinary collection-scoped writes.",
+      "generalized_invariant": "Only managed writes can create a reserved receipt identity.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase11_graphrag.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "native-multimodel"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Reserved namespace and collection scoping are covered."
+    },
+    {
+      "id": "RDB-R015",
+      "subsystem": "derived-index",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/PHASE15_3_FEATURE_STABILIZATION.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A GraphRAG source could change during evidence assembly.",
+      "minimal_counterexample": "Correct or delete a source between the read watermark and final evidence return.",
+      "generalized_invariant": "Changed source watermark requires resync unless the authoritative revision remains valid for the processed evidence.",
+      "regression_tests": [
+        "crates/relay-core/src/graphrag/context/trace_tests.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "native-multimodel"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Controlled interleavings, not every backend schedule."
+    },
+    {
+      "id": "RDB-R016",
+      "subsystem": "authorization",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase15-1-stabilization/purge/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Native purge interruption left work unfinished between durable batches.",
+      "minimal_counterexample": "Stop the purge between two persisted batches and reopen the tenant catalog.",
+      "generalized_invariant": "Revocation is durable and startup resumes the scoped purge without deleting neighbor state.",
+      "regression_tests": [
+        "crates/relay-core/tests/native_purge.rs"
+      ],
+      "applicable_profiles": [
+        "Native",
+        "native-storage or native-shared-wal where the test configures a domain"
+      ],
+      "verification_method": "Fault injection or replay across explicit interruption points",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Faulted batches and reopen are covered; exhaustive filesystem failures remain open."
+    },
+    {
+      "id": "RDB-R017",
+      "subsystem": "memory",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration2/stabilization/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Unlink failed after a tenant purge was recorded.",
+      "minimal_counterexample": "Inject a derived-file unlink error during committed purge.",
+      "generalized_invariant": "Failed cleanup retains revoked access and can be retried against the original intent.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase12_persistent_memory.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Fault injection or replay across explicit interruption points",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Documented unlink failure boundary only."
+    },
+    {
+      "id": "RDB-R018",
+      "subsystem": "reactive-replay",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration6-reactive/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Non-document progress could invalidate document subscriptions.",
+      "minimal_counterexample": "Advance a workflow or other progress cursor with no document entry.",
+      "generalized_invariant": "A progress cursor can advance without a fabricated document delta.",
+      "regression_tests": [
+        "crates/relay-server/tests/reactive_documents.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "reactive-subscriptions"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Filter and all resume-boundary combinations remain open."
+    },
+    {
+      "id": "RDB-R019",
+      "subsystem": "memory",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration9-reviewed-memory/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A reviewed transcript could change after approval and before publication.",
+      "minimal_counterexample": "Change or expire a source after fence construction but before publishing its result.",
+      "generalized_invariant": "Publication binds the committed result, scope, current source revision and replay identity.",
+      "regression_tests": [
+        "crates/relay-core/src/persistent_memory/reviewed_transcript/tests.rs#reviewed_transcript_read_fence_rejects_changes_and_expiry_before_commit"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "native-multimodel"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Approval, source change and expiry fixtures."
+    },
+    {
+      "id": "RDB-R020",
+      "subsystem": "document-query",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/STRUCTURED_QUERIES.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Typed predicates, scan limits, or cursor boundaries could drift across retained pages.",
+      "minimal_counterexample": "Page past a typed predicate with a bounded candidate scan and retained cursor.",
+      "generalized_invariant": "Each page applies the same exact typed comparison, scope and cost contract.",
+      "regression_tests": [
+        "crates/relay-core/tests/document_query.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "advanced-document-query"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "No general model covers all query and cursor interleavings."
+    },
+    {
+      "id": "RDB-R021",
+      "subsystem": "transactions",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/CORRECTNESS_CONTRACTS.md#transactions-durability-and-authorization",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A stale compare-and-swap could succeed after deletion and recreation.",
+      "minimal_counterexample": "Read a revision, delete and recreate the document, then mutate with the earlier revision.",
+      "generalized_invariant": "Competing writes to one observed revision produce at most one winner and recreations use fresh revisions.",
+      "regression_tests": [
+        "crates/relay-core/tests/partitions.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Finite-domain property or sequence enumeration",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Four recreate rounds in one partition generation. Backup restore has its own contract."
+    },
+    {
+      "id": "RDB-R022",
+      "subsystem": "request-admission",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/CORRECTNESS_CONTRACTS.md#scheduling-and-shard-lifecycle",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Timed-out drain could leave routing admission disabled.",
+      "minimal_counterexample": "Hold an active lease until the drain deadline, then attempt new work.",
+      "generalized_invariant": "A timed-out drain reopens admission and does not retire active workers.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase5.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Lifecycle schedules outside the controlled drain fixture remain open."
+    },
+    {
+      "id": "RDB-R023",
+      "subsystem": "reactive-replay",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/CORRECTNESS_CONTRACTS.md#durable-streams-and-ephemeral-frames",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A returned partition could accept an obsolete cursor on its old shard.",
+      "minimal_counterexample": "Move a partition off a shard and back, then replay its prior cursor.",
+      "generalized_invariant": "Stream generation and scope distinguish continuity even when the physical shard ID repeats.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase5.rs",
+        "crates/relay-core/tests/events.rs#replay_cursor_matrix_agrees_with_ordered_partition_history",
+        "scripts/phase16/run_iteration13_mechanical.sh"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Move and return fixture plus ordered cross-backend partition history with page limits, all cursor identity-bit mutations and boundary positions.",
+      "current_status": "finite-property",
+      "remaining_assumptions": "The combined tests cover fixed small histories, typed extrema and one move/return trajectory. Further retention and remapping interleavings remain open."
+    },
+    {
+      "id": "RDB-R024",
+      "subsystem": "wal-recovery",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/native/BACKUP_RESTORE.md",
+          "kind": "historical_evidence"
+        },
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration14/verification/archive-all.log",
+          "kind": "process_exit_execution"
+        }
+      ],
+      "original_failure": "Interrupted restore could resemble a valid archive destination.",
+      "minimal_counterexample": "Interrupt restore after creating only part of the destination state.",
+      "generalized_invariant": "A partially restored directory cannot shadow a complete archive or open as a valid root.",
+      "regression_tests": [
+        "crates/relay-core/tests/backup.rs",
+        "crates/relay-core/src/backup.rs#abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths"
+      ],
+      "applicable_profiles": [
+        "Native",
+        "native-storage or native-shared-wal where the test configures a domain"
+      ],
+      "verification_method": "Actual Native backup and restore with exits at the first shard and after writes before publication. Both destinations are quarantined and retried, and the archive with a manifest still refuses use while its incomplete marker exists.",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Process exit on this host and a two-shard local Native store. Directory durability through physical power loss and all shared-domain cuts remain open."
+    },
+    {
+      "id": "RDB-R025",
+      "subsystem": "voice-fencing",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/CORRECTNESS_CONTRACTS.md#voice-sessions",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Late audio or actor work could outlive the response that owned it.",
+      "minimal_counterexample": "Interrupt a voice generation while its old writer still has pending work.",
+      "generalized_invariant": "Only current generation and epoch can commit through the session.",
+      "regression_tests": [
+        "crates/relay-core/tests/voice.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Media and writer interleavings are not exhaustively modeled."
+    },
+    {
+      "id": "RDB-R026",
+      "subsystem": "workflow-lease",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/DURABLE_WORKFLOWS.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Repeated delivery or late lease after restart could publish a second terminal effect.",
+      "minimal_counterexample": "Lose a worker, reclaim its job, then try finalizing with the stale lease.",
+      "generalized_invariant": "Only the active fenced attempt publishes a terminal result for a durable operation.",
+      "regression_tests": [
+        "crates/relay-core/tests/durable_workflows.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "the applicable durable-workflows or workflow-event-triggers feature"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Branch/merge and restart scenarios. External effects are outside the durable claim proof."
+    },
+    {
+      "id": "RDB-R027",
+      "subsystem": "reactive-replay",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/relaydb-followthrough/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Shrinking history can invalidate cursors while foreign writes leave gaps in physical sequence.",
+      "minimal_counterexample": "Append to two tenants on the same physical shard, shrink one retention window, then grow it again.",
+      "generalized_invariant": "The retained partition-specific ordered suffix survives policy changes and reopen; the durable floor never retreats.",
+      "regression_tests": [
+        "crates/relay-core/tests/events.rs#retention_policy_changes_preserve_the_partition_event_suffix"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "sqlite-backend"
+      ],
+      "verification_method": "Finite-domain property or sequence enumeration",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Deterministic 24-step policy and append sequence. Native has different retention administration."
+    },
+    {
+      "id": "RDB-R028",
+      "subsystem": "writer-scheduling",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/REGRESSION_INVARIANTS.md#shard-writer-request-level-fairness",
+          "kind": "derived_witness"
+        }
+      ],
+      "original_failure": "Real-time coalescing could select 19 requests with bulk already eligible.",
+      "minimal_counterexample": "Three singleton real-time selections then one coalesced group of 16 before a waiting bulk selection.",
+      "generalized_invariant": "While the bulk lane stays nonempty on one shard, at most four newly selected real-time requests precede the next bulk-lane selection, absent continuous voice supersession.",
+      "regression_tests": [
+        "crates/relay-core/src/write_worker.rs#waiting_bulk_limits_the_group_in_the_historical_nineteen_request_case",
+        "crates/relay-core/src/write_worker.rs#every_small_lane_configuration_respects_the_request_budget",
+        "crates/relay-core/src/write_worker.rs#bulk_arrival_after_selection_waits_only_for_the_already_selected_group",
+        "crates/relay-core/src/write_worker.rs#bulk_progresses_under_continuous_transaction_arrivals"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Historical witness, 7,665 production-selector queue layouts and seeded transaction arrivals.",
+      "current_status": "counterexample-and-correction",
+      "remaining_assumptions": "The budget ends at the next bulk-lane selection. A later FIFO bulk request may wait through preceding bulk groups. Newly arriving work cannot preempt an already selected group. Continuous voice selection can defer other lanes."
+    },
+    {
+      "id": "RDB-R029",
+      "subsystem": "numeric-aggregation",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration10-materialization/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A saved dense or sparse aggregate could diverge after changed projection membership.",
+      "minimal_counterexample": "Change interval membership across the dense/sparse path boundary and compare with live full evaluation.",
+      "generalized_invariant": "A refreshed view either equals authoritative typed aggregation or reports fallback.",
+      "regression_tests": [
+        "crates/relay-core/src/materialized_query.rs#adaptive_refresh_selects_measured_paths_and_reseeds_after_sparse_writes"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "materialized-queries"
+      ],
+      "verification_method": "Authoritative full-path comparison",
+      "current_status": "differential",
+      "remaining_assumptions": "Fixed fixtures and sampled views. Performance crossover remains unqualified."
+    },
+    {
+      "id": "RDB-R030",
+      "subsystem": "numeric-aggregation",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration9-checkpoints-numeric/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Exact integer materialization must handle out-of-range terms without publishing coerced state.",
+      "minimal_counterexample": "Cross an exact integer sum boundary while replaying one admitted change.",
+      "generalized_invariant": "Incremental arithmetic preserves exact semantics or chooses authoritative fallback.",
+      "regression_tests": [
+        "crates/relay-core/src/materialized_query.rs#exact_integer_materialization_preserves_numeric_and_fallback_semantics"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "materialized-queries"
+      ],
+      "verification_method": "Authoritative full-path comparison",
+      "current_status": "differential",
+      "remaining_assumptions": "Fixture arithmetic and fallback cases, not a complete numeric proof."
+    },
+    {
+      "id": "RDB-R031",
+      "subsystem": "agent-checkpoint",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/AGENT_TASK_CHECKPOINTS.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A recovered task could be advanced with a stale tool result or unauthorized handoff.",
+      "minimal_counterexample": "Restart a task owner with an exact tool reference and present a neighboring writer or stale revision.",
+      "generalized_invariant": "Task progress advances only for the current checkpoint identity, revision and authorized principal.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_task_checkpoints.rs#agent_task_resumes_with_exact_tool_references_and_authorized_handoff"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "agent-task-checkpoints"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "No claim about exactly-once external tool effects."
+    },
+    {
+      "id": "RDB-R032",
+      "subsystem": "agent-inbox",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration11/inbox-processes/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Repeated request/result delivery can duplicate messages after independent worker restart.",
+      "minimal_counterexample": "Publish a request and deterministic result twice, restart both processes, then replay from original receipts.",
+      "generalized_invariant": "One scoped message identity survives retry; acknowledgement requires the matching durable revision.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_inbox.rs#bidirectional_handoff_is_ordered_private_and_recovers_from_archive"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "agent-inbox"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Separate processes and deterministic local tools in archived evidence."
+    },
+    {
+      "id": "RDB-R033",
+      "subsystem": "agent-inbox",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/AGENT_INBOX.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Expired and concurrently acknowledged messages must not reuse identity.",
+      "minimal_counterexample": "Race two revision-specific transitions, run bounded expiry, then replay the original identity.",
+      "generalized_invariant": "Identity remains nonreusable and expiry respects scope and its configured processing bounds.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_inbox.rs#concurrent_transitions_and_bounded_expiry_never_reuse_message_identity"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "agent-inbox"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Controlled races and bounded expiry, not complete interleaving exploration."
+    },
+    {
+      "id": "RDB-R034",
+      "subsystem": "voice-fencing",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration11/voice-transport-faults/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Native output ended near the sixth recognized turn in one archived run.",
+      "minimal_counterexample": "Fourth active Native session ended while the transport trace conflated queue refusal and closed writer.",
+      "generalized_invariant": "Each output refusal has a distinguishable cause and durable session termination follows established fencing.",
+      "regression_tests": [
+        "crates/relay-core/tests/voice.rs"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "Voice Duplex opt-in application fixtures"
+      ],
+      "verification_method": "Archived failing run and focused reproduction controls",
+      "current_status": "unresolved",
+      "remaining_assumptions": "A repeat succeeded but does not establish the original cause. Rust transport tests live in Voice Duplex."
+    },
+    {
+      "id": "RDB-R035",
+      "subsystem": "context-freshness",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration11/summary-prompt/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "The first summary probe requested 16 records through an eight-record wire cap.",
+      "minimal_counterexample": "Attach a 97-revision summary by reading its first transcript page.",
+      "generalized_invariant": "Bounded context hydration must honor per-request limits while completely validating expected dependencies.",
+      "regression_tests": [
+        "scripts/phase16/run_summary_prompt_i11.sh"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "Voice Duplex opt-in application fixtures"
+      ],
+      "verification_method": "Archived actual local LFM request capture and process checks",
+      "current_status": "archived-application",
+      "remaining_assumptions": "Actual frozen LFM request replay; not a new execution or general application proof."
+    },
+    {
+      "id": "RDB-R036",
+      "subsystem": "context-freshness",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration11/summary-prompt-isolated/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A summary could become stale on a changed source head, expiry, correction or forgetting.",
+      "minimal_counterexample": "Advance a source watermark with a relevant or irrelevant event during composition.",
+      "generalized_invariant": "Attach only after exact-revision and replay-fence validation, suppress unknown or touched dependencies.",
+      "regression_tests": [
+        "scripts/phase16/run_summary_prompt_i11.sh"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "Voice Duplex opt-in application fixtures"
+      ],
+      "verification_method": "Archived actual local LFM request capture and process checks",
+      "current_status": "archived-application",
+      "remaining_assumptions": "Only bounded replay and the archived positive/negative actual voice fixtures."
+    },
+    {
+      "id": "RDB-R037",
+      "subsystem": "wal-recovery",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration11/wal/README.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Prepared compact work could diverge from checksummed committed bytes or exceed reserved output during compression.",
+      "minimal_counterexample": "Reopen a mixed-format segment containing both prepared and default envelopes, or corrupt a compact frame.",
+      "generalized_invariant": "Recovery checks encoded length and integrity and only publishes committed valid bytes; compact output remains bounded.",
+      "regression_tests": [
+        "crates/relay-storage-native/src/shared_wal/compact.rs"
+      ],
+      "applicable_profiles": [
+        "Native global WAL",
+        "shared-wal-research (kernel)"
+      ],
+      "verification_method": "Finite-domain property or sequence enumeration",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Fixed representative data, fallback and corruption inputs. Physical device failures remain outside the test model."
+    },
+    {
+      "id": "RDB-R038",
+      "subsystem": "wal-recovery",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/native/NATIVE_INDEPENDENCE.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Checkpoint reclamation can race with newer committed writes.",
+      "minimal_counterexample": "Pause a shard checkpoint while another commit completes in the covered domain.",
+      "generalized_invariant": "Only the fully durable prefix is reclaimed; later acknowledged writes survive recovery.",
+      "regression_tests": [
+        "crates/relay-storage-native/src/shared_wal/domain.rs#background_checkpoint_covers_exact_prefix_while_new_commits_finish"
+      ],
+      "applicable_profiles": [
+        "Native global WAL",
+        "shared-wal-research (kernel)"
+      ],
+      "verification_method": "Fault injection or replay across explicit interruption points",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Injected pause/resume ordering and shared WAL on one host."
+    },
+    {
+      "id": "RDB-R039",
+      "subsystem": "workflow-lease",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/WORKFLOW_EVENT_TRIGGERS.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "A workflow trigger encountering an event retention gap could silently resume past lost triggers.",
+      "minimal_counterexample": "Pause a trigger, advance the durable stream floor, then retry from the old cursor.",
+      "generalized_invariant": "A trigger gap is recorded durably and replay resumes only from an explicit valid restart decision.",
+      "regression_tests": [
+        "crates/relay-core/tests/workflow_triggers.rs#retention_gap_is_durable_and_requires_explicit_restart"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "the applicable durable-workflows or workflow-event-triggers feature"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Controlled expiration and restart policy only."
+    },
+    {
+      "id": "RDB-R040",
+      "subsystem": "memory",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/memory/PRIVACY.md",
+          "kind": "historical_evidence"
+        }
+      ],
+      "original_failure": "Restart and forgotten memory replay could resurrect hidden content.",
+      "minimal_counterexample": "Version memory, tombstone it, then reopen and replay the earlier revision.",
+      "generalized_invariant": "Forgetting prevents stale revisions being reintroduced by replay and read paths.",
+      "regression_tests": [
+        "crates/relay-core/tests/phase12_persistent_memory.rs#versioned_memory_replays_recovers_and_forgets"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native with the relevant test's feature profile"
+      ],
+      "verification_method": "Deterministic scenario with an explicit success oracle",
+      "current_status": "scenario",
+      "remaining_assumptions": "Scoped durable version mutations. Already transmitted data and independent derived outputs require their own controls."
+    },
+    {
+      "id": "RDB-R041",
+      "subsystem": "context-freshness",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/UNIFIED_AGENT_CONTEXT.md",
+          "kind": "implementation_contract"
+        }
+      ],
+      "original_failure": "A unified response could expose task or summary context from a superseded revision if it reuses earlier source output without checking.",
+      "minimal_counterexample": "Compose a valid task, summary and committed outcome. Change the outcome and one summary dependency, then cancel the task and repeat the original request.",
+      "generalized_invariant": "Each context source is scoped and revision-checked under its own contract. Obsolete task, tool and summary data are omitted or trigger resync.",
+      "regression_tests": [
+        "crates/relay-core/tests/unified_agent_context.rs#unified_context_keeps_scope_and_exact_task_source_revisions"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "unified-agent-context"
+      ],
+      "verification_method": "Deterministic embedded composition with revision changes, wrong collection credential and cancellation on both backends.",
+      "current_status": "scenario",
+      "remaining_assumptions": "The fixture tests sequential mutations and scopes; independent source reads do not provide one cross-shard snapshot. Legacy voice records require confirmed playback evidence."
+    },
+    {
+      "id": "RDB-R042",
+      "subsystem": "reactive-replay",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/PHASE7_2.md",
+          "kind": "historical_contract"
+        }
+      ],
+      "original_failure": "Schema migration could invalidate previously issued cursor identity or reinterpret missing labels on older durable events.",
+      "minimal_counterexample": "Issue a cursor and append an unlabeled event under the legacy schema. Reopen under the migrated schema and replay from the original cursor.",
+      "generalized_invariant": "A compatible outbox migration preserves prior stream identity and replay position. Added label metadata remains absent on legacy events.",
+      "regression_tests": [
+        "crates/relay-core/tests/events.rs#upgrading_a_v3_shard_keeps_old_cursors_and_unlabeled_history"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "sqlite-backend"
+      ],
+      "verification_method": "Deterministic v3 on-disk upgrade fixture with the original cursor.",
+      "current_status": "scenario",
+      "remaining_assumptions": "This profile covers the reconstructed SQLite v3 layout and prior events. Physical shard migration and Native purge fences have separate contracts."
+    },
+    {
+      "id": "RDB-R043",
+      "subsystem": "tool-execution",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/AGENT_TOOL_EXECUTION.md",
+          "kind": "implementation_contract"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration13-agent/embedded-quotas.log",
+          "kind": "embedded_execution"
+        }
+      ],
+      "original_failure": "Two replaying application workers could both act on one durable call or duplicate a possibly completed external effect.",
+      "minimal_counterexample": "Race identical starts, restart with the outcome marked unknown, then try retrying or completing the obsolete attempt.",
+      "generalized_invariant": "Only an approved and current attempt has an execution grant. A repeated start carries no new grant, and an unknown outcome requires reconciliation.",
+      "regression_tests": [
+        "crates/relay-core/tests/unified_agent_context.rs#ledger_and_context_checkpoints_enforce_attempt_identity_and_freshness",
+        "crates/relay-server/tests/unified_agent_context.rs#unified_context_discovery_and_collection_authorization_agree"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "agent-tool-execution",
+        "agent-context-checkpoints for the combined fixture"
+      ],
+      "verification_method": "Embedded deterministic state transitions, duplicate racing starts, prohibited credentials and restart.",
+      "current_status": "scenario",
+      "remaining_assumptions": "The ledger stores and fences decisions. An external tool owns side effects and its own idempotency. No distributed exactly-once execution guarantee."
+    },
+    {
+      "id": "RDB-R044",
+      "subsystem": "context-freshness",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/UNIFIED_AGENT_CONTEXT.md#experimental-durable-context-checkpoints",
+          "kind": "implementation_contract"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration13-agent/embedded-quotas.log",
+          "kind": "embedded_execution"
+        }
+      ],
+      "original_failure": "A durable context reference could expose corrected or forgotten data, invalid tool outcomes or a stale task after restart.",
+      "minimal_counterexample": "Save a task context referencing its completed execution and a private memory. Resume through an authorized reader, then correct or forget the memory and repeat.",
+      "generalized_invariant": "A context checkpoint resumes only with the current scoped identity, exact task and result revisions, same selectors and budgets, and revalidated sources.",
+      "regression_tests": [
+        "crates/relay-core/tests/unified_agent_context.rs#ledger_and_context_checkpoints_enforce_attempt_identity_and_freshness",
+        "crates/relay-server/tests/unified_agent_context.rs#unified_context_discovery_and_collection_authorization_agree",
+        "crates/relay-core/src/request_deadline.rs#narrowed_deadline_keeps_admission_classification_and_parent_alive_on_success"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "agent-context-checkpoints",
+        "authenticated HTTP capability"
+      ],
+      "verification_method": "Embedded and network authorization scenarios, restart, private-source mutation and nested deadline classification.",
+      "current_status": "scenario",
+      "remaining_assumptions": "Source-specific revalidation cannot create a global cross-shard snapshot. A complete bounded current context is required for saving."
+    },
+    {
+      "id": "RDB-R045",
+      "subsystem": "writer-scheduling",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/CORRECTNESS_CONTRACTS.md",
+          "kind": "implementation_contract"
+        }
+      ],
+      "original_failure": "Strict voice selection can indefinitely defer background work during a continuously nonempty voice workload.",
+      "minimal_counterexample": "Keep voice, realtime and bulk eligible on one shard while continuously refilling voice. Without bounding voice selections, no lower lane need run.",
+      "generalized_invariant": "With the optional policy and continuous demand, at most four voice requests precede a non-voice selection and four realtime requests precede a bulk-lane selection.",
+      "regression_tests": [
+        "crates/relay-core/src/write_worker.rs#optional_progress_bounds_continuous_voice_and_realtime"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "Options::bounded_background_progress"
+      ],
+      "verification_method": "Production selector, 6400 combinations of initial counters and continuously refilled group lengths.",
+      "current_status": "finite-property",
+      "remaining_assumptions": "Counts apply at nonpreemptible group boundaries on one shard with worker progress. FIFO predecessors can require additional selections. The default policy remains strict voice-first."
+    },
+    {
+      "id": "RDB-R046",
+      "subsystem": "wal-recovery",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/TRANSACTIONS.md",
+          "kind": "implementation_contract"
+        }
+      ],
+      "original_failure": "Moving encoding before predecessor-dependent staging could accidentally evaluate a CAS on a stale version or acknowledge a partial append.",
+      "minimal_counterexample": "Encode multiple candidates early, then race CAS requests based on the same revision or exit across compact WAL append and sync boundaries.",
+      "generalized_invariant": "Early preparation contains immutable JSON bytes only. Sequence, CAS/version checks, materialization and publication use the existing shard and WAL ordering, including recovery after incomplete writes.",
+      "regression_tests": [
+        "crates/relay-core/tests/native_storage.rs#early_encoding_preserves_legacy_receipts_and_concurrent_cas",
+        "crates/relay-storage-native/src/shared_wal/domain.rs#compact_prepared_transaction_process_exit_replays_only_atomic_states",
+        "scripts/phase16/model_native_preparation_i13.py"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "Native shared WAL",
+        "native-storage",
+        "native-shared-wal",
+        "shared-wal-research (kernel)",
+        "Options::native_early_document_encoding"
+      ],
+      "verification_method": "Concurrent predecessor-dependent CAS and legacy replay, injected child-process exits, and a finite sequential-state oracle for staged preparation and recovery.",
+      "current_status": "scenario-and-model",
+      "remaining_assumptions": "The state model bounds operation histories and treats the durable barrier explicitly. Process-exit evidence does not model physical device power loss."
+    },
+    {
+      "id": "RDB-R047",
+      "subsystem": "mutation-identity",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/TRANSACTIONS.md",
+          "kind": "implementation_contract"
+        }
+      ],
+      "original_failure": "Changing JSON serialization could reinterpret even valid persisted v1 request receipts as conflicts.",
+      "minimal_counterexample": "Store a v1 digest for a mutation array with nested escaped JSON and then retry under the streaming encoder.",
+      "generalized_invariant": "The streaming digest equals the previous canonical v1 bytes and hash across typed mutation order, nested payload key ordering, nulls, escaping and numeric forms.",
+      "regression_tests": [
+        "crates/relay-core/src/transaction_fingerprint.rs#streamed_digest_matches_the_persisted_v1_algorithm"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native",
+        "partition transaction replay"
+      ],
+      "verification_method": "Differential oracle using previous call serialization, 980 cases covering five mutation variants, 49 depths and four object widths.",
+      "current_status": "differential",
+      "remaining_assumptions": "Digest compatibility is checked over the bounded input families. Distinct request identity still relies on SHA-256 collision resistance."
+    },
+    {
+      "id": "RDB-R048",
+      "subsystem": "agent-dispatch",
+      "entry_kind": "recorded_or_reproduced_failure",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration13/focused/tests-all-initial.log",
+          "kind": "failing_execution"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration13-agent/normal-stack-agent.log",
+          "kind": "passing_execution"
+        }
+      ],
+      "original_failure": "The inline unified-context future made unrelated authenticated agent routes overflow the default debug test stack in the all-feature build.",
+      "minimal_counterexample": "Enable all features, then execute remote agent CLI or the existing agent document and vector context route on a normal test thread.",
+      "generalized_invariant": "Optional unified-context work stays indirect across the shared command dispatcher so unrelated authenticated routes work with the normal thread stack.",
+      "regression_tests": [
+        "crates/relay-cli/tests/agent_cli.rs#remote_cli_uses_structured_output_and_authorized_scope",
+        "crates/relay-server/tests/agent_api.rs#context_selects_document_and_vector_work_and_bounds_evidence",
+        "crates/relay-server/tests/unified_agent_context.rs#unified_context_discovery_and_collection_authorization_agree"
+      ],
+      "applicable_profiles": [
+        "workspace all features",
+        "authenticated agent HTTP",
+        "authenticated remote CLI",
+        "default debug test thread stack"
+      ],
+      "verification_method": "Preserved both failing process executions and reran 10 targeted authenticated tests on the normal stack after boxing the unified context dispatcher branch.",
+      "current_status": "regression",
+      "remaining_assumptions": "Tests cover the compiled exercised routes on this platform. Future sizes and default stacks depend on build profiles and targets."
+    },
+    {
+      "id": "RDB-R049",
+      "subsystem": "native-publication",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration14/verification/kernel.log",
+          "kind": "passing_execution"
+        },
+        {
+          "path": "docs/benchmarks/phase16-parallel-iteration14/verification/local-publication-model.json",
+          "kind": "bounded_model_execution"
+        }
+      ],
+      "original_failure": "A write could expose new data or return a success receipt before the WAL barrier completes.",
+      "minimal_counterexample": "Pause after WAL append and before its sync. Read through a newly acquired snapshot while waiting for the writer.",
+      "generalized_invariant": "On the successful path the durable WAL precedes visible root publication and the acknowledgement. A failed barrier leaves live readers on the old state even if reopen later discovers the entire transaction.",
+      "regression_tests": [
+        "crates/relay-storage-native/tests/power_model.rs#wal_barrier_orders_live_publication_snapshot_pins_and_recovery",
+        "scripts/phase16/model_local_publication_i14.py"
+      ],
+      "applicable_profiles": [
+        "Native local WAL",
+        "relay-storage-native default tests"
+      ],
+      "verification_method": "Production Engine and VFS fault injection with independent old/new maps across 12 explicit schedules. Independent state-space exploration supplies minimized defective-transition witnesses.",
+      "current_status": "fault-injection",
+      "remaining_assumptions": "Focused local barrier and checkpoint schedule with two generation pins and three keys. Device sync correctness, arbitrary groups and shared WAL reclamation are outside the bound."
+    },
+    {
+      "id": "RDB-R050",
+      "subsystem": "agent-checkpoint",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+          "kind": "implementation_contract"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/focused-tests.log",
+          "kind": "passing_execution"
+        }
+      ],
+      "original_failure": "An executor could advance a declared task using an uncommitted outcome or an unauthorized approval.",
+      "minimal_counterexample": "Try to apply a tool step before its exact outcome becomes committed or use an agent credential for the explicit approval step.",
+      "generalized_invariant": "A declared task advances one fenced step using its committed receipt, current policy and the authorized actor. Approved branching follows only a successor defined in the task.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_declarative_execution.rs#committed_receipts_control_progress"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native Global",
+        "agent-declarative-execution"
+      ],
+      "verification_method": "Two embedded engines cover exact receipt provenance, state transitions, conditional branches and permitted and denied credentials.",
+      "current_status": "scenario",
+      "remaining_assumptions": "Bounded declarations and local fixtures. Actual external side effects, arbitrary conditions and remote model execution are unmodeled."
+    },
+    {
+      "id": "RDB-R051",
+      "subsystem": "tool-execution",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+          "kind": "implementation_contract"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/focused-tests.log",
+          "kind": "passing_execution"
+        }
+      ],
+      "original_failure": "An offer to change owners and the initial dispatch could both commit from the same task version.",
+      "minimal_counterexample": "Run an offer and a first dispatch concurrently using the same active task version.",
+      "generalized_invariant": "A pending delegation and an initial attempt reservation are mutually exclusive. A single synchronized version transition decides the winner.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_declarative_execution.rs#dispatch_and_delegation_have_one_winner"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native Global",
+        "agent-declarative-execution"
+      ],
+      "verification_method": "Cross-backend concurrent request race plus inspection of the accepted ownership transition.",
+      "current_status": "scenario",
+      "remaining_assumptions": "Bounded to one task, two actors and the first dispatch. The reasoning relies on physical row version comparison in the shared transaction."
+    },
+    {
+      "id": "RDB-R052",
+      "subsystem": "tool-execution",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+          "kind": "implementation_contract"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/focused-tests.log",
+          "kind": "passing_execution"
+        }
+      ],
+      "original_failure": "A retention sweep could erase a running or unknown outcome before the owner reconciles it.",
+      "minimal_counterexample": "Expire a running attempt, sweep it, and then reconcile it using the persisted attempt identity.",
+      "generalized_invariant": "Expiry and retirement preserve the payload and evidence of unresolved attempts. Reconciliation remains available to permitted actors after expiry.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_declarative_execution.rs#expired_attempt_remains_reconcilable"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native Global",
+        "agent-declarative-execution"
+      ],
+      "verification_method": "Build unresolved and terminal outcomes, run retention, observe retention guards and reconcile under both embedded backends.",
+      "current_status": "scenario",
+      "remaining_assumptions": "One bounded maintenance pass and known test identities. Multiple passes and arbitrary external reconciliation schedules remain open."
+    },
+    {
+      "id": "RDB-R053",
+      "subsystem": "agent-checkpoint",
+      "entry_kind": "correctness_contract",
+      "source_evidence": [
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+          "kind": "implementation_contract"
+        },
+        {
+          "path": "docs/benchmarks/phase16-iteration14-agent/all-feature-core.log",
+          "kind": "passing_execution"
+        }
+      ],
+      "original_failure": "The pre-reservation checkpoint manifest could admit a task whose first dispatch changed its physical row at the same logical version.",
+      "minimal_counterexample": "Save a context checkpoint at logical task version one, dispatch the first registered call, then resume the original checkpoint using logical version one.",
+      "generalized_invariant": "Declared checkpoint resumption binds the attempt reservation as well as the task version. First dispatch invalidates pre-reservation context even when the logical version still matches.",
+      "regression_tests": [
+        "crates/relay-core/tests/agent_declarative_execution.rs#committed_receipts_control_progress"
+      ],
+      "applicable_profiles": [
+        "SQLite WAL/FULL",
+        "Native Global",
+        "agent-declarative-execution"
+      ],
+      "verification_method": "Save and resume through the production context API around first dispatch on both embedded backends and require ResyncRequired.",
+      "current_status": "scenario",
+      "remaining_assumptions": "The scenario covers one first dispatch. Concurrent source changes and arbitrary task transitions rely on the checked manifest and existing revision fences."
+    }
+  ]
+}

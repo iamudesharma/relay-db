@@ -80,6 +80,9 @@ Set `RELAYDB_API_KEY` in both terminals. Optionally set `RELAYDB_ADDR` to the
 server's loopback address. The [protocol](docs/PROTOCOL.md) documents commands
 and the [streaming contract](docs/STREAMING.md) documents replay.
 
+Applications or gateways set request-rate quotas. RelayDB applies connection
+and resource admission limits to handle load within the configured capacity.
+
 The local owner can issue expiring role-based keys and revoke them by ID:
 
 ```sh

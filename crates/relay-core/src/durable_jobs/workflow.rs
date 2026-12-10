@@ -419,6 +419,15 @@ impl Store<'_, '_> {
         Ok(self.workflow_view(id, &row.body, jobs.iter().map(|row| &row.body)))
     }
 
+    #[cfg(feature = "agent-task-checkpoints")]
+    pub(super) async fn require_checkpoint_workflow(&self, id: &str) -> Result<()> {
+        validate_job_id(id)?;
+        self.get::<StoredWorkflow>(WORKFLOWS, id.to_owned())
+            .await?
+            .ok_or(Error::NotFound)?;
+        Ok(())
+    }
+
     fn workflow_status(&self, id: &str, state: WorkflowState) -> Mutation {
         Mutation::Upsert {
             collection: self.namespace("workflow-status"),

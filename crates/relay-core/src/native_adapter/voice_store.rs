@@ -170,6 +170,40 @@ impl<'a> View<'a> {
     pub(super) fn session(&self, id: &str) -> Result<VoiceSession> {
         Ok(self.active(id)?.session)
     }
+
+    #[cfg(feature = "workflow-event-triggers")]
+    pub(super) fn expiry_scan(
+        &self,
+        after: &str,
+        grace_seconds: u64,
+    ) -> Result<crate::database::voice_expiry::ExpiryScan> {
+        use crate::database::voice_expiry::{ExpiryEntry, ExpiryScan, SCAN_ROWS};
+
+        let now = unix_seconds()?;
+        let prefix = key(SESSION, self.scope, &[]);
+        let mut start = prefix.clone();
+        if !after.is_empty() {
+            push_text(&mut start, after);
+            start.push(0);
+        }
+        let (rows, _charge) = self
+            .snapshot
+            .range_charged(Some(&start), prefix_end(&prefix).as_deref(), SCAN_ROWS)
+            .map_err(map_native)?;
+        let rows = rows.into_iter().map(|(key_bytes, value)| {
+            let stored: StoredSession = serde_json::from_slice(&value)?;
+            let fence = stored.session.fence;
+            if key(SESSION, self.scope, &[&fence.session_id]) != key_bytes {
+                return Err(Error::Layout("invalid native voice session key".into()));
+            }
+            Ok(ExpiryEntry {
+                fence,
+                expires_at: stored.session.expires_at,
+                lease_expires_at: stored.lease_expires,
+            })
+        });
+        ExpiryScan::collect(rows, now, grace_seconds)
+    }
     pub(super) fn open(mut self, id: &str, conversation: &str, ttl: u64) -> Result<VoiceSession> {
         let now = unix_seconds()?;
         let k = key(SESSION, self.scope, &[id]);
@@ -393,12 +427,17 @@ impl<'a> View<'a> {
         let mut k = key(HISTORY, self.scope, &[&conversation]);
         k.extend_from_slice(&(!(version as u64)).to_be_bytes());
         self.put(k, fence)?;
-        self.turn_event(fence, conversation)?;
+        self.voice_event(fence, conversation, Operation::FinalizeTurn)?;
         self.lease(fence, token)?;
         let _permit = gate.begin_commit()?;
         self.commit(Priority::Voice)
     }
-    fn turn_event(&mut self, fence: &SessionFence, conversation: String) -> Result<()> {
+    fn voice_event(
+        &mut self,
+        fence: &SessionFence,
+        conversation: String,
+        operation: Operation,
+    ) -> Result<()> {
         let head_key = counter_key(TAG_HEAD, self.scope);
         let old = self.snapshot.get(&head_key).map_err(map_native)?;
         let head = decode_counter(old.as_deref())?
@@ -440,7 +479,7 @@ impl<'a> View<'a> {
             occurred_at_ms: unix_seconds()? as i64 * 1000,
             collection: "voice",
             record_id: &fence.session_id,
-            operation: Operation::FinalizeTurn,
+            operation,
             conversation_id: Some(&conversation),
             topic: Some(&topic),
         };
@@ -452,6 +491,77 @@ impl<'a> View<'a> {
         )?;
         self.batch.put(event_key(self.scope, head), value);
         Ok(())
+    }
+
+    #[cfg(feature = "workflow-event-triggers")]
+    fn apply_lifecycle(
+        &mut self,
+        fence: &SessionFence,
+        transition: crate::VoiceLifecycleTransition,
+        expiry_grace: Option<u64>,
+    ) -> Result<bool> {
+        use crate::VoiceLifecycleTransition;
+
+        let session_key = key(SESSION, self.scope, &[&fence.session_id]);
+        let mut row = self
+            .get::<StoredSession>(&session_key)?
+            .ok_or(Error::StaleFence)?;
+        if row.session.fence != *fence {
+            return Err(Error::StaleFence);
+        }
+        let expires_at = row.session.expires_at;
+        let now = unix_seconds()?;
+        if expiry_grace.is_some_and(|grace| {
+            !crate::database::voice_expiry::due(expires_at, row.lease_expires, now, grace)
+        }) {
+            return Ok(false);
+        }
+        let Some(marker) = transition.apply(row.token.as_deref(), expires_at, now)? else {
+            return Ok(false);
+        };
+        if transition == VoiceLifecycleTransition::End {
+            let active_key = key(ACTIVE, self.scope, &[]);
+            let mut expiries = self.get::<Vec<u64>>(&active_key)?.unwrap_or_default();
+            if let Some(position) = expiries.iter().position(|expiry| *expiry == expires_at) {
+                expiries.swap_remove(position);
+                self.put(active_key, &expiries)?;
+            }
+        }
+        if transition == VoiceLifecycleTransition::Cleanup {
+            self.batch
+                .delete(key(SNAPSHOT, self.scope, &[&fence.session_id]));
+        }
+        row.session.expires_at = 0;
+        row.lease_expires = 0;
+        row.token = Some(marker.into());
+        self.put(session_key, &row)?;
+        self.bump()?;
+        self.voice_event(
+            fence,
+            row.session.conversation_id,
+            Operation::VoiceLifecycle(transition),
+        )?;
+        Ok(true)
+    }
+
+    #[cfg(feature = "workflow-event-triggers")]
+    pub(super) fn expire(
+        mut self,
+        fence: &SessionFence,
+        grace_seconds: u64,
+        coordinator: &SessionCoordinator,
+    ) -> Result<bool> {
+        let scope = self.scope;
+        let changed = self.apply_lifecycle(
+            fence,
+            crate::VoiceLifecycleTransition::Expire,
+            Some(grace_seconds),
+        )?;
+        self.commit(Priority::Bulk)?;
+        if changed {
+            coordinator.invalidate(scope, fence);
+        }
+        Ok(changed)
     }
     fn context(&self, id: &str, query: Option<Vec<f64>>, budget: usize) -> Result<VoiceContext> {
         if !(1..=65_536).contains(&budget) {
@@ -621,6 +731,14 @@ impl<'a> View<'a> {
             .transpose()?;
         let mut cancel = None;
         let result = match action {
+            #[cfg(feature = "workflow-event-triggers")]
+            VoiceAction::SessionLifecycle { fence, transition } => {
+                let changed = self.apply_lifecycle(&fence, transition, None)?;
+                if changed {
+                    cancel = Some(fence);
+                }
+                VoiceResult::Lifecycle { changed }
+            }
             VoiceAction::Acquire {
                 mut fence,
                 previous,

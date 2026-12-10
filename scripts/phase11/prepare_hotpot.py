@@ -63,9 +63,9 @@ def prepare(row):
                                                   row['supporting_facts']['sent_id'], strict=True)]}
 
 
-def encoder(model, vocabulary):
+def encoder(model, vocabulary, threads=1):
     options = ort.SessionOptions()
-    options.intra_op_num_threads = 1
+    options.intra_op_num_threads = threads
     options.inter_op_num_threads = 1
     session = ort.InferenceSession(str(model), sess_options=options, providers=['CPUExecutionProvider'])
     tokenizer = Tokenizer.from_file(str(vocabulary))
@@ -91,20 +91,36 @@ def main():
     for field in ('dataset', 'model', 'tokenizer', 'prepared', 'manifest'):
         parser.add_argument(field, type=Path)
     parser.add_argument('--cases', type=int, default=64)
+    parser.add_argument('--offset', type=int, default=0, help='skip previously evaluated question IDs')
+    parser.add_argument('--threads', type=int, choices=range(1, 5), default=1)
     args = parser.parse_args()
-    selected = choose(args.dataset, args.cases)
+    if args.offset < 0 or args.cases < 1:
+        parser.error('expected a nonnegative offset and positive case count')
+    selected = choose(args.dataset, args.offset + args.cases)[args.offset:]
     assert len(selected) == args.cases
     began = time.perf_counter()
-    encode = encoder(args.model, args.tokenizer)
+    encode = encoder(args.model, args.tokenizer, args.threads)
+    cached_articles = {}
     with args.prepared.open('x') as out:
         for raw in selected:
             case = prepare(raw)
             case['embedding'] = encode(['query: ' + case['question']])[0]
-            for article, vector in zip(case['articles'], encode(['passage: ' + a['text'] for a in case['articles']]), strict=True):
+            pending = [article for article in case['articles'] if article['source_id'] not in cached_articles]
+            encoded = encode(['passage: ' + article['text'] for article in pending]) if pending else []
+            for article, vector in zip(pending, encoded, strict=True):
                 article['embedding'] = vector
+                if args.offset:
+                    cached_articles[article['source_id']] = (article['text'], vector)
+            if args.offset:
+                for article in case['articles']:
+                    text, vector = cached_articles[article['source_id']]
+                    if text != article['text']:
+                        raise ValueError('article identity refers to different source text')
+                    article['embedding'] = vector
             print(json.dumps(case, separators=(',', ':')), file=out)
     manifest = {'salt': SALT, 'criterion': 'bridge, ten distinct articles, all bounded UTF-8 source texts',
                 'selected_ids': [r['id'] for r in selected], 'model': MODEL, 'revision': REVISION,
+                'offset': args.offset, 'threads': args.threads,
                 'seconds_including_model_load': time.perf_counter() - began, 'onnxruntime': ort.__version__,
                 'sha256': {p.name: sha(p) for p in [args.dataset, args.model, args.tokenizer, args.prepared, Path(__file__)]}}
     args.manifest.write_text(json.dumps(manifest, indent=2) + '\n')

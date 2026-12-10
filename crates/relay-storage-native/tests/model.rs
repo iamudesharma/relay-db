@@ -89,6 +89,7 @@ proptest! {
         let snapshot_two = engine.snapshot();
         let expected_two = model.clone();
         apply(&engine, &mut model, &third);
+        engine.checkpoint().unwrap();
 
         for (key, value) in &expected_one {
             prop_assert_eq!(snapshot_one.get(key).unwrap(), Some(value.clone()));
@@ -102,6 +103,9 @@ proptest! {
                 expected_one.get(&[key][..]).cloned()
             );
         }
+        assert_matches(&engine, &model);
+        drop((snapshot_one, snapshot_two, engine));
+        let engine = Engine::open(directory.path().join("data.relay")).unwrap();
         assert_matches(&engine, &model);
     }
 }

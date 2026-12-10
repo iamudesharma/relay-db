@@ -1,0 +1,406 @@
+{
+  "server_trace": {
+    "kind": "metadata",
+    "origin_ns": 379721292968125,
+    "pid": 36076,
+    "records_produced": 313463,
+    "first_possible_sequence": 1,
+    "retained_capacity": 2097152,
+    "registered_threads": 61,
+    "frozen": true,
+    "writer_dropped": 0
+  },
+  "successful_fullsync_calls": 2605,
+  "matched_wal_barriers": 48,
+  "unmapped_wal_barriers": [],
+  "max_abs_entry_offset_ns": 1021,
+  "max_abs_exit_offset_ns": 3021,
+  "median_entry_offset_ns": 146.0,
+  "median_exit_offset_ns": -270.0,
+  "matched": [
+    {
+      "barrier": 1088,
+      "fd": 21,
+      "native_elapsed_ns": 5166458,
+      "call_elapsed_ns": 5164250,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -2062
+    },
+    {
+      "barrier": 1152,
+      "fd": 21,
+      "native_elapsed_ns": 4864209,
+      "call_elapsed_ns": 4863875,
+      "entry_offset_ns": 230,
+      "exit_offset_ns": -104
+    },
+    {
+      "barrier": 1216,
+      "fd": 21,
+      "native_elapsed_ns": 4558250,
+      "call_elapsed_ns": 4557584,
+      "entry_offset_ns": 271,
+      "exit_offset_ns": -395
+    },
+    {
+      "barrier": 1280,
+      "fd": 21,
+      "native_elapsed_ns": 4887833,
+      "call_elapsed_ns": 4887125,
+      "entry_offset_ns": 187,
+      "exit_offset_ns": -521
+    },
+    {
+      "barrier": 1344,
+      "fd": 21,
+      "native_elapsed_ns": 4118500,
+      "call_elapsed_ns": 4118167,
+      "entry_offset_ns": 188,
+      "exit_offset_ns": -145
+    },
+    {
+      "barrier": 1408,
+      "fd": 21,
+      "native_elapsed_ns": 4364875,
+      "call_elapsed_ns": 4364542,
+      "entry_offset_ns": 63,
+      "exit_offset_ns": -270
+    },
+    {
+      "barrier": 1472,
+      "fd": 21,
+      "native_elapsed_ns": 5355166,
+      "call_elapsed_ns": 5354583,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -437
+    },
+    {
+      "barrier": 1528,
+      "fd": 21,
+      "native_elapsed_ns": 16474500,
+      "call_elapsed_ns": 16473916,
+      "entry_offset_ns": 188,
+      "exit_offset_ns": -396
+    },
+    {
+      "barrier": 1536,
+      "fd": 21,
+      "native_elapsed_ns": 4235000,
+      "call_elapsed_ns": 4234666,
+      "entry_offset_ns": 188,
+      "exit_offset_ns": -146
+    },
+    {
+      "barrier": 1559,
+      "fd": 89,
+      "native_elapsed_ns": 4332958,
+      "call_elapsed_ns": 4332666,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -146
+    },
+    {
+      "barrier": 1600,
+      "fd": 89,
+      "native_elapsed_ns": 5058000,
+      "call_elapsed_ns": 5057125,
+      "entry_offset_ns": 230,
+      "exit_offset_ns": -645
+    },
+    {
+      "barrier": 1664,
+      "fd": 89,
+      "native_elapsed_ns": 5118584,
+      "call_elapsed_ns": 5118334,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -104
+    },
+    {
+      "barrier": 1728,
+      "fd": 89,
+      "native_elapsed_ns": 3860083,
+      "call_elapsed_ns": 3859709,
+      "entry_offset_ns": 104,
+      "exit_offset_ns": -270
+    },
+    {
+      "barrier": 1792,
+      "fd": 89,
+      "native_elapsed_ns": 3933500,
+      "call_elapsed_ns": 3933250,
+      "entry_offset_ns": 63,
+      "exit_offset_ns": -187
+    },
+    {
+      "barrier": 1856,
+      "fd": 89,
+      "native_elapsed_ns": 5179500,
+      "call_elapsed_ns": 5177417,
+      "entry_offset_ns": 1021,
+      "exit_offset_ns": -1062
+    },
+    {
+      "barrier": 1920,
+      "fd": 89,
+      "native_elapsed_ns": 4323292,
+      "call_elapsed_ns": 4323125,
+      "entry_offset_ns": 63,
+      "exit_offset_ns": -104
+    },
+    {
+      "barrier": 1984,
+      "fd": 89,
+      "native_elapsed_ns": 5086292,
+      "call_elapsed_ns": 5085834,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -312
+    },
+    {
+      "barrier": 2048,
+      "fd": 89,
+      "native_elapsed_ns": 4351292,
+      "call_elapsed_ns": 4350917,
+      "entry_offset_ns": 104,
+      "exit_offset_ns": -271
+    },
+    {
+      "barrier": 2112,
+      "fd": 89,
+      "native_elapsed_ns": 5110792,
+      "call_elapsed_ns": 5110125,
+      "entry_offset_ns": 104,
+      "exit_offset_ns": -563
+    },
+    {
+      "barrier": 2176,
+      "fd": 89,
+      "native_elapsed_ns": 4693542,
+      "call_elapsed_ns": 4692792,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -604
+    },
+    {
+      "barrier": 2240,
+      "fd": 89,
+      "native_elapsed_ns": 4661500,
+      "call_elapsed_ns": 4661375,
+      "entry_offset_ns": 62,
+      "exit_offset_ns": -63
+    },
+    {
+      "barrier": 2263,
+      "fd": 21,
+      "native_elapsed_ns": 5745750,
+      "call_elapsed_ns": 5745542,
+      "entry_offset_ns": 63,
+      "exit_offset_ns": -145
+    },
+    {
+      "barrier": 2304,
+      "fd": 21,
+      "native_elapsed_ns": 5074667,
+      "call_elapsed_ns": 5074375,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -146
+    },
+    {
+      "barrier": 2368,
+      "fd": 21,
+      "native_elapsed_ns": 4259209,
+      "call_elapsed_ns": 4258959,
+      "entry_offset_ns": 21,
+      "exit_offset_ns": -229
+    },
+    {
+      "barrier": 2432,
+      "fd": 21,
+      "native_elapsed_ns": 4404917,
+      "call_elapsed_ns": 4404458,
+      "entry_offset_ns": 188,
+      "exit_offset_ns": -271
+    },
+    {
+      "barrier": 2496,
+      "fd": 21,
+      "native_elapsed_ns": 4830834,
+      "call_elapsed_ns": 4830125,
+      "entry_offset_ns": 230,
+      "exit_offset_ns": -479
+    },
+    {
+      "barrier": 2560,
+      "fd": 21,
+      "native_elapsed_ns": 4475334,
+      "call_elapsed_ns": 4472083,
+      "entry_offset_ns": 230,
+      "exit_offset_ns": -3021
+    },
+    {
+      "barrier": 2624,
+      "fd": 21,
+      "native_elapsed_ns": 4964208,
+      "call_elapsed_ns": 4963667,
+      "entry_offset_ns": 354,
+      "exit_offset_ns": -187
+    },
+    {
+      "barrier": 2688,
+      "fd": 21,
+      "native_elapsed_ns": 4875042,
+      "call_elapsed_ns": 4874333,
+      "entry_offset_ns": 313,
+      "exit_offset_ns": -396
+    },
+    {
+      "barrier": 2752,
+      "fd": 21,
+      "native_elapsed_ns": 17160417,
+      "call_elapsed_ns": 17159834,
+      "entry_offset_ns": 104,
+      "exit_offset_ns": -479
+    },
+    {
+      "barrier": 2755,
+      "fd": 21,
+      "native_elapsed_ns": 18717584,
+      "call_elapsed_ns": 18716708,
+      "entry_offset_ns": 563,
+      "exit_offset_ns": -313
+    },
+    {
+      "barrier": 2816,
+      "fd": 21,
+      "native_elapsed_ns": 6446291,
+      "call_elapsed_ns": 6446125,
+      "entry_offset_ns": 62,
+      "exit_offset_ns": -104
+    },
+    {
+      "barrier": 2862,
+      "fd": 89,
+      "native_elapsed_ns": 12299500,
+      "call_elapsed_ns": 12298625,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -729
+    },
+    {
+      "barrier": 2880,
+      "fd": 89,
+      "native_elapsed_ns": 5898333,
+      "call_elapsed_ns": 5898083,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -104
+    },
+    {
+      "barrier": 2944,
+      "fd": 89,
+      "native_elapsed_ns": 8465583,
+      "call_elapsed_ns": 8464833,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -604
+    },
+    {
+      "barrier": 2950,
+      "fd": 89,
+      "native_elapsed_ns": 19664500,
+      "call_elapsed_ns": 19661917,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -2437
+    },
+    {
+      "barrier": 2986,
+      "fd": 89,
+      "native_elapsed_ns": 33060458,
+      "call_elapsed_ns": 33059500,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -812
+    },
+    {
+      "barrier": 3008,
+      "fd": 89,
+      "native_elapsed_ns": 4173417,
+      "call_elapsed_ns": 4172667,
+      "entry_offset_ns": 438,
+      "exit_offset_ns": -312
+    },
+    {
+      "barrier": 3072,
+      "fd": 89,
+      "native_elapsed_ns": 4262833,
+      "call_elapsed_ns": 4262583,
+      "entry_offset_ns": 21,
+      "exit_offset_ns": -229
+    },
+    {
+      "barrier": 3136,
+      "fd": 89,
+      "native_elapsed_ns": 4984083,
+      "call_elapsed_ns": 4983792,
+      "entry_offset_ns": 187,
+      "exit_offset_ns": -104
+    },
+    {
+      "barrier": 3200,
+      "fd": 89,
+      "native_elapsed_ns": 5033000,
+      "call_elapsed_ns": 5032667,
+      "entry_offset_ns": 271,
+      "exit_offset_ns": -62
+    },
+    {
+      "barrier": 3264,
+      "fd": 89,
+      "native_elapsed_ns": 4603291,
+      "call_elapsed_ns": 4602750,
+      "entry_offset_ns": 229,
+      "exit_offset_ns": -312
+    },
+    {
+      "barrier": 3328,
+      "fd": 89,
+      "native_elapsed_ns": 4674792,
+      "call_elapsed_ns": 4674500,
+      "entry_offset_ns": 63,
+      "exit_offset_ns": -229
+    },
+    {
+      "barrier": 3392,
+      "fd": 89,
+      "native_elapsed_ns": 5214416,
+      "call_elapsed_ns": 5214125,
+      "entry_offset_ns": 62,
+      "exit_offset_ns": -229
+    },
+    {
+      "barrier": 3396,
+      "fd": 21,
+      "native_elapsed_ns": 6633250,
+      "call_elapsed_ns": 6632875,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -229
+    },
+    {
+      "barrier": 3435,
+      "fd": 21,
+      "native_elapsed_ns": 17213833,
+      "call_elapsed_ns": 17213583,
+      "entry_offset_ns": 104,
+      "exit_offset_ns": -146
+    },
+    {
+      "barrier": 3456,
+      "fd": 21,
+      "native_elapsed_ns": 4567417,
+      "call_elapsed_ns": 4567083,
+      "entry_offset_ns": 271,
+      "exit_offset_ns": -63
+    },
+    {
+      "barrier": 3520,
+      "fd": 21,
+      "native_elapsed_ns": 4277833,
+      "call_elapsed_ns": 4277667,
+      "entry_offset_ns": 146,
+      "exit_offset_ns": -20
+    }
+  ]
+}

@@ -19,6 +19,53 @@ pub(crate) struct Idempotency {
     pub fingerprint: [u8; 32],
 }
 
+#[derive(Clone)]
+pub(crate) struct DocumentReadFence {
+    versions: [(String, String, i64); 4],
+    count: usize,
+    retained_until_ms: i64,
+}
+
+impl DocumentReadFence {
+    pub fn new<const N: usize>(
+        versions: [(String, String, i64); N],
+        retained_until_ms: i64,
+    ) -> Self {
+        const { assert!(N > 0 && N <= 4) };
+        let mut versions = versions.into_iter();
+        Self {
+            versions: std::array::from_fn(|_| versions.next().unwrap_or_default()),
+            count: N,
+            retained_until_ms,
+        }
+    }
+
+    pub fn versions(&self) -> &[(String, String, i64)] {
+        &self.versions[..self.count]
+    }
+
+    #[cfg(all(test, feature = "durable-workflows"))]
+    pub(crate) fn retained_until_ms(&self) -> i64 {
+        self.retained_until_ms
+    }
+
+    pub fn check_retained(&self) -> Result<()> {
+        if crate::agent_retention::now_ms()? >= self.retained_until_ms {
+            return Err(crate::Error::NotFound);
+        }
+        Ok(())
+    }
+
+    pub fn retained_bytes(&self) -> usize {
+        size_of::<Self>()
+            + self
+                .versions()
+                .iter()
+                .map(|(collection, id, _)| collection.capacity() + id.capacity())
+                .sum::<usize>()
+    }
+}
+
 /// The reader owns the result and its native allocation charge until the
 /// receiving future takes it (or cancellation drops the oneshot value).
 pub(crate) struct ReadReply<T> {
@@ -200,6 +247,14 @@ pub(crate) trait ShardReader: Send {
 
     fn voice_session(&self, scope: &Scope, id: &str) -> Result<VoiceSession>;
 
+    #[cfg(feature = "workflow-event-triggers")]
+    fn voice_expiry_scan(
+        &self,
+        scope: &Scope,
+        after: &str,
+        grace_seconds: u64,
+    ) -> Result<crate::database::voice_expiry::ExpiryScan>;
+
     fn voice_check_transition(
         &self,
         scope: &Scope,
@@ -265,6 +320,15 @@ pub(crate) trait ShardWriter: Send {
         coordinator: &SessionCoordinator,
     ) -> Result<ReadReply<VoiceResult>>;
 
+    #[cfg(feature = "workflow-event-triggers")]
+    fn voice_expire(
+        &mut self,
+        scope: &Scope,
+        fence: &SessionFence,
+        grace_seconds: u64,
+        coordinator: &SessionCoordinator,
+    ) -> Result<bool>;
+
     fn voice_open(
         &mut self,
         scope: &Scope,
@@ -299,6 +363,17 @@ pub(crate) trait ShardWriter: Send {
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
         disk: Option<&crate::disk_headroom::WriteGrowth>,
+    ) -> Result<CommitReceipt> {
+        self.transact_with_fence(scope, mutations, idempotency, disk, None)
+    }
+
+    fn transact_with_fence(
+        &mut self,
+        scope: &Scope,
+        mutations: &[Mutation],
+        idempotency: Option<&Idempotency>,
+        disk: Option<&crate::disk_headroom::WriteGrowth>,
+        read_fence: Option<&DocumentReadFence>,
     ) -> Result<CommitReceipt>;
 
     #[cfg(test)]
@@ -341,5 +416,7 @@ pub(crate) struct GroupEntry {
     pub admitted_bytes: usize,
     #[cfg(feature = "native-storage")]
     pub _payload_charge: Option<relay_storage_native::MemoryReservation>,
+    #[cfg(feature = "native-storage")]
+    pub encoded: Option<Box<crate::native_adapter::EncodedDocuments>>,
     pub result: Option<Result<CommitReceipt>>,
 }

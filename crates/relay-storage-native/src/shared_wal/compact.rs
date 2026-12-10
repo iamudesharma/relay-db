@@ -3,7 +3,8 @@ use std::sync::Arc;
 
 use miniz_oxide::{
     deflate::core::{
-        CompressorOxide, TDEFLFlush, TDEFLStatus, compress, create_comp_flags_from_zip_params,
+        CompressorOxide, TDEFLFlush, TDEFLStatus, compress_to_output,
+        create_comp_flags_from_zip_params,
     },
     inflate::{
         TINFLStatus,
@@ -18,6 +19,7 @@ use crate::{Error, MemoryBudget, MemoryClass, MemoryReservation, Result};
 
 const LENGTH_BYTES: usize = 4;
 const MIN_INPUT_BYTES: usize = 1024;
+const INITIAL_OUTPUT_BYTES: usize = 16 * 1024;
 // Conservative charge for the pinned encoder's fixed dictionary, hash tables,
 // symbol, output and Huffman state, including temporary initialization.
 const ENCODE_WORKSPACE_BYTES: usize = 384 * 1024;
@@ -36,25 +38,38 @@ pub(super) fn encode(
         .transpose()
         .ok()?;
     let mut output = Vec::new();
-    output.try_reserve_exact(limit).ok()?;
+    output
+        .try_reserve_exact(limit.min(INITIAL_OUTPUT_BYTES))
+        .ok()?;
+    output.extend_from_slice(&(raw.len() as u32).to_le_bytes());
+    let flags = create_comp_flags_from_zip_params(1, 0, 0);
+    let (status, consumed) = compress_to_output(
+        &mut CompressorOxide::new(flags),
+        raw,
+        TDEFLFlush::Finish,
+        |chunk| {
+            let required = output.len() + chunk.len();
+            if required > limit {
+                return false;
+            }
+            if required > output.capacity() {
+                let capacity = required.max(output.capacity() * 2).min(limit);
+                if output.try_reserve_exact(capacity - output.len()).is_err() {
+                    return false;
+                }
+            }
+            output.extend_from_slice(chunk);
+            true
+        },
+    );
+    if status != TDEFLStatus::Done || consumed != raw.len() {
+        return None;
+    }
     if let Some(workspace) = &mut workspace {
         workspace
             .grow(output.capacity().saturating_sub(limit))
             .ok()?;
     }
-    output.resize(limit, 0);
-    output[..LENGTH_BYTES].copy_from_slice(&(raw.len() as u32).to_le_bytes());
-    let flags = create_comp_flags_from_zip_params(1, 0, 0);
-    let (status, consumed, produced) = compress(
-        &mut CompressorOxide::new(flags),
-        raw,
-        &mut output[LENGTH_BYTES..],
-        TDEFLFlush::Finish,
-    );
-    if status != TDEFLStatus::Done || consumed != raw.len() {
-        return None;
-    }
-    output.truncate(LENGTH_BYTES + produced);
     let reservation = workspace
         .as_mut()
         .map(|workspace| workspace.split_off(MemoryClass::WalStaging, output.capacity()));
@@ -105,6 +120,18 @@ mod tests {
             assert!(encoded.len() < raw.len() / 2);
             assert_eq!(decode(&encoded, None).unwrap().0, raw);
         }
+    }
+
+    #[test]
+    fn compact_payload_retains_small_capacity_for_compressible_redo() {
+        let raw = vec![0x24; 2 << 20];
+        let budget = Arc::new(MemoryBudget::new(4 << 20));
+        let (encoded, reservation) = encode(&raw, Some(&budget)).unwrap();
+        assert!(encoded.capacity() <= INITIAL_OUTPUT_BYTES);
+        assert_eq!(budget.reserved(), encoded.capacity());
+        assert_eq!(decode(&encoded, None).unwrap().0, raw);
+        drop(reservation);
+        assert_eq!(budget.reserved(), 0);
     }
 
     #[test]

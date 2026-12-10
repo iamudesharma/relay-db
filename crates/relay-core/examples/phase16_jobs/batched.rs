@@ -45,6 +45,18 @@ async fn request(
             Ok(JobResponse::Batch { jobs }) => return Ok(jobs),
             Ok(JobResponse::Page { .. }) => return Err(Error::Invalid("unexpected jobs page")),
             Ok(JobResponse::Workflow { .. }) => return Err(Error::Invalid("unexpected workflow")),
+            #[cfg(feature = "agent-task-checkpoints")]
+            Ok(JobResponse::TaskCheckpoint { .. }) => {
+                return Err(Error::Invalid("unexpected agent task checkpoint"));
+            }
+            #[cfg(feature = "agent-inbox")]
+            Ok(JobResponse::AgentInbox { .. }) => {
+                return Err(Error::Invalid("unexpected agent inbox result"));
+            }
+            #[cfg(feature = "agent-tool-execution")]
+            Ok(JobResponse::ToolExecution { .. }) => {
+                return Err(Error::Invalid("unexpected tool execution result"));
+            }
             Err(error @ (Error::Overloaded | Error::VersionConflict))
                 if Instant::now() < retries =>
             {

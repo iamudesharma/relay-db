@@ -90,8 +90,11 @@ fn coalesced_dirty_images_keep_snapshot_and_replay_acknowledged_values() {
 struct Disk {
     state: Mutex<DiskState>,
     trace: Option<(FileKind, Arc<Mutex<Vec<Action>>>)>,
-    next_write_gate: Mutex<Option<(mpsc::Sender<()>, mpsc::Receiver<()>)>>,
+    next_write_gate: Mutex<Option<DiskGate>>,
+    next_sync_gate: Mutex<Option<DiskGate>>,
 }
+
+type DiskGate = (mpsc::Sender<()>, mpsc::Receiver<()>);
 
 #[derive(Clone, Copy)]
 enum FileKind {
@@ -118,10 +121,26 @@ struct DiskState {
 
 impl Disk {
     fn pause_next_write(&self) -> (mpsc::Receiver<()>, mpsc::Sender<()>) {
+        Self::pause_next(&self.next_write_gate)
+    }
+
+    fn pause_next_sync(&self) -> (mpsc::Receiver<()>, mpsc::Sender<()>) {
+        Self::pause_next(&self.next_sync_gate)
+    }
+
+    fn pause_next(slot: &Mutex<Option<DiskGate>>) -> (mpsc::Receiver<()>, mpsc::Sender<()>) {
         let (notify, started) = mpsc::channel();
         let (release, resume) = mpsc::channel();
-        *self.next_write_gate.lock().unwrap() = Some((notify, resume));
+        *slot.lock().unwrap() = Some((notify, resume));
         (started, release)
+    }
+
+    fn wait_for_release(slot: &Mutex<Option<DiskGate>>) {
+        let gate = slot.lock().unwrap().take();
+        if let Some((notify, resume)) = gate {
+            notify.send(()).unwrap();
+            resume.recv_timeout(Duration::from_secs(5)).unwrap();
+        }
     }
 
     fn crash(&self) {
@@ -152,11 +171,7 @@ impl Vfs for Disk {
     }
 
     fn write_at(&self, offset: u64, buffer: &[u8]) -> io::Result<()> {
-        let gate = self.next_write_gate.lock().unwrap().take();
-        if let Some((notify, resume)) = gate {
-            notify.send(()).unwrap();
-            resume.recv_timeout(Duration::from_secs(5)).unwrap();
-        }
+        Self::wait_for_release(&self.next_write_gate);
         let mut state = self.state.lock().unwrap();
         let start = offset as usize;
         let end = start + buffer.len();
@@ -178,6 +193,7 @@ impl Vfs for Disk {
     }
 
     fn sync_all(&self) -> io::Result<()> {
+        Self::wait_for_release(&self.next_sync_gate);
         if let Some((kind, trace)) = &self.trace {
             trace.lock().unwrap().push(match kind {
                 FileKind::Data => Action::DataSync,
@@ -274,6 +290,96 @@ fn acknowledged_data_survives_when_unsynchronized_bytes_are_lost() {
             reopened.sequence(),
             if ambiguous_commit_persists { 2 } else { 1 }
         );
+    }
+}
+
+#[test]
+fn wal_barrier_orders_live_publication_snapshot_pins_and_recovery() {
+    const KEYS: [&[u8]; 3] = [b"overwrite", b"delete", b"insert"];
+    let before = [Some(vec![1; 24]), Some(vec![2; 5000]), None];
+    let after = [Some(vec![3; 5000]), None, Some(vec![4; 24])];
+    let verify = |snapshot: &relay_storage_native::Snapshot, sequence: u64, map: &[_; 3]| {
+        assert_eq!(snapshot.sequence(), sequence);
+        for (key, expected) in KEYS.into_iter().zip(map) {
+            assert_eq!(&snapshot.get(key).unwrap(), expected, "key={key:?}");
+        }
+    };
+
+    for pause_before_write in [true, false] {
+        for drop_first_pin_before_publish in [true, false] {
+            for ambiguous_sync in [None, Some(false), Some(true)] {
+                let data = Arc::new(Disk::default());
+                let wal = Arc::new(Disk::default());
+                let config = Config {
+                    checkpoint_transactions: u64::MAX,
+                    checkpoint_bytes: u64::MAX,
+                    ..Config::default()
+                };
+                let engine =
+                    Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+                let mut first = WriteBatch::new();
+                first.put(KEYS[0], before[0].clone().unwrap());
+                first.put(KEYS[1], before[1].clone().unwrap());
+                let sequence = engine
+                    .commit(first, CommitOptions::default())
+                    .unwrap()
+                    .sequence;
+                let mut first_pin = Some(engine.snapshot());
+                if let Some(persists) = ambiguous_sync {
+                    wal.fail_next_sync(persists);
+                }
+                let (entered, release) = if pause_before_write {
+                    wal.pause_next_write()
+                } else {
+                    wal.pause_next_sync()
+                };
+
+                let (result, second_pin) = thread::scope(|threads| {
+                    let writer = threads.spawn(|| {
+                        let mut second = WriteBatch::new();
+                        second.put(KEYS[0], after[0].clone().unwrap());
+                        second.delete(KEYS[1]);
+                        second.put(KEYS[2], after[2].clone().unwrap());
+                        engine.commit(second, CommitOptions::default())
+                    });
+                    entered.recv_timeout(Duration::from_secs(5)).unwrap();
+                    assert!(!writer.is_finished());
+                    let second_pin = engine.snapshot();
+                    verify(&second_pin, sequence, &before);
+                    if drop_first_pin_before_publish {
+                        drop(first_pin.take());
+                    }
+                    release.send(()).unwrap();
+                    (writer.join().unwrap(), second_pin)
+                });
+
+                match ambiguous_sync {
+                    None => {
+                        assert_eq!(result.unwrap().sequence, sequence + 1);
+                        verify(&engine.snapshot(), sequence + 1, &after);
+                        engine.checkpoint().unwrap();
+                    }
+                    Some(_) => {
+                        assert!(matches!(result, Err(Error::Io(_))));
+                        assert!(engine.requires_recovery());
+                        verify(&engine.snapshot(), sequence, &before);
+                    }
+                }
+                verify(&second_pin, sequence, &before);
+                if let Some(first_pin) = &first_pin {
+                    verify(first_pin, sequence, &before);
+                }
+                drop((first_pin, second_pin, engine));
+                data.crash();
+                wal.crash();
+                let reopened = Engine::open_with_vfs(data, wal, config).unwrap();
+                if ambiguous_sync == Some(false) {
+                    verify(&reopened.snapshot(), sequence, &before);
+                } else {
+                    verify(&reopened.snapshot(), sequence + 1, &after);
+                }
+            }
+        }
     }
 }
 
@@ -428,6 +534,64 @@ fn recovery_under_original_budget_streams_a_log_larger_than_that_budget() {
 }
 
 #[test]
+fn oversized_recovery_matches_accepted_batches_at_multiple_memory_limits() {
+    use std::collections::BTreeMap;
+
+    for (seed, capacity, width) in [
+        (0x2a61_u64, 128 * 1024, 1),
+        (0x571d, 160 * 1024, 3),
+        (0xf0d9, 192 * 1024, 5),
+    ] {
+        let data = Arc::new(Disk::default());
+        let wal = Arc::new(Disk::default());
+        let budget = Arc::new(MemoryBudget::new(capacity));
+        let config = Config {
+            memory_budget: Some(budget.clone()),
+            cache_pages: 16,
+            checkpoint_bytes: u64::MAX,
+            checkpoint_transactions: u64::MAX,
+            ..Config::default()
+        };
+        let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+        let mut model = BTreeMap::new();
+        let mut random = seed;
+        for round in 0..128u8 {
+            let mut batch = WriteBatch::new();
+            for index in 0..width {
+                random = random.wrapping_mul(6364136223846793005).wrapping_add(1);
+                let key = vec![(random >> 32) as u8 % 17];
+                if index != 0 && random & 7 == 0 {
+                    batch.delete(key.clone());
+                    model.remove(&key);
+                } else {
+                    let value = vec![round, random as u8];
+                    batch.put(key.clone(), value.clone());
+                    model.insert(key, value);
+                }
+            }
+            engine.commit(batch, CommitOptions::default()).unwrap();
+        }
+        assert!(wal.len().unwrap() > 2 * capacity as u64, "seed {seed}");
+        let acknowledged = engine.sequence();
+        wal.fail_next_sync(false);
+        let mut uncertain = WriteBatch::new();
+        uncertain.put(b"unacknowledged".as_slice(), [42]);
+        assert!(engine.commit(uncertain, CommitOptions::default()).is_err());
+        drop(engine);
+        data.crash();
+        wal.crash();
+        let recovered = Engine::open_with_vfs(data, wal, config).unwrap();
+        assert_eq!(recovered.sequence(), acknowledged, "seed {seed}");
+        assert_eq!(
+            recovered.range(None, None, 32).unwrap(),
+            model.into_iter().collect::<Vec<_>>(),
+            "seed {seed}",
+        );
+        assert!(budget.peak_reserved() <= budget.capacity(), "seed {seed}");
+    }
+}
+
+#[test]
 fn checkpoint_covers_data_and_freelist_before_metadata_and_wal_reset() {
     use Action::*;
     for versions in [1, 21] {
@@ -496,6 +660,68 @@ fn await_checkpoint_work(mut occurred: impl FnMut() -> bool) {
     while !occurred() {
         assert!(Instant::now() < until, "checkpoint work did not arrive");
         thread::yield_now();
+    }
+}
+
+#[test]
+fn pressure_writeback_respects_selected_policy_and_replays() {
+    for (last_cached, bounded_count) in [(4_u8, 1_usize), (32, 4)] {
+        let dirty_limit = usize::from(last_cached);
+        let flushed = if cfg!(feature = "bounded-pressure-writeback") {
+            bounded_count
+        } else {
+            dirty_limit
+        };
+        let data = Arc::new(Disk::default());
+        let wal = Arc::new(Disk::default());
+        let config = Config {
+            dirty_cache_pages: dirty_limit,
+            checkpoint_bytes: u64::MAX,
+            checkpoint_transactions: u64::MAX,
+            ..Config::default()
+        };
+        let engine = Engine::open_with_vfs(data.clone(), wal.clone(), config.clone()).unwrap();
+        let write = |value| {
+            let mut batch = WriteBatch::new();
+            batch.put(b"key", [value]);
+            engine.commit(batch, CommitOptions::default()).unwrap();
+        };
+        write(1);
+        let pinned = engine.snapshot();
+        for value in 2..=last_cached {
+            write(value);
+        }
+        assert_eq!(engine.working_set().dirty_cache_pages, dirty_limit);
+        assert_eq!(engine.checkpoint_stats().pressure_writeback_pages, 0);
+        let before = engine.file_io_stats().0;
+
+        let last = last_cached + 1;
+        write(last);
+        let metrics = engine.checkpoint_stats();
+        assert_eq!(metrics.pressure_writeback_pages, flushed as u64);
+        assert_eq!(metrics.completed, 0);
+        let after = engine.file_io_stats().0;
+        assert_eq!(after.syncs, before.syncs);
+        assert_eq!(
+            after.write_bytes - before.write_bytes,
+            (flushed * relay_storage_native::PAGE_SIZE) as u64,
+        );
+        assert_eq!(
+            engine.working_set().dirty_cache_pages,
+            dirty_limit + 1 - flushed
+        );
+        assert_eq!(pinned.get(b"key").unwrap().unwrap(), [1]);
+        assert_eq!(engine.get(b"key").unwrap().unwrap(), [last]);
+        drop(pinned);
+
+        data.fail_next_sync(false);
+        assert!(engine.checkpoint().is_err());
+        drop(engine);
+        data.crash();
+        wal.crash();
+        let reopened = Engine::open_with_vfs(data, wal, config).unwrap();
+        assert_eq!(reopened.sequence(), u64::from(last));
+        assert_eq!(reopened.get(b"key").unwrap().unwrap(), [last]);
     }
 }
 

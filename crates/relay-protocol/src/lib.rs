@@ -28,6 +28,10 @@ pub type WireGraphMemoryQuery = Value;
 pub type WireIntelligentContextQuery = relay_core::graph_memory::IntelligentContextQuery;
 #[cfg(not(feature = "graph"))]
 pub type WireIntelligentContextQuery = Value;
+#[cfg(feature = "unified-agent-context")]
+pub type WireUnifiedAgentContextQuery = relay_core::graph_memory::unified::UnifiedAgentContextQuery;
+#[cfg(not(feature = "unified-agent-context"))]
+pub type WireUnifiedAgentContextQuery = Value;
 #[cfg(feature = "reactive-subscriptions")]
 pub type WireReactiveQuery = relay_core::reactive_documents::ReactiveQuery;
 #[cfg(not(feature = "reactive-subscriptions"))]
@@ -123,6 +127,9 @@ pub enum Command {
     },
     IntelligentContext {
         query: Box<WireIntelligentContextQuery>,
+    },
+    UnifiedAgentContext {
+        query: Box<WireUnifiedAgentContextQuery>,
     },
     GraphTransact {
         collection: String,
@@ -301,6 +308,9 @@ pub struct WireError {
     pub code: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reason: Option<relay_core::GraphOverloadReason>,
+    /// Earliest suggested retry of a request refused before execution.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub retry_after_ms: Option<u64>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -363,6 +373,19 @@ impl Message {
             error: WireError {
                 code: code.into(),
                 reason: None,
+                retry_after_ms: None,
+            },
+        }
+    }
+
+    pub fn rate_limited(request_id: String, retry_after_ms: u64) -> Self {
+        Self::Error {
+            version: VERSION,
+            request_id: Some(request_id),
+            error: WireError {
+                code: "RATE_LIMITED".into(),
+                reason: None,
+                retry_after_ms: Some(retry_after_ms),
             },
         }
     }

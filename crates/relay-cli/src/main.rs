@@ -49,6 +49,9 @@ struct Cli {
     readers_per_shard: Option<usize>,
     #[arg(long, global = true)]
     queue_capacity: Option<usize>,
+    /// Experimentally bound non-voice starvation in each shard writer.
+    #[arg(long, global = true)]
+    bounded_background_progress: bool,
     /// Keep this many bytes free on the data filesystem. Zero disables the policy.
     #[arg(long, global = true)]
     disk_headroom_bytes: Option<u64>,
@@ -61,11 +64,27 @@ struct Cli {
     #[cfg(feature = "native-storage")]
     #[arg(long, global = true)]
     native_storage: bool,
+    /// Experimentally encode Native public document bodies before shard staging.
+    #[cfg(feature = "native-storage")]
+    #[arg(long, global = true)]
+    #[cfg_attr(feature = "sqlite-backend", arg(requires = "native_storage"))]
+    native_early_document_encoding: bool,
     /// Select the global shared WAL layout for a native root.
     #[cfg(feature = "native-shared-wal")]
     #[arg(long, global = true)]
     #[cfg_attr(feature = "sqlite-backend", arg(requires = "native_storage"))]
     global_wal: bool,
+    /// Enable the experimental compact envelope codec for global Native WAL.
+    #[cfg(feature = "native-shared-wal")]
+    #[arg(long, global = true, requires = "global_wal")]
+    native_compact_wal: bool,
+    /// Enable experimental adaptive collection of Native WAL groups.
+    #[cfg(feature = "native-shared-wal")]
+    #[arg(long, global = true, requires = "global_wal")]
+    native_adaptive_groups: bool,
+    #[cfg(feature = "benchmark-fingerprint")]
+    #[arg(long, global = true, hide = true)]
+    benchmark_reference_fingerprint: bool,
     #[command(subcommand)]
     command: Command,
 }
@@ -83,6 +102,8 @@ struct Config {
     listen: Option<SocketAddr>,
     max_connections: Option<usize>,
     persistent_memory_expiry: Option<Vec<relay_server::PersistentExpiryScope>>,
+    #[cfg(feature = "workflow-event-triggers")]
+    voice_session_expiry: Option<Vec<relay_server::VoiceExpiryScope>>,
     #[cfg(feature = "workflow-runtime")]
     workflow_runtime: Option<Vec<relay_server::WorkflowRuntimeScope>>,
 }
@@ -395,13 +416,21 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         .or(config.data_dir)
         .unwrap_or_else(|| PathBuf::from("./data"));
     let mut options = Options::new(data_dir);
+    options.bounded_background_progress = cli.bounded_background_progress;
+    #[cfg(feature = "benchmark-fingerprint")]
+    {
+        options.benchmark_reference_fingerprint = cli.benchmark_reference_fingerprint;
+    }
     #[cfg(feature = "native-storage")]
     {
         options.native_storage |= cli.native_storage;
+        options.native_early_document_encoding = cli.native_early_document_encoding;
     }
     #[cfg(feature = "native-shared-wal")]
     if cli.global_wal {
         options.native_durability = relay_core::NativeDurability::Global;
+        options.native_shared_wal.compact_wal = cli.native_compact_wal;
+        options.native_shared_wal.adaptive_groups = cli.native_adaptive_groups;
     }
     options.readers_per_shard = setting(
         cli.readers_per_shard,
@@ -536,6 +565,8 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             let transports = relay_server::ServerOptions {
                 browser_origin,
                 persistent_memory_expiry: config.persistent_memory_expiry.unwrap_or_default(),
+                #[cfg(feature = "workflow-event-triggers")]
+                voice_session_expiry: config.voice_session_expiry.unwrap_or_default(),
                 #[cfg(feature = "workflow-runtime")]
                 workflow_runtime: config.workflow_runtime.unwrap_or_default(),
                 #[cfg(feature = "webrtc")]
@@ -573,11 +604,36 @@ async fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             .await?;
             if metrics_on_shutdown {
                 let delivery = metrics.delivery_age();
+                #[cfg(feature = "native-shared-wal")]
+                let native_durability: Vec<_> = database
+                    .native_durability_stats()
+                    .into_iter()
+                    .map(|domain| {
+                        json!({
+                            "group":domain.group,
+                            "barriers":domain.stats.barriers,
+                            "transactions":domain.stats.logical_transactions,
+                            "coordinator_busy_ns":domain.stats.coordinator_busy_ns,
+                            "sync_ns":domain.stats.sync_ns,
+                            "appended_bytes":domain.stats.appended_bytes,
+                            "retained_bytes":domain.stats.retained_bytes,
+                            "peak_retained_bytes":domain.stats.peak_retained_bytes,
+                            "pending_submissions":domain.stats.pending_submissions,
+                            "rotations":domain.stats.segment_rotations,
+                            "checkpoint_notices":domain.stats.checkpoint_notices,
+                            "bytes_pending":domain.stats.pending_payload_bytes,
+                            "recovery_required":domain.stats.recovery_required,
+                        })
+                    })
+                    .collect();
+                #[cfg(not(feature = "native-shared-wal"))]
+                let native_durability: Vec<Value> = Vec::new();
                 println!(
                     "{}",
                     json!({
                         "write_queues": database.write_queue_metrics(),
                         "write_budget": database.write_budget_metrics(),
+                        "native_durability": native_durability,
                         "event_time_to_socket_send": {
                             "samples": delivery.samples(),
                             "p50_us": delivery.percentile_upper_us(50),

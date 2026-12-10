@@ -384,8 +384,14 @@ impl Tenant<'_> {
             .into_iter()
             .map(|op| op.into_mutation(&collection))
             .collect::<Result<Vec<_>>>()?;
-        self.transact_checked(mutations, idempotency, priority, true, voice_source)
-            .await
+        self.transact_checked(
+            mutations,
+            idempotency,
+            priority,
+            true,
+            voice_source.map(CommitSource::Voice),
+        )
+        .await
     }
 
     pub async fn graph_node(&self, collection: String, id: String) -> Result<Option<crate::Node>> {

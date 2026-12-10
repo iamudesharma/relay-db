@@ -1,0 +1,7 @@
+format=0
+clippy-default=0
+clippy-all=0
+clippy-candidate=0
+test-default=0
+test-all=0
+release=0

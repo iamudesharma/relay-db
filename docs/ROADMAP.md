@@ -7,6 +7,10 @@ executable code and tests, update its guarantees and verification evidence, and
 leave unfinished items open. Release promotion depends on the applicable
 correctness, operational and performance gates.
 
+The Iteration 14 report tracks the current Native WAL experiment, resumable
+retrieval corpus, declarative agent execution and Voice Duplex qualification.
+[Iteration 14 evidence](benchmarks/phase16-parallel-iteration14/README.md)
+
 | Phase | Deliverable | Exit criteria |
 | --- | --- | --- |
 | 0 | Correctness contracts | Routing, transaction, durability, resource, cursor, fencing, lifecycle and security contracts are recorded. |
@@ -59,6 +63,10 @@ dedicated Linux, physical power-loss validation, hosted Windows, signed
 provenance and public-CA MCP remain independent release requirements.
 Promotion and publication require explicit approval. [Stabilization backlog](../TODO.md#phase-15--consolidated-stabilization) · [Production gates](PRODUCTION_READINESS.md) · [Native gates](native/PRODUCTION_READINESS.md)
 
+The Native plan for Iterations 15–18 covers shared WAL allocation work,
+write-tail attribution, a bounded checkpoint or preparation experiment,
+and qualification of a stable candidate. [Native plan](native/NEXT_ITERATIONS.md)
+
 Iteration 3 advances the local job runtime, bounded reactive document watches,
 explicit memory source composition, and typed query planning in parallel.
 Filesystem controls, vector integrity profiling and the capacity investigation
@@ -92,3 +100,44 @@ Iteration 7 advances opt-in playback evidence, durable workflow triggers,
 prepared RelayQL, bounded materialized aggregates and scheduler continuation.
 Haru remains a separate local model qualification and ANN and transport
 experiments retain their own controls. [Iteration 7 evidence](benchmarks/phase16-parallel-iteration7/README.md)
+
+Iteration 8 advances opt-in voice setup and browser recovery, reviewed
+grounded memory, durable voice lifecycle events, incremental counts and
+write-pressure-aware scheduling. Actual Haru and representative passage
+workloads have separate evidence from the short local survival and timing
+fixtures. [Iteration 8 evidence](benchmarks/phase16-parallel-iteration8/README.md)
+
+Iteration 9 links finalized spoken evidence to authenticated approval and the
+actual model context. It advances scoped automatic voice expiry, versioned agent
+task checkpoints and exact incremental arithmetic within the existing
+materialized query engine. Voice admission, real inference concurrency,
+representative passage retrieval and dedicated qualification keep independent
+acceptance gates. [Iteration 9 evidence](benchmarks/phase16-parallel-iteration9/README.md)
+
+Iteration 10 advances the gated durable agent inbox, opt-in adaptive
+materialization and reviewable conversation-summary checkpoints. Voice Duplex
+and the controlled Native beta continue using the existing voice, memory and
+workflow contracts. Native write experiments, actual speech workloads and
+representative relevance have separate acceptance evidence. [Iteration 10
+workstreams](benchmarks/phase16-parallel-iteration10/README.md) · [Native beta
+profile](VOICE_NATIVE_BETA.md)
+
+Iteration 11 advances compact WAL preparation, generation-fenced voice
+backpressure, opt-in evidence-balanced context and summary-aware prompts.
+The inbox gains bounded notification reads and scheduled expiry. Native
+synchronization, representative passages and deployment qualification
+remain independent workstreams. [Iteration 11 evidence](benchmarks/phase16-parallel-iteration11/README.md)
+
+Iteration 12 adds a request-count fairness bound at shard-writer selection,
+specialized two-term phrase matching and an experimental unified agent-context
+command. Voice Duplex includes selected durable task and tool references in
+its real LFM requests and retains the ownership of inference and media. The
+regression registry and Native WAL experiment continue alongside retrieval
+and runtime development. [Iteration 12 evidence](benchmarks/phase16-parallel-iteration12/README.md)
+
+Iteration 13 exercises compact WAL and producer-side document encoding,
+checks the actual deadline transition logic under bounded schedules and
+consolidates shared replay policy. The experimental tool ledger and
+reference-based context checkpoints extend the existing durable agent APIs.
+Retrieval and application qualification retain independent evidence.
+[Iteration 13 evidence](benchmarks/phase16-parallel-iteration13/README.md)

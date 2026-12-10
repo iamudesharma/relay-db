@@ -97,51 +97,74 @@ async fn partition_keys_are_isolated_on_shared_shards_and_routes_survive_expansi
 
 #[tokio::test]
 async fn compare_and_swap_has_one_winner_and_rejects_stale_versions_after_recreation() {
+    assert_compare_and_swap_revision_model(false).await;
+    #[cfg(feature = "native-shared-wal")]
+    assert_compare_and_swap_revision_model(true).await;
+}
+
+async fn assert_compare_and_swap_revision_model(native: bool) {
     let dir = tempdir().unwrap();
-    let db = Database::open(Options::new(dir.path())).await.unwrap();
+    let mut options = Options::new(dir.path());
+    options.native_storage = native;
+    #[cfg(feature = "native-shared-wal")]
+    if native {
+        options.native_durability = relay_core::NativeDurability::Global;
+    }
+    let db = Database::open(options).await.unwrap();
     let (_, key) = db.provision_tenant("acme".into()).await.unwrap();
     let tenant = db.authenticate(&key).await.unwrap();
     tenant.transact(vec![insert("r", 0)]).await.unwrap();
     let read = || tenant.get_versioned("messages".into(), "r".into());
-    let initial = read().await.unwrap().unwrap();
     let cas = |value, expected_version| Mutation::CompareAndSwap {
         collection: "messages".into(),
         document: document("r", value),
         expected_version,
     };
 
-    let (one, two) = tokio::join!(
-        tenant.transact(vec![cas(1, initial.version)]),
-        tenant.transact(vec![cas(2, initial.version)]),
-    );
-    assert!(matches!(
-        (one, two),
-        (Ok(()), Err(Error::VersionConflict)) | (Err(Error::VersionConflict), Ok(()))
-    ));
-    let before_delete = read().await.unwrap().unwrap();
-    tenant
-        .transact(vec![
-            Mutation::Delete {
-                collection: "messages".into(),
-                id: "r".into(),
-            },
-            insert("r", 3),
-        ])
-        .await
-        .unwrap();
-    let recreated = read().await.unwrap().unwrap();
-    assert!(recreated.version > before_delete.version);
-    assert!(matches!(
+    let mut stale_versions = Vec::new();
+    for round in 0..4 {
+        let initial = read().await.unwrap().unwrap();
+        let (one, two, three) = tokio::join!(
+            tenant.transact(vec![cas(1, initial.version)]),
+            tenant.transact(vec![cas(2, initial.version)]),
+            tenant.transact(vec![cas(3, initial.version)]),
+        );
+        let mut winners = Vec::new();
+        for (i, outcome) in [one, two, three].into_iter().enumerate() {
+            match outcome {
+                Ok(()) => winners.push(i as i64 + 1),
+                Err(Error::VersionConflict) => (),
+                Err(error) => panic!("unexpected compare-and-swap failure: {error}"),
+            }
+        }
+        assert_eq!(winners.len(), 1);
+        let winning = read().await.unwrap().unwrap();
+        assert_eq!(winning.document, document("r", winners[0]));
+        assert!(winning.version > initial.version);
+        stale_versions.extend([initial.version, winning.version]);
         tenant
             .transact(vec![
-                insert("rolled-back", 9),
-                cas(4, before_delete.version)
+                Mutation::Delete {
+                    collection: "messages".into(),
+                    id: "r".into(),
+                },
+                insert("r", round),
             ])
-            .await,
-        Err(Error::VersionConflict)
-    ));
-    assert_eq!(body(&tenant, "rolled-back").await, None);
-    assert_eq!(read().await.unwrap(), Some(recreated));
+            .await
+            .unwrap();
+        let recreated = read().await.unwrap().unwrap();
+        assert!(recreated.version > winning.version);
+        for &stale in &stale_versions {
+            assert!(matches!(
+                tenant
+                    .transact(vec![insert("rolled-back", 9), cas(4, stale)])
+                    .await,
+                Err(Error::VersionConflict)
+            ));
+            assert_eq!(body(&tenant, "rolled-back").await, None);
+            assert_eq!(read().await.unwrap(), Some(recreated.clone()));
+        }
+    }
     db.close().await.unwrap();
 }
 

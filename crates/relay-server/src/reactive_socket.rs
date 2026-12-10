@@ -457,6 +457,7 @@ mod enabled {
             error: WireError {
                 code: code.into(),
                 reason: None,
+                retry_after_ms: None,
             },
         })
     }

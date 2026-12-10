@@ -221,8 +221,22 @@ impl<'a, 'db> Store<'a, 'db> {
     }
 
     pub(super) async fn commit(&self, writes: Vec<Mutation>) -> Result<()> {
+        self.commit_with_source(writes, None).await
+    }
+
+    async fn commit_with_source(
+        &self,
+        writes: Vec<Mutation>,
+        source: Option<DocumentReadFence>,
+    ) -> Result<()> {
         self.tenant
-            .transact_checked(writes, None, WritePriority::Bulk, true, None)
+            .transact_checked(
+                writes,
+                None,
+                WritePriority::Bulk,
+                true,
+                source.map(CommitSource::Documents),
+            )
             .await?;
         Ok(())
     }
@@ -235,6 +249,9 @@ impl<'a, 'db> Store<'a, 'db> {
             }
             MemorySource::Conversation { .. } => {
                 self.authority.voice && self.tenant.authorize(false, Some("voice")).is_ok()
+            }
+            MemorySource::ReviewedTranscript(source) => {
+                self.authority.voice && source.allowed(self.tenant, self.collection)
             }
         }
     }
@@ -256,6 +273,10 @@ impl<'a, 'db> Store<'a, 'db> {
                 .voice_turn(fence.clone())
                 .await?
                 .map(|_| SourceVerification::VerifiedFinalizedTurn)),
+            MemorySource::ReviewedTranscript(source) => Ok(source
+                .read(self.tenant, false)
+                .await?
+                .map(|_| SourceVerification::VerifiedReviewedTranscript)),
             MemorySource::Knowledge {
                 collection,
                 source_id,
@@ -336,7 +357,7 @@ impl<'a, 'db> Store<'a, 'db> {
         version: u64,
         now: i64,
         change: Change,
-    ) -> Result<Current> {
+    ) -> Result<(Current, Option<DocumentReadFence>)> {
         validate_name(&input.category)?;
         validate_name(&input.key)?;
         if let Some(subject) = &input.subject {
@@ -373,6 +394,21 @@ impl<'a, 'db> Store<'a, 'db> {
                 "invalid persistent memory validity or retention interval",
             ));
         }
+        match input.lifecycle {
+            Some(MemoryLifecycle::Working) if input.retention_until_ms.is_none() => {
+                return Err(Error::Invalid(
+                    "working memory requires a retention deadline",
+                ));
+            }
+            Some(MemoryLifecycle::Procedural)
+                if input.classification == MemoryClassification::Inferred =>
+            {
+                return Err(Error::Invalid(
+                    "procedural memory requires explicit confirmation",
+                ));
+            }
+            _ => {}
+        }
         if let Some(embedding) = &input.embedding {
             validate_embedding(embedding)?;
         }
@@ -397,14 +433,29 @@ impl<'a, 'db> Store<'a, 'db> {
                 }
             }
             MemorySource::Conversation { fence } => validate_fence(fence)?,
+            MemorySource::ReviewedTranscript(source) => source.validate()?,
         }
         if !self.source_allowed(&input.source) {
             return Err(Error::Forbidden);
         }
-        let source_verification = self
-            .verify(&input.source, None)
-            .await?
-            .ok_or(Error::NotFound)?;
+        let (source_verification, read_fence) =
+            if let MemorySource::ReviewedTranscript(source) = &input.source {
+                let evidence = source
+                    .read(self.tenant, true)
+                    .await?
+                    .ok_or(Error::NotFound)?;
+                (
+                    SourceVerification::VerifiedReviewedTranscript,
+                    Some(evidence.publish(&input)?),
+                )
+            } else {
+                (
+                    self.verify(&input.source, None)
+                        .await?
+                        .ok_or(Error::NotFound)?,
+                    None,
+                )
+            };
         let classification = if matches!(change, Change::Correct(_)) {
             MemoryClassification::Correction
         } else {
@@ -414,6 +465,7 @@ impl<'a, 'db> Store<'a, 'db> {
             id,
             version,
             category: input.category,
+            lifecycle: input.lifecycle,
             key: input.key,
             text: input.text,
             subject: input.subject,
@@ -435,10 +487,13 @@ impl<'a, 'db> Store<'a, 'db> {
             source_verification,
             revision_reason: change.reason(),
         };
-        Ok(Current {
-            record,
-            embedding: input.embedding,
-        })
+        Ok((
+            Current {
+                record,
+                embedding: input.embedding,
+            },
+            read_fence,
+        ))
     }
 
     async fn receipt(
@@ -463,11 +518,22 @@ impl<'a, 'db> Store<'a, 'db> {
         &self,
         id: String,
         mutation_id: String,
-        input: Option<MemoryInput>,
+        mut input: Option<MemoryInput>,
         change: Change,
     ) -> Result<PersistentMemoryResult> {
         validate_name(&id)?;
         validate_name(&mutation_id)?;
+        if let Some(MemoryInput {
+            source: MemorySource::ReviewedTranscript(source),
+            ..
+        }) = &input
+            && matches!(change, Change::Remember)
+            && (id != format!("postcall-{}", source.proposal_id) || mutation_id != id)
+        {
+            return Err(Error::Invalid(
+                "reviewed transcript requires its stable proposal identity",
+            ));
+        }
         let key = hash("receipt", &[&mutation_id]);
         let mut digest = Sha256::new();
         serde_json::to_writer(&mut digest, &(&id, change, &input))?;
@@ -505,21 +571,36 @@ impl<'a, 'db> Store<'a, 'db> {
         {
             return Err(Error::Forbidden);
         }
-        if let Some(input) = input.as_ref()
-            && let Some(active) = &state.current
-            && (input.category != active.record.category || input.key != active.record.key)
-        {
-            return Err(Error::Invalid(
-                "a memory revision must preserve its category and conflict key",
-            ));
+        if let (Some(input), Some(active)) = (&mut input, &state.current) {
+            if input.category != active.record.category || input.key != active.record.key {
+                return Err(Error::Invalid(
+                    "a memory revision must preserve its category and conflict key",
+                ));
+            }
+            match (active.record.lifecycle, input.lifecycle) {
+                (Some(existing), Some(requested)) if existing != requested => {
+                    return Err(Error::Invalid(
+                        "a memory revision must preserve its lifecycle",
+                    ));
+                }
+                (Some(existing), None) => input.lifecycle = Some(existing),
+                _ => {}
+            }
+            if input.lifecycle == Some(MemoryLifecycle::Working)
+                && input.retention_until_ms.is_none()
+            {
+                input.retention_until_ms = active.record.retention_until_ms;
+            }
         }
         let version = state.version.checked_add(1).ok_or(Error::VersionConflict)?;
-        let replacement = match input {
-            Some(input) => Some(
-                self.validate_input(input, id.clone(), version, now, change)
-                    .await?,
-            ),
-            None => None,
+        let (replacement, read_fence) = match input {
+            Some(input) => {
+                let (replacement, fence) = self
+                    .validate_input(input, id.clone(), version, now, change)
+                    .await?;
+                (Some(replacement), fence)
+            }
+            None => (None, None),
         };
         if replacement.is_none() {
             state.history.clear();
@@ -582,14 +663,14 @@ impl<'a, 'db> Store<'a, 'db> {
         let committed = if seed {
             let mut initial = writes.clone();
             initial.push(self.insert_coverage(Coverage::ready())?);
-            match self.commit(initial).await {
+            match self.commit_with_source(initial, read_fence.clone()).await {
                 Err(Error::Conflict) if self.coverage().await?.is_some() => {
-                    self.commit(writes).await
+                    self.commit_with_source(writes, read_fence).await
                 }
                 result => result,
             }
         } else {
-            self.commit(writes).await
+            self.commit_with_source(writes, read_fence).await
         };
         match committed {
             Ok(()) => Ok(PersistentMemoryResult::Applied { id, version }),
@@ -709,6 +790,43 @@ impl<'a, 'db> Store<'a, 'db> {
             records,
             next_after: if complete { None } else { last },
             complete,
+        })
+    }
+
+    /// Include tombstones and every retained state row, even when ordinary
+    /// recall excludes it. A forget changes the stored revision permanently.
+    async fn dependency_digest(&self) -> Result<PersistentMemoryResult> {
+        const MAX_DEPENDENCIES: u32 = 32;
+        #[cfg(feature = "native-storage")]
+        let _budget = self
+            .tenant
+            .reserve_native_request((MAX_DEPENDENCIES as usize + 1) * MAX_STATE_BYTES * 2)?;
+        let rows = self.page(None, MAX_DEPENDENCIES + 1).await?;
+        if rows.len() > MAX_DEPENDENCIES as usize {
+            return Ok(PersistentMemoryResult::DependencyDigest { digest: None });
+        }
+        let now = now_ms()?;
+        let mut digest = Sha256::new();
+        digest.update(hash("dependency-v1", &[&self.owner, self.collection]));
+        for row in rows {
+            digest.update((row.document.id.len() as u64).to_le_bytes());
+            digest.update(row.document.id.as_bytes());
+            digest.update(row.version.to_le_bytes());
+            let state: State = serde_json::from_value(row.document.body)?;
+            for record in state
+                .current
+                .iter()
+                .map(|row| &row.record)
+                .chain(&state.history)
+            {
+                digest.update([
+                    u8::from(record.retained(now)),
+                    u8::from(record.valid_at(now)),
+                ]);
+            }
+        }
+        Ok(PersistentMemoryResult::DependencyDigest {
+            digest: Some(hex::encode(digest.finalize())),
         })
     }
 
@@ -834,6 +952,7 @@ impl<'a, 'db> Store<'a, 'db> {
             }
             Inspect { id } => self.inspect(id, false).await,
             History { id } => self.inspect(id, true).await,
+            DependencyDigest {} => self.dependency_digest().await,
             List {
                 after,
                 limit,

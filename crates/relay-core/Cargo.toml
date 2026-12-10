@@ -8,12 +8,22 @@ repository.workspace = true
 
 [features]
 default = ["sqlite-backend"]
+benchmark-fingerprint = []
+benchmark-write-trace = ["relay-storage-native?/benchmark-trace"]
 sqlite-backend = ["dep:rusqlite"]
 native-storage = ["dep:relay-storage-native", "relay-storage-native/secondary-index-research", "serde_json/raw_value"]
 native-multimodel = ["native-storage"]
 native-shared-wal = ["native-storage", "relay-storage-native/shared-wal-research"]
+native-bounded-writeback = ["native-storage", "relay-storage-native/bounded-pressure-writeback"]
+native-background-checkpoints = ["native-storage"]
 durable-jobs = []
 durable-workflows = ["durable-jobs"]
+agent-task-checkpoints = ["durable-workflows"]
+agent-inbox = ["agent-task-checkpoints"]
+unified-agent-context = ["native-multimodel", "agent-inbox"]
+agent-tool-execution = ["agent-task-checkpoints"]
+agent-context-checkpoints = ["unified-agent-context", "agent-tool-execution"]
+agent-declarative-execution = ["agent-context-checkpoints"]
 workflow-runtime = ["durable-workflows"]
 workflow-event-triggers = ["workflow-runtime"]
 reactive-subscriptions = []
@@ -73,4 +83,8 @@ required-features = ["advanced-document-query"]
 
 [[example]]
 name = "phase16_materialized_query"
+required-features = ["materialized-queries"]
+
+[[example]]
+name = "phase16_incremental_aggregate"
 required-features = ["materialized-queries"]

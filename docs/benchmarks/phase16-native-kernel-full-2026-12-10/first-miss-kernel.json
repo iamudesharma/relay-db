@@ -1,0 +1,1000 @@
+{
+  "threads": [
+    {
+      "pid": 48815,
+      "tid": 13527024,
+      "name": "",
+      "calls_paired": 118310,
+      "long_syscalls": [
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 39.805941292,
+          "to_s": 39.808050208,
+          "ms": 2.108916,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 40.388045458,
+          "to_s": 40.395403875,
+          "ms": 7.358417,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 40.397520875,
+          "to_s": 40.403663708,
+          "ms": 6.142833,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 40.405839083,
+          "to_s": 40.412801542,
+          "ms": 6.962459,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 40.423149417,
+          "to_s": 40.429596125,
+          "ms": 6.446708,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.723259667,
+          "to_s": 41.725312,
+          "ms": 2.052333,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.738280083,
+          "to_s": 41.740371292,
+          "ms": 2.091209,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            1,
+            0,
+            48815
+          ],
+          "from_s": 41.752042958,
+          "to_s": 41.7545785,
+          "ms": 2.535542,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.760830917,
+          "to_s": 41.762854,
+          "ms": 2.023083,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.911636958,
+          "to_s": 41.914068167,
+          "ms": 2.431209,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.98655375,
+          "to_s": 41.993298083,
+          "ms": 6.744333,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.994166458,
+          "to_s": 41.996701667,
+          "ms": 2.535209,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 42.010330208,
+          "to_s": 42.012834958,
+          "ms": 2.50475,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 42.014574792,
+          "to_s": 42.016851792,
+          "ms": 2.277,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_recvfrom",
+          "entry": [
+            59,
+            520459075616,
+            262144,
+            0
+          ],
+          "return": [
+            0,
+            1078,
+            0,
+            48815
+          ],
+          "from_s": 42.018865125,
+          "to_s": 42.028503042,
+          "ms": 9.637917,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.807130792,
+          "to_s": 45.81205775,
+          "ms": 4.926958,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.818185875,
+          "to_s": 45.835141333,
+          "ms": 16.955458,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.880471667,
+          "to_s": 45.885027167,
+          "ms": 4.5555,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.88910475,
+          "to_s": 45.891854333,
+          "ms": 2.749583,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.894208625,
+          "to_s": 45.896273125,
+          "ms": 2.0645,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.955403042,
+          "to_s": 45.961350083,
+          "ms": 5.947041,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.981675125,
+          "to_s": 45.983830792,
+          "ms": 2.155667,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.096534083,
+          "to_s": 46.098940167,
+          "ms": 2.406084,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.100064583,
+          "to_s": 46.103192792,
+          "ms": 3.128209,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.144890667,
+          "to_s": 46.147762958,
+          "ms": 2.872291,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.207932833,
+          "to_s": 46.2105025,
+          "ms": 2.569667,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.212793583,
+          "to_s": 46.215848333,
+          "ms": 3.05475,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.256762292,
+          "to_s": 46.260510542,
+          "ms": 3.74825,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_kevent",
+          "entry": [
+            3,
+            0,
+            0,
+            520439613952
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 47.281857375,
+          "to_s": 47.284111167,
+          "ms": 2.253792,
+          "blocked_ms": 0.0,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        }
+      ],
+      "top_runnable": [
+        {
+          "from_s": 47.987217333,
+          "to_s": 48.048524208,
+          "ms": 61.306875
+        },
+        {
+          "from_s": 50.987891375,
+          "to_s": 51.047044333,
+          "ms": 59.152958
+        },
+        {
+          "from_s": 42.985434458,
+          "to_s": 43.03862775,
+          "ms": 53.193292
+        },
+        {
+          "from_s": 43.985649958,
+          "to_s": 44.009587583,
+          "ms": 23.937625
+        },
+        {
+          "from_s": 49.987598792,
+          "to_s": 50.000170958,
+          "ms": 12.572166
+        },
+        {
+          "from_s": 39.963734,
+          "to_s": 39.974090083,
+          "ms": 10.356083
+        },
+        {
+          "from_s": 46.986948167,
+          "to_s": 46.996318792,
+          "ms": 9.370625
+        },
+        {
+          "from_s": 44.985867458,
+          "to_s": 44.994920583,
+          "ms": 9.053125
+        },
+        {
+          "from_s": 48.987415292,
+          "to_s": 48.991009542,
+          "ms": 3.59425
+        },
+        {
+          "from_s": 40.96410825,
+          "to_s": 40.967103417,
+          "ms": 2.995167
+        },
+        {
+          "from_s": 38.963372042,
+          "to_s": 38.963927042,
+          "ms": 0.555
+        },
+        {
+          "from_s": 45.986505167,
+          "to_s": 45.98681875,
+          "ms": 0.313583
+        },
+        {
+          "from_s": 50.987853292,
+          "to_s": 50.987887917,
+          "ms": 0.034625
+        }
+      ]
+    },
+    {
+      "pid": 48815,
+      "tid": 13528232,
+      "name": "",
+      "calls_paired": 149,
+      "long_syscalls": [
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 38.963478042,
+          "to_s": 39.963665625,
+          "ms": 1000.187583,
+          "blocked_ms": 1000.182166,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 39.96374575,
+          "to_s": 40.963913125,
+          "ms": 1000.167375,
+          "blocked_ms": 1000.152417,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 40.96410875,
+          "to_s": 41.965935,
+          "ms": 1001.82625,
+          "blocked_ms": 1001.028542,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 41.966071917,
+          "to_s": 42.985400542,
+          "ms": 1019.328625,
+          "blocked_ms": 1019.324416,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 42.985525083,
+          "to_s": 43.985589542,
+          "ms": 1000.064459,
+          "blocked_ms": 1000.059583,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 43.985702458,
+          "to_s": 44.985785542,
+          "ms": 1000.083084,
+          "blocked_ms": 1000.07975,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 44.985873792,
+          "to_s": 45.986420417,
+          "ms": 1000.546625,
+          "blocked_ms": 1000.263916,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 45.987046333,
+          "to_s": 46.986878292,
+          "ms": 999.831959,
+          "blocked_ms": 999.823875,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 46.987044958,
+          "to_s": 47.987166833,
+          "ms": 1000.121875,
+          "blocked_ms": 1000.116625,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 47.987314625,
+          "to_s": 48.987348375,
+          "ms": 1000.03375,
+          "blocked_ms": 1000.029583,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 48.987425333,
+          "to_s": 49.987537792,
+          "ms": 1000.112459,
+          "blocked_ms": 1000.107833,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 49.987605208,
+          "to_s": 50.987817667,
+          "ms": 1000.212459,
+          "blocked_ms": 1000.201958,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        },
+        {
+          "op": "BSC_psynch_cvwait",
+          "entry": [
+            6126054136,
+            4294967552,
+            0,
+            0
+          ],
+          "return": [
+            0,
+            0,
+            0,
+            48815
+          ],
+          "from_s": 50.987939125,
+          "to_s": 51.988033292,
+          "ms": 1000.094167,
+          "blocked_ms": 1000.087458,
+          "runnable_ms": 0.0,
+          "worst_runnable_ms": 0.0
+        }
+      ],
+      "top_runnable": [
+        {
+          "from_s": 38.963351042,
+          "to_s": 46.986989208,
+          "ms": 8023.638166
+        }
+      ]
+    }
+  ],
+  "pid_event_counts": {
+    "48815": {
+      "MACH_DISPATCH": 93059,
+      "BSC_kevent": 164064,
+      "MACH_WAIT": 80792,
+      "MACH_BLOCK": 80849,
+      "MACH_STKHANDOFF": 84872,
+      "BSC_sendto": 36176,
+      "MACH_MKRUNNABLE": 38441,
+      "BSC_recvfrom": 36206,
+      "MACH_SCHED": 9855,
+      "BSC_psynch_cvsignal": 146,
+      "BSC_psynch_cvwait": 146,
+      "BSC_gettimeofday": 118,
+      "BSC_psynch_mutexwait": 2,
+      "BSC_proc_info": 56,
+      "TRACE_DATA_THREAD_TERMINATE": 13,
+      "MSC_kern_invalid_63": 2,
+      "BSC_write": 2,
+      "BSC_mmap": 2,
+      "MSC_mach_vm_map_trap": 2
+    },
+    "48828": {}
+  }
+}

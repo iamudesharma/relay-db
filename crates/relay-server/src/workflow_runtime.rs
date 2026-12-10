@@ -17,6 +17,7 @@ const STATUS_MIN_INTERVAL: Duration = Duration::from_millis(100);
 const STATUS_ERROR_DELAY: Duration = Duration::from_secs(1);
 const STATUS_LIMIT: u32 = 8;
 const MAX_SCOPES: usize = 16;
+const CONTINUATION_BUDGET: Duration = Duration::from_millis(25);
 
 /// A trusted local configuration anchors background work to a current writer grant.
 #[derive(Clone, Debug, Deserialize)]
@@ -29,6 +30,13 @@ pub struct WorkflowRuntimeScope {
     /// Continue with at most one additional handler after a committed batch.
     #[serde(default)]
     continue_after_commit: bool,
+    /// Defer extra dispatch when a foreground write owns a reservation or the cycle is over budget.
+    #[serde(default)]
+    foreground_aware_continuation: bool,
+    /// Reclaim one bounded batch of expired inbox messages on periodic ticks.
+    #[cfg(feature = "agent-inbox")]
+    #[serde(default)]
+    sweep_expired_inbox: bool,
     options: WorkflowTickOptions,
 }
 
@@ -41,6 +49,7 @@ pub(crate) fn validate(scopes: &[WorkflowRuntimeScope]) -> io::Result<()> {
                 || scope.collection.contains('\0')
                 || scope.options.validate().is_err()
                 || (scope.continue_after_commit && !scope.options.batch_reconciliation)
+                || (scope.foreground_aware_continuation && !scope.continue_after_commit)
         })
     {
         return Err(io::Error::new(
@@ -69,18 +78,57 @@ async fn run_scope_cycle(
     scope: &WorkflowRuntimeScope,
     cursor: &mut WorkflowCursor,
 ) -> Result<()> {
+    let started = Instant::now();
     let first = step(db, scope, cursor).await?;
     // Successful batched completion can make a dependency runnable without
     // changing the public workflow status. Preserve the round-robin cursor.
-    if scope.continue_after_commit && first.handled_jobs != 0 {
+    if scope.continue_after_commit && first.handled_jobs != 0 && allow_follow_up(db, scope, started)
+    {
         let next = step(db, scope, cursor).await?;
-        if next.wrapped_workflows && next.scanned_workflows == 0 {
+        if next.wrapped_workflows
+            && next.scanned_workflows == 0
+            && allow_follow_up(db, scope, started)
+        {
             // Crossing the end of the scope consumes one additional discovery
             // tick. It cannot have invoked a second handler.
             step(db, scope, cursor).await?;
         }
     }
     Ok(())
+}
+
+#[cfg(feature = "agent-inbox")]
+async fn sweep_inbox(db: &Database, scope: &WorkflowRuntimeScope) -> Result<()> {
+    use relay_core::durable_jobs::{AgentInboxRequest, JobRequest};
+
+    let budget = db.write_budget_metrics();
+    if budget.voice_reserved != 0 || budget.regular_reserved != budget.bulk_reserved {
+        return Ok(());
+    }
+    let writer = db
+        .authenticate_transport_identity(scope.credential_id.clone(), None)
+        .await?;
+    writer
+        .durable_job(
+            scope.collection.clone(),
+            JobRequest::AgentInbox {
+                request: AgentInboxRequest::SweepExpired { limit: 7 },
+            },
+        )
+        .await?;
+    Ok(())
+}
+
+fn allow_follow_up(db: &Database, scope: &WorkflowRuntimeScope, started: Instant) -> bool {
+    if !scope.foreground_aware_continuation {
+        return true;
+    }
+    let budget = db.write_budget_metrics();
+    // Bulk work is charged to both quotas. Treat inconsistent samples as
+    // pressure rather than using a reservation race to admit extra work.
+    started.elapsed() < CONTINUATION_BUDGET
+        && budget.voice_reserved == 0
+        && budget.regular_reserved == budget.bulk_reserved
 }
 
 async fn status_wakeup(
@@ -163,10 +211,10 @@ async fn run_periodic(
         wakeups.push(status_wakeup(&db, scope, index, None, Duration::ZERO));
     }
     loop {
-        let index = tokio::select! {
+        let (index, _scheduled) = tokio::select! {
             biased;
             _ = stop.changed() => return,
-            _ = ticks.tick() => next.next().expect("at least one configured scope"),
+            _ = ticks.tick() => (next.next().expect("at least one configured scope"), true),
             Some((index, cursor, matching, delay)) = wakeups.next(), if !wakeups.is_empty() => {
                 // One pending future and cursor per scope. A replay page is a
                 // coalesced discovery hint, never a work count or authorization.
@@ -174,13 +222,18 @@ async fn run_periodic(
                 if !matching {
                     continue;
                 }
-                index
+                (index, false)
             }
         };
-        let pending = with_request_deadline(
-            Duration::from_secs(8),
-            run_scope_cycle(&db, &scopes[index], &mut cursors[index]),
-        );
+        let pending = with_request_deadline(Duration::from_secs(8), async {
+            let scope = &scopes[index];
+            let cycle = run_scope_cycle(&db, scope, &mut cursors[index]).await;
+            #[cfg(feature = "agent-inbox")]
+            if _scheduled && scope.sweep_expired_inbox {
+                return cycle.and(sweep_inbox(&db, scope).await);
+            }
+            cycle
+        });
         tokio::select! {
             biased;
             _ = stop.changed() => return,
@@ -239,10 +292,23 @@ mod tests {
             collection: "notes".into(),
             wake_on_status: false,
             continue_after_commit: true,
+            foreground_aware_continuation: false,
+            #[cfg(feature = "agent-inbox")]
+            sweep_expired_inbox: false,
             options: WorkflowTickOptions::new("continuation".into()),
         };
         assert!(validate(std::slice::from_ref(&scope)).is_err());
         scope.options.batch_reconciliation = true;
+        scope.foreground_aware_continuation = true;
+        assert!(!allow_follow_up(
+            &db,
+            &scope,
+            Instant::now() - CONTINUATION_BUDGET
+        ));
+        scope.continue_after_commit = false;
+        assert!(validate(std::slice::from_ref(&scope)).is_err());
+        scope.continue_after_commit = true;
+        scope.foreground_aware_continuation = false;
         validate(std::slice::from_ref(&scope)).unwrap();
         let mut cursor = WorkflowCursor::default();
         run_scope_cycle(&db, &scope, &mut cursor).await.unwrap();
@@ -304,6 +370,9 @@ mod tests {
             collection: "notes".into(),
             wake_on_status: true,
             continue_after_commit: false,
+            foreground_aware_continuation: false,
+            #[cfg(feature = "agent-inbox")]
+            sweep_expired_inbox: false,
             options: WorkflowTickOptions::new("observer".into()),
         };
         let before = owner.event_head().await.unwrap();
@@ -387,6 +456,9 @@ mod tests {
             collection: collection.into(),
             wake_on_status: false,
             continue_after_commit: false,
+            foreground_aware_continuation: false,
+            #[cfg(feature = "agent-inbox")]
+            sweep_expired_inbox: false,
             options: WorkflowTickOptions::new("test-runner".into()),
         };
         assert!(matches!(

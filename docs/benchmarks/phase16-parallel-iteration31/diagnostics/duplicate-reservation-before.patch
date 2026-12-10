@@ -1,0 +1,33 @@
+--- a/crates/relay-core/src/worker.rs
++++ b/crates/relay-core/src/worker.rs
+@@ -405,6 +405,30 @@
+ mod tests {
+     use super::*;
+     use std::sync::Arc;
++
++    #[tokio::test]
++    async fn one_pending_native_read_leaves_a_slot_for_another_read() {
++        let readers = [
++            Worker::start_reader("first-reader".into(), 1, 1).unwrap(),
++            Worker::start_reader("second-reader".into(), 2, 1).unwrap(),
++        ];
++        let first_slot = readers[0].sender().try_reserve().unwrap();
++        let second_slot = readers[1].sender().try_reserve().unwrap();
++        let mut pending = std::pin::pin!(
++            readers[0].call_on_available_reader(&readers, |worker| Ok(*worker))
++        );
++        std::future::poll_fn(|cx| {
++            assert!(pending.as_mut().poll(cx).is_pending());
++            std::task::Poll::Ready(())
++        })
++        .await;
++        drop((first_slot, second_slot));
++        // Keep the first future paused. One read should claim at most one slot.
++        let other = readers[1]
++            .call_on_available_reader(&readers, |worker| Ok(*worker))
++            .await;
++        assert!(other.is_ok(), "second read refused: {other:?}");
++    }
+ 
+     #[tokio::test]
+     async fn reader_admission_uses_a_peer_that_frees_its_slot() {

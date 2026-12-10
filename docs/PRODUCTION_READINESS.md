@@ -1,5 +1,27 @@
 # RelayDB production readiness
 
+Iteration 11 keeps the experimental Native beta, opt-in retrieval policies
+and voice transport diagnostics separate from release promotion. Local
+voice and WAL experiments preserve per-arm acceptance and historical
+failures. [Iteration 11 evidence](benchmarks/phase16-parallel-iteration11/README.md)
+
+Iteration 12 verifies the writer selection contract and checks unified task
+and tool attachment with local speech fixtures. Native WAL experiments and
+the unified context feature keep their independent production gates.
+[Iteration 12 evidence](benchmarks/phase16-parallel-iteration12/README.md)
+
+Iteration 13 adds local compact-WAL repeats, process-level commit
+interruption tests, bounded mechanical verification and opt-in agent
+execution. The duration, backend, feature and failure model of each
+verification are recorded with its captures.
+[Iteration 13 evidence](benchmarks/phase16-parallel-iteration13/README.md)
+
+Iteration 14 extends local Native WAL and recovery measurements, adds
+opt-in declarative agent execution, and records writer queue wait by lane.
+The evidence identifies the applicable backend, workload and deployment
+gates for each result.
+[Iteration 14 evidence](benchmarks/phase16-parallel-iteration14/README.md)
+
 SQLite with WAL/FULL is the production default and the primary release candidate. Native remains experimental. Public distribution and Native promotion each require an explicit maintainer decision. [Native criteria](native/PRODUCTION_READINESS.md#phase-15-native-gates) · [Distribution criteria](DISTRIBUTION.md#phase-15-release-evidence)
 
 ## Foundational correctness
@@ -19,6 +41,7 @@ SQLite with WAL/FULL is the production default and the primary release candidate
 - For eligible pure semantic requests with an explicit budget of at least 1,250 ms, the existing maintenance allocation can run compact scoring before bounded authoritative reranking. Evaluate quality across independent exact neighbors and human relevance labels, and keep both the ordinary short-budget plan and the maintenance plan in tail-latency qualification. [Implementation and controls](benchmarks/phase15-3-stabilization/retrieval-availability/memory/implementation.md) · [Benchmarks](memory/BENCHMARKS.md)
 - Evaluate opt-in persistent-memory Linear Int8 preparation and bounded current-memory recall with first-request and warm timings, generation invalidation and authorized exact reranking. Evaluate default-budget recall separately from longer isolated requests. Foreground production qualification remains open. [Context contract](memory/CONTEXT_ASSEMBLY.md) · [Reproduction and measurements](benchmarks/phase15-3-stabilization/memory-vector-integration/README.md)
 - The experimental durable-job contract uses existing authenticated transactions and bounded local handlers. Keep it opt-in until retention, interference and deployed recovery are qualified. The graph-to-memory composition uses separate graph and memory snapshots and returns a resynchronization outcome if its bounded graph witness changes. [Durable jobs](DURABLE_JOBS.md) · [Composition evidence](benchmarks/phase16-parallel-iteration2/graph-memory/)
+- Iteration 9 verifies local spoken prompt attachment, correction and forgetting on both storage backends. Automatic voice expiry and agent checkpoints remain opt-in and have focused local recovery evidence. Dedicated sustained traffic, real-user extraction quality, acoustic playback and model capacity use separate acceptance gates. [Iteration 9 evidence](benchmarks/phase16-parallel-iteration9/README.md)
 - Compare disk vector indexes on representative real, clustered, uniform, near-duplicate and selective-filter datasets. Include wider embeddings and concurrent mutation, rebuild and recovery when feasible. Investigate Recall@10 of at least 0.95 and sub-100 ms p95 at one million vectors on a documented representative distribution. Keep IVF opt-in during qualification. [Disk ANN designs and evidence](vector/DISK_BACKED_ANN.md) · [Vector benchmarks](vector/BENCHMARKS.md)
 - IVF queries may use a bounded snapshot-local overlay while the matching sidecar is being published. Require the current authoritative watermark, absence of stale or unauthorized records, and explicit incompleteness. Qualify separate fallback behavior at journal exhaustion and when the base is released. [Publication contract](vector/DISK_BACKED_ANN.md) · [Phase 15.3 evidence](benchmarks/phase15-3-stabilization/retrieval-availability/README.md)
 - Compare bounded lexical and GraphRAG workloads on larger, multilingual and multi-document corpora, including corrected and deleted source evidence and concurrent ingestion. Track retrieval relevance separately from generated answer quality. Consider disk lexical segments when a representative corpus exceeds the compact resident budget. [GraphRAG benchmarks](graphrag/BENCHMARKS.md)

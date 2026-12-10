@@ -1,0 +1,43 @@
+{
+  "atomic_deadline_model": {
+    "depth": 6,
+    "histories": 5461
+  },
+  "registries": {
+    "cargo_test_targets": 29,
+    "classification_counts": {
+      "correctness_contract": 33,
+      "recorded_or_reproduced_failure": 20
+    },
+    "invariants": 31,
+    "regressions": 53,
+    "subsystem_counts": {
+      "agent-checkpoint": 3,
+      "agent-dispatch": 1,
+      "agent-inbox": 2,
+      "authorization": 3,
+      "context-freshness": 4,
+      "derived-index": 2,
+      "document-query": 1,
+      "graph-adjacency": 1,
+      "lexical": 2,
+      "memory": 3,
+      "mutation-identity": 3,
+      "native-allocator": 3,
+      "native-publication": 1,
+      "numeric-aggregation": 2,
+      "reactive-replay": 4,
+      "request-admission": 2,
+      "tool-execution": 3,
+      "transactions": 1,
+      "voice-fencing": 2,
+      "wal-recovery": 6,
+      "workflow-lease": 2,
+      "writer-scheduling": 2
+    }
+  },
+  "retention_suffix_model": {
+    "depth": 6,
+    "histories": 19531
+  }
+}

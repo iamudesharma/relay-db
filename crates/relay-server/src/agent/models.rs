@@ -346,8 +346,7 @@ mod tests {
         let app = crate::App {
             db: db.clone(),
             shutdown,
-            rate: Arc::default(),
-            tenant_request_limit: crate::TENANT_REQUESTS_PER_WINDOW,
+            rate: None,
             signer: crate::tokens::Signer::new(db.token_signing_key().await.unwrap()),
             agent_models: Some(Arc::new(models)),
             metrics: Default::default(),

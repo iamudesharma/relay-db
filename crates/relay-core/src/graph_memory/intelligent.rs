@@ -1,5 +1,6 @@
 //! Explicit candidate-source composition through one memory read snapshot.
 use super::*;
+pub use crate::persistent_memory::IntelligentContextRanking;
 use crate::persistent_memory::{ContextRecallPlan, ContextSourceDiagnostics, MemoryEmbedding};
 
 const fn candidate_budget() -> usize {
@@ -49,6 +50,8 @@ pub struct IntelligentContextQuery {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub execution: Option<IntelligentContextExecution>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ranking: Option<IntelligentContextRanking>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_context_tokens: Option<usize>,
 }
 
@@ -83,7 +86,28 @@ pub struct IntelligentContext {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub execution: Option<IntelligentContextPlan>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub ranking: Option<IntelligentContextRanking>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub token_budget: Option<IntelligentContextTokenBudget>,
+}
+
+pub(super) struct PreparedIntelligence {
+    query: IntelligentContextQuery,
+    graph: Option<GraphMemoryQuery>,
+    pub(super) deadline: Instant,
+    pub(super) reserve_bytes: usize,
+}
+
+impl PreparedIntelligence {
+    pub(super) async fn compose(
+        self,
+        tenant: &Tenant<'_>,
+        deadline: Instant,
+    ) -> Result<IntelligentContext> {
+        tenant
+            .compose_context(self.query, self.graph, deadline.min(self.deadline))
+            .await
+    }
 }
 
 impl Tenant<'_> {
@@ -91,9 +115,23 @@ impl Tenant<'_> {
     /// graph has its own committed views and is reconfirmed before delivery.
     pub async fn intelligent_context(
         &self,
-        mut query: IntelligentContextQuery,
+        query: IntelligentContextQuery,
     ) -> Result<IntelligentContext> {
-        let began = Instant::now();
+        let prepared = self.prepare_intelligent_context(query, Instant::now())?;
+        let deadline = prepared.deadline;
+        self.admit_context(
+            deadline,
+            prepared.reserve_bytes,
+            Box::pin(prepared.compose(self, deadline)),
+        )
+        .await
+    }
+
+    pub(super) fn prepare_intelligent_context(
+        &self,
+        mut query: IntelligentContextQuery,
+        began: Instant,
+    ) -> Result<PreparedIntelligence> {
         self.authorize(false, Some(&query.memory_collection))?;
         validate_name(&query.memory_collection)?;
         let count = usize::from(query.sources.graph.is_some())
@@ -151,13 +189,12 @@ impl Tenant<'_> {
         let graph_bytes = graph
             .as_ref()
             .map_or(0, |graph| graph.limits.max_result_bytes);
-        let deadline = began + Duration::from_millis(timeout);
-        self.admit_context(
-            deadline,
-            4 * (result_bytes + graph_bytes),
-            Box::pin(self.compose_context(query, graph, deadline)),
-        )
-        .await
+        Ok(PreparedIntelligence {
+            query,
+            graph,
+            deadline: began + Duration::from_millis(timeout),
+            reserve_bytes: 4 * (result_bytes + graph_bytes),
+        })
     }
 
     async fn compose_context(
@@ -175,6 +212,7 @@ impl Tenant<'_> {
             structured: query.sources.structured,
             candidates: query.candidate_budget,
             adaptive: query.execution == Some(IntelligentContextExecution::Adaptive),
+            ranking: query.ranking,
         };
         let graph_candidates = plan.graph_candidates(&query.recall).to_vec();
         let fence = query.recall.voice_fence.clone();
@@ -240,6 +278,7 @@ impl Tenant<'_> {
                 storage_reads: diagnostics.discovery.storage_reads,
                 index_hydration_keys: diagnostics.discovery.hydration_keys,
             }),
+            ranking: query.ranking,
             token_budget,
         };
         if encoded_size(&reply)? > query.max_result_bytes {

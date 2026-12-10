@@ -10,6 +10,8 @@ mod persistent_expiry;
 mod prepared_relayql;
 mod reactive_socket;
 pub use persistent_expiry::{PersistentExpiryMetrics, PersistentExpiryScope};
+#[cfg(feature = "workflow-event-triggers")]
+pub use persistent_expiry::{VoiceExpiryMetrics, VoiceExpiryScope};
 #[cfg(feature = "webrtc")]
 mod rtc;
 #[cfg(feature = "studio")]
@@ -29,6 +31,7 @@ use std::{
     future::Future,
     io,
     net::{IpAddr, SocketAddr},
+    num::NonZeroU32,
     pin::Pin,
     sync::{Arc, Mutex},
     task::{Context, Poll},
@@ -70,18 +73,23 @@ const WRITE_DEADLINE: Duration = Duration::from_secs(3);
 const HEARTBEAT: Duration = Duration::from_secs(15);
 const IDLE: Duration = Duration::from_secs(45);
 const RATE_WINDOW: Duration = Duration::from_secs(1);
-const TENANT_REQUESTS_PER_WINDOW: u32 = 100;
 const MAX_INFLIGHT_PER_SOCKET: usize = 8;
 const MAX_TRACKED_TENANTS: usize = 4096;
 const PERMIT_TRACE_HEADER: &str = "x-relaydb-permit-trace";
 const MAX_PERMIT_TRACE_BYTES: usize = 8 * 1024;
 
+#[cfg(feature = "benchmark-native-trace")]
+#[doc(hidden)]
+pub fn benchmark_timing_origin() -> Instant {
+    static ORIGIN: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
+    *ORIGIN.get_or_init(Instant::now)
+}
+
 #[derive(Clone)]
 struct App {
     db: Arc<Database>,
     shutdown: watch::Sender<bool>,
-    rate: Arc<Mutex<HashMap<String, (Instant, u32)>>>,
-    tenant_request_limit: u32,
+    rate: Option<Arc<TenantRateLimit>>,
     signer: tokens::Signer,
     agent_models: Option<Arc<agent::Models>>,
     metrics: ServerMetrics,
@@ -95,25 +103,39 @@ struct App {
     rtc: Option<Arc<rtc::Rtc>>,
 }
 
+struct TenantRateLimit {
+    windows: Mutex<HashMap<String, (Instant, u32)>>,
+    requests_per_window: NonZeroU32,
+}
+
 impl App {
     fn admit(&self, tenant: &str) -> bool {
-        let mut entries = self.rate.lock().expect("rate limiter mutex poisoned");
+        self.admit_with_retry(tenant).is_ok()
+    }
+
+    // Only the trusted pre-execution rate limiter may issue this retry hint.
+    fn admit_with_retry(&self, tenant: &str) -> Result<(), u64> {
+        let Some(rate) = &self.rate else {
+            return Ok(());
+        };
+        let mut entries = rate.windows.lock().expect("rate limiter mutex poisoned");
         let now = Instant::now();
         if entries.len() >= MAX_TRACKED_TENANTS && !entries.contains_key(tenant) {
             entries.retain(|_, (start, _)| now.duration_since(*start) < RATE_WINDOW);
             if entries.len() >= MAX_TRACKED_TENANTS {
-                return false;
+                return Err(RATE_WINDOW.as_millis() as u64);
             }
         }
         let (start, used) = entries.entry(tenant.into()).or_insert((now, 0));
         if now.duration_since(*start) >= RATE_WINDOW {
             (*start, *used) = (now, 0);
         }
-        if *used >= self.tenant_request_limit {
-            return false;
+        if *used >= rate.requests_per_window.get() {
+            let remaining = RATE_WINDOW.saturating_sub(now.duration_since(*start));
+            return Err((remaining.as_micros().div_ceil(1_000) as u64).max(1));
         }
         *used += 1;
-        true
+        Ok(())
     }
 }
 
@@ -203,6 +225,8 @@ pub async fn serve(
 pub struct ServerOptions {
     pub browser_origin: Option<String>,
     pub persistent_memory_expiry: Vec<PersistentExpiryScope>,
+    #[cfg(feature = "workflow-event-triggers")]
+    pub voice_session_expiry: Vec<VoiceExpiryScope>,
     #[cfg(feature = "workflow-runtime")]
     pub workflow_runtime: Vec<WorkflowRuntimeScope>,
     #[cfg(feature = "webrtc")]
@@ -261,14 +285,14 @@ pub async fn serve_with_options(
         max_connections,
         metrics,
         options,
-        TENANT_REQUESTS_PER_WINDOW,
+        None,
         shutdown,
     )
     .await
 }
 
-/// Loopback-only capacity fixture entry point. Production serving uses its
-/// fixed per-tenant policy and has no configuration knob for this override.
+/// Loopback-only capacity fixture. Zero runs without a tenant quota. Positive
+/// policies from 100 through 2,000 reproduce the historical capacity screens.
 #[cfg(feature = "benchmark-rate-policy")]
 #[doc(hidden)]
 pub async fn serve_capacity_fixture(
@@ -278,7 +302,7 @@ pub async fn serve_capacity_fixture(
     requests_per_tenant: u32,
     shutdown: impl Future<Output = ()> + Send + 'static,
 ) -> io::Result<()> {
-    if !(TENANT_REQUESTS_PER_WINDOW..=2000).contains(&requests_per_tenant) {
+    if requests_per_tenant != 0 && !(100..=2_000).contains(&requests_per_tenant) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidInput,
             "invalid benchmark rate policy",
@@ -290,7 +314,7 @@ pub async fn serve_capacity_fixture(
         max_connections,
         ServerMetrics::default(),
         ServerOptions::default(),
-        requests_per_tenant,
+        NonZeroU32::new(requests_per_tenant),
         shutdown,
     )
     .await
@@ -302,7 +326,7 @@ async fn serve_with_rate_policy(
     max_connections: usize,
     metrics: ServerMetrics,
     options: ServerOptions,
-    tenant_request_limit: u32,
+    tenant_request_limit: Option<NonZeroU32>,
     shutdown: impl Future<Output = ()> + Send + 'static,
 ) -> io::Result<()> {
     if !listener.local_addr()?.ip().is_loopback() || !(1..=4096).contains(&max_connections) {
@@ -313,6 +337,11 @@ async fn serve_with_rate_policy(
     }
     let (stop, _) = watch::channel(false);
     persistent_expiry::validate(&options.persistent_memory_expiry)?;
+    #[cfg(feature = "workflow-event-triggers")]
+    persistent_expiry::validate_voice(
+        &options.voice_session_expiry,
+        options.persistent_memory_expiry.len(),
+    )?;
     #[cfg(feature = "workflow-runtime")]
     workflow_runtime::validate(&options.workflow_runtime)?;
     let signer = tokens::Signer::new(db.token_signing_key().await.map_err(io::Error::other)?);
@@ -327,6 +356,8 @@ async fn serve_with_rate_policy(
     let persistent_expiry = persistent_expiry::run(
         db.clone(),
         options.persistent_memory_expiry,
+        #[cfg(feature = "workflow-event-triggers")]
+        options.voice_session_expiry,
         metrics.clone(),
         stop.subscribe(),
     );
@@ -338,8 +369,12 @@ async fn serve_with_rate_policy(
     let app = App {
         db,
         shutdown: stop.clone(),
-        rate: Arc::default(),
-        tenant_request_limit,
+        rate: tenant_request_limit.map(|requests_per_window| {
+            Arc::new(TenantRateLimit {
+                windows: Mutex::default(),
+                requests_per_window,
+            })
+        }),
         signer,
         agent_models: agent::Models::from_env()?.map(Arc::new),
         metrics,
@@ -506,6 +541,8 @@ async fn http_command(State(app): State<App>, request: HttpRequest) -> Response 
         let reply = receive_http_command(&app, request, None, trace).await;
         return permit_trace.attach(reply.into_response());
     }
+    #[cfg(feature = "benchmark-native-trace")]
+    let (timing_origin, arrival) = (benchmark_timing_origin(), Instant::now());
     let received = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
@@ -542,6 +579,26 @@ async fn http_command(State(app): State<App>, request: HttpRequest) -> Response 
         reader.catalog_calls(),
         reader.catalog_refusals(),
     );
+    #[cfg(feature = "benchmark-fingerprint")]
+    let timing = format!(
+        "{timing}, fingerprint;dur={:.3}",
+        millis(reader.fingerprint_time())
+    );
+    #[cfg(feature = "benchmark-native-trace")]
+    let timing = {
+        let elapsed = |instant: Instant| instant.duration_since(timing_origin).as_nanos();
+        let mut timing = format!("{timing}, arrival_elapsed_ns;desc=\"{}\"", elapsed(arrival));
+        if let Some((enqueued, started)) = reader.single_write_span() {
+            use std::fmt::Write;
+            let _ = write!(
+                timing,
+                ", writer_enqueued_elapsed_ns;desc=\"{}\", writer_started_elapsed_ns;desc=\"{}\"",
+                elapsed(enqueued),
+                elapsed(started),
+            );
+        }
+        timing
+    };
     if let Ok(header) = HeaderValue::from_str(&timing) {
         reply.headers_mut().insert("server-timing", header);
     }
@@ -823,10 +880,10 @@ async fn execute(app: &App, tenant: &Tenant<'_>, request: Request) -> (StatusCod
         };
         return (status, Message::error(Some(request.request_id), code));
     }
-    if !app.admit(tenant.id()) {
+    if let Err(delay_ms) = app.admit_with_retry(tenant.id()) {
         return (
             StatusCode::TOO_MANY_REQUESTS,
-            Message::error(Some(request.request_id), "RATE_LIMITED"),
+            Message::rate_limited(request.request_id, delay_ms),
         );
     }
     if !cfg!(feature = "workflow-event-triggers")
@@ -837,8 +894,53 @@ async fn execute(app: &App, tenant: &Tenant<'_>, request: Request) -> (StatusCod
             Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
         );
     }
+    if !cfg!(all(
+        feature = "agent-task-checkpoints",
+        feature = "remote-durable-workflows"
+    )) && matches!(&request.command, Command::DurableWorkflow { request, .. }
+            if request.get("op").and_then(Value::as_str) == Some("task_checkpoint"))
+    {
+        return (
+            StatusCode::NOT_IMPLEMENTED,
+            Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
+        );
+    }
+    if !cfg!(all(
+        feature = "agent-inbox",
+        feature = "remote-durable-workflows"
+    )) && matches!(&request.command, Command::DurableWorkflow { request, .. }
+            if request.get("op").and_then(Value::as_str) == Some("agent_inbox"))
+    {
+        return (
+            StatusCode::NOT_IMPLEMENTED,
+            Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
+        );
+    }
+    if !cfg!(feature = "agent-tool-execution")
+        && matches!(&request.command, Command::DurableWorkflow { request, .. }
+            if request.get("op").and_then(Value::as_str) == Some("tool_execution"))
+    {
+        return (
+            StatusCode::NOT_IMPLEMENTED,
+            Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
+        );
+    }
+    if !cfg!(feature = "agent-declarative-execution")
+        && matches!(&request.command, Command::DurableWorkflow { request, .. }
+            if (request["op"] == "task_checkpoint"
+                && (request["request"]["op"] == "start_declared"
+                    || request["request"]["action"]["action"] == "advance_declared"))
+                || (request["op"] == "tool_execution" && request["request"]["op"] == "retire_page"))
+    {
+        return (
+            StatusCode::NOT_IMPLEMENTED,
+            Message::error(Some(request.request_id), "UNSUPPORTED_CAPABILITY"),
+        );
+    }
     if (!cfg!(feature = "relayql") && matches!(&request.command, Command::RelayQl { .. }))
         || (!cfg!(feature = "prepared-relayql") && is_prepared_relayql(&request.command))
+        || (!cfg!(feature = "unified-agent-context")
+            && matches!(&request.command, Command::UnifiedAgentContext { .. }))
     {
         return (
             StatusCode::NOT_IMPLEMENTED,
@@ -954,6 +1056,18 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
         #[cfg(feature = "graph")]
         Command::IntelligentContext { query } => {
             serde_json::to_value(tenant.intelligent_context(*query).await?)?
+        }
+        #[cfg(feature = "unified-agent-context")]
+        Command::UnifiedAgentContext { query } => {
+            // Keep checkpoint assembly and write state out of the shared
+            // dispatcher frame used by ordinary reads and agent tools.
+            serde_json::to_value(Box::pin(tenant.unified_agent_context(*query)).await?)?
+        }
+        #[cfg(not(feature = "unified-agent-context"))]
+        Command::UnifiedAgentContext { .. } => {
+            return Err(Error::Invalid(
+                "unified agent context is disabled in this build",
+            ));
         }
         #[cfg(feature = "graph")]
         Command::GraphTransact {
@@ -1072,6 +1186,18 @@ async fn dispatch(tenant: &Tenant<'_>, command: Command) -> relay_core::Result<V
             use relay_core::durable_jobs::JobRequest;
             let request: JobRequest = serde_json::from_value(request)?;
             match request {
+                #[cfg(feature = "agent-task-checkpoints")]
+                JobRequest::TaskCheckpoint { .. } => {
+                    serde_json::to_value(tenant.durable_job(collection, request).await?)?
+                }
+                #[cfg(feature = "agent-inbox")]
+                JobRequest::AgentInbox { .. } => {
+                    serde_json::to_value(tenant.durable_job(collection, request).await?)?
+                }
+                #[cfg(feature = "agent-tool-execution")]
+                JobRequest::ToolExecution { .. } => {
+                    serde_json::to_value(tenant.durable_job(collection, request).await?)?
+                }
                 #[cfg(feature = "workflow-runtime")]
                 JobRequest::WorkflowEnqueueObserved { .. } => {
                     serde_json::to_value(tenant.durable_job(collection, request).await?)?
@@ -1202,6 +1328,7 @@ fn operation_error(request_id: Option<String>, error: &Error) -> Message {
                 Error::GraphOverload(reason) => Some(*reason),
                 _ => None,
             },
+            retry_after_ms: None,
         },
     }
 }
@@ -1414,7 +1541,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                     Err(error) => {
                         voice.frames = None;
                         Message::SubscriptionError { version: VERSION, subscription_id: id,
-                            error: WireError { code: status(&error).1.into(), reason: None } }
+                            error: WireError { code: status(&error).1.into(), reason: None, retry_after_ms: None } }
                     }
                 }
             }
@@ -1429,7 +1556,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                             ephemeral = None;
                         }
                         Message::SubscriptionError {
-                            version: VERSION, subscription_id, error: WireError { code: status(&error).1.into(), reason: None }
+                            version: VERSION, subscription_id, error: WireError { code: status(&error).1.into(), reason: None, retry_after_ms: None }
                         }
                     }
                 }
@@ -1451,7 +1578,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                             Ok(Err(error)) => status(&error).1,
                             _ => "DEADLINE_EXCEEDED",
                         };
-                        Message::SubscriptionError { version: VERSION, subscription_id, error: WireError { code: code.into(), reason: None } }
+                        Message::SubscriptionError { version: VERSION, subscription_id, error: WireError { code: code.into(), reason: None, retry_after_ms: None } }
                     }
                 }
             }
@@ -1471,7 +1598,7 @@ async fn run_socket(app: &App, tenant: &Tenant<'_>, mut socket: WireSocket) {
                         subscription = None;
                         Message::SubscriptionError {
                             version: VERSION, subscription_id,
-                            error: WireError { code: status(&error).1.into(), reason: None },
+                            error: WireError { code: status(&error).1.into(), reason: None, retry_after_ms: None },
                         }
                     }
                 }
@@ -1574,8 +1701,8 @@ async fn socket_command(
     voice: &mut VoiceSubscriptions,
 ) -> Message {
     let id = request.request_id;
-    if !app.admit(tenant.id()) {
-        return Message::error(Some(id), "RATE_LIMITED");
+    if let Err(delay_ms) = app.admit_with_retry(tenant.id()) {
+        return Message::rate_limited(id, delay_ms);
     }
     let result = with_request_deadline(REQUEST_DEADLINE, async {
         match request.command {

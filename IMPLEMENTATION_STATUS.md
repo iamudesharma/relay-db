@@ -1,5 +1,169 @@
 # Implementation status
 
+## Parallel development · Iteration 28
+
+Native now reads directly into exclusive page payloads and allocates and
+copies copy-on-write pages outside the cache mutex. The sustained fixture
+reused 2,474,895 read payloads. The previous 1120–1130 s hotspot passed at
+24.708 ms. The 20-minute run offered 1,300 requests/s and recorded 90,145
+generator misses. Overall write p99 was 145.938 ms, and 62 of 120 windows
+missed 50 ms. The host and delivered load differed substantially from
+Iteration 27. All 32 sampled receipts replayed.
+[Trace, measured workload, and replay](docs/benchmarks/phase16-parallel-iteration28/README.md)
+
+## Parallel development · Iteration 27
+
+Background checkpoints now take bounded write turns within a Native
+shared WAL domain. The 20-minute unthrottled run at 1,300 requests/s
+reached 28.810 ms write p99, with five of 120 windows at or above 50 ms.
+The previous 1160–1170 s hotspot improved to 52.779 ms. The longest
+physical WAL sync was 46.458 ms, and background dirty-flush p99 fell to
+48.536 ms. All 32 sampled receipts replayed.
+[Burst trace, sustained run and replay](docs/benchmarks/phase16-parallel-iteration27/README.md)
+
+## Parallel development · Iteration 26
+
+Soft shared-WAL checkpoints now flush their captured dirty pages on the
+background worker. The 20-minute unthrottled run at 1,300 requests/s moved
+all 1,420 flushes and lowered committer preparation p99 from 46.353 ms to
+0.227 ms. Both previously targeted windows passed. Overall write p99
+rose to 34.390 ms and eleven of 120 windows missed 50 ms. A late burst
+included a 401.819 ms physical WAL sync and two worker flushes above two
+seconds. All 32 sampled receipts replayed.
+[Checkpoint trace, sustained run and receipt replay](docs/benchmarks/phase16-parallel-iteration26/README.md)
+
+## Parallel development · Iteration 25
+
+The Native coordinator can collect up to four shard submissions within
+the existing two-millisecond window when adaptive grouping is active
+with zero fixed dwell. The full unthrottled run at 1,300 requests/s used
+14.0% fewer WAL barriers and reached 30.637 ms write p99. Seven of 120
+ten-second windows reached 50 ms. The prior 740–750 s hotspot improved
+to 51.671 ms. A new series of physical WAL stalls drove the worst window
+to 205.404 ms. All 32 sampled receipts replayed.
+[Trace, sustained benchmark and receipt replay](docs/benchmarks/phase16-parallel-iteration25/README.md)
+
+## Parallel development · Iteration 24
+
+The 407.828 ms Native sync in Iteration 23 overlapped a macOS Software
+Update mount on the same APFS container. The host-controlled 20-minute
+unthrottled rerun used the same executable and reached 33.077 ms write
+p99 at 1,300 requests/s. Eight of 120 ten-second windows reached 50 ms.
+The longest physical sync was 55.259 ms and all 32 sampled receipts
+replayed.
+[Host correlation and every-window result](docs/benchmarks/phase16-parallel-iteration24/README.md)
+
+## Parallel development · Iteration 23
+
+The server leaves business request quotas to the application. A local
+probe verified one organization's 32 user partitions across four physical
+shards with zero rate refusals on both backends. Native's opt-in adaptive
+group commit now also considers estimated unbatched WAL demand. The
+20-minute unthrottled run at 1,300 requests/s reached 34.996 ms write p99,
+with 12 of 120 ten-second windows at or above 50 ms. All 32 sampled
+receipts replayed.
+[Tenant policy and Native benchmark](docs/benchmarks/phase16-parallel-iteration23/README.md)
+
+## Parallel development · Iteration 22
+
+Native sparse tracing accounts for long physical WAL syncs across a
+full capacity run. The shared background profile batches a larger soft
+WAL interval while preserving explicit hard caps. At 1,300 requests/s,
+the guarded 20-minute rerun reached 35.836 ms write p99, with 11 of 120
+ten-second windows at or above 50 ms and all 32 sampled receipts replayed.
+[WAL sync trace and sustained result](docs/benchmarks/phase16-parallel-iteration22/README.md)
+
+## Parallel development · Iteration 21
+
+Native checkpoint tracing isolated foreground dirty-page writes and
+measured queueing behind physical WAL sync. Extending the active adaptive
+singleton wait from one to two milliseconds reduced barrier count in the
+20-minute, 1,300 requests/s run with compact WAL and background
+checkpoints. Full-run write p99 reached 47.809 ms and 29 of 120 ten-second
+windows were at or above 50 ms. All 32 sampled receipts replayed.
+[Checkpoint trace and sustained rerun](docs/benchmarks/phase16-parallel-iteration21/README.md)
+
+## Parallel development · Iteration 20
+
+The opt-in Native background checkpoint profile sizes the dirty cache to
+the local checkpoint threshold and runs soft shared-WAL checkpoints'
+ordered barriers on a worker. At 1,300 requests/s it eliminated measured
+foreground pressure writeback and brought 20-minute write p99 from 89.724
+to 51.032 ms. The strict 50 ms gate remains open. All 32 sampled receipts
+replayed.
+[Writeback trace and sustained rerun](docs/benchmarks/phase16-parallel-iteration20/README.md)
+
+## Parallel development · Iteration 19
+
+Compact Native WAL with adaptive grouping reached 89.724 ms write p99 in
+a clock-qualified 20-minute run at 1,300 requests/s. It missed the 50 ms
+target in 100 of 120 ten-second windows. The largest bursts coincided
+with pressure writeback across shards and growing queues. All 32 sampled
+receipts replayed.
+[Sustained run and window traces](docs/benchmarks/phase16-parallel-iteration19/README.md)
+
+## Parallel development · Iteration 18
+
+Compact Native WAL reached 47.869 ms write p99 against 78.080 ms for
+reference WAL in one clock-qualified five-minute pair at 1,300 requests/s.
+Both arms used adaptive grouping and replayed all 32 sampled receipts.
+Compact met the aggregate 50 ms target and crossed it in three ten-second
+windows. Longer and dedicated-host qualification remains open.
+[Matched results and raw captures](docs/benchmarks/phase16-parallel-iteration18/README.md)
+
+## Parallel development · Iteration 17
+
+Benchmark traces identify foreground flushes of old dirty pages as the
+source of long Native pre-WAL writeback stalls. The experimental
+`native-bounded-writeback` feature reduces large flushes for fitting
+commits. It cut pre-WAL intervals of at least 5 ms by 80% across three
+local pairs, with higher HTTP p99. Each arm used adaptive WAL grouping.
+[Writeback evidence and recovery checks](docs/benchmarks/phase16-parallel-iteration17/README.md)
+
+## Parallel development · Iteration 16
+
+The Native capacity fixture aligns generator, server, and storage records
+on a shared monotonic clock. The opt-in adaptive shared-WAL policy now
+allows a bounded observation-relative wait at zero fixed dwell when
+physical sync pressure is high. All three local matched runs reduced
+barriers and write p99. The strict 50 ms target and sustained qualification
+remain open.
+[Native write trace and paired runs](docs/benchmarks/phase16-parallel-iteration16/README.md)
+
+## Parallel development · Iteration 15
+
+Native shared WAL appends for one known shard now validate and update just
+that shard's frontier. The update still occurs after successful sync. New
+shards and multi-frame groups preserve staged validation. The checkpoint
+reclamation fixture now waits for the automatic frontier before triggering
+the next rotation. Isolated allocations fell, while the paired HTTP tests
+recorded higher write tails in both candidate arms.
+[Verification and performance evidence](docs/benchmarks/phase16-parallel-iteration15/README.md) ·
+[Native development plan](docs/native/NEXT_ITERATIONS.md)
+
+## Parallel development · Iteration 14
+
+The opt-in declarative agent runtime reuses task checkpoints, registered tool
+execution and inbox delegation. Native WAL instrumentation and writer lane
+wait metrics expose the time spent in durable groups and selected queues.
+The iteration also extends the regression registry, verifies Native replay
+and derived-file recovery, and resumes the pinned HotpotQA corpus.
+[Implementation and local evidence](docs/benchmarks/phase16-parallel-iteration14/README.md)
+
+## Parallel development · Iteration 13
+
+Native producer-side document encoding, bounded writer background progress, durable tool execution and reference-based agent context checkpoints are experimental or opt-in. The existing SQLite WAL/FULL production profile applies. The regression and invariant registries cover the new contracts and record finite verification assumptions. [Implementation and local evidence](docs/benchmarks/phase16-parallel-iteration13/README.md)
+
+## Parallel development · Iteration 9
+
+The legacy Zipformer path now primes the recognizer before captured PCM and skips
+empty speech endpoints. The Voice Duplex reviewer uses the shard-local
+reviewed-transcript publication path. Policy metadata, scheduled fenced expiry,
+checkpoint continuation and exact numeric materialization reuse the existing
+memory, maintenance, workflow and query paths. Local verification evidence and
+remaining qualification are tracked per workstream.
+[Iteration 9 report](docs/benchmarks/phase16-parallel-iteration9/README.md)
+
 ## Phase 0 · Correctness contracts delivered
 
 The follow-up review is incorporated in
@@ -570,3 +734,52 @@ handles, typed materialized aggregates and opt-in workflow continuation.
 The application and storage defaults stay conservative. Haru asset
 availability, physical playback, sustained concurrency and production gates
 retain their own qualification. [Iteration 7 implementation and evidence](docs/benchmarks/phase16-parallel-iteration7/README.md)
+
+### Parallel development iteration 8
+
+Voice Duplex adds an experimental atomic session/ticket transaction, a
+compound live transition, correlated readiness diagnostics and browser
+playback scheduling and reconnect observations. RelayDB adds fenced
+voice lifecycle triggers, bounded incremental COUNT maintenance and an
+optional foreground-write-aware continuation guard. Experimental limits
+and promotion gates are recorded with the test and measurement scope.
+[Iteration 8 implementation and evidence](docs/benchmarks/phase16-parallel-iteration8/README.md)
+
+### Parallel development iteration 10
+
+The opt-in agent inbox uses shard-local task authorization and ordered,
+durable messages with bounded expiry sweeps. The Rust materialization API has
+an explicit adaptive strategy. Voice Duplex's opt-in generated summary
+checkpoints record transcript revisions and a pinned model revision, and
+review revalidates committed workflow state and current retained evidence.
+The controlled Native beta profile provides pinned local startup and archive
+recovery. The measurements and their remaining qualification limits are
+tracked by workstream. [Iteration 10 implementation and evidence](docs/benchmarks/phase16-parallel-iteration10/README.md)
+
+### Parallel development iteration 11
+
+Native compact WAL uses a bounded compressed output buffer and independent
+producer checksum preparation. Voice Duplex reserves control headroom in its
+existing output queue and fences obsolete queued media before socket writes.
+Optional context ranking and summary checkpoints keep existing evidence and
+eligibility checks. The agent inbox extends its transaction contract with
+notification waits, version-fenced acknowledgement and scheduled expiry.
+Both packaged engines completed four real five-minute sessions and passed
+the summary attachment and invalidation probes. The local Native
+write experiment retained its storage reduction and had mixed latency
+results. The historical voice output failure and dedicated qualification
+remain open. The verification checkpoint passed 242 default, 485
+all-feature, 169 Native-only and 23 standalone research tests, and 124
+Voice Duplex Rust tests.
+[Iteration 11 implementation and evidence](docs/benchmarks/phase16-parallel-iteration11/README.md)
+
+### Parallel development iteration 12
+
+The shard writer limits real-time selection while bulk is queued and keeps
+voice priority at batch boundaries. The phrase executor uses a direct
+adjacency check for two-token phrases. SQLite change retention shares its
+watermark lookup and count update. The opt-in unified-context API reuses
+existing committed storage and revalidates independently observed sources.
+Actual LFM requests on both backends attached task progress and committed
+tool outcomes after app and database restart, and omitted stale or
+cancelled context. [Iteration 12 implementation and evidence](docs/benchmarks/phase16-parallel-iteration12/README.md)

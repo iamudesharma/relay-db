@@ -7,14 +7,15 @@ const TOPIC: u8 = 2;
 const SCHEMA_VERSION: u32 = 2;
 
 #[derive(Clone, Copy)]
-#[repr(u8)]
 pub(super) enum Operation {
-    Insert = 1,
-    Update = 2,
-    Upsert = 3,
-    Delete = 4,
-    FinalizeTurn = 5,
-    WorkflowStatus = 6,
+    Insert,
+    Update,
+    Upsert,
+    Delete,
+    FinalizeTurn,
+    WorkflowStatus,
+    #[cfg(feature = "workflow-event-triggers")]
+    VoiceLifecycle(crate::VoiceLifecycleTransition),
 }
 
 impl Operation {
@@ -37,6 +38,21 @@ impl Operation {
             Self::Delete => "delete",
             Self::FinalizeTurn => "finalize_turn",
             Self::WorkflowStatus => crate::events::WORKFLOW_STATUS_OPERATION,
+            #[cfg(feature = "workflow-event-triggers")]
+            Self::VoiceLifecycle(transition) => transition.operation(),
+        }
+    }
+
+    fn compact_code(self) -> Option<u8> {
+        match self {
+            Self::Insert => Some(1),
+            Self::Update => Some(2),
+            Self::Upsert => Some(3),
+            Self::Delete => Some(4),
+            Self::FinalizeTurn => Some(5),
+            Self::WorkflowStatus => None,
+            #[cfg(feature = "workflow-event-triggers")]
+            Self::VoiceLifecycle(_) => None,
         }
     }
 }
@@ -60,13 +76,13 @@ impl Event<'_> {
         shard: ShardId,
         sequence: i64,
     ) -> Result<Vec<u8>> {
-        // Workflow progress stays in the existing JSON envelope so older
-        // readers can still decode it without a new compact format opcode.
-        if !compact || matches!(self.operation, Operation::WorkflowStatus) {
+        // Workflow progress and lifecycle events use the existing JSON
+        // envelope so earlier readers retain access to persisted events.
+        let Some(operation) = self.operation.compact_code().filter(|_| compact) else {
             return Ok(serde_json::to_vec(
                 &self.materialize(scope, shard, sequence),
             )?);
-        }
+        };
         let fields = [
             Some(self.collection),
             Some(self.record_id),
@@ -84,7 +100,7 @@ impl Event<'_> {
                 .sum::<usize>();
         let mut value = Vec::with_capacity(bytes);
         value.extend_from_slice(&V1);
-        value.extend_from_slice(&[self.operation as u8, flags]);
+        value.extend_from_slice(&[operation, flags]);
         value.extend_from_slice(&self.occurred_at_ms.to_le_bytes());
         value.extend_from_slice(self.event_id);
         value.extend_from_slice(self.transaction_id);

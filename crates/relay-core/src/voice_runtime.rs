@@ -103,6 +103,58 @@ pub struct ToolCall {
     pub result: Option<Value>,
 }
 
+/// Explicit system-authored transitions for a fenced database voice session.
+#[cfg(feature = "workflow-event-triggers")]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VoiceLifecycleTransition {
+    End,
+    Expire,
+    Cleanup,
+}
+
+#[cfg(feature = "workflow-event-triggers")]
+impl VoiceLifecycleTransition {
+    const ENDED: &str = "relaydb:voice:ended:v1";
+    const EXPIRED: &str = "relaydb:voice:expired:v1";
+    const ENDED_CLEAN: &str = "relaydb:voice:ended-clean:v1";
+    const EXPIRED_CLEAN: &str = "relaydb:voice:expired-clean:v1";
+
+    pub(crate) fn operation(self) -> &'static str {
+        match self {
+            Self::End => "voice_session_ended",
+            Self::Expire => "voice_session_expired",
+            Self::Cleanup => "voice_session_cleaned",
+        }
+    }
+
+    // Terminal rows cannot hold a provider lease. Reserve these non-hex values
+    // in the existing token field so backup and layout conversion retain the
+    // transition receipt without a format change. An exact replay is a no-op.
+    pub(crate) fn apply(
+        self,
+        marker: Option<&str>,
+        expires_at: u64,
+        now: u64,
+    ) -> Result<Option<&'static str>> {
+        if expires_at == 0 {
+            return match (self, marker) {
+                (Self::End, Some(Self::ENDED | Self::ENDED_CLEAN))
+                | (Self::Expire, Some(Self::EXPIRED | Self::EXPIRED_CLEAN))
+                | (Self::Cleanup, Some(Self::ENDED_CLEAN | Self::EXPIRED_CLEAN)) => Ok(None),
+                (Self::Cleanup, Some(Self::ENDED)) => Ok(Some(Self::ENDED_CLEAN)),
+                (Self::Cleanup, Some(Self::EXPIRED)) => Ok(Some(Self::EXPIRED_CLEAN)),
+                _ => Err(Error::Conflict),
+            };
+        }
+        match self {
+            Self::End if expires_at > now => Ok(Some(Self::ENDED)),
+            Self::Expire if expires_at <= now => Ok(Some(Self::EXPIRED)),
+            _ => Err(Error::Conflict),
+        }
+    }
+}
+
 #[derive(Deserialize, Serialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub enum VoiceAction {
@@ -175,6 +227,11 @@ pub enum VoiceAction {
         session_id: String,
         id: String,
     },
+    #[cfg(feature = "workflow-event-triggers")]
+    SessionLifecycle {
+        fence: SessionFence,
+        transition: VoiceLifecycleTransition,
+    },
 }
 
 #[derive(Deserialize, Serialize)]
@@ -186,6 +243,10 @@ pub enum VoiceResult {
     Context(VoiceContext),
     Tool(ToolCall),
     Applied,
+    #[cfg(feature = "workflow-event-triggers")]
+    Lifecycle {
+        changed: bool,
+    },
 }
 
 impl std::fmt::Debug for VoiceAction {
@@ -284,6 +345,8 @@ impl VoiceAction {
                     + json(result)?
             }
             Self::ToolRead { session_id, id } => session_id.capacity() + id.capacity(),
+            #[cfg(feature = "workflow-event-triggers")]
+            Self::SessionLifecycle { fence, .. } => fence.retained_bytes(),
         };
         Ok(size_of::<Self>() + owned)
     }
@@ -300,6 +363,8 @@ impl VoiceAction {
 
     pub(crate) fn session_id(&self) -> &str {
         match self {
+            #[cfg(feature = "workflow-event-triggers")]
+            Self::SessionLifecycle { fence, .. } => &fence.session_id,
             Self::Acquire { fence, .. }
             | Self::Release { fence, .. }
             | Self::PlaybackAck { fence, .. }
@@ -315,6 +380,49 @@ impl VoiceAction {
             | Self::ToolRead { session_id, .. } => session_id,
         }
     }
+}
+
+#[cfg(all(feature = "sqlite-backend", feature = "workflow-event-triggers"))]
+pub(crate) fn apply_lifecycle(
+    db: &Connection,
+    scope: &Scope,
+    fence: &SessionFence,
+    transition: VoiceLifecycleTransition,
+    expiry_grace: Option<u64>,
+) -> Result<Option<String>> {
+    let session =
+        voice::stored_session(db, scope, &fence.session_id).map_err(voice::stale_if_missing)?;
+    if session.fence != *fence {
+        return Err(Error::StaleFence);
+    }
+    let (marker, lease_expires_at): (Option<String>, i64) = db.query_row(
+        "SELECT lease_token,lease_expires_at FROM voice_sessions
+         WHERE tenant_id=?1 AND partition_id=?2 AND session_id=?3",
+        params![scope.tenant, scope.partition, fence.session_id],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    let now = unix_seconds()?;
+    if expiry_grace.is_some_and(|grace| {
+        !crate::database::voice_expiry::due(session.expires_at, lease_expires_at as u64, now, grace)
+    }) {
+        return Ok(None);
+    }
+    let Some(marker) = transition.apply(marker.as_deref(), session.expires_at, now)? else {
+        return Ok(None);
+    };
+    db.execute(
+        "UPDATE voice_sessions SET expires_at=0,lease_token=?4,lease_expires_at=0
+         WHERE tenant_id=?1 AND partition_id=?2 AND session_id=?3",
+        params![scope.tenant, scope.partition, fence.session_id, marker],
+    )?;
+    if transition == VoiceLifecycleTransition::Cleanup {
+        db.execute(
+            "DELETE FROM voice_snapshots WHERE tenant_id=?1 AND partition_id=?2 AND session_id=?3",
+            params![scope.tenant, scope.partition, fence.session_id],
+        )?;
+    }
+    bump(db, scope)?;
+    Ok(Some(session.conversation_id))
 }
 
 #[cfg(feature = "sqlite-backend")]
@@ -734,6 +842,12 @@ pub(crate) fn run(
     name(action.session_id())?;
     let mut cancel = None;
     let result = match action {
+        #[cfg(feature = "workflow-event-triggers")]
+        VoiceAction::SessionLifecycle { .. } => {
+            return Err(Error::Invalid(
+                "voice lifecycle requires the durable outbox",
+            ));
+        }
         VoiceAction::Acquire {
             mut fence,
             previous,

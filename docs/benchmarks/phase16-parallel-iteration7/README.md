@@ -5,7 +5,7 @@ SQLite WAL/FULL remains the production default. Native, prepared query handles, 
 | Track | Change | Qualification boundary |
 | --- | --- | --- |
 | A · Haru | The existing provider uses continuous local audio and exposes assistant transcript fragments. Existing capability negotiation disables dynamic context, tools, recording and provider resume. | The configured Haru-4B Q4_K weights and speech.cpp library were absent, so real overlapping Haru audio remains unqualified. [Local preflight](haru/preflight.json) · [Provider contract](https://github.com/iamudesharma/voice-duplex/blob/main/docs/HARU.md) |
-| B · Playback | The local cascade binds TTS text to complete emitted PCM segments, validates response and generation, and seals confirmed prefixes through existing fenced RelayDB voice actions. | Client acknowledgements establish accounted playback. Acoustic playback and sub-segment word alignment retain separate requirements. |
+| B · Playback | The local cascade binds TTS text to complete emitted PCM segments, validates response and generation, and seals confirmed prefixes through existing fenced RelayDB voice actions. | Both backends recovered the confirmed prefix after restart. Acoustic playback and sub-segment word alignment retain separate requirements. [Voice results](voice/README.md) |
 | C · Readiness | Classified the explicit retry tail at RelayDB's pre-execution tenant admission boundary. The adapter now records the refused operation or scope-discovery stage without request data. The launcher records its real exit in its own trap. | The configured real-model slot remains one. Wider model concurrency and the device-level target stay open. |
 | D · Post-call | User transcript proposals require bounded fields and an exact quotation tied to a current source revision. Duplicate and conflicting proposals can be reported without changing authoritative facts. | Explicit approval and revalidation still govern publication. Local model extraction can yield no accepted proposal. |
 | E · Workflow | Optional continuation repeats one handler after committed batched progress, with one allowance for an empty cursor wrap. | The existing periodic recovery remains active. Adaptive policy or cross-shard batching needs stronger evidence. |
@@ -23,7 +23,7 @@ The aligned conversation coordinate includes the authenticated tenant and princi
 
 ## Readiness-tail attribution
 
-The archived one-second warnings occurred in the concurrent mock fixtures. They follow an explicit `RATE_LIMITED` admission response and the adapter waits exactly 1,000 ms before its one retry. The RelayDB default admits 100 commands per tenant in each one-second window before executing admitted commands. The revised trace reproduced this refusal during the rehearsal and identified `transact` and `voice_advance`. These are command-level observations across the mock fixture. Their timing does not assign every warning to an individual session's readiness. [Historical voice outcomes](../phase16-parallel-iteration6/voice/README.md) · [Rehearsal trace](voice/rehearsal/sqlite/concurrent_mock_sessions_are_isolated.log) · [Admission source](../../../crates/relay-server/src/lib.rs)
+The archived one-second warnings occurred in the concurrent mock fixtures. They follow an explicit `RATE_LIMITED` admission response and the adapter waits exactly 1,000 ms before its one retry. The RelayDB default admits 100 commands per tenant in each one-second window before executing admitted commands. The revised trace reproduced this refusal and identified `transact`, `voice_advance`, `get` and `list`. These are command-level observations across the mock fixture. Their timing does not assign every warning to an individual session's readiness. [Historical voice outcomes](../phase16-parallel-iteration6/voice/README.md) · [Final diagnostic](voice/README.md) · [Admission source](../../../crates/relay-server/src/lib.rs)
 
 ## Reproduction
 
@@ -51,6 +51,14 @@ for variant in off-1 on-1 on-2 off-2; do
     "/tmp/relaydb-i7-workflow/$variant" --rounds 1
 done
 ```
+
+## Measured database diagnostics
+
+- Native workflow continuation completed and recovered all 64 jobs and 64 status events across four matched runs. The median observed terminal time fell from 3.285–3.291 s to 0.295–0.540 s. Median first progress moved from 23–25 ms to 30 ms. The first continuation arm's foreground GET p95 was 13.21 ms, versus 1.37 and 2.50 ms in the two controls. Each arm used four physical scopes and just one observed diamond per scope, so continuation stays opt-in. [Four-run accounting](workflow/README.md)
+- Prepared RelayQL returned the same result and plan in all 80 pairs per statement shape and backend. Median request bodies fell from 252 to 186 bytes for the compact query and from 529 to 301 bytes for the eight-predicate query. End-to-end p95 improved in three arms and worsened in the eight-predicate SQLite arm. [Paired query timings](../phase16-iteration7-prepared-query/README.md)
+- Materialized grouped counts matched live results in all 30 measured pairs per engine over 1,024 rows. SQLite live and stored p95 were 4.578 and 0.425 ms. Native live and stored p95 were 5.798 and 0.257 ms. Full refresh cost 6.101 and 17.403 ms respectively. [Raw materialization results](../phase16-iteration7-materialized/README.md)
+- Across 96 independent uniform 10,000 × 768 holdouts, the experimental persisted proximity graph scored 0.3542 Recall@10 with 16.338 ms p95. Fixed IVF scored 0.3948 with 3.020 ms p95. The existing IVF policy remains opt-in and the experiment has no runtime routing integration. [ANN comparisons, bounds and recovery](../phase16-iteration7-ann/README.md)
+- Each five-second capacity arm offered 24,000 requests with an identical schedule. Generator-only had 149 pre-dispatch misses. Keep-alive had zero misses and one drain completion. A fresh TCP connection per request produced 5,845 scheduling misses and 2,264 failed connection opens. Every arm had zero driver queue drops. These shared-host diagnostics cannot by themselves attribute the fresh-open errors to a specific socket limit. [Capacity accounting](../phase16-iteration7-capacity/README.md)
 
 ## Production gates
 

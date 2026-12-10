@@ -139,6 +139,12 @@ struct GroupAppend {
     framing: Duration,
     append: Duration,
     sync: Duration,
+    #[cfg(feature = "benchmark-trace")]
+    framing_started: Instant,
+    #[cfg(feature = "benchmark-trace")]
+    append_started: Instant,
+    #[cfg(feature = "benchmark-trace")]
+    sync_started: Instant,
 }
 
 impl SharedWal {
@@ -289,19 +295,37 @@ impl SharedWal {
         if entries.len() == 0 || entries.len() > MAX_GROUP {
             return Err(Error::Unsupported("shared WAL group size is outside 1–128"));
         }
-        let mut next = self.last.clone();
+        // A singleton with a known frontier can update it in place after sync.
+        // Stage new shards before I/O, and stage batches that may advance the
+        // same shard more than once.
+        let singleton = if entries.len() == 1 {
+            let entry = entries.clone().next().expect("one frame");
+            self.last
+                .get(&entry.shard)
+                .map(|&previous| (entry.shard, entry.sequence, previous))
+        } else {
+            None
+        };
+        let mut next = singleton.is_none().then(|| self.last.clone());
         let mut total = 0;
         for entry in entries.clone() {
             if entry.bytes.is_empty() || entry.bytes.len() > MAX_BYTES {
                 return Err(Error::Unsupported("invalid shared WAL payload size"));
             }
-            advance(&mut next, entry.shard, entry.sequence)?;
+            if let Some(next) = &mut next {
+                advance(next, entry.shard, entry.sequence)?;
+            }
             total += HEADER + entry.bytes.len() as u64;
+        }
+        if let Some((_, sequence, previous)) = singleton {
+            validate_sequence(previous, sequence)?;
         }
         if total > max_group_bytes as u64 || self.offset + total > MAX_LOG {
             return Err(Error::Overloaded);
         }
         let began = Instant::now();
+        #[cfg(feature = "benchmark-trace")]
+        let framing_started = began;
         buffer.clear();
         buffer
             .try_reserve_exact(total as usize)
@@ -325,34 +349,53 @@ impl SharedWal {
         }
         let framing = began.elapsed();
         let began = Instant::now();
+        #[cfg(feature = "benchmark-trace")]
+        let append_started = began;
         if let Err(error) = self.file.write_at(self.offset, buffer) {
             self.poisoned = true;
             return Err(error.into());
         }
         let append = began.elapsed();
         let began = Instant::now();
+        #[cfg(feature = "benchmark-trace")]
+        let sync_started = began;
         if let Err(error) = self.file.sync_all() {
             self.poisoned = true;
             return Err(error.into());
         }
         let sync = began.elapsed();
-        self.last = next;
+        if let Some((shard, sequence, _)) = singleton {
+            *self.last.get_mut(&shard).expect("known shard frontier") = sequence;
+        } else {
+            self.last = next.expect("staged group frontiers");
+        }
         self.offset += total;
         Ok(GroupAppend {
             offsets,
             framing,
             append,
             sync,
+            #[cfg(feature = "benchmark-trace")]
+            framing_started,
+            #[cfg(feature = "benchmark-trace")]
+            append_started,
+            #[cfg(feature = "benchmark-trace")]
+            sync_started,
         })
     }
 }
 
 fn advance(frontiers: &mut BTreeMap<u32, u64>, shard: u32, sequence: u64) -> Result<()> {
     let previous = frontiers.entry(shard).or_default();
+    validate_sequence(*previous, sequence)?;
+    *previous = sequence;
+    Ok(())
+}
+
+fn validate_sequence(previous: u64, sequence: u64) -> Result<()> {
     if previous.checked_add(1) != Some(sequence) {
         return Err(Error::Corrupt("noncontiguous shared WAL shard sequence"));
     }
-    *previous = sequence;
     Ok(())
 }
 

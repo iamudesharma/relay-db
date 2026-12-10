@@ -1,0 +1,323 @@
+--- a/crates/relay-core/src/worker.rs
++++ b/crates/relay-core/src/worker.rs
+@@ -17,7 +17,6 @@
+ };
+ 
+ type Job<T> = Box<dyn FnOnce(&mut T) + Send>;
+-type SlotResult<'a, T> = std::result::Result<mpsc::Permit<'a, Job<T>>, mpsc::error::SendError<()>>;
+ 
+ /// How long an operation may wait for a worker slot before the queue reports
+ /// overload. This absorbs short bursts while keeping admission bounded.
+@@ -185,7 +184,7 @@
+ 
+ pub(crate) struct Worker<T> {
+     sender: Option<mpsc::Sender<Job<T>>>,
+-    thread: Option<JoinHandle<()>>,
++    threads: Vec<JoinHandle<()>>,
+     kind: WorkerKind,
+ }
+ 
+@@ -222,6 +221,38 @@
+         Self::spawn(name, resource, capacity, WorkerKind::Reader)
+     }
+ 
++    #[cfg(any(feature = "native-storage", test))]
++    pub fn start_reader_pool(
++        name: String,
++        readers: Vec<T>,
++        slots_per_reader: usize,
++    ) -> Result<Self> {
++        use std::sync::Mutex;
++
++        let (sender, receiver) = mpsc::channel::<Job<T>>(slots_per_reader * readers.len());
++        let receiver = Arc::new(Mutex::new(receiver));
++        let mut pool = Self {
++            sender: Some(sender),
++            threads: Vec::with_capacity(readers.len()),
++            kind: WorkerKind::Reader,
++        };
++        for (index, mut resource) in readers.into_iter().enumerate() {
++            let receiver = Arc::clone(&receiver);
++            let thread = thread::Builder::new()
++                .name(format!("{name}-{index}"))
++                .spawn(move || {
++                    loop {
++                        // Release the queue lock before executing the job.
++                        let job = receiver.lock().expect("reader queue lock").blocking_recv();
++                        let Some(job) = job else { break };
++                        job(&mut resource);
++                    }
++                })?;
++            pool.threads.push(thread);
++        }
++        Ok(pool)
++    }
++
+     fn spawn(name: String, mut resource: T, capacity: usize, kind: WorkerKind) -> Result<Self> {
+         let (sender, mut receiver) = mpsc::channel::<Job<T>>(capacity);
+         let thread = thread::Builder::new().name(name).spawn(move || {
+@@ -232,7 +263,7 @@
+ 
+         Ok(Self {
+             sender: Some(sender),
+-            thread: Some(thread),
++            threads: vec![thread],
+             kind,
+         })
+     }
+@@ -249,67 +280,19 @@
+         &self,
+         work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+     ) -> Result<R> {
+-        self.call_with_kind(false, self.sender().reserve(), work)
+-            .await
++        self.call_with_kind(false, work).await
+     }
+ 
+     pub async fn call_mutation<R: Send + 'static>(
+         &self,
+         work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+     ) -> Result<R> {
+-        self.call_with_kind(true, self.sender().reserve(), work)
+-            .await
++        self.call_with_kind(true, work).await
+     }
+ 
+-    #[cfg(any(feature = "native-storage", test))]
+-    pub async fn call_on_available_reader<R: Send + 'static>(
++    async fn call_with_kind<R: Send + 'static>(
+         &self,
+-        readers: &[Self],
+-        work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+-    ) -> Result<R> {
+-        debug_assert!(self.kind == WorkerKind::Reader);
+-        self.call_with_kind(false, self.reserve_on_reader(readers), work)
+-            .await
+-    }
+-
+-    #[cfg(any(feature = "native-storage", test))]
+-    async fn reserve_on_reader<'a>(&'a self, readers: &'a [Self]) -> SlotResult<'a, T> {
+-        use std::{future::poll_fn, ptr, task::Poll};
+-
+-        let ordered = || std::iter::once(self).chain(readers.iter().filter(|r| !ptr::eq(*r, self)));
+-        if let Some(slot) = ordered().find_map(|reader| reader.sender().try_reserve().ok()) {
+-            return Ok(slot);
+-        }
+-
+-        // All the mailboxes were full or closed. Wait for any slot within
+-        // the caller's single queue timeout. Returning drops the other waits.
+-        let mut waiting: Vec<_> = ordered()
+-            .map(|reader| Some(Box::pin(reader.sender().reserve())))
+-            .collect();
+-        poll_fn(|cx| {
+-            let mut open = false;
+-            for wait in &mut waiting {
+-                if let Some(slot) = wait {
+-                    match slot.as_mut().poll(cx) {
+-                        Poll::Ready(Ok(slot)) => return Poll::Ready(Ok(slot)),
+-                        Poll::Ready(Err(_)) => *wait = None,
+-                        Poll::Pending => open = true,
+-                    }
+-                }
+-            }
+-            if open {
+-                Poll::Pending
+-            } else {
+-                Poll::Ready(Err(mpsc::error::SendError(())))
+-            }
+-        })
+-        .await
+-    }
+-
+-    async fn call_with_kind<'a, R: Send + 'static>(
+-        &'a self,
+         mutation: bool,
+-        reservation: impl Future<Output = SlotResult<'a, T>>,
+         work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+     ) -> Result<R> {
+         let (send, receive) = oneshot::channel();
+@@ -331,7 +314,7 @@
+             })
+             .ok()
+             .flatten();
+-        let permit = match tokio::time::timeout(QUEUE_WAIT, reservation).await {
++        let permit = match tokio::time::timeout(QUEUE_WAIT, self.sender().reserve()).await {
+             Ok(result) => result.map_err(|_| Error::WorkerStopped)?,
+             Err(_) => {
+                 if let Some(span) = &span {
+@@ -395,7 +378,7 @@
+ impl<T> Drop for Worker<T> {
+     fn drop(&mut self) {
+         drop(self.sender.take());
+-        if let Some(thread) = self.thread.take() {
++        for thread in self.threads.drain(..) {
+             let _ = thread.join();
+         }
+     }
+@@ -407,51 +390,57 @@
+     use std::sync::Arc;
+ 
+     #[tokio::test]
+-    async fn reader_admission_uses_a_peer_that_frees_its_slot() {
+-        let readers = [
+-            Worker::start_reader("first-reader".into(), 1, 1).unwrap(),
+-            Worker::start_reader("second-reader".into(), 2, 1).unwrap(),
+-        ];
+-        let primary = &readers[0];
+-        let peer = &readers[1];
+-        let primary_slot = primary.sender().try_reserve().unwrap();
+-        let peer_slot = peer.sender().try_reserve().unwrap();
+-
+-        // The original single-mailbox wait refuses the read even when its
+-        // peer becomes idle while there is still time to admit the read.
+-        let mut single = std::pin::pin!(primary.call(|worker| Ok(*worker)));
++    async fn one_pending_native_read_leaves_a_slot_for_another_read() {
++        let pool = Worker::start_reader_pool("readers".into(), vec![1, 2], 1).unwrap();
++        let first_slot = pool.sender().try_reserve().unwrap();
++        let second_slot = pool.sender().try_reserve().unwrap();
++        let mut pending = Box::pin(pool.call(|worker| Ok(*worker)));
+         std::future::poll_fn(|cx| {
+-            assert!(single.as_mut().poll(cx).is_pending());
++            assert!(pending.as_mut().poll(cx).is_pending());
+             std::task::Poll::Ready(())
+         })
+         .await;
+-        drop(peer_slot);
+-        assert!(matches!(single.await, Err(Error::Overloaded)));
+ 
+-        let peer_slot = peer.sender().try_reserve().unwrap();
+-        let mut pooled =
+-            std::pin::pin!(primary.call_on_available_reader(&readers, |worker| Ok(*worker)));
+-        std::future::poll_fn(|cx| {
+-            assert!(pooled.as_mut().poll(cx).is_pending());
+-            std::task::Poll::Ready(())
+-        })
+-        .await;
+-        drop(peer_slot);
+-        assert_eq!(pooled.await.unwrap(), 2);
+-        assert_eq!(primary.capacity(), 0);
+-
+-        let peer_slot = peer.sender().try_reserve().unwrap();
+         let timing = RequestReadTiming::default();
+-        let saturated = timing
+-            .measure(primary.call_on_available_reader(&readers, |worker| Ok(*worker)))
+-            .await;
++        let saturated = timing.measure(pool.call(|worker| Ok(*worker))).await;
+         assert!(matches!(saturated, Err(Error::Overloaded)));
+         assert_eq!(timing.refusals(), 1);
+-        drop(peer_slot);
+-        drop(primary_slot);
++        drop((first_slot, second_slot));
++
++        // A paused request holds one grant. A second request can still enter.
++        assert_eq!(pool.capacity(), 1);
++        assert!(matches!(pool.call(|worker| Ok(*worker)).await, Ok(1 | 2)));
++        drop(pending);
++        assert_eq!(pool.capacity(), 2);
+     }
+ 
+     #[tokio::test]
++    async fn shared_queue_dispatches_while_one_reader_is_busy() {
++        let pool = Arc::new(Worker::start_reader_pool("readers".into(), vec![1, 2], 1).unwrap());
++        let (started, ready) = oneshot::channel();
++        let (release, hold) = std::sync::mpsc::channel();
++        let first = tokio::spawn({
++            let pool = Arc::clone(&pool);
++            async move {
++                pool.call(move |worker| {
++                    started.send(*worker).unwrap();
++                    hold.recv().unwrap();
++                    Ok(())
++                })
++                .await
++            }
++        });
++        let active = ready.await.unwrap();
++        let second =
++            tokio::time::timeout(Duration::from_secs(1), pool.call(|worker| Ok(*worker))).await;
++        release.send(()).unwrap();
++        first.await.unwrap().unwrap();
++        assert_ne!(second.unwrap().unwrap(), active);
++
++        assert_eq!(pool.capacity(), 2);
++    }
++
++    #[tokio::test]
+     async fn queued_cancelled_reads_release_work_while_catalog_mutations_still_run() {
+         for read_only in [false, true] {
+             let worker = Arc::new(
+--- a/crates/relay-core/src/database.rs
++++ b/crates/relay-core/src/database.rs
+@@ -370,11 +370,33 @@
+         )?;
+         let memory_reader =
+             Worker::start_reader(format!("relaydb-{id}-memory"), open_reader()?, 1)?;
+-        let readers = (0..options.readers_per_shard)
+-            .map(|index| {
+-                Worker::start_reader(format!("relaydb-{id}-reader-{index}"), open_reader()?, 2)
+-            })
+-            .collect::<Result<_>>()?;
++        let slots_per_reader = 2;
++        let separate_readers = || {
++            (0..options.readers_per_shard)
++                .map(|index| {
++                    Worker::start_reader(
++                        format!("relaydb-{id}-reader-{index}"),
++                        open_reader()?,
++                        slots_per_reader,
++                    )
++                })
++                .collect::<Result<Vec<_>>>()
++        };
++        #[cfg(feature = "native-storage")]
++        let readers = if native.is_some() && options.readers_per_shard > 1 {
++            let resources = (0..options.readers_per_shard)
++                .map(|_| open_reader())
++                .collect::<Result<_>>()?;
++            vec![Worker::start_reader_pool(
++                format!("relaydb-{id}-reader"),
++                resources,
++                slots_per_reader,
++            )?]
++        } else {
++            separate_readers()?
++        };
++        #[cfg(not(feature = "native-storage"))]
++        let readers = separate_readers()?;
+         Ok(Self {
+             writer,
+             write_bytes,
+@@ -401,6 +423,9 @@
+     }
+ 
+     fn reader(&self) -> &Worker<Box<dyn ShardReader>> {
++        if let [reader] = self.readers.as_slice() {
++            return reader;
++        }
+         let start = self.next_reader.fetch_add(1, Ordering::Relaxed) % self.readers.len();
+         (0..self.readers.len())
+             .map(|offset| &self.readers[(start + offset) % self.readers.len()])
+@@ -1831,17 +1856,12 @@
+         validate_name(&collection)?;
+         validate_name(&id)?;
+         let scope = self.scope.clone();
+-        let shard = self.lease().await?;
+-        let reader = shard.reader();
+-        let read = move |reader: &mut Box<dyn ShardReader>| reader.get(&scope, &collection, &id);
+-        #[cfg(feature = "native-storage")]
+-        if self.db.native_storage && shard.readers.len() > 1 {
+-            return reader
+-                .call_on_available_reader(&shard.readers, read)
+-                .await
+-                .map(crate::storage::ReadReply::take);
+-        }
+-        reader.call(read).await.map(crate::storage::ReadReply::take)
++        self.lease()
++            .await?
++            .reader()
++            .call(move |reader| reader.get(&scope, &collection, &id))
++            .await
++            .map(crate::storage::ReadReply::take)
+     }
+ 
+     /// Diagnostic point read through the authenticated native reader worker.

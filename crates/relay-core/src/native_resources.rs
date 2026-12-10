@@ -118,7 +118,7 @@ pub(crate) fn retained_mutation(mutation: &Mutation) -> Result<usize> {
 
 #[cfg(feature = "native-storage")]
 pub(crate) fn transaction_charges(retained: usize, payload: usize, idempotent: bool) -> [usize; 2] {
-    // Fingerprinting materializes the canonically ordered JSON representation.
+    // Preserve the v1 admission envelope while bounding canonicalization scratch.
     let canonical = if idempotent {
         retained
             .saturating_add(payload.saturating_mul(4))

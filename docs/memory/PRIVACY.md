@@ -7,8 +7,17 @@ Every operation resolves the authenticated tenant, logical partition, scope and 
 | `user` and `application` | A supplied reference identifies the input. Its truth and the identity of its author remain application responsibilities. |
 | `knowledge` | The exact source version must be the currently published version in an authorized GraphRAG collection. Deleted or superseded versions stop grounding existing memory immediately. |
 | `conversation` | The exact session generation and turn epoch must resolve to an authorized finalized turn. Partial transcripts and audio are outside this path. |
+| `reviewed_transcript` | The exact Voice Duplex user transcript and candidate artifact must remain accessible and the owning terminal session must still carry recording consent. Publication also checks the committed candidate workflow job. |
 
 Stored memory text is untrusted content. A verified source reference establishes the referenced record's identity and availability. The application assesses the claim itself and can retrieve authorized source text through the source's own API.
+
+## Reviewed transcript publication
+
+Voice Duplex requires human confirmation before issuing the existing `persistent_memory` write with a `reviewed_transcript` source. The source includes the session, principal, configured voice agent, transcript and artifact IDs and revisions, and proposal ID. The caller must have writer access to the destination and read access to the Voice Duplex source collections. The private collection name binds the authenticated tenant, source principal, and configured voice agent. The existing private scope also binds the authenticated database agent identity.
+
+RelayDB verifies the exact finalized user quotation and the selected proposal's category, key, classification and polarity. It independently checks the completed candidate workflow's artifact ID, version and canonical body digest. The memory and its receipt commit within the same tenant partition as the four source version checks. SQLite checks revisions inside its write transaction. Native attaches the source versions as existing conditional batch expectations. An intervening edit or deletion aborts publication without changing the source or creating a second memory. A retry with the original mutation identity can recover an acknowledged version. The reviewer credential is checked before entering the shard write. Catalog credential revocation and a started shard write have separate transaction boundaries.
+
+Every later lookup revalidates the consented session and the retained transcript and artifact revisions. Source loss or consent withdrawal makes the memory unavailable for current and historical retrieval. The completed workflow job is evidence for initial publication, and its terminal retention does not revoke an already-reviewed transcript. Set the memory's retention deadline to the Voice Duplex source policy deadline. Forget removes the live payload and history using the ordinary memory operation. Previously completed backups preserve the source and retention policy at their snapshot. Publication requires a build with durable workflow support.
 
 Protected namespaces are accessible through the dedicated memory API. Ordinary event replay contains public mutations. Local database administration and authorized backups have underlying storage authority. Shared scope is explicit and stays within the authenticated tenant partition.
 

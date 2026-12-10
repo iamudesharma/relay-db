@@ -950,6 +950,68 @@ async fn code(client: &mut Client) -> String {
 }
 
 #[tokio::test]
+async fn normal_http_and_websocket_commands_have_no_tenant_rate_quota() {
+    let directory = tempfile::tempdir().unwrap();
+    let db = Arc::new(
+        Database::open(Options::new(directory.path()))
+            .await
+            .unwrap(),
+    );
+    db.provision_tenant("burst".into()).await.unwrap();
+    let reader = db
+        .issue_credential(
+            "burst".into(),
+            "default".into(),
+            Role::Reader,
+            Some("messages".into()),
+            600,
+        )
+        .await
+        .unwrap();
+    let running = Running::start(db.clone()).await;
+    let request = |collection, id| {
+        json!({"version":1,"request_id":id,"command":{
+            "op":"get","collection":collection,"id":"missing"
+        }})
+    };
+    let mut socket = Client::connect(running.address, &reader.api_key)
+        .await
+        .unwrap();
+    for i in 0..64 {
+        let (status, body) = http(
+            running.address,
+            Some(&reader.api_key),
+            request("messages", format!("http-{i}")),
+        )
+        .await;
+        assert_eq!(status, 200, "{body:?}");
+        assert_eq!(body["result"], Value::Null);
+        socket
+            .send(
+                format!("websocket-{i}"),
+                Command::Get {
+                    collection: "messages".into(),
+                    id: "missing".into(),
+                },
+            )
+            .await
+            .unwrap();
+        assert_eq!(response(&mut socket).await, Value::Null);
+    }
+    let (status, body) = http(
+        running.address,
+        Some(&reader.api_key),
+        request("private", "forbidden".into()),
+    )
+    .await;
+    assert_eq!(status, 403);
+    assert_eq!(body["error"]["code"], "FORBIDDEN");
+    drop(socket);
+    running.stop().await;
+    Arc::try_unwrap(db).ok().unwrap().close().await.unwrap();
+}
+
+#[tokio::test]
 async fn jwt_roles_revocation_and_single_use_resume_survive_restart() {
     let directory = tempfile::tempdir().unwrap();
     let options = Options::new(directory.path());

@@ -115,8 +115,7 @@ Each socket holds one reactive registration. Snapshot requests are limited to
 carry at most 32 events per page. The sender holds one unacknowledged snapshot
 or event page. Registering a snapshot uses the existing document-read permit.
 Ongoing delivery uses the existing ordered, retention-bounded replay and
-reader admission. Normal connection caps, rate limits and socket write limits
-also apply.
+reader admission. Connection caps and socket write limits also apply.
 
 After applying the snapshot or page, persist its resume token and send
 `reactive_acknowledge` with `subscription_id` and `resume_token`. Repeating an

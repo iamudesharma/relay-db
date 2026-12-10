@@ -1,0 +1,30 @@
+{
+  "source": "full-20m-stream/focus-kernel.txt",
+  "benchmark_start_active_ns": 386298096553333,
+  "thread_id_hex": "ce67f0",
+  "first_slow_write": {
+    "request": 54565,
+    "outcome": "OK",
+    "offer_to_response_us": 70699,
+    "offer_to_issue_us": 12890,
+    "issue_to_worker_start_us": 7528,
+    "worker_start_to_response_us": 50281,
+    "scheduled_offer_active_ns": 386340069629333,
+    "issue_active_ns": 386340082519333,
+    "worker_start_active_ns": 386340090047333,
+    "completion_active_ns": 386340140328333
+  },
+  "off_cpu_elapsed_ns": 11796208,
+  "raw_rows": [
+    {
+      "relative_ns": 41972951625,
+      "active_ns": 386340069504958,
+      "row": "9272161668119                          12.2              MACH_STKHANDOFF                      5                a968a6           1f               25               ce67f0             4(AP-P) Python(48815)"
+    },
+    {
+      "relative_ns": 41984747833,
+      "active_ns": 386340081301166,
+      "row": "9272161951228                       11796.2              MACH_DISPATCH                        a96790           100000           1                2b               ce67f0             7(AP-P) Python(48815)"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 #![cfg(feature = "workflow-event-triggers")]
 
 use relay_core::{
-    Database, Document, Error, EventFilter, Mutation, Options, Role, Tenant, VoiceTurn,
+    Database, Document, Error, EventFilter, Mutation, Options, Role, Tenant, VoiceAction,
+    VoiceLifecycleTransition, VoiceResult, VoiceTurn,
     durable_jobs::{
         JobRequest, JobResponse, WORKFLOW_STATUS_TOPIC, WorkflowCursor, WorkflowState,
         WorkflowTickOptions, WorkflowTrigger, WorkflowTriggerControl, WorkflowTriggerEvent,
@@ -24,6 +25,10 @@ fn backends() -> impl Iterator<Item = bool> {
 fn options(path: &std::path::Path, native: bool) -> Options {
     let mut options = Options::new(path);
     options.native_storage = native;
+    #[cfg(feature = "native-storage")]
+    if native {
+        options.native_compact_events = true;
+    }
     #[cfg(feature = "native-shared-wal")]
     if native {
         options.native_durability = relay_core::NativeDurability::Global;
@@ -424,6 +429,293 @@ async fn terminal_and_voice_events_accept_system_markers_and_do_not_recurse() {
         );
         db.close().await.unwrap();
     }
+}
+
+#[tokio::test]
+async fn fenced_lifecycle_replays_durably_and_rejects_document_impersonation() {
+    use VoiceLifecycleTransition::{Cleanup, End, Expire};
+
+    for native in backends() {
+        let root = tempdir().unwrap();
+        let options = options(root.path(), native);
+        let db = Database::open(options.clone()).await.unwrap();
+        let (_, key) = db.provision_tenant("lifecycle".into()).await.unwrap();
+        let (_, other_key) = db.provision_tenant("neighbor".into()).await.unwrap();
+        let owner = db.authenticate(&key).await.unwrap();
+        let other = db.authenticate(&other_key).await.unwrap();
+        let reader = db
+            .issue_credential(
+                "lifecycle".into(),
+                "default".into(),
+                Role::Reader,
+                Some("voice".into()),
+                600,
+            )
+            .await
+            .unwrap();
+        let reader = db.authenticate(&reader.api_key).await.unwrap();
+        let ended = owner
+            .open_voice_session("ended".into(), "conversation".into(), 120)
+            .await
+            .unwrap();
+        let ended_action = |transition| VoiceAction::SessionLifecycle {
+            fence: ended.fence.clone(),
+            transition,
+        };
+        let mut cancellation = owner.voice_cancellation(ended.fence.clone()).await.unwrap();
+        owner
+            .voice_action(VoiceAction::SnapshotPut {
+                fence: ended.fence.clone(),
+                lease: None,
+                expected_version: None,
+                value: json!({"fixture": true}),
+            })
+            .await
+            .unwrap();
+        let start = owner.event_head().await.unwrap();
+        let mut triggers = Vec::new();
+        for (name, event) in [
+            (
+                "ended",
+                WorkflowTriggerEvent::SessionEnded {
+                    session_id: Some("ended".into()),
+                },
+            ),
+            (
+                "expired",
+                WorkflowTriggerEvent::SessionExpired {
+                    session_id: Some("expired".into()),
+                },
+            ),
+            (
+                "cleaned",
+                WorkflowTriggerEvent::SessionCleanup {
+                    session_id: Some("ended".into()),
+                },
+            ),
+        ] {
+            triggers.push(
+                owner
+                    .workflow_trigger("voice", registration(name, event))
+                    .await
+                    .unwrap(),
+            );
+        }
+        owner
+            .transact(vec![Mutation::Insert {
+                collection: "voice".into(),
+                document: Document {
+                    id: "ended".into(),
+                    body: json!({"operation":"voice_session_ended", "topic":"voice_session_ended"}),
+                },
+            }])
+            .await
+            .unwrap();
+        assert_eq!(drive(&owner, "voice", 4).await, 0);
+        assert!(matches!(
+            reader.voice_action(ended_action(End)).await,
+            Err(Error::Forbidden)
+        ));
+        assert!(matches!(
+            other.voice_action(ended_action(End)).await,
+            Err(Error::StaleFence)
+        ));
+        for transition in [Expire, Cleanup] {
+            assert!(matches!(
+                owner.voice_action(ended_action(transition)).await,
+                Err(Error::Conflict)
+            ));
+        }
+        let (first, second) = tokio::join!(
+            owner.voice_action(ended_action(End)),
+            owner.voice_action(ended_action(End))
+        );
+        let mut changed = 0;
+        for result in [first.unwrap(), second.unwrap()] {
+            let VoiceResult::Lifecycle { changed: emitted } = result else {
+                panic!("expected voice lifecycle result");
+            };
+            changed += u32::from(emitted);
+        }
+        assert_eq!(changed, 1);
+        tokio::time::timeout(std::time::Duration::from_secs(1), cancellation.cancelled())
+            .await
+            .unwrap();
+        assert!(matches!(
+            owner.voice_session("ended".into()).await,
+            Err(Error::NotFound)
+        ));
+        assert!(matches!(
+            owner.voice_action(ended_action(Cleanup)).await.unwrap(),
+            VoiceResult::Lifecycle { changed: true }
+        ));
+        assert!(matches!(
+            owner
+                .voice_action(VoiceAction::SnapshotRead {
+                    session_id: "ended".into()
+                })
+                .await
+                .unwrap(),
+            VoiceResult::Snapshot(None)
+        ));
+
+        let expired = owner
+            .open_voice_session("expired".into(), "conversation".into(), 1)
+            .await
+            .unwrap();
+        let expired_action = || VoiceAction::SessionLifecycle {
+            fence: expired.fence.clone(),
+            transition: Expire,
+        };
+        tokio::time::sleep(std::time::Duration::from_millis(1100)).await;
+        assert!(matches!(
+            owner.voice_action(expired_action()).await.unwrap(),
+            VoiceResult::Lifecycle { changed: true }
+        ));
+        // Simulate a discarded client acknowledgement before scheduling any
+        // callbacks. The committed lifecycle receipt and feed survive reopen.
+        db.close().await.unwrap();
+        let db = Database::open(options).await.unwrap();
+        let owner = db.authenticate(&key).await.unwrap();
+        for action in [expired_action(), ended_action(End), ended_action(Cleanup)] {
+            assert!(matches!(
+                owner.voice_action(action).await.unwrap(),
+                VoiceResult::Lifecycle { changed: false }
+            ));
+        }
+        let page = owner
+            .read_events(
+                Some(start),
+                EventFilter {
+                    collection: Some("voice".into()),
+                    ..EventFilter::default()
+                },
+                8,
+            )
+            .await
+            .unwrap();
+        assert_eq!(
+            page.events
+                .iter()
+                .map(|event| event.operation.as_str())
+                .collect::<Vec<_>>(),
+            [
+                "insert",
+                "voice_session_ended",
+                "voice_session_cleaned",
+                "voice_session_expired"
+            ]
+        );
+        assert_eq!(drive(&owner, "voice", 16).await, 3);
+        let mut workflow_ids = std::collections::BTreeSet::new();
+        for trigger in triggers {
+            assert!(
+                workflow_ids.insert(
+                    inspect(&owner, "voice", &trigger.id)
+                        .await
+                        .last_workflow_id
+                        .unwrap()
+                )
+            );
+        }
+        assert_eq!(drive(&owner, "voice", 6).await, 0);
+        let replacement = owner
+            .open_voice_session("ended".into(), "conversation".into(), 120)
+            .await
+            .unwrap();
+        assert_ne!(replacement.fence.generation, ended.fence.generation);
+        assert!(matches!(
+            owner.voice_action(ended_action(Cleanup)).await,
+            Err(Error::StaleFence)
+        ));
+        db.purge_tenant("lifecycle".into()).await.unwrap();
+        assert!(matches!(
+            owner.voice_action(ended_action(End)).await,
+            Err(Error::Unauthorized)
+        ));
+        let other = db.authenticate(&other_key).await.unwrap();
+        assert_eq!(other.event_head().await.unwrap().sequence, 0);
+        db.close().await.unwrap();
+    }
+}
+
+#[cfg(all(feature = "sqlite-backend", feature = "native-storage"))]
+#[tokio::test]
+async fn terminal_voice_receipts_and_outbox_survive_layout_conversion() {
+    let root = tempdir().unwrap();
+    let mut db = Database::open(options(&root.path().join("sqlite"), false))
+        .await
+        .unwrap();
+    let (_, key) = db
+        .provision_tenant("voice-conversion".into())
+        .await
+        .unwrap();
+    let owner = db.authenticate(&key).await.unwrap();
+    let session = owner
+        .open_voice_session("call".into(), "conversation".into(), 120)
+        .await
+        .unwrap();
+    let turn = VoiceTurn {
+        transcript: "retained turn".into(),
+        generated: "fixture".into(),
+    };
+    owner
+        .commit_voice_turn(session.fence.clone(), turn.clone())
+        .await
+        .unwrap();
+    let action = |transition| VoiceAction::SessionLifecycle {
+        fence: session.fence.clone(),
+        transition,
+    };
+    for transition in [
+        VoiceLifecycleTransition::End,
+        VoiceLifecycleTransition::Cleanup,
+    ] {
+        assert!(matches!(
+            owner.voice_action(action(transition)).await.unwrap(),
+            VoiceResult::Lifecycle { changed: true }
+        ));
+    }
+
+    for native in [true, false] {
+        let archive = root.path().join(format!("archive-{native}"));
+        db.backup(archive.clone()).await.unwrap();
+        let destination = options(&root.path().join(format!("converted-{native}")), native);
+        Database::convert_storage_backup(archive, destination.clone())
+            .await
+            .unwrap();
+        db = Database::open(destination).await.unwrap();
+        let owner = db.authenticate(&key).await.unwrap();
+        for transition in [
+            VoiceLifecycleTransition::End,
+            VoiceLifecycleTransition::Cleanup,
+        ] {
+            assert!(matches!(
+                owner.voice_action(action(transition)).await.unwrap(),
+                VoiceResult::Lifecycle { changed: false }
+            ));
+        }
+        assert_eq!(
+            owner.voice_turn(session.fence.clone()).await.unwrap(),
+            Some(turn.clone())
+        );
+        let page = owner
+            .read_events(None, EventFilter::default(), 8)
+            .await
+            .unwrap();
+        assert_eq!(
+            page.events
+                .iter()
+                .map(|event| event.operation.as_str())
+                .collect::<Vec<_>>(),
+            [
+                "finalize_turn",
+                "voice_session_ended",
+                "voice_session_cleaned"
+            ]
+        );
+    }
+    db.close().await.unwrap();
 }
 
 #[tokio::test]

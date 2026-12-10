@@ -200,8 +200,7 @@ pub(super) fn build<S: CatalogRead>(
     file.write_all(&header)?;
     file.sync_all()?;
     drop(file);
-    ctl.check()?;
-    fs::rename(&cleanup.0, &published)?;
+    cleanup.publish_checked(&published, || ctl.check())?;
     remove_file(&overlay)?;
     sync_dir(&dir)?;
     let file = File::open(published)?;

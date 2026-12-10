@@ -114,9 +114,9 @@ async def finalized_source(client, topic, session, transcript):
     return {"kind": "conversation", "fence": fence}
 
 
-async def seed_cases(client):
+async def seed_cases(client, cases=HOLDOUTS):
     labels = {}
-    for pos, (topic, _query, earlier, revised, exclusion) in enumerate(HOLDOUTS):
+    for pos, (topic, _query, earlier, revised, exclusion) in enumerate(cases):
         previous_source = await finalized_source(client, topic, "first-review", earlier)
         current_source = await finalized_source(client, topic, "followup", revised)
         prior = memory_input(topic, earlier, f"{topic}-session-01", axis(pos), source=previous_source)

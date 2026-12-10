@@ -235,12 +235,47 @@ fn bm25(freq: usize, idf: f64, norm: f64) -> f64 {
 }
 
 fn has_phrase(positions: &[&[u16]], order: &[usize]) -> bool {
-    positions[order[0]].iter().any(|&start| {
-        order.iter().enumerate().skip(1).all(|(offset, i)| {
-            start
-                .checked_add(offset as u16)
-                .is_some_and(|next| positions[*i].binary_search(&next).is_ok())
-        })
+    match order {
+        [_] => return true,
+        &[first, second] => {
+            let start = positions[first];
+            let end = positions[second];
+            if first == second {
+                return start
+                    .windows(2)
+                    .any(|pair| pair[0].checked_add(1) == Some(pair[1]));
+            }
+            return if start.len() <= end.len() {
+                start.iter().any(|&pos| {
+                    pos.checked_add(1)
+                        .is_some_and(|next| end.binary_search(&next).is_ok())
+                })
+            } else {
+                end.iter().any(|&pos| {
+                    pos.checked_sub(1)
+                        .is_some_and(|prev| start.binary_search(&prev).is_ok())
+                })
+            };
+        }
+        _ => {}
+    }
+    let (anchor_offset, &anchor) = order
+        .iter()
+        .enumerate()
+        .min_by_key(|&(_, &term)| positions[term].len())
+        .expect("phrase has at least one term");
+    // A match starting at s has its anchor at s + anchor_offset.
+    positions[anchor].iter().any(|&position| {
+        position
+            .checked_sub(anchor_offset as u16)
+            .is_some_and(|start| {
+                order.iter().enumerate().all(|(offset, &term)| {
+                    offset == anchor_offset
+                        || start
+                            .checked_add(offset as u16)
+                            .is_some_and(|next| positions[term].binary_search(&next).is_ok())
+                })
+            })
     })
 }
 

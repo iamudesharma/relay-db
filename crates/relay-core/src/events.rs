@@ -7,7 +7,9 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 #[cfg(feature = "sqlite-backend")]
-use crate::{Error, Mutation, storage::Scope};
+use crate::Mutation;
+#[cfg(any(feature = "sqlite-backend", feature = "native-storage"))]
+use crate::{Error, storage::Scope};
 use crate::{Result, ShardId};
 
 #[cfg(feature = "sqlite-backend")]
@@ -89,6 +91,43 @@ pub struct StreamCursor {
     pub sequence: i64,
 }
 
+#[cfg(any(feature = "sqlite-backend", feature = "native-storage"))]
+mod replay_gate;
+
+#[cfg(any(feature = "sqlite-backend", feature = "native-storage"))]
+impl StreamCursor {
+    pub(crate) fn replay_start<N: Copy + Default + Ord + TryFrom<i64>>(
+        &self,
+        after: Option<&Self>,
+        floor: N,
+        head: N,
+    ) -> Result<N> {
+        let after = after.map(|after| {
+            (
+                after.sequence,
+                after.shard_id == self.shard_id
+                    && after.generation == self.generation
+                    && after.stream_id == self.stream_id,
+            )
+        });
+        replay_gate::start(after, floor, head).ok_or(Error::ResyncRequired)
+    }
+}
+
+#[cfg(any(feature = "sqlite-backend", feature = "native-storage"))]
+pub(crate) fn stream_identity(scope: &Scope, generation: &str, fence: Option<&[u8]>) -> String {
+    let mut digest = Sha256::new();
+    digest.update(generation.as_bytes());
+    digest.update(scope.tenant.as_bytes());
+    digest.update([0]);
+    digest.update(scope.partition.as_bytes());
+    if let Some(fence) = fence {
+        digest.update([0]);
+        digest.update(fence);
+    }
+    hex::encode(digest.finalize())
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct EventFilter {
@@ -101,6 +140,21 @@ pub struct EventFilter {
 impl EventFilter {
     pub fn fingerprint(&self) -> Result<String> {
         Ok(hex::encode(Sha256::digest(serde_json::to_vec(self)?)))
+    }
+
+    #[cfg(any(feature = "sqlite-backend", feature = "native-storage"))]
+    pub(crate) fn matches_event(&self, event: &ChangeEvent) -> bool {
+        [
+            (self.collection.as_deref(), Some(event.collection.as_str())),
+            (self.record_id.as_deref(), Some(event.record_id.as_str())),
+            (
+                self.conversation_id.as_deref(),
+                event.conversation_id.as_deref(),
+            ),
+            (self.topic.as_deref(), event.topic.as_deref()),
+        ]
+        .into_iter()
+        .all(|(filter, value)| filter.is_none_or(|filter| Some(filter) == value))
     }
 }
 
@@ -194,22 +248,7 @@ impl ChangeRing {
                         && event.sequence <= head
                         && event.tenant_id == scope.tenant
                         && event.partition_id == scope.partition
-                        && filter
-                            .collection
-                            .as_ref()
-                            .is_none_or(|value| *value == event.collection)
-                        && filter
-                            .record_id
-                            .as_ref()
-                            .is_none_or(|value| *value == event.record_id)
-                        && filter
-                            .conversation_id
-                            .as_ref()
-                            .is_none_or(|value| Some(value) == event.conversation_id.as_ref())
-                        && filter
-                            .topic
-                            .as_ref()
-                            .is_none_or(|value| Some(value) == event.topic.as_ref())
+                        && filter.matches_event(event)
                 })
                 .take((limit + 1) as usize)
                 .cloned()
@@ -303,6 +342,18 @@ pub(crate) fn record_turn(
     fence: &crate::SessionFence,
     conversation_id: String,
 ) -> Result<Vec<ChangeEvent>> {
+    record_voice(db, shard, scope, fence, conversation_id, "finalize_turn")
+}
+
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn record_voice(
+    db: &Connection,
+    shard: ShardId,
+    scope: &Scope,
+    fence: &crate::SessionFence,
+    conversation_id: String,
+    operation: &'static str,
+) -> Result<Vec<ChangeEvent>> {
     record_events(
         db,
         shard,
@@ -310,7 +361,7 @@ pub(crate) fn record_turn(
         std::iter::once((
             "voice",
             fence.session_id.as_str(),
-            "finalize_turn",
+            operation,
             Labels {
                 conversation_id: Some(conversation_id),
                 topic: Some(fence.event_topic()),
@@ -379,19 +430,7 @@ fn record_events<'a>(
         .query_row(params![scope.tenant, scope.partition], |row| row.get(0))
         .optional()?
         .unwrap_or(RETAINED_EVENTS);
-    let (current_floor, retained): (i64, i64) = db
-        .prepare_cached(
-            "SELECT w.floor, coalesce(r.retained, 0)
-             FROM change_watermarks w
-             LEFT JOIN change_retention r
-               ON r.tenant_id=w.tenant_id AND r.partition_id=w.partition_id
-             WHERE w.tenant_id=?1 AND w.partition_id=?2",
-        )?
-        .query_row(params![scope.tenant, scope.partition], |row| {
-            Ok((row.get(0)?, row.get(1)?))
-        })
-        .optional()?
-        .unwrap_or((0, 0));
+    let (current_floor, retained) = retention_state(db, scope)?.unwrap_or_default();
     let (floor, retained) = prune_oldest(
         db,
         scope,
@@ -405,12 +444,34 @@ fn record_events<'a>(
          SET head=excluded.head, floor=max(floor, excluded.floor)",
     )?
     .execute(params![scope.tenant, scope.partition, head, floor])?;
+    save_retained_count(db, scope, retained)?;
+    Ok(events)
+}
+
+#[cfg(feature = "sqlite-backend")]
+fn retention_state(db: &Connection, scope: &Scope) -> Result<Option<(i64, i64)>> {
+    Ok(db
+        .prepare_cached(
+            "SELECT w.floor, coalesce(r.retained, 0)
+             FROM change_watermarks w
+             LEFT JOIN change_retention r
+               ON r.tenant_id=w.tenant_id AND r.partition_id=w.partition_id
+             WHERE w.tenant_id=?1 AND w.partition_id=?2",
+        )?
+        .query_row(params![scope.tenant, scope.partition], |row| {
+            Ok((row.get(0)?, row.get(1)?))
+        })
+        .optional()?)
+}
+
+#[cfg(feature = "sqlite-backend")]
+fn save_retained_count(db: &Connection, scope: &Scope, retained: i64) -> Result<()> {
     db.prepare_cached(
         "INSERT INTO change_retention VALUES (?1, ?2, ?3)
          ON CONFLICT(tenant_id, partition_id) DO UPDATE SET retained=excluded.retained",
     )?
     .execute(params![scope.tenant, scope.partition, retained])?;
-    Ok(events)
+    Ok(())
 }
 
 /// Delete the oldest events until at most `keep` remain. `retained` is the
@@ -457,30 +518,14 @@ pub(crate) fn set_retention(db: &Connection, scope: &Scope, count: u32) -> Resul
          ON CONFLICT(tenant_id, partition_id) DO UPDATE SET max_events=excluded.max_events",
         params![scope.tenant, scope.partition, count],
     )?;
-    let watermark: Option<(i64, i64)> = db
-        .prepare_cached(
-            "SELECT w.floor, coalesce(r.retained, 0)
-             FROM change_watermarks w
-             LEFT JOIN change_retention r
-               ON r.tenant_id=w.tenant_id AND r.partition_id=w.partition_id
-             WHERE w.tenant_id=?1 AND w.partition_id=?2",
-        )?
-        .query_row(params![scope.tenant, scope.partition], |row| {
-            Ok((row.get(0)?, row.get(1)?))
-        })
-        .optional()?;
-    if let Some((floor, retained)) = watermark {
+    if let Some((floor, retained)) = retention_state(db, scope)? {
         let (floor, retained) = prune_oldest(db, scope, floor, retained, i64::from(count))?;
         db.prepare_cached(
             "UPDATE change_watermarks SET floor=max(floor, ?3)
              WHERE tenant_id=?1 AND partition_id=?2",
         )?
         .execute(params![scope.tenant, scope.partition, floor])?;
-        db.prepare_cached(
-            "INSERT INTO change_retention VALUES (?1, ?2, ?3)
-             ON CONFLICT(tenant_id, partition_id) DO UPDATE SET retained=excluded.retained",
-        )?
-        .execute(params![scope.tenant, scope.partition, retained])?;
+        save_retained_count(db, scope, retained)?;
     }
     Ok(())
 }
@@ -512,19 +557,15 @@ pub(crate) fn position(db: &Connection, scope: &Scope) -> Result<(StreamCursor, 
         },
     )?;
     let (head, floor) = (head.unwrap_or_default(), floor.unwrap_or_default());
-    let mut digest = Sha256::new();
-    digest.update(generation.as_bytes());
-    digest.update(scope.tenant.as_bytes());
-    digest.update([0]);
-    digest.update(scope.partition.as_bytes());
-    if let Some(partition_generation) = partition_generation {
-        digest.update([0]);
-        digest.update(partition_generation.as_bytes());
-    }
+    let stream_id = stream_identity(
+        scope,
+        &generation,
+        partition_generation.as_deref().map(str::as_bytes),
+    );
     let cursor = StreamCursor {
         shard_id,
         generation,
-        stream_id: hex::encode(digest.finalize()),
+        stream_id,
         sequence: head,
     };
     Ok((cursor, floor))
@@ -551,20 +592,7 @@ pub(crate) fn replay(
             has_more: false,
         });
     }
-    let sequence = if let Some(after) = after {
-        if after.shard_id != cursor.shard_id
-            || after.generation != cursor.generation
-            || after.stream_id != cursor.stream_id
-            || !(floor..=head).contains(&after.sequence)
-        {
-            return Err(Error::ResyncRequired);
-        }
-        after.sequence
-    } else if floor == 0 {
-        0
-    } else {
-        return Err(Error::ResyncRequired);
-    };
+    let sequence = cursor.replay_start(after, floor, head)?;
     let mut events = if let Some(events) = ring.read(scope, sequence, head, filter, limit) {
         events
     } else {

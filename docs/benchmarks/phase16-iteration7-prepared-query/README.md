@@ -13,7 +13,7 @@ The disposable network fixture exercises point and range bindings, repeated stat
 | Native-only server | The prepared fixture passed. The normal runtime dependency tree excludes SQLite crates. |
 | Compatibility and static checks | The Iteration 6 direct network fixture, existing typed covering and join tests, and focused strict Clippy passed. |
 
-The initial focused build exposed an incorrect credential field name in the fixture. The corrected fixture and both backend profiles passed. The first integrated all-feature build identified two test-only application initializers that lacked the prepared registry. Both now initialize it alongside their other feature-gated services. [Initial focused capture](dual-build.log) · [Focused outcomes](status.txt) · [Integrated first attempt](../phase16-parallel-iteration7/verification/workspace/tests-all-features.log)
+The initial focused build exposed an incorrect credential field name in the fixture. The corrected fixture and both backend profiles passed. The first integrated all-feature build identified two test-only application initializers that lacked the prepared registry. The integrated all-feature rerun passed after both fixes. [Initial focused capture](dual-build.log) · [Focused outcomes](status.txt) · [Integrated first attempt](../phase16-parallel-iteration7/verification/workspace/tests-all-features.log) · [Integrated rerun](../phase16-parallel-iteration7/verification/workspace-all-features-retry/tests-all-features.log)
 
 ```sh
 export CARGO_INCREMENTAL=0 CARGO_TARGET_DIR="$PWD/target/phase16-iteration3-tests"
@@ -35,9 +35,20 @@ cargo tree --locked --offline -p relay-server --no-default-features \
   --features prepared-relayql,native-shared-wal -e normal
 ```
 
-## Local transport measurement design
+## Local transport measurement
 
 One authenticated persistent HTTP connection runs 80 direct/prepared pairs for each statement shape. Alternating pair order keeps the same binds, JSON data, execution budget and backend within a pair. Each arm requires identical complete result values and plan diagnostics. The benchmark separates initial registration. It measures request body bytes and application-observed round trip, including response reads. The prepared arm checks its schema stamp and plans normally on every execution. This boundary includes more than parser time.
+
+All 320 pairs returned identical results and plans on the shared Apple M1 Pro host. Both arms used the frozen dual-backend release with one shard. Native used the shared WAL profile. All request sizes below are JSON body bytes. Registration and query timings use microseconds.
+
+| Backend and shape | Direct / prepared body bytes | Direct / prepared median | Direct / prepared p95 | Registration |
+| --- | ---: | ---: | ---: | ---: |
+| SQLite WAL/FULL, compact | 252 / 186 | 253.94 / 267.67 | 445.50 / 412.88 | 552.21 |
+| SQLite WAL/FULL, eight predicates | 529 / 301 | 554.90 / 558.96 | 716.08 / 778.42 | 215.54 |
+| Native shared WAL, compact | 252 / 186 | 216.29 / 222.25 | 500.79 / 317.13 | 378.58 |
+| Native shared WAL, eight predicates | 529 / 301 | 183.17 / 183.81 | 512.17 / 501.63 | 211.08 |
+
+Prepared execution reduced body bytes by 26% and 43% across the two shapes. Median round trips were similar or slightly higher. The largest p95 improvement was the Native compact fixture, and SQLite's eight-predicate p95 increased. These single-run timings establish no repeatable latency advantage. The host five-minute load ranged from 27.16 to 25.53 with approximately 6.8 GiB of swap occupied. The server still validates scope and reuses the ordinary query engine per request. [SQLite summary](sqlite/summary.json) · [SQLite request observations](sqlite/observations.jsonl) · [Native summary](native/summary.json) · [Native request observations](native/observations.jsonl) · [Host before](host-before.log) · [Host after](host-after.log) · [Frozen executable](measurement-executable.sha256) · [Source fingerprints](source.sha256)
 
 ```sh
 binary=target/phase16-iteration7-release/release/relaydb

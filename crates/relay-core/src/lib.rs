@@ -38,6 +38,7 @@ pub mod retrieval_vector;
 #[cfg(feature = "sqlite-backend")]
 mod sqlite;
 mod storage;
+mod transaction_fingerprint;
 #[path = "retrieval_vector/quantized.rs"]
 mod vector_quantized;
 mod voice;
@@ -66,6 +67,8 @@ pub use database::native_tenant::IndexScan;
 pub use database::persistent_memory;
 #[cfg(feature = "reactive-subscriptions")]
 pub use database::reactive_documents;
+#[cfg(feature = "workflow-event-triggers")]
+pub use database::voice_expiry::VoiceExpiryPage;
 pub use database::{Database, Options, Tenant};
 pub use ephemeral::{EphemeralSubscription, EphemeralValue};
 pub use events::{
@@ -105,11 +108,16 @@ pub use permit_timing::{
     PermitAction, PermitEvent, PermitPoolKind, PermitSnapshot, PermitStage, PermitStageEvent,
     PermitTiming, PermitWork,
 };
+#[cfg(all(feature = "benchmark-write-trace", feature = "native-storage"))]
+#[doc(hidden)]
+pub use relay_storage_native::benchmark_trace as native_benchmark_trace;
 pub use request_deadline::with_request_deadline;
 pub use voice::{
     SessionFence, VoiceCancellation, VoiceFrame, VoiceFrameData, VoiceFrameReceiver, VoiceSession,
     VoiceTurn,
 };
+#[cfg(feature = "workflow-event-triggers")]
+pub use voice_runtime::VoiceLifecycleTransition;
 pub use voice_runtime::{
     AlignmentPoint, ToolCall, VoiceAction, VoiceContext, VoiceContextTurn, VoiceLease, VoiceMemory,
     VoicePlayback, VoiceResult, VoiceSnapshot,

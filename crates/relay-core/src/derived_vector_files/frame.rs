@@ -55,11 +55,59 @@ pub(crate) fn binding(root: &Path, scope: &[u8; 32]) -> [u8; 32] {
 }
 
 pub(crate) struct Staging(pub(crate) PathBuf);
+
+impl Staging {
+    /// The caller has already synchronized and closed the staged file.
+    pub(crate) fn publish_checked(
+        &self,
+        target: &Path,
+        check: impl FnOnce() -> Result<()>,
+    ) -> Result<()> {
+        check()?;
+        Ok(fs::rename(&self.0, target)?)
+    }
+}
+
 impl Drop for Staging {
     fn drop(&mut self) {
         // An unsuccessful build never publishes or replaces the prior snapshot.
         let _ = fs::remove_file(&self.0);
     }
+}
+
+#[cfg(test)]
+#[test]
+fn final_publication_fence_keeps_the_previous_derived_generation() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let target = directory.path().join("published");
+    let pending = directory.path().join("staged");
+    fs::write(&target, b"old")?;
+    for approved in [false, true] {
+        let staging = Staging(pending.clone());
+        let mut file = create_private(&pending)?;
+        file.write_all(b"new")?;
+        file.sync_all()?;
+        drop(file);
+        let result = staging.publish_checked(&target, || {
+            assert_eq!(fs::read(&target)?, b"old");
+            assert_eq!(fs::read(&pending)?, b"new");
+            if approved {
+                Ok(())
+            } else {
+                Err(Error::Forbidden)
+            }
+        });
+        drop(staging);
+        assert!(!pending.exists());
+        if approved {
+            result?;
+            assert_eq!(fs::read(&target)?, b"new");
+        } else {
+            assert!(matches!(result, Err(Error::Forbidden)));
+            assert_eq!(fs::read(&target)?, b"old");
+        }
+    }
+    Ok(())
 }
 
 pub(crate) fn budget(

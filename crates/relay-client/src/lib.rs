@@ -48,6 +48,12 @@ impl From<tungstenite::Error> for Error {
 }
 
 pub use relay_core::document_query;
+#[cfg(feature = "unified-agent-context")]
+pub use relay_core::graph_memory::unified::{
+    SourceUnavailable, UnifiedAgentContext, UnifiedAgentContextQuery, UnifiedDocumentRevision,
+    UnifiedSource, UnifiedSummary, UnifiedTaskSelector, UnifiedToolResult, UnifiedToolSelector,
+    UnifiedVoiceSelector, UnifiedWorkflowStatus,
+};
 #[cfg(feature = "graph")]
 pub use relay_core::graph_memory::{
     GraphMemoryAnchor, GraphMemoryContext, GraphMemoryLink, GraphMemoryQuery, IntelligentContext,
@@ -61,6 +67,11 @@ pub use relay_core::persistent_memory::{
 };
 #[cfg(feature = "graph")]
 pub use relay_core::retrieval::{SearchDefinition, SearchQuery, SearchRequest, SearchResult};
+#[cfg(feature = "agent-context-checkpoints")]
+pub use relay_core::{
+    durable_jobs::{ContextCheckpoint, ContextCheckpointRequest},
+    graph_memory::unified::{ContextLedgerResult, ContextLedgerSelector},
+};
 
 pub struct Client {
     socket: WebSocketStream<MaybeTlsStream<TcpStream>>,
@@ -93,6 +104,22 @@ impl Client {
         self.send(
             request_id,
             Command::IntelligentContext {
+                query: Box::new(query),
+            },
+        )
+        .await
+    }
+
+    /// Send a bounded context request under the authenticated partition grant.
+    #[cfg(feature = "unified-agent-context")]
+    pub async fn send_unified_agent_context(
+        &mut self,
+        request_id: impl Into<String>,
+        query: UnifiedAgentContextQuery,
+    ) -> Result<(), Error> {
+        self.send(
+            request_id,
+            Command::UnifiedAgentContext {
                 query: Box::new(query),
             },
         )

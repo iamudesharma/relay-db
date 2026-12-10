@@ -7,6 +7,10 @@ Expired sessions reject writes. Restart rotates the generation and retains
 completed turns. If the current epoch was already finalized, restart moves
 to the next epoch.
 
+Operators can opt into a bounded automatic expiry sweep for selected tenant
+partitions. Each terminal transition rechecks the stored fence and deadline
+and emits the durable `voice_session_expired` event. [Expiry configuration](WORKFLOW_EVENT_TRIGGERS.md#optional-expiry-discovery)
+
 A fence contains a session ID, generation and epoch. Carry it through ASR,
 LLM and TTS work. The shard writer checks it in the same transaction as a
 final turn. A repeated interruption request ID returns the same result
@@ -19,6 +23,11 @@ Uncommitted work that has lost the permit rolls back. If a durable
 interruption is rejected under overload, retry its original request ID.
 
 ## Ownership, adapters and media
+
+The [controlled Native beta](VOICE_NATIVE_BETA.md) provides a local, pinned
+Voice Duplex and RelayDB profile with authenticated readiness, disposable
+smoke verification, and verified Native archive restore. The integration
+uses the existing media and persistence boundaries.
 
 Open the session and call the `acquire` voice action to claim an exclusive
 5–60 second provider lease, capped by the session expiry. The action returns
@@ -78,6 +87,25 @@ The requested budget counts UTF-8 text bytes as an approximation for model
 input size. The response reports included bytes and truncation. It includes
 up to 32 turns and eight memory matches. Provider inference and embedding
 generation remain outside the database.
+
+### Generated conversation summaries in Voice Duplex
+
+An opted-in local cascade can attach one previously generated summary by
+passing its artifact ID in session metadata as `relaydb_summary_checkpoint`.
+Set `VOICE_DUPLEX_RELAYDB_SUMMARY_PROMPT=1` and enable the existing post-call
+summary checkpoint workflow. Both the origin and receiving session must
+authorize recording, and the artifact belongs to the same tenant and
+principal. The app sends it in the separate `unverified_generated_summary`
+prompt field alongside current authoritative memories and confirmed turns.
+
+A read has a 45 ms budget and can attach up to 1,024 bytes. The adapter
+checks the exact completed artifact, transcript revisions and source expiry.
+Matching private memory digests bracket the validated partition event
+watermark. A changed head allows replay of up to 16 contiguous events.
+Missing history, a relevant committed change, a changed memory digest or
+an exhausted budget suppresses the summary. Live memory and confirmed turn
+retrieval keep their independent bounds. Task checkpoints and tool outcomes
+use their existing scoped APIs. [Actual prompt traces](benchmarks/phase16-parallel-iteration11/summary-prompt-isolated/)
 
 ## Tools, snapshots and recovery
 

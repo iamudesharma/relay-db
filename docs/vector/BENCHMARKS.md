@@ -54,3 +54,9 @@ Iteration 3 preserved 0.975 Recall@10 at 64 probes and all 24 exact top tens on 
 ## Iteration 4 passage and width diagnostics
 
 The 638-passage, 64-query HotpotQA control recovered 0.9766 gold-source Recall@10 on both engines at 64 IVF probes, with 1.000 exact-neighbor agreement. Native's separate 10,000-record controls reached 0.4083 recall for 768-dimensional uniform vectors and 0.9000 for a 1536-dimensional mixed corpus. The representative million-passage requirement remains open. [Fixture boundaries and raw measurements](../benchmarks/phase16-parallel-iteration4/vector/README.md)
+
+## Iteration 9 authenticated passage retrieval
+
+On the same HotpotQA fixture, resident Float32 exact, resident HNSW at ef 96, Linear Int8 and IVF at 64 probes each returned all exact-top-ten neighbors and 125 of 128 gold sources. Four-probe IVF returned 0.8500 exact-neighbor recall and 117 gold sources. Both backends completed all 320 authenticated queries per engine. Resident exact had the lowest observed p95 on the small corpus. The representative million-passage requirement remains open. [Matched HTTP results and inputs](../benchmarks/phase16-iteration9-passage/README.md)
+
+Iteration 10 confirmed the pinned local E5 model and HotpotQA validation assets remain available for a larger screen. The corpus inventory identifies external passage collections with separate relevance labels and estimates the encoding and artifact requirements. Representative million-passage measurements remain pending. [Corpus inventory](../benchmarks/phase16-iteration10-passage/README.md)

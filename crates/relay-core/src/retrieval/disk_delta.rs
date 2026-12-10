@@ -205,8 +205,7 @@ impl Delta {
         file.write_all(&data)?;
         file.sync_all()?;
         drop(file);
-        ctl.check()?;
-        fs::rename(&cleanup.0, path)?;
+        cleanup.publish_checked(path, || ctl.check())?;
         sync_dir(directory)
     }
 }

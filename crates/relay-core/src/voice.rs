@@ -393,26 +393,30 @@ impl VoiceCancellation {
 }
 
 #[cfg(feature = "sqlite-backend")]
-pub(crate) fn session(db: &Connection, scope: &Scope, id: &str) -> Result<VoiceSession> {
-    let session = db
-        .query_row(
-            "SELECT conversation_id,generation,turn_epoch,expires_at FROM voice_sessions
+pub(crate) fn stored_session(db: &Connection, scope: &Scope, id: &str) -> Result<VoiceSession> {
+    db.query_row(
+        "SELECT conversation_id,generation,turn_epoch,expires_at FROM voice_sessions
          WHERE tenant_id=?1 AND partition_id=?2 AND session_id=?3",
-            params![scope.tenant, scope.partition, id],
-            |r| {
-                Ok(VoiceSession {
-                    fence: SessionFence {
-                        session_id: id.into(),
-                        generation: r.get(1)?,
-                        turn_epoch: r.get(2)?,
-                    },
-                    conversation_id: r.get(0)?,
-                    expires_at: r.get::<_, i64>(3)? as u64,
-                })
-            },
-        )
-        .optional()?
-        .ok_or(Error::NotFound)?;
+        params![scope.tenant, scope.partition, id],
+        |r| {
+            Ok(VoiceSession {
+                fence: SessionFence {
+                    session_id: id.into(),
+                    generation: r.get(1)?,
+                    turn_epoch: r.get(2)?,
+                },
+                conversation_id: r.get(0)?,
+                expires_at: r.get::<_, i64>(3)? as u64,
+            })
+        },
+    )
+    .optional()?
+    .ok_or(Error::NotFound)
+}
+
+#[cfg(feature = "sqlite-backend")]
+pub(crate) fn session(db: &Connection, scope: &Scope, id: &str) -> Result<VoiceSession> {
+    let session = stored_session(db, scope, id)?;
     if session.expires_at <= unix_seconds()? {
         return Err(Error::NotFound);
     }

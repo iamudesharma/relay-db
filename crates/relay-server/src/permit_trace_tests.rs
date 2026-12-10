@@ -2,6 +2,62 @@ use super::*;
 use relay_core::{Options, Role};
 
 #[tokio::test]
+async fn rate_refusal_hint_is_scoped_to_the_tenant_window() {
+    let root = tempfile::tempdir().unwrap();
+    let db = Arc::new(Database::open(Options::new(root.path())).await.unwrap());
+    let (shutdown, _) = watch::channel(false);
+    let app = App {
+        db: db.clone(),
+        shutdown,
+        rate: Some(Arc::new(TenantRateLimit {
+            windows: Mutex::default(),
+            requests_per_window: NonZeroU32::MIN,
+        })),
+        signer: tokens::Signer::new(db.token_signing_key().await.unwrap()),
+        agent_models: None,
+        metrics: ServerMetrics::default(),
+        browser: browser::Browser::new(None).unwrap(),
+        permit_trace_enabled: false,
+        #[cfg(feature = "reactive-shared-evaluation")]
+        reactive_sharing: Arc::default(),
+        #[cfg(feature = "prepared-relayql")]
+        prepared_relayql: Arc::default(),
+        #[cfg(feature = "webrtc")]
+        rtc: None,
+    };
+    let windows = &app.rate.as_ref().unwrap().windows;
+    let (_, key) = db.provision_tenant("one".into()).await.unwrap();
+    let (_, other_key) = db.provision_tenant("two".into()).await.unwrap();
+    let tenant = db.authenticate(&key).await.unwrap();
+    let other = db.authenticate(&other_key).await.unwrap();
+    let get = || Request {
+        version: VERSION,
+        request_id: "lookup".into(),
+        command: Command::Get {
+            collection: "notes".into(),
+            id: "missing".into(),
+        },
+    };
+    assert_eq!(execute(&app, &tenant, get()).await.0, StatusCode::OK);
+    {
+        let mut entries = windows.lock().unwrap();
+        entries.get_mut(tenant.id()).unwrap().0 = Instant::now() - Duration::from_millis(200);
+    }
+    let (status, message) = execute(&app, &tenant, get()).await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+    let Message::Error { error, .. } = message else {
+        panic!("expected rate refusal");
+    };
+    assert_eq!(error.code, "RATE_LIMITED");
+    assert!((1..=800).contains(&error.retry_after_ms.unwrap()));
+    assert_eq!(execute(&app, &other, get()).await.0, StatusCode::OK);
+    windows.lock().unwrap().get_mut(tenant.id()).unwrap().0 = Instant::now() - RATE_WINDOW;
+    assert_eq!(execute(&app, &tenant, get()).await.0, StatusCode::OK);
+    drop(app);
+    Arc::into_inner(db).unwrap().close().await.unwrap();
+}
+
+#[tokio::test]
 async fn permit_trace_requires_server_and_authenticated_request_opt_in() {
     let root = tempfile::tempdir().unwrap();
     let db = Arc::new(Database::open(Options::new(root.path())).await.unwrap());
@@ -27,8 +83,7 @@ async fn permit_trace_requires_server_and_authenticated_request_opt_in() {
         let app = App {
             db: db.clone(),
             shutdown,
-            rate: Arc::default(),
-            tenant_request_limit: TENANT_REQUESTS_PER_WINDOW,
+            rate: None,
             signer: tokens::Signer::new(db.token_signing_key().await.unwrap()),
             agent_models: None,
             metrics: ServerMetrics::default(),

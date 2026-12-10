@@ -100,6 +100,7 @@ fn intelligent_query(at: i64) -> IntelligentContextQuery {
         candidate_budget: 64,
         max_result_bytes: response_budget(),
         execution: None,
+        ranking: None,
         max_context_tokens: None,
     }
 }
@@ -478,6 +479,94 @@ async fn intelligent_sources_share_bounded_authority_and_preserve_graph_results(
         assert!(matches!(
             tenant.intelligent_context(combined).await,
             Err(Error::Invalid(_))
+        ));
+        db.close().await.unwrap();
+    }
+}
+
+#[tokio::test]
+async fn evidence_balancing_selects_a_current_fact_group_before_lexical_noise() {
+    use crate::persistent_memory::MemoryEmbedding;
+
+    for native in backends() {
+        let (_dir, db, credential) = fixture(native).await;
+        let tenant = db.authenticate(&credential).await.unwrap();
+        seed_versioned(&tenant).await;
+        let mut decoy = input("reserve charging slot", "neutral", "unrelated", 1, None);
+        decoy["key"] = json!("unrelated");
+        decoy["embedding"] = json!({"model":"test","version":"1","values":[0.6,0.8]});
+        remember(&tenant, "decoy", decoy).await;
+        for (id, polarity) in [("positive", "positive"), ("negative", "negative")] {
+            let mut rebased = input("battery durable", polarity, id, 100, None);
+            rebased["embedding"] = json!({"model":"test","version":"1","values":[1.0,0.0]});
+            write_memory(
+                &tenant,
+                json!({"op":"correct","id":id,"mutation_id":format!("rebased-{id}"),
+                    "expected_version":if id == "positive" {2} else {1},"input":rebased}),
+            )
+            .await;
+        }
+        tenant
+            .model_transact(
+                "graph".into(),
+                vec![
+                    link("verified-positive", "positive", 3, 100, None),
+                    link("verified-negative", "negative", 2, 100, None),
+                    node("decoy"),
+                    link("wrong-revision", "decoy", 99, 100, None),
+                ],
+                None,
+            )
+            .await
+            .unwrap();
+
+        let mut request = intelligent_query(150);
+        request.sources.structured = true;
+        request.sources.lexical = Some("reserve charging slot".into());
+        request.sources.semantic = Some(MemoryEmbedding {
+            model: "test".into(),
+            version: "1".into(),
+            values: vec![1., 0.],
+        });
+        request.recall.limit = 2;
+        let baseline = Box::pin(tenant.intelligent_context(request.clone()))
+            .await
+            .unwrap();
+        assert_eq!(baseline.ranking, None);
+        assert_eq!(baseline.context.records[0].record.id, "decoy");
+
+        request.ranking = Some(IntelligentContextRanking::EvidenceBalanced);
+        let ranked = Box::pin(tenant.intelligent_context(request.clone()))
+            .await
+            .unwrap();
+        assert_eq!(ranked.ranking, request.ranking);
+        let mut revisions = result_revisions(&ranked.context);
+        revisions.sort_unstable();
+        assert_eq!(revisions, [("negative", 2), ("positive", 3)]);
+        assert_eq!(ranked.context.conflicts.len(), 1);
+        assert_eq!(ranked.links.len(), 2);
+        assert!(
+            ranked
+                .links
+                .iter()
+                .all(|link| link.edge_id != "wrong-revision")
+        );
+        assert!(!ranked.complete);
+
+        let graph_only = db
+            .issue_credential(
+                "shop".into(),
+                "default".into(),
+                Role::Reader,
+                Some("graph".into()),
+                60,
+            )
+            .await
+            .unwrap();
+        let restricted = db.authenticate(&graph_only.api_key).await.unwrap();
+        assert!(matches!(
+            Box::pin(restricted.intelligent_context(request)).await,
+            Err(Error::Forbidden)
         ));
         db.close().await.unwrap();
     }
