@@ -25,6 +25,8 @@ Iteration 6 exposes opt-in RelayQL over the existing authenticated command route
 
 Iteration 7 adds a separate opt-in prepared handle for parsed RelayQL predicate positions. Typed bindings lower into the existing document planner. Credential and shard scope, monotonic expiration, resource limits and a same-snapshot schema check govern reuse. Each execution chooses its access path from current index metadata and reads current records. [Handle contract](STRUCTURED_QUERIES.md#prepared-network-queries) · [Prepared query evidence](benchmarks/phase16-iteration7-prepared-query/README.md)
 
+The matched authenticated loopback comparison returned identical results and plan diagnostics for all 320 pairs. Prepared execution reduced median request body size by 26% for the compact query and 43% for the eight-predicate query. Median latency was similar or slightly higher, and p95 varied by backend and query shape. [Measurements and raw traces](benchmarks/phase16-iteration7-prepared-query/README.md#local-transport-measurement)
+
 ## Full aggregates
 
 Full aggregates compute COUNT, SUM, MIN, MAX and AVG over the authorized interval in one snapshot. Missing and null values are counted as records and excluded from numeric observations. MIN and MAX keep their exact JSON number representation. Float64 SUM and AVG use ascending primary-ID order. A nonfinite SUM errors. A scan that runs out of candidate budget yields an explicit incomplete result with no values. Each retry or independent request starts a fresh snapshot.
@@ -53,7 +55,39 @@ binary=target/phase16-iteration2-dual/release/examples/phase16_document_query
 
 The embedded example runs alternating indexed and control aggregations over a matched 1,024-row corpus, eight matches per query, with a small payload on each row. The first ten sample pairs are warmup. Each sample includes the selection, exact aggregate values, end-to-end embedded time and reader counters. Run the backends serially after compilation and record host conditions. [Evidence directory](benchmarks/phase16-query-engine/)
 
+## Experimental adaptive materialization
+
+Rust callers using `materialized-queries` can choose
+`Tenant::refresh_materialized_query_adaptive` for a single refresh. The caller
+receives the existing `RefreshPath` and current, stale or incomplete view.
+The bounded policy checks retained replay before loading the saved projection.
+For SQLite grouped numeric aggregates, at least 16 distinct changed IDs and
+one changed ID per 64 previously scanned rows select an authoritative full
+refresh. This rule follows the measured comparison for a 1,024-ID interval.
+Native, other aggregate shapes, and sparser updates continue through the
+existing exact replay path when its saved projection is available. A full
+refresh after a dense update stores the new aggregate and cursor. A subsequent
+sparse refresh can rebuild the replay projection when needed.
+
+Both paths use the existing scoped maintenance permit, request deadline and
+durable publication fence. Replay gaps and unsupported exact arithmetic
+still use the authoritative rebuild. The previous Rust and authenticated
+refresh behavior remains the default. In the new matched local screen, the
+prior SQLite dense crossover failed to reproduce. Repeated crossover evidence,
+larger source intervals, automatic threshold learning and sustained foreground
+qualification remain open.
+[Adaptive refresh measurements](benchmarks/phase16-iteration10-materialization/README.md)
+
 ## Remaining scope
+
+Iteration 9 adds an incremental numeric path for bounded materialized
+aggregates. A changed row is rehydrated by its authoritative ID, and persisted
+integer contributions are replayed in primary-key order. Fractional numeric
+inputs, out-of-range integer additions, missing membership or retained events,
+and publication conflicts retain the existing fallback or freshness contract.
+Private materialization records preserve exact Float64 representations across
+serialization. The public query and result formats remain available through the
+same endpoints. [Numeric correctness and measurements](benchmarks/phase16-iteration9-checkpoints-numeric/README.md)
 
 Automatic index declaration and refresh of persisted optimizer samples remain open. SQLite declarations are installed by the shard file owner while the database is stopped. Composite range estimates, larger grouped results, resumable pinned-query sessions and broader joins and declarative syntax remain separate milestones. See the shared roadmap for graph-to-memory composition, storage qualification and the experimental application runtime. [Roadmap](ROADMAP.md) · [Iteration 5 query measurements](benchmarks/phase16-parallel-iteration5/query/README.md)
 

@@ -71,9 +71,7 @@ impl Page {
     }
 
     pub fn new(page_type: PageType, level: u8) -> Self {
-        let mut page = Self {
-            bytes: Box::new([0; PAGE_SIZE]),
-        };
+        let mut page = Self::read_buffer();
         page.bytes[0..4].copy_from_slice(&MAGIC.to_le_bytes());
         page.bytes[4] = page_type as u8;
         page.bytes[5] = level;
@@ -92,6 +90,17 @@ impl Page {
 
     pub fn as_bytes(&self) -> &[u8; PAGE_SIZE] {
         &self.bytes
+    }
+
+    /// A buffer for a positioned read. Validate the image before publication.
+    pub(crate) fn read_buffer() -> Self {
+        Self {
+            bytes: Box::new([0; PAGE_SIZE]),
+        }
+    }
+
+    pub(crate) fn read_buffer_mut(&mut self) -> &mut [u8; PAGE_SIZE] {
+        &mut self.bytes
     }
 
     pub(crate) fn copy_image(&mut self, source: &Self) {

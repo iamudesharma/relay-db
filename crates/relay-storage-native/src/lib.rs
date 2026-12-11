@@ -38,6 +38,8 @@
 #![forbid(unsafe_code)]
 
 mod backup;
+#[cfg(feature = "benchmark-trace")]
+pub mod benchmark_trace;
 mod btree;
 mod budget;
 mod crc;

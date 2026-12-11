@@ -61,7 +61,7 @@ impl Aggregate {
 }
 
 impl DocumentGroupKey {
-    pub(super) fn from_value(value: Option<&Value>) -> Option<Self> {
+    pub(crate) fn from_value(value: Option<&Value>) -> Option<Self> {
         Some(match value {
             None => Self::Missing,
             Some(Value::Null) => Self::Null,

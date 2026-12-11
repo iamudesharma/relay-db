@@ -1,0 +1,181 @@
+--- a/crates/relay-core/src/worker.rs
++++ b/crates/relay-core/src/worker.rs
+@@ -17,6 +17,7 @@
+ };
+ 
+ type Job<T> = Box<dyn FnOnce(&mut T) + Send>;
++type SlotResult<'a, T> = std::result::Result<mpsc::Permit<'a, Job<T>>, mpsc::error::SendError<()>>;
+ 
+ /// How long an operation may wait for a worker slot before the queue reports
+ /// overload. This absorbs short bursts while keeping admission bounded.
+@@ -237,26 +238,78 @@
+     }
+ 
+     pub fn capacity(&self) -> usize {
+-        self.sender.as_ref().expect("worker is alive").capacity()
++        self.sender().capacity()
+     }
+ 
++    fn sender(&self) -> &mpsc::Sender<Job<T>> {
++        self.sender.as_ref().expect("worker is alive")
++    }
++
+     pub async fn call<R: Send + 'static>(
+         &self,
+         work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+     ) -> Result<R> {
+-        self.call_with_kind(false, work).await
++        self.call_with_kind(false, self.sender().reserve(), work)
++            .await
+     }
+ 
+     pub async fn call_mutation<R: Send + 'static>(
+         &self,
+         work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+     ) -> Result<R> {
+-        self.call_with_kind(true, work).await
++        self.call_with_kind(true, self.sender().reserve(), work)
++            .await
+     }
+ 
+-    async fn call_with_kind<R: Send + 'static>(
++    #[cfg(any(feature = "native-storage", test))]
++    pub async fn call_on_available_reader<R: Send + 'static>(
+         &self,
++        readers: &[Self],
++        work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
++    ) -> Result<R> {
++        debug_assert!(self.kind == WorkerKind::Reader);
++        self.call_with_kind(false, self.reserve_on_reader(readers), work)
++            .await
++    }
++
++    #[cfg(any(feature = "native-storage", test))]
++    async fn reserve_on_reader<'a>(&'a self, readers: &'a [Self]) -> SlotResult<'a, T> {
++        use std::{future::poll_fn, ptr, task::Poll};
++
++        let ordered = || std::iter::once(self).chain(readers.iter().filter(|r| !ptr::eq(*r, self)));
++        if let Some(slot) = ordered().find_map(|reader| reader.sender().try_reserve().ok()) {
++            return Ok(slot);
++        }
++
++        // All the mailboxes were full or closed. Wait for any slot within
++        // the caller's single queue timeout. Returning drops the other waits.
++        let mut waiting: Vec<_> = ordered()
++            .map(|reader| Some(Box::pin(reader.sender().reserve())))
++            .collect();
++        poll_fn(|cx| {
++            let mut open = false;
++            for wait in &mut waiting {
++                if let Some(slot) = wait {
++                    match slot.as_mut().poll(cx) {
++                        Poll::Ready(Ok(slot)) => return Poll::Ready(Ok(slot)),
++                        Poll::Ready(Err(_)) => *wait = None,
++                        Poll::Pending => open = true,
++                    }
++                }
++            }
++            if open {
++                Poll::Pending
++            } else {
++                Poll::Ready(Err(mpsc::error::SendError(())))
++            }
++        })
++        .await
++    }
++
++    async fn call_with_kind<'a, R: Send + 'static>(
++        &'a self,
+         mutation: bool,
++        reservation: impl Future<Output = SlotResult<'a, T>>,
+         work: impl FnOnce(&mut T) -> Result<R> + Send + 'static,
+     ) -> Result<R> {
+         let (send, receive) = oneshot::channel();
+@@ -278,8 +331,7 @@
+             })
+             .ok()
+             .flatten();
+-        let sender = self.sender.as_ref().expect("worker is alive");
+-        let permit = match tokio::time::timeout(QUEUE_WAIT, sender.reserve()).await {
++        let permit = match tokio::time::timeout(QUEUE_WAIT, reservation).await {
+             Ok(result) => result.map_err(|_| Error::WorkerStopped)?,
+             Err(_) => {
+                 if let Some(span) = &span {
+@@ -355,6 +407,51 @@
+     use std::sync::Arc;
+ 
+     #[tokio::test]
++    async fn reader_admission_uses_a_peer_that_frees_its_slot() {
++        let readers = [
++            Worker::start_reader("first-reader".into(), 1, 1).unwrap(),
++            Worker::start_reader("second-reader".into(), 2, 1).unwrap(),
++        ];
++        let primary = &readers[0];
++        let peer = &readers[1];
++        let primary_slot = primary.sender().try_reserve().unwrap();
++        let peer_slot = peer.sender().try_reserve().unwrap();
++
++        // The original single-mailbox wait refuses the read even when its
++        // peer becomes idle while there is still time to admit the read.
++        let mut single = std::pin::pin!(primary.call(|worker| Ok(*worker)));
++        std::future::poll_fn(|cx| {
++            assert!(single.as_mut().poll(cx).is_pending());
++            std::task::Poll::Ready(())
++        })
++        .await;
++        drop(peer_slot);
++        assert!(matches!(single.await, Err(Error::Overloaded)));
++
++        let peer_slot = peer.sender().try_reserve().unwrap();
++        let mut pooled =
++            std::pin::pin!(primary.call_on_available_reader(&readers, |worker| Ok(*worker)));
++        std::future::poll_fn(|cx| {
++            assert!(pooled.as_mut().poll(cx).is_pending());
++            std::task::Poll::Ready(())
++        })
++        .await;
++        drop(peer_slot);
++        assert_eq!(pooled.await.unwrap(), 2);
++        assert_eq!(primary.capacity(), 0);
++
++        let peer_slot = peer.sender().try_reserve().unwrap();
++        let timing = RequestReadTiming::default();
++        let saturated = timing
++            .measure(primary.call_on_available_reader(&readers, |worker| Ok(*worker)))
++            .await;
++        assert!(matches!(saturated, Err(Error::Overloaded)));
++        assert_eq!(timing.refusals(), 1);
++        drop(peer_slot);
++        drop(primary_slot);
++    }
++
++    #[tokio::test]
+     async fn queued_cancelled_reads_release_work_while_catalog_mutations_still_run() {
+         for read_only in [false, true] {
+             let worker = Arc::new(
+--- a/crates/relay-core/src/database.rs
++++ b/crates/relay-core/src/database.rs
+@@ -1831,12 +1831,17 @@
+         validate_name(&collection)?;
+         validate_name(&id)?;
+         let scope = self.scope.clone();
+-        self.lease()
+-            .await?
+-            .reader()
+-            .call(move |reader| reader.get(&scope, &collection, &id))
+-            .await
+-            .map(crate::storage::ReadReply::take)
++        let shard = self.lease().await?;
++        let reader = shard.reader();
++        let read = move |reader: &mut Box<dyn ShardReader>| reader.get(&scope, &collection, &id);
++        #[cfg(feature = "native-storage")]
++        if self.db.native_storage && shard.readers.len() > 1 {
++            return reader
++                .call_on_available_reader(&shard.readers, read)
++                .await
++                .map(crate::storage::ReadReply::take);
++        }
++        reader.call(read).await.map(crate::storage::ReadReply::take)
+     }
+ 
+     /// Diagnostic point read through the authenticated native reader worker.

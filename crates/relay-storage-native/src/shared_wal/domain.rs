@@ -19,9 +19,14 @@ use super::{
     GROUP_TARGET_BYTES, HEADER, MAX_BYTES, MAX_LOG, PreparedCommit, PreparedPayload, SharedWal,
 };
 use crate::{
-    Config, Engine, Error, FileVfs, MemoryClass, Priority, Result, Vfs, WalIoTiming, crc::CRC32C,
-    pager::verify_wal_binding, vfs::open_locked_data,
+    Config, Engine, Error, FileVfs, MemoryClass, Priority, Result, Vfs, WalIoTiming,
+    crc::CRC32C,
+    pager::{CheckpointWriteback, verify_wal_binding},
+    vfs::open_locked_data,
 };
+
+#[cfg(feature = "benchmark-trace")]
+use crate::benchmark_trace;
 
 const SEGMENT_HEADER: u64 = 40;
 const MAX_RETAINED_BYTES: u64 = 4 * (1 << 30);
@@ -30,6 +35,8 @@ const MIN_PREPARED_ROTATION_BYTES: u64 = 16 * 1024 * 1024;
 const MAX_GROUP_DELAY: Duration = Duration::from_millis(5);
 const ADAPTIVE_GROUP_WINDOW: Duration = Duration::from_millis(500);
 const ADAPTIVE_GROUP_EXTENSION: Duration = Duration::from_millis(1);
+const ADAPTIVE_COLLECTION_WAIT: Duration = Duration::from_millis(2);
+const ADAPTIVE_COLLECTION_WIDTH: usize = 4;
 const DWELL_BUCKETS_US: [u64; 8] = [0, 25, 50, 100, 250, 500, 1000, 2000];
 /// Inclusive upper bounds for physical WAL commit barrier timing, followed
 /// by an overflow bucket in `DomainStats::commit_sync_histogram`.
@@ -52,6 +59,8 @@ pub struct DomainConfig {
     /// Allow compact shared envelopes when the encoded bytes are smaller.
     pub compact_wal: bool,
     /// Allow an extra bounded wait for a second shard under high sync occupancy.
+    /// With zero fixed dwell, also consider projected unbatched sync time and
+    /// collect up to four shards within 2 ms of coordinator observation.
     pub adaptive_groups: bool,
     /// Notify lagging members before the domain exhausts a multi-segment budget.
     pub proactive_retention: bool,
@@ -482,6 +491,11 @@ impl Vfs for CheckpointTestFile {
     }
 
     fn write_at(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+        if offset >= 2 * crate::page::PAGE_SIZE as u64
+            && thread::current().name() == Some("relay-native-checkpoint")
+        {
+            (self.hook)("checkpoint-dirty-page-write")?;
+        }
         self.file.write_at(offset, bytes)
     }
 
@@ -564,7 +578,22 @@ impl Coordinator {
             .name("relay-wal-successor".into())
             .spawn(move || {
                 let _domain_lock = domain_lock;
-                create_segment(&root, number, Some(binding), &counters)?;
+                #[cfg(feature = "benchmark-trace")]
+                let started = benchmark_trace::wal_stalls_enabled().then(Instant::now);
+                let created = create_segment(&root, number, Some(binding), &counters);
+                #[cfg(feature = "benchmark-trace")]
+                if let Some(started) = started {
+                    let finished = Instant::now();
+                    benchmark_trace::record(|| {
+                        benchmark_trace::Record::WalSuccessor(benchmark_trace::WalSuccessor {
+                            segment: number,
+                            started,
+                            finished,
+                            succeeded: created.is_ok(),
+                        })
+                    });
+                }
+                created?;
                 hook("successor-ready")?;
                 Ok(())
             });
@@ -638,6 +667,8 @@ impl Coordinator {
             self.add_retained(self.meta.segment_start());
         }
         self.counters.active_segment.store(next, Ordering::Relaxed);
+        // The durable manifest excludes this prefix. If a crash restores an
+        // unlinked name before the next directory sync, recovery discards it.
         self.unlink_covered(retired)?;
         self.counters.rotations.fetch_add(1, Ordering::Relaxed);
         self.counters
@@ -679,24 +710,27 @@ impl Coordinator {
         }
         // Publish the new recovery starting point before unlinking any covered segment.
         self.meta.persist(&self.root, &self.hook, &self.counters)?;
-        self.unlink_covered(retired)
+        self.unlink_covered(retired)?;
+        sync_directory(&self.root, &self.counters)?;
+        Ok(())
     }
 
     fn unlink_covered(&self, retired: Vec<(u64, u64)>) -> Result<()> {
-        if retired.is_empty() {
-            return Ok(());
-        }
         for (n, bytes) in retired {
             (self.hook)("reclaim")?;
             fs::remove_file(segment(&self.root, n))?;
             self.counters.bytes.fetch_sub(bytes, Ordering::Relaxed);
             self.counters.reclaimed.fetch_add(1, Ordering::Relaxed);
         }
-        sync_directory(&self.root, &self.counters)?;
         Ok(())
     }
 
-    fn persist(&mut self, pending: &mut [Request]) -> Result<()> {
+    fn persist(
+        &mut self,
+        pending: &mut [Request],
+        _received: Instant,
+        _formed: Instant,
+    ) -> Result<()> {
         let bytes = pending
             .iter()
             .map(|r| r.payload.len() as u64 + HEADER)
@@ -707,6 +741,12 @@ impl Coordinator {
             domain.counters.bytes.load(Ordering::Relaxed) + bytes + domain.successor_headroom()
                 > domain.config.retained_bytes
         };
+        #[cfg(feature = "benchmark-trace")]
+        let trace_enabled = benchmark_trace::enabled();
+        #[cfg(feature = "benchmark-trace")]
+        let mut rotation = Duration::ZERO;
+        #[cfg(feature = "benchmark-trace")]
+        let mut reclaim = Duration::ZERO;
         if self.active.offset > self.meta.segment_start()
             && (self.active.offset + bytes > self.config.segment_bytes
                 || (at_capacity(self)
@@ -716,10 +756,22 @@ impl Coordinator {
                         .iter()
                         .all(|(shard, end)| self.checkpointed[shard] >= *end)))
         {
+            #[cfg(feature = "benchmark-trace")]
+            let started = trace_enabled.then(Instant::now);
             self.rotate()?;
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(started) = started {
+                rotation = started.elapsed();
+            }
         }
         if at_capacity(self) {
+            #[cfg(feature = "benchmark-trace")]
+            let started = trace_enabled.then(Instant::now);
             self.reclaim()?;
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(started) = started {
+                reclaim = started.elapsed();
+            }
         }
         if at_capacity(self) {
             return Err(Error::Overloaded);
@@ -763,7 +815,7 @@ impl Coordinator {
                 },
             );
         }
-        self.counters.barriers.fetch_add(1, Ordering::Relaxed);
+        let _prior_barriers = self.counters.barriers.fetch_add(1, Ordering::Relaxed);
         self.counters
             .submissions
             .fetch_add(entries.len() as u64, Ordering::Relaxed);
@@ -819,6 +871,34 @@ impl Coordinator {
                 .fetch_add(requested, Ordering::Relaxed);
         }
         self.prepare_successor();
+        #[cfg(feature = "benchmark-trace")]
+        benchmark_trace::record_wal(
+            _prior_barriers + 1,
+            persisted.sync,
+            !rotation.is_zero() || !reclaim.is_zero(),
+            || benchmark_trace::Wal {
+                barrier_number: _prior_barriers + 1,
+                members: pending
+                    .iter()
+                    .map(|request| benchmark_trace::WalMember {
+                        shard: request.shard,
+                        transactions: request.transactions,
+                        queued: request.queued,
+                        prepare: request.envelope_prepare,
+                    })
+                    .collect(),
+                received: _received,
+                formed: _formed,
+                framing_started: persisted.framing_started,
+                append_started: persisted.append_started,
+                sync_started: persisted.sync_started,
+                sync_finished: persisted.sync_started + persisted.sync,
+                finished: Instant::now(),
+                bytes,
+                rotation,
+                reclaim,
+            },
+        );
         Ok(())
     }
 
@@ -899,7 +979,7 @@ impl Coordinator {
         requested
     }
 
-    fn execute(&mut self, requests: &mut [Request]) {
+    fn execute(&mut self, requests: &mut [Request], received: Instant) {
         let started = Instant::now();
         let result = if self.counters.failed.load(Ordering::Acquire) {
             Err(Error::Poisoned)
@@ -932,7 +1012,7 @@ impl Coordinator {
                 .fetch_add(start.elapsed().as_nanos() as u64, Ordering::Relaxed);
             result
         } else {
-            self.persist(requests)
+            self.persist(requests, received, started)
         };
         if matches!(result, Err(Error::Overloaded)) {
             self.counters.rejected.fetch_add(1, Ordering::Relaxed);
@@ -976,7 +1056,7 @@ impl Coordinator {
         let mut adaptive = self
             .config
             .adaptive_groups
-            .then(|| AdaptiveGroups::new(Instant::now()));
+            .then(|| AdaptiveGroups::new(Instant::now(), self.config.group_delay.is_zero()));
         loop {
             let msg = waiting.take().or_else(|| {
                 let _idle = Measure::new(&self.counters.coordinator_idle_ns);
@@ -1001,26 +1081,26 @@ impl Coordinator {
             let delay = self.config.group_delay;
             let reference_end = first.queued + delay;
             let mut end = reference_end;
+            let mut wait_width = 2;
             if let Some(adaptive) = &mut adaptive
                 && !checkpoint
             {
-                let was_active = adaptive.active;
-                adaptive.observe(
-                    first_received,
-                    self.counters.sync_ns.load(Ordering::Relaxed),
-                );
-                if was_active != adaptive.active {
+                let was_active = adaptive.active();
+                adaptive.observe(first_received, &self.counters);
+                let active = adaptive.active();
+                if was_active != active {
                     self.counters
                         .adaptive_groups_active
-                        .store(adaptive.active, Ordering::Relaxed);
-                    if adaptive.active {
+                        .store(active, Ordering::Relaxed);
+                    if active {
                         self.counters
                             .adaptive_group_activations
                             .fetch_add(1, Ordering::Relaxed);
                     }
                 }
                 if !voice {
-                    end = adaptive.deadline(reference_end, delay, bytes);
+                    end = adaptive.deadline(reference_end, first_received, delay, bytes);
+                    wait_width = adaptive.wait_width(delay, self.config.shards);
                 }
             }
             let mut queue_to_formation = first_received.duration_since(first.queued);
@@ -1028,9 +1108,11 @@ impl Coordinator {
             let mut total = bytes;
             while !checkpoint && !voice && group.len() < self.config.shards as usize {
                 let available = rx.try_recv().ok().or_else(|| {
-                    // Wait for company on a singleton. Once work can share a
-                    // barrier, append ready submissions without waiting again.
-                    if group.len() >= 2 {
+                    // Adaptive collection and the fixed singleton wait both
+                    // use one deadline for the entire group.
+                    if group.len() >= wait_width
+                        || (wait_width > 2 && total + HEADER as usize >= GROUP_TARGET_BYTES)
+                    {
                         return None;
                     }
                     let waiting_at = Instant::now();
@@ -1059,7 +1141,9 @@ impl Coordinator {
                     break;
                 };
                 match msg {
-                    Message::Request(r) if r.reply.is_none() => self.execute(&mut [r]),
+                    Message::Request(r) if r.reply.is_none() => {
+                        self.execute(&mut [r], first_received)
+                    }
                     Message::Request(r)
                         if !r.payload.is_empty()
                             && total + r.payload.len() + HEADER as usize <= GROUP_TARGET_BYTES =>
@@ -1124,7 +1208,7 @@ impl Coordinator {
                     });
                 }
             }
-            self.execute(&mut group);
+            self.execute(&mut group, first_received);
         }
         // Keep the domain file lock until the header worker stops touching
         // the directory. Startup can discard the unreferenced successor.
@@ -1137,35 +1221,90 @@ impl Coordinator {
 struct AdaptiveGroups {
     window_start: Instant,
     window_sync_ns: u64,
+    actual_pressure: bool,
+    projection: Option<UnbatchedSync>,
+}
+
+#[derive(Default)]
+struct UnbatchedSync {
+    barriers: u64,
+    submissions: u64,
     active: bool,
 }
 
 impl AdaptiveGroups {
-    fn new(window_start: Instant) -> Self {
+    fn new(window_start: Instant, project_unbatched: bool) -> Self {
         Self {
             window_start,
             window_sync_ns: 0,
-            active: false,
+            actual_pressure: false,
+            projection: project_unbatched.then(UnbatchedSync::default),
         }
     }
 
-    fn observe(&mut self, now: Instant, sync_ns: u64) {
+    fn active(&self) -> bool {
+        self.actual_pressure || self.projection.as_ref().is_some_and(|work| work.active)
+    }
+
+    fn observe(&mut self, now: Instant, counters: &Counters) {
         let window = now.duration_since(self.window_start);
         if window < ADAPTIVE_GROUP_WINDOW {
             return;
         }
-        let busy = u128::from(sync_ns - self.window_sync_ns);
-        let threshold = if self.active { 70 } else { 78 };
-        self.active = 100 * busy >= threshold * window.as_nanos();
+        let sync_ns = counters.sync_ns.load(Ordering::Relaxed);
+        let busy = u128::from(sync_ns.saturating_sub(self.window_sync_ns));
+        let threshold = if self.actual_pressure { 70 } else { 78 };
+        self.actual_pressure = 100 * busy >= threshold * window.as_nanos();
+        if let Some(projection) = &mut self.projection {
+            // Successful persistence counts one barrier per batch and one
+            // submission per shard envelope, independently of transaction count.
+            let barriers = counters.barriers.load(Ordering::Relaxed);
+            let submissions = counters.submissions.load(Ordering::Relaxed);
+            let completed = barriers.saturating_sub(projection.barriers);
+            let members = submissions.saturating_sub(projection.submissions);
+            projection.barriers = barriers;
+            projection.submissions = submissions;
+            projection.active = completed != 0 && members >= completed && {
+                // Project the total sync time for the completed envelopes if
+                // each needed its own barrier. Compare the quotient and
+                // remainder separately to avoid overflow in the cross-product.
+                let projected = busy * u128::from(members);
+                let completed = u128::from(completed);
+                let target = window.as_nanos() * if projection.active { 90 } else { 100 };
+                let whole = projected / completed;
+                whole > target / 100
+                    || (whole == target / 100
+                        && projected % completed * 100 >= target % 100 * completed)
+            };
+        }
         self.window_start = now;
         self.window_sync_ns = sync_ns;
     }
 
-    fn deadline(&self, reference: Instant, delay: Duration, bytes: usize) -> Instant {
-        if !self.active || delay.is_zero() || bytes + HEADER as usize >= GROUP_TARGET_BYTES {
+    fn deadline(
+        &self,
+        reference: Instant,
+        received: Instant,
+        delay: Duration,
+        bytes: usize,
+    ) -> Instant {
+        if !self.active() || bytes + HEADER as usize >= GROUP_TARGET_BYTES {
             return reference;
         }
+        if delay.is_zero() {
+            // Time queued behind the previous barrier offered no opportunity
+            // to form this group. Bound the opportunity after observing it.
+            return received + ADAPTIVE_COLLECTION_WAIT;
+        }
         reference + ADAPTIVE_GROUP_EXTENSION.min(MAX_GROUP_DELAY - delay)
+    }
+
+    fn wait_width(&self, delay: Duration, shards: u32) -> usize {
+        if self.active() && delay.is_zero() {
+            (shards as usize).min(ADAPTIVE_COLLECTION_WIDTH)
+        } else {
+            2
+        }
     }
 }
 
@@ -1202,6 +1341,8 @@ struct Request {
     transactions: usize,
     priority: Priority,
     queued: Instant,
+    #[cfg(feature = "benchmark-trace")]
+    envelope_prepare: Duration,
     reply: Option<mpsc::Sender<Result<()>>>,
     checkpoint_position: Option<u64>,
     pending: PendingPayloadBytes,
@@ -1291,16 +1432,26 @@ impl WalView {
         if self.counters.failed.load(Ordering::Acquire) {
             return Err(Error::Poisoned);
         }
+        #[cfg(feature = "benchmark-trace")]
+        let mut envelope_prepare = Duration::ZERO;
         let payload = if !payload.is_empty() && (self.prepare_wal_envelopes || self.compact_wal) {
             let _time = Measure::new(&self.counters.envelope_prepare_ns);
             self.counters
                 .preparing_envelopes
                 .fetch_add(1, Ordering::Relaxed);
-            let prepared =
-                PreparedPayload::new(payload, self.compact_wal, true, self.budget.as_ref());
+            let prepared = PreparedPayload::new(
+                payload,
+                self.compact_wal,
+                self.prepare_wal_envelopes,
+                self.budget.as_ref(),
+            );
             self.counters
                 .preparing_envelopes
                 .fetch_sub(1, Ordering::Relaxed);
+            #[cfg(feature = "benchmark-trace")]
+            if benchmark_trace::enabled() {
+                envelope_prepare = _time.started.elapsed();
+            }
             prepared
         } else {
             PreparedPayload::new(payload, false, false, None)
@@ -1317,6 +1468,8 @@ impl WalView {
                 transactions,
                 priority,
                 queued: Instant::now(),
+                #[cfg(feature = "benchmark-trace")]
+                envelope_prepare,
                 reply,
                 checkpoint_position,
                 pending,
@@ -1673,6 +1826,9 @@ impl SharedDomain {
         };
         let max_payload = (config.retained_bytes - 2 * meta.segment_start() - HEADER)
             .min(MAX_BYTES as u64 - HEADER) as usize;
+        let checkpoint_writeback = (engine.checkpoint_schedule.background_sync
+            && config.shards > 1)
+            .then(|| Arc::new(CheckpointWriteback::default()));
         for (i, (data, projection, length, binding, path)) in shards.into_iter().enumerate() {
             let mut shard_config = engine.clone();
             let group_seed = root.file_name().map_or(0, |name| {
@@ -1701,7 +1857,10 @@ impl SharedDomain {
                 wal,
                 shard_config,
                 binding,
+                checkpoint_writeback.clone(),
             )?);
+            #[cfg(feature = "benchmark-trace")]
+            shard.set_trace_shard(i as u32 + 1);
             if !initialized && paths.is_some() {
                 sync_directory(path.parent().unwrap_or(Path::new(".")), &domain.counters)?;
             }
@@ -1891,50 +2050,100 @@ mod tests {
     #[test]
     fn adaptive_grouping_applies_hysteresis_to_completed_sync_windows() {
         let start = Instant::now();
-        let mut adaptive = AdaptiveGroups::new(start);
-        adaptive.observe(start + Duration::from_millis(499), 390_000_000);
-        assert!(!adaptive.active);
-        adaptive.observe(start + Duration::from_millis(500), 390_000_000);
-        assert!(adaptive.active);
-        adaptive.observe(start + Duration::from_millis(1000), 745_000_000);
-        assert!(adaptive.active);
-        adaptive.observe(start + Duration::from_millis(1500), 1_094_000_000);
-        assert!(!adaptive.active);
-        adaptive.observe(start + Duration::from_millis(2000), 1_464_000_000);
-        assert!(!adaptive.active);
-        adaptive.observe(start + Duration::from_millis(2500), 1_854_000_000);
-        assert!(adaptive.active);
-        adaptive.observe(start + Duration::from_millis(4000), 2_040_000_000);
-        assert!(!adaptive.active);
+        let mut adaptive = AdaptiveGroups::new(start, false);
+        let counters = Counters::default();
+        let mut observe = |millis, sync_ns| {
+            counters.sync_ns.store(sync_ns, Ordering::Relaxed);
+            adaptive.observe(start + Duration::from_millis(millis), &counters);
+            adaptive.active()
+        };
+        assert!(!observe(499, 390_000_000));
+        assert!(observe(500, 390_000_000));
+        assert!(observe(1000, 745_000_000));
+        assert!(!observe(1500, 1_094_000_000));
+        assert!(!observe(2000, 1_464_000_000));
+        assert!(observe(2500, 1_854_000_000));
+        assert!(!observe(4000, 2_040_000_000));
+    }
+
+    #[test]
+    fn adaptive_grouping_holds_projected_pressure_after_batches_reduce_sync_occupancy() {
+        let start = Instant::now();
+        let mut adaptive = AdaptiveGroups::new(start, true);
+        let mut fixed = AdaptiveGroups::new(start, false);
+        let counters = Counters::default();
+        let mut observe = |millis, sync_ns, barriers, submissions| {
+            counters.sync_ns.store(sync_ns, Ordering::Relaxed);
+            counters.barriers.store(barriers, Ordering::Relaxed);
+            counters.submissions.store(submissions, Ordering::Relaxed);
+            let now = start + Duration::from_millis(millis);
+            adaptive.observe(now, &counters);
+            fixed.observe(now, &counters);
+            assert!(!fixed.active());
+            assert!(!adaptive.actual_pressure);
+            adaptive.active()
+        };
+        assert!(!observe(499, 250_000_000, 100, 200));
+        assert!(observe(500, 250_000_000, 100, 200)); // 100% projected demand.
+        assert!(observe(1000, 475_000_000, 150, 305)); // 94.5% projected demand.
+        assert!(!observe(1500, 699_500_000, 200, 405)); // 89.8% projected demand.
+        assert!(!observe(2000, 937_000_000, 250, 505)); // 95% cannot reactivate.
+        assert!(observe(2500, 1_187_000_000, 300, 605));
+        assert!(!observe(3000, 1_187_000_000, 300, 605)); // No barriers completed.
     }
 
     #[test]
     fn adaptive_grouping_respects_the_existing_submission_deadline_cap() {
         let submitted = Instant::now();
-        let mut adaptive = AdaptiveGroups::new(submitted);
+        let received = submitted + Duration::from_millis(3);
+        let mut adaptive = AdaptiveGroups::new(submitted, true);
         let normal = Duration::from_millis(1);
         let reference = submitted + normal;
         assert!(!DomainConfig::default().adaptive_groups);
-        assert_eq!(adaptive.deadline(reference, normal, 1024), reference);
-
-        adaptive.active = true;
         assert_eq!(
-            adaptive.deadline(reference, normal, 1024),
+            adaptive.deadline(reference, received, normal, 1024),
+            reference
+        );
+        assert_eq!(
+            adaptive.deadline(submitted, received, Duration::ZERO, 1024),
+            submitted
+        );
+
+        adaptive.actual_pressure = true;
+        assert_eq!(
+            adaptive.deadline(reference, received, normal, 1024),
             reference + ADAPTIVE_GROUP_EXTENSION
         );
         assert_eq!(
-            adaptive.deadline(submitted, Duration::ZERO, 1024),
+            adaptive.deadline(submitted, received, Duration::ZERO, 1024),
+            received + Duration::from_millis(2)
+        );
+        assert_eq!(
+            adaptive.deadline(submitted, received, Duration::ZERO, GROUP_TARGET_BYTES),
             submitted
         );
         assert_eq!(
-            adaptive.deadline(reference, normal, GROUP_TARGET_BYTES),
+            adaptive.deadline(reference, received, normal, GROUP_TARGET_BYTES),
             reference
         );
         let near_cap = MAX_GROUP_DELAY - Duration::from_micros(100);
         assert_eq!(
-            adaptive.deadline(submitted + near_cap, near_cap, 1024),
+            adaptive.deadline(submitted + near_cap, received, near_cap, 1024),
             submitted + MAX_GROUP_DELAY
         );
+    }
+
+    #[test]
+    fn wider_collection_requires_active_adaptive_grouping_and_zero_fixed_delay() {
+        let start = Instant::now();
+        let mut adaptive = AdaptiveGroups::new(start, true);
+        assert_eq!(adaptive.wait_width(Duration::ZERO, 4), 2);
+
+        adaptive.projection.as_mut().unwrap().active = true;
+        assert_eq!(adaptive.wait_width(Duration::from_micros(400), 4), 2);
+        for (shards, width) in [(1, 1), (2, 2), (3, 3), (4, 4), (32, 4)] {
+            assert_eq!(adaptive.wait_width(Duration::ZERO, shards), width);
+        }
     }
 
     #[test]
@@ -2173,6 +2382,16 @@ mod tests {
         let manifests_before = d.stats().manifest_file_syncs;
 
         put(&d, 1, 0).unwrap();
+        // Let the automatic checkpoint cover the first write before the
+        // foreground queue becomes eligible to defer maintenance.
+        let until = Instant::now() + Duration::from_secs(5);
+        while d.checkpoint_frontiers()[&1] < 1 {
+            assert!(
+                Instant::now() < until,
+                "automatic checkpoint did not complete"
+            );
+            thread::sleep(Duration::from_millis(1));
+        }
         put(&d, 1, 1).unwrap();
         let stats = d.stats();
         // The first durable checkpoint notice preceded the next append from
@@ -2215,7 +2434,7 @@ mod tests {
         let data = [dir.path().join("shard")];
         let (config, mut engine) = partial_checkpoint_config();
         engine.checkpoint_schedule = crate::CheckpointSchedule::foreground_aware(0);
-        let d = SharedDomain::open_with_paths(&root, config, engine, &data).unwrap();
+        let d = SharedDomain::open_with_paths(&root, config, engine.clone(), &data).unwrap();
         put(&d, 1, 0).unwrap();
         put(&d, 1, 1).unwrap();
         let until = Instant::now() + Duration::from_secs(5);
@@ -2228,16 +2447,100 @@ mod tests {
         let stats = d.stats();
         assert_eq!(stats.segment_rotations, 1);
         assert_eq!(stats.reclaimed_segments, 0);
-        assert!(segment(&root, 0).is_file());
+        let covered_path = segment(&root, 0);
+        let covered = fs::read(&covered_path).unwrap();
+        let directory_syncs_before = stats.directory_syncs;
         put(&d, 1, 2).unwrap();
         let stats = d.stats();
         assert_eq!(stats.segment_rotations, 2);
         assert_eq!(stats.reclaimed_segments, 2);
-        assert!(!segment(&root, 0).exists());
+        assert_eq!(stats.directory_syncs - directory_syncs_before, 2);
+        assert!(!covered_path.exists());
+        drop(d);
+
+        // Model a crash that preserves the manifest but loses a subsequent unlink.
+        fs::write(&covered_path, covered).unwrap();
+        let d = SharedDomain::open_with_paths(&root, config, engine, &data).unwrap();
+        assert!(!covered_path.exists());
+        for i in 0..3 {
+            assert_eq!(value(&d, 1, i), Some(vec![1]));
+        }
     }
 
     #[test]
     fn background_checkpoint_covers_exact_prefix_while_new_commits_finish() {
+        check_background_checkpoint_prefix("checkpoint-data-file-sync");
+    }
+
+    #[test]
+    fn background_checkpoint_dirty_page_write_allows_later_commit_and_replay() {
+        check_background_checkpoint_prefix("checkpoint-dirty-page-write");
+    }
+
+    #[test]
+    fn background_checkpoint_writeback_serializes_shards_without_blocking_wal() {
+        let dir = tempfile::tempdir().unwrap();
+        let (config, engine) = partial_checkpoint_config();
+        let config = DomainConfig {
+            shards: 2,
+            ..config
+        };
+        let first_write = AtomicBool::new(true);
+        let (entered, observed) = mpsc::channel();
+        let (release, resume) = mpsc::channel();
+        let resume = Mutex::new(resume);
+        let hook: Hook = Arc::new(move |point| {
+            if point == "checkpoint-dirty-page-write" {
+                entered.send(()).map_err(fail)?;
+                if first_write.swap(false, Ordering::AcqRel) {
+                    resume
+                        .lock()
+                        .expect("checkpoint test")
+                        .recv_timeout(Duration::from_secs(10))
+                        .map_err(fail)?;
+                }
+            }
+            Ok(())
+        });
+        let d = SharedDomain::open_inner(dir.path(), config, engine.clone(), hook).unwrap();
+        let release_first = release;
+        put(&d, 1, 0).unwrap();
+        put(&d, 1, 1).unwrap();
+        observed.recv_timeout(Duration::from_secs(5)).unwrap();
+
+        put(&d, 2, 0).unwrap();
+        put(&d, 2, 1).unwrap();
+        let shard = d.shard(2).unwrap();
+        let until = Instant::now() + Duration::from_secs(5);
+        while shard.checkpoint_writeback_waiters() == 0 {
+            assert!(Instant::now() < until, "second checkpoint did not queue");
+            thread::yield_now();
+        }
+        put(&d, 2, 2).unwrap();
+        assert_eq!(value(&d, 2, 2), Some(vec![2]));
+        assert_eq!(observed.try_recv(), Err(mpsc::TryRecvError::Empty));
+        assert_eq!(d.checkpoint_frontiers(), BTreeMap::from([(1, 0), (2, 0)]));
+        release_first.send(()).unwrap();
+
+        let until = Instant::now() + Duration::from_secs(5);
+        let expected_frontiers = BTreeMap::from([(1, 2), (2, 2)]);
+        while d.checkpoint_frontiers() != expected_frontiers {
+            assert!(Instant::now() < until, "checkpoints did not complete");
+            thread::yield_now();
+        }
+        assert_eq!(d.positions()[&2].shard_frame, 3);
+        drop(d);
+
+        let d = SharedDomain::open(dir.path(), config, engine).unwrap();
+        for (shard, records) in [(1, 2), (2, 3)] {
+            assert_eq!(d.shard(shard).unwrap().stats().sequence, records);
+            for i in 0..records {
+                assert_eq!(value(&d, shard, i), Some(vec![shard as u8]));
+            }
+        }
+    }
+
+    fn check_background_checkpoint_prefix(pause_point: &'static str) {
         let dir = tempfile::tempdir().unwrap();
         let (config, engine) = partial_checkpoint_config();
         let paused = Arc::new(AtomicBool::new(false));
@@ -2246,7 +2549,7 @@ mod tests {
         let (resume_tx, resume_rx) = mpsc::channel();
         let resume = Mutex::new(resume_rx);
         let hook: Hook = Arc::new(move |point| {
-            if point == "checkpoint-data-file-sync" && armed.swap(false, Ordering::AcqRel) {
+            if point == pause_point && armed.swap(false, Ordering::AcqRel) {
                 enter_tx.send(()).map_err(fail)?;
                 resume
                     .lock()
@@ -2262,10 +2565,18 @@ mod tests {
         put(&d, 1, 1).unwrap();
         enter_rx.recv_timeout(Duration::from_secs(5)).unwrap();
 
-        put(&d, 1, 2).unwrap();
-        assert_eq!(value(&d, 1, 2), Some(vec![1]));
+        let shard = d.shard(1).unwrap();
+        let captured = shard.snapshot();
+        let mut later = WriteBatch::new();
+        later.put(0_u64.to_be_bytes(), [3]);
+        later.put(2_u64.to_be_bytes(), [3]);
+        shard.commit(later, CommitOptions::default()).unwrap();
+        assert_eq!(value(&d, 1, 0), Some(vec![3]));
+        assert_eq!(value(&d, 1, 2), Some(vec![3]));
+        assert_eq!(captured.get(&0_u64.to_be_bytes()).unwrap(), Some(vec![1]));
+        assert_eq!(captured.get(&2_u64.to_be_bytes()).unwrap(), None);
         assert_eq!(d.checkpoint_frontiers()[&1], 0);
-        assert_eq!(d.shard(1).unwrap().checkpoint_stats().completed, 0);
+        assert_eq!(shard.checkpoint_stats().completed, 0);
         resume_tx.send(()).unwrap();
 
         let until = Instant::now() + Duration::from_secs(5);
@@ -2275,16 +2586,20 @@ mod tests {
         }
         assert_eq!(d.checkpoint_frontiers()[&1], 2);
         assert_eq!(d.positions()[&1].shard_frame, 3);
-        let next = d.shard(1).unwrap().working_set();
+        let next = shard.working_set();
         assert_eq!(next.checkpoint_frontier, 2);
         assert_eq!(next.published_sequence, 3);
         assert!(next.local_wal_bytes != 0);
+        assert_eq!(value(&d, 1, 0), Some(vec![3]));
+        assert_eq!(captured.get(&0_u64.to_be_bytes()).unwrap(), Some(vec![1]));
+        drop(captured);
         drop(d);
 
         let d = SharedDomain::open(dir.path(), config, engine).unwrap();
-        for i in 0..3 {
-            assert_eq!(value(&d, 1, i), Some(vec![1]));
-        }
+        assert_eq!(d.shard(1).unwrap().stats().sequence, 3);
+        assert_eq!(value(&d, 1, 0), Some(vec![3]));
+        assert_eq!(value(&d, 1, 1), Some(vec![1]));
+        assert_eq!(value(&d, 1, 2), Some(vec![3]));
     }
 
     #[test]
@@ -2403,6 +2718,83 @@ mod tests {
             assert_eq!(value(&d, 2, 0), Some(vec![2]), "{point}");
             if point == "publication" {
                 assert_eq!(value(&d, 1, 1), Some(vec![1]));
+            }
+        }
+    }
+
+    #[test]
+    fn compact_prepared_transaction_process_exit_replays_only_atomic_states() {
+        const ROOT: &str = "RELAY_NATIVE_COMPACT_PREPARED_CRASH_ROOT";
+        const CUT: &str = "RELAY_NATIVE_COMPACT_PREPARED_CRASH_CUT";
+        const TEST: &str = "shared_wal::domain::tests::compact_prepared_transaction_process_exit_replays_only_atomic_states";
+        let config = DomainConfig {
+            compact_wal: true,
+            ..config()
+        };
+        if let Some(root) = std::env::var_os(ROOT) {
+            let cut = std::env::var(CUT).unwrap();
+            let armed = Arc::new(AtomicBool::new(false));
+            let crash = Arc::clone(&armed);
+            let hook_cut = cut.clone();
+            let hook: Hook = Arc::new(move |stage| {
+                if stage == hook_cut && crash.load(Ordering::Acquire) {
+                    std::process::exit(73);
+                }
+                Ok(())
+            });
+            let domain =
+                SharedDomain::open_inner(Path::new(&root), config, Config::default(), hook)
+                    .unwrap();
+            put(&domain, 1, 0).unwrap();
+            armed.store(true, Ordering::Release);
+            let outcomes =
+                domain
+                    .shard(1)
+                    .unwrap()
+                    .commit_prepared_group(vec![PreparedTransaction::new(
+                        CommitOptions::default(),
+                        4096,
+                        move |view| {
+                            assert_eq!(view.get(&0_u64.to_be_bytes())?, Some(vec![1]));
+                            if cut == "prepare" {
+                                std::process::exit(73);
+                            }
+                            let mut batch = WriteBatch::new();
+                            batch.put(1_u64.to_be_bytes(), vec![1; 512]);
+                            batch.put(2_u64.to_be_bytes(), vec![2; 512]);
+                            Ok(Some(batch))
+                        },
+                    )]);
+            assert!(matches!(&outcomes[..], [Ok(Some(_))]));
+            assert_eq!(value(&domain, 1, 2), Some(vec![2; 512]));
+            assert_eq!(std::env::var(CUT).as_deref(), Ok("acknowledgement"));
+            std::process::exit(73);
+        }
+        let directory = tempfile::tempdir().unwrap();
+        for cut in [
+            "prepare",
+            "append",
+            "sync",
+            "publication",
+            "acknowledgement",
+        ] {
+            let root = directory.path().join(cut);
+            let status = std::process::Command::new(std::env::current_exe().unwrap())
+                .args(["--exact", TEST])
+                .env(ROOT, &root)
+                .env(CUT, cut)
+                .status()
+                .unwrap();
+            assert_eq!(status.code(), Some(73), "{cut}");
+            let domain = SharedDomain::open(&root, config, Config::default()).unwrap();
+            assert_eq!(value(&domain, 1, 0), Some(vec![1]), "{cut}");
+            let pair = (value(&domain, 1, 1), value(&domain, 1, 2));
+            let old = (None, None);
+            let applied = (Some(vec![1; 512]), Some(vec![2; 512]));
+            match cut {
+                "prepare" | "append" => assert_eq!(pair, old),
+                "sync" => assert!(pair == old || pair == applied),
+                _ => assert_eq!(pair, applied),
             }
         }
     }

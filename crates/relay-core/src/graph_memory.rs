@@ -14,10 +14,13 @@ use tokio::time::Instant;
 
 #[path = "graph_memory/intelligent.rs"]
 mod intelligent;
+#[cfg(feature = "unified-agent-context")]
+#[path = "graph_memory/unified.rs"]
+pub mod unified;
 pub use intelligent::{
     GraphContextDiagnostics, IntelligentContext, IntelligentContextExecution,
-    IntelligentContextPlan, IntelligentContextQuery, IntelligentContextTokenBudget,
-    IntelligentGraphSource, IntelligentSources,
+    IntelligentContextPlan, IntelligentContextQuery, IntelligentContextRanking,
+    IntelligentContextTokenBudget, IntelligentGraphSource, IntelligentSources,
 };
 
 const MAX_PATHS: usize = 32;

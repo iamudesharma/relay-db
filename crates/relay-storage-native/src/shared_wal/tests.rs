@@ -49,6 +49,37 @@ fn mixed_formats_recover_original_bytes_and_use_physical_offsets() {
 }
 
 #[test]
+fn singleton_and_group_share_frontiers_and_reject_gaps_before_io() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = Arc::new(FileVfs::open(&dir.path().join("wal")).unwrap());
+    let faults = Arc::new(FaultVfs::new(file.clone()));
+    let (mut wal, _) = SharedWal::open_with_vfs(faults.clone()).unwrap();
+    let frame = |shard, sequence| ShardCommit {
+        shard,
+        sequence,
+        payload: vec![7; 128],
+    };
+    wal.append(&[frame(1, 1), frame(2, 1)]).unwrap();
+    let before = (wal.offset, faults.writes(), faults.syncs());
+    for rejected in [vec![frame(1, 3)], vec![frame(1, 2), frame(1, 4)]] {
+        assert!(matches!(
+            wal.append(&rejected),
+            Err(Error::Corrupt("noncontiguous shared WAL shard sequence"))
+        ));
+        assert_eq!((wal.offset, faults.writes(), faults.syncs()), before);
+    }
+    wal.append(&[frame(1, 2)]).unwrap();
+    wal.append(&[frame(1, 3), frame(1, 4), frame(2, 2)])
+        .unwrap();
+    let positions = wal.last.clone();
+    drop(wal);
+    let (reopened, recovered) = SharedWal::open_with_vfs(file).unwrap();
+    assert_eq!(positions, BTreeMap::from([(1, 4), (2, 2)]));
+    assert_eq!(reopened.last, positions);
+    assert_eq!(recovered.len(), 6);
+}
+
+#[test]
 fn compact_payload_keeps_actual_capacity_charged_through_append() {
     let dir = tempfile::tempdir().unwrap();
     let file = Arc::new(FileVfs::open(&dir.path().join("wal")).unwrap());
@@ -113,15 +144,24 @@ fn compact_envelope_failed_barrier_poisoning_and_corrupt_payload_are_explicit() 
     let file = Arc::new(FileVfs::open(&dir.path().join("wal")).unwrap());
     let faults = Arc::new(FaultVfs::new(file.clone()));
     let (mut wal, _) = SharedWal::open_with_vfs(faults.clone()).unwrap();
-    let (entry, expected) = compact_commit(1, 19);
-    faults.fail_syncs_after(0);
+    wal.append_prepared(
+        &[compact_commit(1, 7).0],
+        &mut Vec::new(),
+        GROUP_TARGET_BYTES,
+    )
+    .unwrap();
+    let committed_offset = wal.offset;
+    let (entry, expected) = compact_commit(2, 19);
+    faults.fail_syncs_after(faults.syncs());
     assert!(
         wal.append_prepared(&[entry], &mut Vec::new(), GROUP_TARGET_BYTES)
             .is_err()
     );
+    assert_eq!(wal.offset, committed_offset);
+    assert_eq!(wal.last, BTreeMap::from([(1, 1)]));
     assert!(matches!(
         wal.append_prepared(
-            &[compact_commit(2, 42).0],
+            &[compact_commit(3, 42).0],
             &mut Vec::new(),
             GROUP_TARGET_BYTES
         ),
@@ -129,12 +169,13 @@ fn compact_envelope_failed_barrier_poisoning_and_corrupt_payload_are_explicit() 
     ));
     // A complete stream from the ambiguous barrier may survive and replay.
     let (_, recovered) = SharedWal::open_with_vfs(file.clone()).unwrap();
-    assert_eq!(recovered.len(), 1);
-    assert_eq!(recovered[0].commit.payload, expected);
+    assert_eq!(recovered.len(), 2);
+    assert_eq!(recovered[1].commit.payload, expected);
     let mut byte = [0; 1];
-    file.read_at(HEADER + 4, &mut byte).unwrap();
+    file.read_at(committed_offset + HEADER + 4, &mut byte)
+        .unwrap();
     byte[0] ^= 1;
-    file.write_at(HEADER + 4, &byte).unwrap();
+    file.write_at(committed_offset + HEADER + 4, &byte).unwrap();
     assert!(matches!(
         SharedWal::open_with_vfs(file),
         Err(Error::Corrupt("shared WAL payload checksum mismatch"))

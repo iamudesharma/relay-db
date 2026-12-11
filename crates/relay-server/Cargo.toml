@@ -14,11 +14,21 @@ graph = ["relay-protocol/graph", "relay-core/native-multimodel"]
 reactive-subscriptions = ["relay-protocol/reactive-subscriptions", "relay-core/reactive-subscriptions"]
 reactive-shared-evaluation = ["reactive-subscriptions"]
 remote-durable-workflows = ["relay-core/durable-workflows"]
+agent-task-checkpoints = ["relay-core/agent-task-checkpoints"]
+agent-inbox = ["agent-task-checkpoints", "relay-core/agent-inbox"]
+unified-agent-context = ["graph", "agent-inbox", "remote-durable-workflows", "relay-protocol/unified-agent-context"]
+agent-tool-execution = ["agent-task-checkpoints", "remote-durable-workflows", "relay-core/agent-tool-execution"]
+agent-context-checkpoints = ["unified-agent-context", "agent-tool-execution", "relay-protocol/agent-context-checkpoints"]
+agent-declarative-execution = ["agent-context-checkpoints", "relay-protocol/agent-declarative-execution"]
 workflow-runtime = ["relay-core/workflow-runtime"]
 workflow-event-triggers = ["workflow-runtime", "relay-core/workflow-event-triggers"]
 native-shared-wal = ["relay-core/native-shared-wal"]
+native-bounded-writeback = ["relay-core/native-bounded-writeback"]
+native-background-checkpoints = ["relay-core/native-background-checkpoints"]
 webrtc = ["dep:webrtc"]
 benchmark-rate-policy = []
+benchmark-native-trace = ["benchmark-rate-policy", "relay-core/benchmark-write-trace"]
+benchmark-fingerprint = ["relay-core/benchmark-fingerprint"]
 advanced-document-query = ["relay-core/advanced-document-query"]
 optimizer-statistics = ["relay-core/optimizer-statistics"]
 relayql = ["advanced-document-query", "relay-core/relayql"]
@@ -45,6 +55,7 @@ subtle = { version = "2.6", optional = true }
 tokio = { workspace = true, features = ["net", "signal", "io-util"] }
 
 [dev-dependencies]
+libc = "0.2"
 turn = "0.17.1"
 util = { package = "webrtc-util", version = "0.17.1" }
 tokio-tungstenite = "0.29"

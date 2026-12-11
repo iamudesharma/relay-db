@@ -162,6 +162,94 @@ async fn dropping_scoped_request_cancels_its_queued_write() {
 }
 
 #[tokio::test]
+async fn bulk_progress_counts_expired_and_cancelled_realtime_selections() {
+    for options in configured_backends() {
+        let directory = tempfile::tempdir().unwrap();
+        let mut options = options(directory.path());
+        options.queue_capacity = 64;
+        let database = Arc::new(Database::open(options).await.unwrap());
+        let (_, key) = database.provision_tenant("fairness".into()).await.unwrap();
+        let tenant = database.authenticate(&key).await.unwrap();
+        let origin = tenant.event_head().await.unwrap();
+        let (release, blocker) = hold_writer(database.clone(), key.clone(), None, vec![]).await;
+        let mut expired = std::pin::pin!(with_request_deadline(
+            EXPIRY,
+            tenant.transact(vec![insert("expired")]),
+        ));
+        let mut cancelled = Box::pin(with_request_deadline(
+            WAIT,
+            tenant.transact(vec![insert("cancelled")]),
+        ));
+        assert!(
+            std::future::poll_fn(|cx| {
+                assert!(expired.as_mut().poll(cx).is_pending());
+                std::task::Poll::Ready(cancelled.as_mut().poll(cx).is_pending())
+            })
+            .await
+        );
+        assert_eq!(database.write_queue_metrics()[0].1.realtime_depth, 2);
+        drop(cancelled);
+        assert!(matches!(expired.await, Err(Error::DeadlineExceeded)));
+
+        let bulk = tokio::spawn({
+            let database = database.clone();
+            let key = key.clone();
+            async move {
+                database
+                    .authenticate(&key)
+                    .await?
+                    .transact_with_priority(vec![insert("bulk")], None, WritePriority::Bulk)
+                    .await
+            }
+        });
+        let realtime: Vec<_> = (0..16)
+            .map(|i| {
+                tokio::spawn({
+                    let database = database.clone();
+                    let key = key.clone();
+                    async move {
+                        database
+                            .authenticate(&key)
+                            .await?
+                            .transact(vec![insert(&format!("rt-{i:02}"))])
+                            .await
+                    }
+                })
+            })
+            .collect();
+        tokio::time::timeout(WAIT, async {
+            loop {
+                let metrics = &database.write_queue_metrics()[0].1;
+                if metrics.realtime_depth == 18 && metrics.bulk_depth == 1 {
+                    break;
+                }
+                tokio::task::yield_now().await;
+            }
+        })
+        .await
+        .unwrap();
+        release.send(()).unwrap();
+        blocker.await.unwrap().unwrap();
+        bulk.await.unwrap().unwrap();
+        for request in realtime {
+            request.await.unwrap().unwrap();
+        }
+        let events = tenant
+            .read_events(Some(origin), EventFilter::default(), 32)
+            .await
+            .unwrap();
+        assert_eq!(events.events.len(), 17);
+        // The initial executing job consumed one selection. The expired and
+        // cancelled entries consume two more, leaving one live foreground write.
+        assert_eq!(events.events[1].record_id, "bulk");
+        assert_eq!(
+            database.write_queue_metrics()[0].1.expired_before_execution,
+            2
+        );
+    }
+}
+
+#[tokio::test]
 async fn byte_budget_is_shared_by_shards_and_reserves_voice_capacity() {
     let directory = tempfile::tempdir().unwrap();
     let mut options = Options::new(directory.path());

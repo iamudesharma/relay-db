@@ -99,7 +99,6 @@ fn torn_wal_tail_is_truncated() {
 fn complete_images_without_a_commit_do_not_consume_new_page_ids() {
     let dir = tempfile::tempdir().unwrap();
     let source = dir.path().join("source");
-    let copy = dir.path().join("recovered");
     let config = Config {
         dirty_cache_pages: 64,
         ..Config::default()
@@ -108,23 +107,47 @@ fn complete_images_without_a_commit_do_not_consume_new_page_ids() {
     put(&engine, "durable", "first");
     engine.checkpoint().unwrap();
     let next = engine.stats().next_page;
-    std::fs::copy(&source, &copy).unwrap();
+    let sequence = engine.sequence();
+    let checkpoint = std::fs::read(&source).unwrap();
     let mut batch = WriteBatch::new();
-    batch.put(b"incomplete", vec![0x35; 64 * 1024]);
+    let overflow = vec![0x35; 64 * 1024];
+    batch.put(b"overflow", overflow.clone());
     engine.commit(batch, options()).unwrap();
     let wal = std::fs::read(dir.path().join("source-wal")).unwrap();
-    // Keep every complete page image and simulate a cut before the commit frame.
+    // For each frame cut inside its header, at the payload boundary and at
+    // both sides of its end. The final frame is the only commit.
+    const HEADER: usize = 32;
+    let mut cuts = vec![0];
     let mut offset = 0;
-    while wal[offset + 8] == 1 {
+    while offset < wal.len() {
         let payload = u32::from_le_bytes(wal[offset..offset + 4].try_into().unwrap());
-        offset += 32 + payload as usize;
+        let end = offset + HEADER + payload as usize;
+        assert_eq!(wal[offset + 8], if end == wal.len() { 2 } else { 1 });
+        cuts.extend([offset + 1, offset + HEADER, end - 1, end]);
+        offset = end;
     }
-    assert_eq!(wal[offset + 8], 2);
-    std::fs::write(dir.path().join("recovered-wal"), &wal[..offset]).unwrap();
-    let recovered = Engine::open(copy).unwrap();
-    assert_eq!(value(&recovered, "durable").as_deref(), Some("first"));
-    assert!(recovered.get(b"incomplete").unwrap().is_none());
-    assert_eq!(recovered.stats().next_page, next);
+    assert_eq!(offset, wal.len());
+    for cut in cuts {
+        let copy = dir.path().join(format!("recovered-{cut}"));
+        std::fs::write(&copy, &checkpoint).unwrap();
+        std::fs::write(dir.path().join(format!("recovered-{cut}-wal")), &wal[..cut]).unwrap();
+        let recovered = Engine::open(copy).unwrap_or_else(|error| panic!("cut {cut}: {error}"));
+        assert_eq!(value(&recovered, "durable").as_deref(), Some("first"));
+        let committed = cut == wal.len();
+        assert_eq!(
+            recovered.sequence(),
+            sequence + u64::from(committed),
+            "cut {cut}"
+        );
+        assert_eq!(
+            recovered.get(b"overflow").unwrap().as_deref(),
+            committed.then_some(overflow.as_slice()),
+            "cut {cut}"
+        );
+        if !committed {
+            assert_eq!(recovered.stats().next_page, next, "cut {cut}");
+        }
+    }
 }
 
 #[test]

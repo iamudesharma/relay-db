@@ -28,7 +28,10 @@ use crate::{
     ephemeral::Ephemeral,
     lifecycle::{Lease, Slot},
     permit_timing::{PermitPoolTrace, TrackedPermit},
-    storage::{Idempotency, MAX_DOCUMENT_BYTES, MAX_PAGE_ROWS, Scope, ShardReader, ShardWriter},
+    storage::{
+        DocumentReadFence, Idempotency, MAX_DOCUMENT_BYTES, MAX_PAGE_ROWS, Scope, ShardReader,
+        ShardWriter,
+    },
     voice::SessionCoordinator,
     voice_runtime,
     worker::Worker,
@@ -39,6 +42,12 @@ use crate::{
     events::ChangeRing,
     sqlite::{self, SqliteReader, SqliteWriter},
 };
+
+enum CommitSource {
+    #[cfg(feature = "native-multimodel")]
+    Voice(SessionFence),
+    Documents(DocumentReadFence),
+}
 
 #[cfg(feature = "native-multimodel")]
 #[path = "graph_memory.rs"]
@@ -78,6 +87,9 @@ pub mod reactive_documents;
 #[cfg(test)]
 #[path = "request_deadline_tests.rs"]
 mod request_deadline_tests;
+#[cfg(feature = "workflow-event-triggers")]
+#[path = "voice_expiry.rs"]
+pub(crate) mod voice_expiry;
 type RouteCache = Arc<Mutex<HashMap<[u8; 32], (Route, Arc<AtomicBool>)>>>;
 
 const MAX_SHARDS: u32 = 64;
@@ -104,13 +116,21 @@ fn reject_managed_receipt(key: &str) -> Result<()> {
 #[derive(Clone, Debug)]
 pub struct Options {
     pub data_dir: PathBuf,
+    #[cfg(feature = "benchmark-fingerprint")]
+    pub benchmark_reference_fingerprint: bool,
     pub initial_shards: u32,
     pub readers_per_shard: usize,
     pub queue_capacity: usize,
+    /// Experimentally allow one non-voice group after four voice selections
+    /// when a non-voice lane is queued on the shard.
+    pub bounded_background_progress: bool,
     /// Minimum free bytes retained for storage recovery. Zero disables proactive admission.
     pub disk_headroom_bytes: u64,
     /// Opt in to experimental native document shards in a dedicated data root.
     pub native_storage: bool,
+    /// Experimental producer-side encoding for Native public document writes.
+    #[cfg(feature = "native-storage")]
+    pub native_early_document_encoding: bool,
     /// Synchronization policy for SQLite shard writers.
     pub sqlite_durability: SqliteDurability,
     /// Shared across all live native shards and snapshots in this database.
@@ -138,13 +158,29 @@ impl Options {
     }
 
     pub fn new(data_dir: impl Into<PathBuf>) -> Self {
+        #[cfg(feature = "native-storage")]
+        let native_config = relay_storage_native::Config::default();
+        #[cfg(feature = "native-storage")]
+        let dirty_cache_pages = if cfg!(feature = "native-background-checkpoints") {
+            // Full page images in a local WAL checkpoint interval give the
+            // dirty cache a sizing reference. Admission still enforces its cap.
+            usize::try_from(native_config.checkpoint_bytes / relay_storage_native::PAGE_SIZE as u64)
+                .expect("default checkpoint page count fits usize")
+        } else {
+            1024
+        };
         Self {
             data_dir: data_dir.into(),
+            #[cfg(feature = "benchmark-fingerprint")]
+            benchmark_reference_fingerprint: false,
             initial_shards: 1,
             readers_per_shard: 2,
             queue_capacity: 16,
+            bounded_background_progress: false,
             disk_headroom_bytes: 0,
             native_storage: !cfg!(feature = "sqlite-backend"),
+            #[cfg(feature = "native-storage")]
+            native_early_document_encoding: false,
             sqlite_durability: SqliteDurability::Strict,
             #[cfg(feature = "native-storage")]
             sqlite_fullfsync: false,
@@ -156,11 +192,15 @@ impl Options {
             native_shared_wal: native_durability::default_domain_config(),
             #[cfg(feature = "native-storage")]
             native_config: relay_storage_native::Config {
-                dirty_cache_pages: 1024,
+                dirty_cache_pages,
+                checkpoint_schedule: relay_storage_native::CheckpointSchedule {
+                    background_sync: cfg!(feature = "native-background-checkpoints"),
+                    ..native_config.checkpoint_schedule
+                },
                 memory_budget: Some(Arc::new(relay_storage_native::MemoryBudget::new(
                     1024 * 1024 * 1024,
                 ))),
-                ..Default::default()
+                ..native_config
             },
         }
     }
@@ -175,6 +215,12 @@ impl Options {
         if self.native_storage && self.sqlite_durability != SqliteDurability::Strict {
             return Err(Error::Invalid(
                 "SQLite durability profiles require SQLite shards",
+            ));
+        }
+        #[cfg(feature = "native-storage")]
+        if self.native_early_document_encoding && !self.native_storage {
+            return Err(Error::Invalid(
+                "early document encoding requires native storage",
             ));
         }
         #[cfg(feature = "native-storage")]
@@ -320,14 +366,37 @@ impl Shard {
             format!("relaydb-{id}-writer"),
             open_writer()?,
             options.queue_capacity,
+            options.bounded_background_progress,
         )?;
         let memory_reader =
             Worker::start_reader(format!("relaydb-{id}-memory"), open_reader()?, 1)?;
-        let readers = (0..options.readers_per_shard)
-            .map(|index| {
-                Worker::start_reader(format!("relaydb-{id}-reader-{index}"), open_reader()?, 2)
-            })
-            .collect::<Result<_>>()?;
+        let slots_per_reader = 2;
+        let separate_readers = || {
+            (0..options.readers_per_shard)
+                .map(|index| {
+                    Worker::start_reader(
+                        format!("relaydb-{id}-reader-{index}"),
+                        open_reader()?,
+                        slots_per_reader,
+                    )
+                })
+                .collect::<Result<Vec<_>>>()
+        };
+        #[cfg(feature = "native-storage")]
+        let readers = if native.is_some() && options.readers_per_shard > 1 {
+            let resources = (0..options.readers_per_shard)
+                .map(|_| open_reader())
+                .collect::<Result<_>>()?;
+            vec![Worker::start_reader_pool(
+                format!("relaydb-{id}-reader"),
+                resources,
+                slots_per_reader,
+            )?]
+        } else {
+            separate_readers()?
+        };
+        #[cfg(not(feature = "native-storage"))]
+        let readers = separate_readers()?;
         Ok(Self {
             writer,
             write_bytes,
@@ -354,6 +423,9 @@ impl Shard {
     }
 
     fn reader(&self) -> &Worker<Box<dyn ShardReader>> {
+        if let [reader] = self.readers.as_slice() {
+            return reader;
+        }
         let start = self.next_reader.fetch_add(1, Ordering::Relaxed) % self.readers.len();
         (0..self.readers.len())
             .map(|offset| &self.readers[(start + offset) % self.readers.len()])
@@ -374,6 +446,8 @@ enum SearchWork {
 
 /// Trusted local owner. Share authenticated sessions with application code.
 pub struct Database {
+    #[cfg(feature = "benchmark-fingerprint")]
+    benchmark_reference_fingerprint: bool,
     catalog: Arc<Worker<Catalog>>,
     shards: BTreeMap<ShardId, Arc<Slot>>,
     root: PathBuf,
@@ -393,6 +467,8 @@ pub struct Database {
     maintenance_permit_trace: PermitPoolTrace,
     #[cfg(feature = "durable-jobs")]
     job_requests: Semaphore,
+    #[cfg(feature = "agent-inbox")]
+    inbox_waiters: Semaphore,
     #[cfg(feature = "durable-jobs")]
     job_worker: Semaphore,
     #[cfg(feature = "native-multimodel")]
@@ -407,6 +483,8 @@ pub struct Database {
     gate: Arc<RwLock<()>>,
     idle_unload: Option<Duration>,
     native_storage: bool,
+    #[cfg(feature = "native-storage")]
+    native_early_document_encoding: bool,
     sqlite_durability: SqliteDurability,
     #[cfg(feature = "native-storage")]
     native_budget: Option<Arc<relay_storage_native::MemoryBudget>>,
@@ -579,14 +657,22 @@ impl Database {
         #[cfg(feature = "native-shared-wal")]
         let native_domains = shared_layout
             .map(|layout| {
-                Domains::open(
-                    &root,
-                    layout,
-                    &options.native_config,
-                    options.native_shared_wal,
-                    &existing,
-                )
-                .map(Arc::new)
+                let mut config = options.native_config.clone();
+                let default_checkpoint_bytes =
+                    relay_storage_native::Config::default().checkpoint_bytes;
+                if cfg!(feature = "native-background-checkpoints")
+                    && config.checkpoint_schedule.background_sync
+                    && config.checkpoint_schedule.max_wal_bytes.is_none()
+                    && config.checkpoint_bytes == default_checkpoint_bytes
+                    && config.dirty_cache_pages as u64
+                        >= default_checkpoint_bytes / relay_storage_native::PAGE_SIZE as u64
+                {
+                    // A larger soft interval reduces competing checkpoint barriers.
+                    // Keep dirty-cache admission and hard WAL pressure independent.
+                    config.checkpoint_bytes += default_checkpoint_bytes / 2;
+                }
+                Domains::open(&root, layout, &config, options.native_shared_wal, &existing)
+                    .map(Arc::new)
             })
             .transpose()?;
         let physical_count = options.initial_shards.max(existing.len() as u32);
@@ -701,6 +787,8 @@ impl Database {
             ),
             #[cfg(feature = "durable-jobs")]
             job_requests: Semaphore::new(durable_jobs::REQUEST_SLOTS),
+            #[cfg(feature = "agent-inbox")]
+            inbox_waiters: Semaphore::new(durable_jobs::INBOX_WAIT_SLOTS),
             #[cfg(feature = "durable-jobs")]
             job_worker: Semaphore::new(durable_jobs::WORKER_SLOTS),
             #[cfg(feature = "native-multimodel")]
@@ -728,6 +816,10 @@ impl Database {
             gate: Arc::default(),
             idle_unload,
             native_storage: options.native_storage,
+            #[cfg(feature = "native-storage")]
+            native_early_document_encoding: options.native_early_document_encoding,
+            #[cfg(feature = "benchmark-fingerprint")]
+            benchmark_reference_fingerprint: options.benchmark_reference_fingerprint,
             sqlite_durability: options.sqlite_durability,
             #[cfg(feature = "native-storage")]
             native_budget: options
@@ -2394,6 +2486,10 @@ impl Tenant<'_> {
         let read = action.is_read();
         self.authorize(!read, Some("voice"))?;
         validate_name(action.session_id())?;
+        #[cfg(feature = "workflow-event-triggers")]
+        if let VoiceAction::SessionLifecycle { fence, .. } = &action {
+            validate_fence(fence)?;
+        }
         let size = encoded_size(&action)?;
         if size > 32 * 1024 {
             return Err(Error::Invalid("voice action exceeds 32 KiB"));
@@ -2405,11 +2501,17 @@ impl Tenant<'_> {
                 .map(crate::storage::ReadReply::take)
         } else {
             let coordinator = self.db.voice.clone();
-            self.voice_call(size + 1024, move |writer, scope| {
-                writer.voice_action(&scope, action, &coordinator)
-            })
-            .await
-            .map(crate::storage::ReadReply::take)
+            let result = self
+                .voice_call(size + 1024, move |writer, scope| {
+                    writer.voice_action(&scope, action, &coordinator)
+                })
+                .await?
+                .take();
+            #[cfg(feature = "workflow-event-triggers")]
+            if matches!(result, VoiceResult::Lifecycle { changed: true }) {
+                self.shard.changes.send_replace(());
+            }
+            Ok(result)
         }
     }
 
@@ -2584,13 +2686,33 @@ impl Tenant<'_> {
             .await
     }
 
+    fn fingerprint(&self, mutations: &[Mutation]) -> Result<[u8; 32]> {
+        use crate::transaction_fingerprint;
+        #[cfg(feature = "benchmark-fingerprint")]
+        {
+            let timing = crate::RequestReadTiming::current();
+            let start = timing.as_ref().map(|_| std::time::Instant::now());
+            let digest = if self.db.benchmark_reference_fingerprint {
+                transaction_fingerprint::reference_fingerprint(mutations)
+            } else {
+                transaction_fingerprint::fingerprint(mutations)
+            };
+            if let (Some(timing), Some(start)) = (timing, start) {
+                timing.record_fingerprint(start.elapsed());
+            }
+            digest
+        }
+        #[cfg(not(feature = "benchmark-fingerprint"))]
+        transaction_fingerprint::fingerprint(mutations)
+    }
+
     async fn transact_checked(
         &self,
         mutations: Vec<Mutation>,
         key: Option<String>,
         priority: WritePriority,
         model_namespaces: bool,
-        _voice_source: Option<SessionFence>,
+        source: Option<CommitSource>,
     ) -> Result<CommitReceipt> {
         let public_collection = |name: &str| -> Result<()> {
             let name = if model_namespaces {
@@ -2646,7 +2768,11 @@ impl Tenant<'_> {
             return Err(Error::Invalid("transaction must contain 1–32 mutations"));
         }
 
-        let retained = crate::native_resources::retained_transaction(&mutations, key.as_ref())?;
+        let retained = crate::native_resources::retained_transaction(&mutations, key.as_ref())?
+            + match &source {
+                Some(CommitSource::Documents(fence)) => fence.retained_bytes(),
+                _ => 0,
+            };
         let mut total_body_bytes = 0;
         for mutation in &mutations {
             if let Mutation::CompareAndSwap {
@@ -2707,7 +2833,14 @@ impl Tenant<'_> {
         let [request_bytes, fingerprint_bytes] =
             crate::native_resources::transaction_charges(retained, payload_bytes, key.is_some());
         #[cfg(feature = "native-storage")]
-        let payload_charge = self.reserve_native_request(request_bytes)?;
+        let payload_charge = self.reserve_native_request(
+            request_bytes
+                + if matches!(source, Some(CommitSource::Documents(_))) {
+                    8 * MAX_DOCUMENT_BYTES
+                } else {
+                    0
+                },
+        )?;
         let idempotency = if let Some(key) = key {
             #[cfg(feature = "native-storage")]
             let _fingerprint = self
@@ -2717,14 +2850,9 @@ impl Tenant<'_> {
                 .map(|budget| budget.reserve_class(MemoryClass::Idempotency, fingerprint_bytes))
                 .transpose()
                 .map_err(|_| Error::Overloaded)?;
-            let mut canonical = serde_json::to_value(&mutations)?;
-            canonical.sort_all_objects();
-            let mut digest = Sha256::new();
-            digest.update(b"relaydb:transaction:v1\0");
-            serde_json::to_writer(&mut digest, &canonical)?;
             Some(Idempotency {
                 key,
-                fingerprint: digest.finalize().into(),
+                fingerprint: self.fingerprint(&mutations)?,
             })
         } else {
             None
@@ -2751,7 +2879,7 @@ impl Tenant<'_> {
         let changes = self.shard.changes.clone();
         let publishes_events = !crate::events::silent_batch(&mutations);
         #[cfg(feature = "native-multimodel")]
-        if let Some(fence) = _voice_source {
+        if let Some(CommitSource::Voice(fence)) = source {
             let gate = self.db.voice.gate(&scope, &fence)?;
             let owner = scope.tenant.clone();
             let live = self.live.clone();
@@ -2774,6 +2902,41 @@ impl Tenant<'_> {
             changes.send_replace(());
             return Ok(receipt);
         }
+        if let Some(CommitSource::Documents(fence)) = source {
+            let owner = scope.tenant.clone();
+            let live = self.live.clone();
+            let expires_at = self.grant.expires_at;
+            let receipt = shard
+                .writer
+                .call(owner, priority, bytes, bulk_bytes, move |writer| {
+                    #[cfg(feature = "native-storage")]
+                    let _charge = payload_charge;
+                    crate::credentials::check_live(&live, expires_at)?;
+                    writer.transact_with_fence(
+                        &scope,
+                        &mutations,
+                        idempotency.as_ref(),
+                        disk.as_ref(),
+                        Some(&fence),
+                    )
+                })
+                .await?;
+            if publishes_events {
+                changes.send_replace(());
+            }
+            return Ok(receipt);
+        }
+        #[cfg(feature = "native-storage")]
+        let encoded = if self.db.native_early_document_encoding && !model_namespaces {
+            crate::native_adapter::EncodedDocuments::try_prepare(
+                &mutations,
+                payload_bytes,
+                self.db.native_budget.as_ref(),
+            )
+            .map(Box::new)
+        } else {
+            None
+        };
         let receipt = shard
             .writer
             .transact(
@@ -2792,6 +2955,8 @@ impl Tenant<'_> {
                     admitted_bytes: payload_bytes,
                     #[cfg(feature = "native-storage")]
                     _payload_charge: payload_charge,
+                    #[cfg(feature = "native-storage")]
+                    encoded,
                     result: None,
                 },
             )

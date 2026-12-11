@@ -6,6 +6,12 @@ The experimental runtime now uses existing partition transactions for bounded bu
 
 The first lifecycle is implemented behind the `durable-jobs` build feature on SQLite and Native. The authenticated Rust API and local CLI support idempotent enqueue, inspect, list, claim, renew, complete, fail, cancel, retry and explicit one-job worker execution. The job queue uses the existing partition transaction layer and bulk admission. Capabilities, lease rules, supported handlers and recovery checks are recorded in the [durable job contract](DURABLE_JOBS.md).
 
+Iteration 9 adds opt-in, versioned task checkpoints over the same transaction
+layer. Application state and bounded tool references survive reopen and backup
+restore. Credential rotation preserves registered ownership, while handoff
+requires consent from the receiving agent and its own write grant. [Checkpoint
+and handoff contract](AGENT_TASK_CHECKPOINTS.md)
+
 Iteration 3 adds atomic enqueue, claim, renewal and completion batches of up to eight jobs in the same authenticated partition and project. Built-in handler effects retain their separate at-least-once contract. [Batch tests and workload](benchmarks/phase16-iteration3-jobs/README.md)
 
 Iteration 4 adds versioned dependency workflows that reuse the same job records, leases and atomic transactions. The caller explicitly advances each plan after completions and after restart. The optional document mutation shares workflow creation's transaction boundary. The reactive predicate target tracks bounded membership at a signed checkpoint and uses collection invalidation when an exact replay cannot be reconstructed. Background workflow polling, workflow status replay and terminal history retention remain open. [Workflow contract](DURABLE_WORKFLOWS.md) · [Reactive contract](REACTIVE_SUBSCRIPTIONS.md)
@@ -38,6 +44,15 @@ Use existing opaque revisions and stable operation IDs for transition receipts. 
 Execution is **at least once**. A process can fail after starting a handler and before recording completion. Limit effects to deterministic operations that either commit with the job transition or accept a stable idempotency identity. Commit the job side effect under its epoch and continue to validate credential, tenant and collection authority at the operation boundary. Lease reclamation is bounded and restartable. Terminal records follow explicit audit and retention policies. Purge removes live tenant job state, and ordinary backup and restore preserve their existing recovery contracts. The first prototype has one partition transaction boundary and makes no guarantee about effects outside that boundary.
 
 Test on SQLite and Native with simultaneous claims, stale completion after another worker claims, running and queued cancellation, retries after lost responses, failures immediately before and after commit, process restart with an expired lease, bounded retry and terminal failure, tenant purge, and a prohibited credential. Verify that jobs produce durable records and receipts exactly where the defined transaction committed. Repeat with maintenance and foreground work concurrent before enabling collection-wide scheduling. [Existing interrupted write fixture](benchmarks/phase15-1-stabilization/verification/lost-ack-sqlite-loopback.log) · [Admission and maintenance qualification](PRODUCTION_READINESS.md)
+
+## Experimental task inbox
+
+The opt-in agent inbox reuses the job and task-checkpoint transaction boundary.
+Registered task participants can send bounded durable messages, poll ordered
+results, acknowledge delivery and cancel pending messages. Tenant writers
+can reclaim expired entries in bounded sweeps. Server and CLI capability
+discovery reflect whether the feature is built. [Inbox contract and retention
+dependencies](AGENT_INBOX.md) · [SQLite and Native verification](benchmarks/phase16-iteration10-inbox/README.md)
 
 ## Reactive structured-query subscriptions
 

@@ -1,0 +1,191 @@
+{
+  "first_window": {
+    "window_index": 4,
+    "start_s": 40,
+    "end_s": 50,
+    "offered": 13000,
+    "scheduled_writes": 2600,
+    "successful_writes_in_load": 2574,
+    "successful_writes_tail_count_ge_50ms": 125,
+    "last_successful_tail_completion_us": 47609180,
+    "write_p99_pass": false,
+    "write_p99_us": 193816,
+    "write_p99_from_issue_us": 189946,
+    "write_p99_from_worker_start_us": 187526,
+    "tail_writes_from_issue_ge_50ms": 117,
+    "tail_writes_from_worker_start_ge_50ms": 116,
+    "outcomes": {
+      "OK": 12872,
+      "SCHEDULING_MISS": 126,
+      "OVERLOADED": 2
+    },
+    "write_outcomes": {
+      "OK": 2574,
+      "SCHEDULING_MISS": 26
+    }
+  },
+  "earliest_slow_offer": {
+    "request": 54565,
+    "outcome": "OK",
+    "offer_to_response_us": 70699,
+    "offer_to_issue_us": 12890,
+    "issue_to_worker_start_us": 7528,
+    "worker_start_to_response_us": 50281,
+    "scheduled_offer_active_ns": 386340069629333,
+    "issue_active_ns": 386340082519333,
+    "worker_start_active_ns": 386340090047333,
+    "completion_active_ns": 386340140328333
+  },
+  "largest_slow_offer": {
+    "request": 59905,
+    "outcome": "OK",
+    "offer_to_response_us": 300757,
+    "offer_to_issue_us": 118,
+    "issue_to_worker_start_us": 50,
+    "worker_start_to_response_us": 300589,
+    "scheduled_offer_active_ns": 386344177322333,
+    "issue_active_ns": 386344177440333,
+    "worker_start_active_ns": 386344177490333,
+    "completion_active_ns": 386344478079333
+  },
+  "early_cohort": {
+    "slow_writes": 7,
+    "driver_kernel_switches": [
+      {
+        "kind": "MACH_DISPATCH",
+        "offset_s": 41.967682792,
+        "active_ns": 386340064236125,
+        "tid": 13527024,
+        "args": [
+          13526761,
+          1048581,
+          4,
+          33
+        ]
+      },
+      {
+        "kind": "MACH_STKHANDOFF",
+        "offset_s": 41.967705375,
+        "active_ns": 386340064258708,
+        "tid": 13527024,
+        "args": [
+          5,
+          13220831,
+          31,
+          47
+        ]
+      },
+      {
+        "kind": "MACH_DISPATCH",
+        "offset_s": 41.972939458,
+        "active_ns": 386340069492791,
+        "tid": 13527024,
+        "args": [
+          13529133,
+          0,
+          1,
+          30
+        ]
+      },
+      {
+        "kind": "MACH_STKHANDOFF",
+        "offset_s": 41.972951625,
+        "active_ns": 386340069504958,
+        "tid": 13527024,
+        "args": [
+          5,
+          11102374,
+          31,
+          37
+        ]
+      },
+      {
+        "kind": "MACH_DISPATCH",
+        "offset_s": 41.984747833,
+        "active_ns": 386340081301166,
+        "tid": 13527024,
+        "args": [
+          11102096,
+          1048576,
+          1,
+          43
+        ]
+      },
+      {
+        "kind": "MACH_STKHANDOFF",
+        "offset_s": 41.984758208,
+        "active_ns": 386340081311541,
+        "tid": 13527024,
+        "args": [
+          5,
+          11102340,
+          31,
+          47
+        ]
+      }
+    ],
+    "off_cpu": [
+      {
+        "kind": "MACH_STKHANDOFF",
+        "offset_s": 41.972951625,
+        "active_ns": 386340069504958,
+        "tid": 13527024,
+        "args": [
+          5,
+          11102374,
+          31,
+          37
+        ]
+      },
+      {
+        "kind": "MACH_DISPATCH",
+        "offset_s": 41.984747833,
+        "active_ns": 386340081301166,
+        "tid": 13527024,
+        "args": [
+          11102096,
+          1048576,
+          1,
+          43
+        ]
+      }
+    ],
+    "off_cpu_ns": 11796208,
+    "kernel_rows": [
+      "9272161541667                         242.1              MACH_DISPATCH                        ce66e9           100005           4                21               ce67f0             3(AP-P) Python(48815)",
+      "9272161542209                          22.6              MACH_STKHANDOFF                      5                c9bbdf           1f               2f               ce67f0             3(AP-P) Python(48815)",
+      "9272161667827                        5234.1              MACH_DISPATCH                        ce702d           0                1                1e               ce67f0             4(AP-P) Python(48815)",
+      "9272161668119                          12.2              MACH_STKHANDOFF                      5                a968a6           1f               25               ce67f0             4(AP-P) Python(48815)",
+      "9272161951228                       11796.2              MACH_DISPATCH                        a96790           100000           1                2b               ce67f0             7(AP-P) Python(48815)",
+      "9272161951477                          10.4              MACH_STKHANDOFF                      5                a96884           1f               2f               ce67f0             7(AP-P) Python(48815)"
+    ]
+  },
+  "dominant_cohort": {
+    "slow_writes": 117,
+    "checkpoint_start_s": 45.793118604,
+    "checkpoint_data_sync_started_s": 45.801687563,
+    "checkpoint_data_sync_ns": 106657958,
+    "checkpoint_metadata_sync_ns": 15927625,
+    "first_retained_slow_shard3_commit_s": 45.804836854,
+    "first_retained_slow_shard3_wal_wait_ns": 36470417,
+    "guaranteed_miss_at_s": 45.986845208
+  },
+  "kernel_coverage": {
+    "first_active_ns": 386297425251875,
+    "last_active_ns": 387569748290791,
+    "events": 54477538,
+    "scheduler_events": 33528862,
+    "driver_syscall_rows": 20948148,
+    "fixture_syscall_rows": 0,
+    "trace_lost_markers": 0,
+    "text_loss_candidates": 0,
+    "longest_event_gap_ns": 479688500,
+    "longest_event_gap_start_ns": 387506343101166,
+    "active_load_seconds_with_events": 1200,
+    "focus_events": 624803
+  },
+  "overall_write_p99_us": 37690,
+  "read_503s_with_timing": 35,
+  "all_read_503s_waiting_for_reader": true,
+  "receipt_replay": 32
+}

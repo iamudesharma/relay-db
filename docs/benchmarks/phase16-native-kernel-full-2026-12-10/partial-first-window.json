@@ -1,0 +1,1213 @@
+{
+  "arm_dir": "/private/tmp/relaydb-kernel.mTbLaB/full-20m-recording",
+  "source": "uncompressed-atrc-mmap",
+  "benchmark_start_active_ns": 385829211765791,
+  "timebase_numer": 125,
+  "timebase_denom": 3,
+  "driver_tid": 13507341,
+  "driver_pid": 40748,
+  "durability_tid": 13507624,
+  "fixture_pid": 40761,
+  "first_failure_certificate": {
+    "kind": "write_p99_failure_certificate",
+    "p99_threshold_us": 50000,
+    "window_index": 2,
+    "window_start_us": 20000000,
+    "window_end_us": 30000000,
+    "window_start_active_ns": 385849211765791,
+    "oldest_slow_offer_active_ns": 385853296380791,
+    "last_slow_completion_active_ns": 385854286029791,
+    "suggested_trace_begin_active_ns": 385847211765791,
+    "settled_writes": 1307,
+    "successful_writes_so_far": 1307,
+    "max_final_successes": 2600,
+    "slow_writes": [
+      {
+        "request": 31310,
+        "due_us": 24084615,
+        "issued_us": 24084702,
+        "sent_us": 24084727,
+        "done_us": 24135792,
+        "latency_us": 51177
+      },
+      {
+        "request": 31335,
+        "due_us": 24103846,
+        "issued_us": 24104860,
+        "sent_us": 24107101,
+        "done_us": 24156202,
+        "latency_us": 52356
+      },
+      {
+        "request": 31325,
+        "due_us": 24096153,
+        "issued_us": 24101522,
+        "sent_us": 24102441,
+        "done_us": 24156272,
+        "latency_us": 60119
+      },
+      {
+        "request": 32415,
+        "due_us": 24934615,
+        "issued_us": 24934692,
+        "sent_us": 24934718,
+        "done_us": 25006618,
+        "latency_us": 72003
+      },
+      {
+        "request": 32385,
+        "due_us": 24911538,
+        "issued_us": 24911628,
+        "sent_us": 24911649,
+        "done_us": 25006631,
+        "latency_us": 95093
+      },
+      {
+        "request": 32400,
+        "due_us": 24923076,
+        "issued_us": 24923166,
+        "sent_us": 24923237,
+        "done_us": 25006641,
+        "latency_us": 83565
+      },
+      {
+        "request": 32405,
+        "due_us": 24926923,
+        "issued_us": 24927010,
+        "sent_us": 24927032,
+        "done_us": 25050684,
+        "latency_us": 123761
+      },
+      {
+        "request": 32425,
+        "due_us": 24942307,
+        "issued_us": 24942379,
+        "sent_us": 24942424,
+        "done_us": 25050700,
+        "latency_us": 108393
+      },
+      {
+        "request": 32430,
+        "due_us": 24946153,
+        "issued_us": 24946236,
+        "sent_us": 24946261,
+        "done_us": 25050712,
+        "latency_us": 104559
+      },
+      {
+        "request": 32450,
+        "due_us": 24961538,
+        "issued_us": 24961609,
+        "sent_us": 24961633,
+        "done_us": 25050723,
+        "latency_us": 89185
+      },
+      {
+        "request": 32435,
+        "due_us": 24950000,
+        "issued_us": 24950071,
+        "sent_us": 24950095,
+        "done_us": 25050773,
+        "latency_us": 100773
+      },
+      {
+        "request": 32410,
+        "due_us": 24930769,
+        "issued_us": 24930855,
+        "sent_us": 24930878,
+        "done_us": 25050783,
+        "latency_us": 120014
+      },
+      {
+        "request": 32440,
+        "due_us": 24953846,
+        "issued_us": 24953948,
+        "sent_us": 24953971,
+        "done_us": 25059823,
+        "latency_us": 105977
+      },
+      {
+        "request": 32445,
+        "due_us": 24957692,
+        "issued_us": 24957802,
+        "sent_us": 24957833,
+        "done_us": 25059839,
+        "latency_us": 102147
+      },
+      {
+        "request": 32500,
+        "due_us": 25000000,
+        "issued_us": 25000081,
+        "sent_us": 25000107,
+        "done_us": 25059892,
+        "latency_us": 59892
+      },
+      {
+        "request": 32470,
+        "due_us": 24976923,
+        "issued_us": 24977022,
+        "sent_us": 24977055,
+        "done_us": 25059903,
+        "latency_us": 82980
+      },
+      {
+        "request": 32460,
+        "due_us": 24969230,
+        "issued_us": 24969282,
+        "sent_us": 24969313,
+        "done_us": 25059912,
+        "latency_us": 90682
+      },
+      {
+        "request": 32455,
+        "due_us": 24965384,
+        "issued_us": 24965468,
+        "sent_us": 24965491,
+        "done_us": 25059922,
+        "latency_us": 94538
+      },
+      {
+        "request": 32465,
+        "due_us": 24973076,
+        "issued_us": 24973156,
+        "sent_us": 24973180,
+        "done_us": 25059930,
+        "latency_us": 86854
+      },
+      {
+        "request": 32475,
+        "due_us": 24980769,
+        "issued_us": 24980858,
+        "sent_us": 24980883,
+        "done_us": 25059938,
+        "latency_us": 79169
+      },
+      {
+        "request": 32480,
+        "due_us": 24984615,
+        "issued_us": 24984672,
+        "sent_us": 24984694,
+        "done_us": 25059947,
+        "latency_us": 75332
+      },
+      {
+        "request": 32505,
+        "due_us": 25003846,
+        "issued_us": 25003931,
+        "sent_us": 25003954,
+        "done_us": 25059980,
+        "latency_us": 56134
+      },
+      {
+        "request": 32520,
+        "due_us": 25015384,
+        "issued_us": 25015464,
+        "sent_us": 25015494,
+        "done_us": 25074150,
+        "latency_us": 58766
+      },
+      {
+        "request": 32485,
+        "due_us": 24988461,
+        "issued_us": 24988561,
+        "sent_us": 24988587,
+        "done_us": 25074166,
+        "latency_us": 85705
+      },
+      {
+        "request": 32530,
+        "due_us": 25023076,
+        "issued_us": 25023210,
+        "sent_us": 25023298,
+        "done_us": 25074176,
+        "latency_us": 51100
+      },
+      {
+        "request": 32510,
+        "due_us": 25007692,
+        "issued_us": 25007778,
+        "sent_us": 25007808,
+        "done_us": 25074227,
+        "latency_us": 66535
+      },
+      {
+        "request": 32490,
+        "due_us": 24992307,
+        "issued_us": 24992387,
+        "sent_us": 24992412,
+        "done_us": 25074264,
+        "latency_us": 81957
+      }
+    ],
+    "noticed_active_ns": 385854286072291
+  },
+  "bounded_slices": [
+    {
+      "bounds_offer_relative_us": [
+        23980000,
+        24170000
+      ],
+      "event_count": 250158,
+      "lost_event_markers": 0,
+      "bsd_syscall_return_count_by_pid": {
+        "40761": 3875
+      },
+      "fixture_fullsync_calls": [
+        {
+          "start_ns": 23985334125,
+          "end_ns": 23989247625,
+          "elapsed_ns": 3913500,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 23991649375,
+          "end_ns": 23995727959,
+          "elapsed_ns": 4078584,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 23997811750,
+          "end_ns": 24002853584,
+          "elapsed_ns": 5041834,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24005186959,
+          "end_ns": 24009822709,
+          "elapsed_ns": 4635750,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24013166334,
+          "end_ns": 24017726292,
+          "elapsed_ns": 4559958,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24020023625,
+          "end_ns": 24024935000,
+          "elapsed_ns": 4911375,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24027549709,
+          "end_ns": 24032830042,
+          "elapsed_ns": 5280333,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24035125125,
+          "end_ns": 24040209375,
+          "elapsed_ns": 5084250,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24043428834,
+          "end_ns": 24047321209,
+          "elapsed_ns": 3892375,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24049704459,
+          "end_ns": 24053692709,
+          "elapsed_ns": 3988250,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24056502125,
+          "end_ns": 24060681125,
+          "elapsed_ns": 4179000,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24063005875,
+          "end_ns": 24067901834,
+          "elapsed_ns": 4895959,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24070206875,
+          "end_ns": 24074276875,
+          "elapsed_ns": 4070000,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24077575875,
+          "end_ns": 24081672167,
+          "elapsed_ns": 4096292,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24085423167,
+          "end_ns": 24091165084,
+          "elapsed_ns": 5741917,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24101809417,
+          "end_ns": 24128242500,
+          "elapsed_ns": 26433083,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24131360750,
+          "end_ns": 24135612209,
+          "elapsed_ns": 4251459,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24137737292,
+          "end_ns": 24141721250,
+          "elapsed_ns": 3983958,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24148694375,
+          "end_ns": 24156024584,
+          "elapsed_ns": 7330209,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24158503875,
+          "end_ns": 24162389584,
+          "elapsed_ns": 3885709,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24164569334,
+          "end_ns": 24168582250,
+          "elapsed_ns": 4012916,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        }
+      ],
+      "maximum_runnable_delays_by_tid": {
+        "13507341": [
+          {
+            "tid": 13507341,
+            "wake_ns": 24095346417,
+            "run_ns": 24101016334,
+            "elapsed_ns": 5669917,
+            "wake_result": 1,
+            "dispatch_cpu": 0
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24143888209,
+            "run_ns": 24148680125,
+            "elapsed_ns": 4791916,
+            "wake_result": 1,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24086748709,
+            "run_ns": 24089755125,
+            "elapsed_ns": 3006416,
+            "wake_result": 0,
+            "dispatch_cpu": 4
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24129192542,
+            "run_ns": 24131805792,
+            "elapsed_ns": 2613250,
+            "wake_result": 1,
+            "dispatch_cpu": 9
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24126336459,
+            "run_ns": 24128915250,
+            "elapsed_ns": 2578791,
+            "wake_result": 1,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24093634042,
+            "run_ns": 24095040917,
+            "elapsed_ns": 1406875,
+            "wake_result": 1,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24101587709,
+            "run_ns": 24102326917,
+            "elapsed_ns": 739208,
+            "wake_result": 1,
+            "dispatch_cpu": 4
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24150628917,
+            "run_ns": 24151154542,
+            "elapsed_ns": 525625,
+            "wake_result": 1,
+            "dispatch_cpu": 5
+          }
+        ],
+        "13507624": [
+          {
+            "tid": 13507624,
+            "wake_ns": 24108405917,
+            "run_ns": 24128237417,
+            "elapsed_ns": 19831500,
+            "wake_result": 0,
+            "dispatch_cpu": 6
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24143839459,
+            "run_ns": 24148598792,
+            "elapsed_ns": 4759333,
+            "wake_result": 1,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24102084209,
+            "run_ns": 24105890625,
+            "elapsed_ns": 3806416,
+            "wake_result": 0,
+            "dispatch_cpu": 0
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24086779209,
+            "run_ns": 24089768209,
+            "elapsed_ns": 2989000,
+            "wake_result": 0,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24131759084,
+            "run_ns": 24134290542,
+            "elapsed_ns": 2531458,
+            "wake_result": 0,
+            "dispatch_cpu": 5
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24093676292,
+            "run_ns": 24095483750,
+            "elapsed_ns": 1807458,
+            "wake_result": 1,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24090713209,
+            "run_ns": 24091161500,
+            "elapsed_ns": 448291,
+            "wake_result": 0,
+            "dispatch_cpu": 4
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24151316959,
+            "run_ns": 24151721042,
+            "elapsed_ns": 404083,
+            "wake_result": 0,
+            "dispatch_cpu": 6
+          }
+        ]
+      },
+      "maximum_blocked_delays_by_tid": {
+        "13507341": [
+          {
+            "tid": 13507341,
+            "from_ns": 23993973875,
+            "wake_ns": 23994698125,
+            "elapsed_ns": 724250,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24085546834,
+            "wake_ns": 24086233584,
+            "elapsed_ns": 686750,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 23988652500,
+            "wake_ns": 23989305542,
+            "elapsed_ns": 653042,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 23984822250,
+            "wake_ns": 23985456834,
+            "elapsed_ns": 634584,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 23996367709,
+            "wake_ns": 23996995417,
+            "elapsed_ns": 627708,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24011757542,
+            "wake_ns": 24012379750,
+            "elapsed_ns": 622208,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24000222292,
+            "wake_ns": 24000840250,
+            "elapsed_ns": 617958,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24034838042,
+            "wake_ns": 24035455542,
+            "elapsed_ns": 617500,
+            "wake_result": 1
+          }
+        ],
+        "13507624": [
+          {
+            "tid": 13507624,
+            "from_ns": 23998283334,
+            "wake_ns": 24002846459,
+            "elapsed_ns": 4563125,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24035654834,
+            "wake_ns": 24040200750,
+            "elapsed_ns": 4545916,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24020381209,
+            "wake_ns": 24024926459,
+            "elapsed_ns": 4545250,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24063381875,
+            "wake_ns": 24067887875,
+            "elapsed_ns": 4506000,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24028367667,
+            "wake_ns": 24032820917,
+            "elapsed_ns": 4453250,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24151730667,
+            "wake_ns": 24156016250,
+            "elapsed_ns": 4285583,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24005553667,
+            "wake_ns": 24009814959,
+            "elapsed_ns": 4261292,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24013523834,
+            "wake_ns": 24017691834,
+            "elapsed_ns": 4168000,
+            "wake_result": 0
+          }
+        ]
+      }
+    },
+    {
+      "bounds_offer_relative_us": [
+        24845000,
+        25088000
+      ],
+      "event_count": 282628,
+      "lost_event_markers": 0,
+      "bsd_syscall_return_count_by_pid": {
+        "40761": 5194
+      },
+      "fixture_fullsync_calls": [
+        {
+          "start_ns": 24849370875,
+          "end_ns": 24853290584,
+          "elapsed_ns": 3919709,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24856629125,
+          "end_ns": 24860682209,
+          "elapsed_ns": 4053084,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24862766917,
+          "end_ns": 24866699709,
+          "elapsed_ns": 3932792,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24868756167,
+          "end_ns": 24872794459,
+          "elapsed_ns": 4038292,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24874887084,
+          "end_ns": 24879417000,
+          "elapsed_ns": 4529916,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24882550917,
+          "end_ns": 24886700417,
+          "elapsed_ns": 4149500,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24889475625,
+          "end_ns": 24898354209,
+          "elapsed_ns": 8878584,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24900702625,
+          "end_ns": 24912731459,
+          "elapsed_ns": 12028834,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24915031292,
+          "end_ns": 24924972584,
+          "elapsed_ns": 9941292,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24927074375,
+          "end_ns": 24940883750,
+          "elapsed_ns": 13809375,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24943030834,
+          "end_ns": 24966215375,
+          "elapsed_ns": 23184541,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 24968387459,
+          "end_ns": 25006353459,
+          "elapsed_ns": 37966000,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 25008907084,
+          "end_ns": 25050434042,
+          "elapsed_ns": 41526958,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 25053064084,
+          "end_ns": 25059657334,
+          "elapsed_ns": 6593250,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 25063481792,
+          "end_ns": 25073923792,
+          "elapsed_ns": 10442000,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        },
+        {
+          "start_ns": 25076100625,
+          "end_ns": 25084675167,
+          "elapsed_ns": 8574542,
+          "tid": 13507624,
+          "fd": 89,
+          "command": 51,
+          "status": 0,
+          "return_pid": 40761
+        }
+      ],
+      "maximum_runnable_delays_by_tid": {
+        "13507341": [
+          {
+            "tid": 13507341,
+            "wake_ns": 24916478959,
+            "run_ns": 24916538792,
+            "elapsed_ns": 59833,
+            "wake_result": 0,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24933332292,
+            "run_ns": 24933383542,
+            "elapsed_ns": 51250,
+            "wake_result": 0,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24961101125,
+            "run_ns": 24961147167,
+            "elapsed_ns": 46042,
+            "wake_result": 0,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 25023241000,
+            "run_ns": 25023286167,
+            "elapsed_ns": 45167,
+            "wake_result": 1,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24962594500,
+            "run_ns": 24962639250,
+            "elapsed_ns": 44750,
+            "wake_result": 0,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 25053114875,
+            "run_ns": 25053158625,
+            "elapsed_ns": 43750,
+            "wake_result": 1,
+            "dispatch_cpu": 8
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 25036421709,
+            "run_ns": 25036464667,
+            "elapsed_ns": 42958,
+            "wake_result": 0,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507341,
+            "wake_ns": 24981632542,
+            "run_ns": 24981674292,
+            "elapsed_ns": 41750,
+            "wake_result": 1,
+            "dispatch_cpu": 5
+          }
+        ],
+        "13507624": [
+          {
+            "tid": 13507624,
+            "wake_ns": 25065155667,
+            "run_ns": 25065190125,
+            "elapsed_ns": 34458,
+            "wake_result": 0,
+            "dispatch_cpu": 4
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 25050398167,
+            "run_ns": 25050430375,
+            "elapsed_ns": 32208,
+            "wake_result": 0,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 24943517709,
+            "run_ns": 24943545167,
+            "elapsed_ns": 27458,
+            "wake_result": 0,
+            "dispatch_cpu": 4
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 25053353125,
+            "run_ns": 25053380209,
+            "elapsed_ns": 27084,
+            "wake_result": 0,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 25006324625,
+            "run_ns": 25006349875,
+            "elapsed_ns": 25250,
+            "wake_result": 0,
+            "dispatch_cpu": 3
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 25009374167,
+            "run_ns": 25009394375,
+            "elapsed_ns": 20208,
+            "wake_result": 0,
+            "dispatch_cpu": 4
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 25087266917,
+            "run_ns": 25087283792,
+            "elapsed_ns": 16875,
+            "wake_result": 0,
+            "dispatch_cpu": 2
+          },
+          {
+            "tid": 13507624,
+            "wake_ns": 25063431250,
+            "run_ns": 25063447084,
+            "elapsed_ns": 15834,
+            "wake_result": 0,
+            "dispatch_cpu": 2
+          }
+        ]
+      },
+      "maximum_blocked_delays_by_tid": {
+        "13507341": [
+          {
+            "tid": 13507341,
+            "from_ns": 24890143875,
+            "wake_ns": 24890853000,
+            "elapsed_ns": 709125,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24890924542,
+            "wake_ns": 24891617459,
+            "elapsed_ns": 692917,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24978619875,
+            "wake_ns": 24979310125,
+            "elapsed_ns": 690250,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24846314500,
+            "wake_ns": 24847001417,
+            "elapsed_ns": 686917,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24888623125,
+            "wake_ns": 24889310042,
+            "elapsed_ns": 686917,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24873243292,
+            "wake_ns": 24873923959,
+            "elapsed_ns": 680667,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24854041584,
+            "wake_ns": 24854689125,
+            "elapsed_ns": 647541,
+            "wake_result": 1
+          },
+          {
+            "tid": 13507341,
+            "from_ns": 24870964750,
+            "wake_ns": 24871611542,
+            "elapsed_ns": 646792,
+            "wake_result": 1
+          }
+        ],
+        "13507624": [
+          {
+            "tid": 13507624,
+            "from_ns": 25009397000,
+            "wake_ns": 25050398167,
+            "elapsed_ns": 41001167,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24972765875,
+            "wake_ns": 25006324625,
+            "elapsed_ns": 33558750,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24943549917,
+            "wake_ns": 24966206542,
+            "elapsed_ns": 22656625,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24927822250,
+            "wake_ns": 24940870084,
+            "elapsed_ns": 13047834,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24901329459,
+            "wake_ns": 24912720917,
+            "elapsed_ns": 11391458,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 24915629209,
+            "wake_ns": 24924961750,
+            "elapsed_ns": 9332541,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 25065877209,
+            "wake_ns": 25073910625,
+            "elapsed_ns": 8033416,
+            "wake_result": 0
+          },
+          {
+            "tid": 13507624,
+            "from_ns": 25076969750,
+            "wake_ns": 25084663500,
+            "elapsed_ns": 7693750,
+            "wake_result": 0
+          }
+        ]
+      }
+    }
+  ],
+  "later_flush_adjacent_slow_completions": [
+    {
+      "sync": {
+        "start_ns": 24968387459,
+        "end_ns": 25006353459,
+        "elapsed_ns": 37966000,
+        "tid": 13507624,
+        "fd": 89,
+        "command": 51,
+        "status": 0,
+        "return_pid": 40761
+      },
+      "certified_slow_completions_within_500us": [
+        {
+          "request": 32415,
+          "followed_sync_return_by_ns": 264541
+        },
+        {
+          "request": 32385,
+          "followed_sync_return_by_ns": 277541
+        },
+        {
+          "request": 32400,
+          "followed_sync_return_by_ns": 287541
+        }
+      ]
+    },
+    {
+      "sync": {
+        "start_ns": 25008907084,
+        "end_ns": 25050434042,
+        "elapsed_ns": 41526958,
+        "tid": 13507624,
+        "fd": 89,
+        "command": 51,
+        "status": 0,
+        "return_pid": 40761
+      },
+      "certified_slow_completions_within_500us": [
+        {
+          "request": 32405,
+          "followed_sync_return_by_ns": 249958
+        },
+        {
+          "request": 32425,
+          "followed_sync_return_by_ns": 265958
+        },
+        {
+          "request": 32430,
+          "followed_sync_return_by_ns": 277958
+        },
+        {
+          "request": 32450,
+          "followed_sync_return_by_ns": 288958
+        },
+        {
+          "request": 32435,
+          "followed_sync_return_by_ns": 338958
+        },
+        {
+          "request": 32410,
+          "followed_sync_return_by_ns": 348958
+        }
+      ]
+    }
+  ],
+  "scope": "Successful flush joins use kernel TID and base debug ID; times alone do not join requests to barriers."
+}

@@ -27,6 +27,34 @@ pub struct PersistentExpiryScope {
     consolidation_review: Option<String>,
 }
 
+/// An opt-in sweep using one existing voice writer and its tenant partition.
+#[cfg(feature = "workflow-event-triggers")]
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VoiceExpiryScope {
+    credential_id: String,
+    #[serde(default = "default_reconnect_grace")]
+    reconnect_grace_seconds: u64,
+}
+
+#[cfg(feature = "workflow-event-triggers")]
+fn default_reconnect_grace() -> u64 {
+    30
+}
+
+#[cfg(feature = "workflow-event-triggers")]
+#[derive(Clone, Default, Serialize)]
+pub struct VoiceExpiryMetrics {
+    pub configured_scopes: usize,
+    pub pages: u64,
+    pub examined: u64,
+    pub expired: u64,
+    pub skipped: u64,
+    pub retries: u64,
+    pub authorization_failures: u64,
+    pub errors: u64,
+}
+
 #[derive(Clone, Default, Serialize)]
 pub struct PersistentExpiryMetrics {
     pub configured_scopes: usize,
@@ -38,6 +66,33 @@ pub struct PersistentExpiryMetrics {
     pub errors: u64,
     pub consolidation_pages: u64,
     pub consolidation_completed_reviews: u64,
+    #[cfg(feature = "workflow-event-triggers")]
+    pub voice_sessions: VoiceExpiryMetrics,
+}
+
+#[cfg(feature = "workflow-event-triggers")]
+pub(crate) fn validate_voice(scopes: &[VoiceExpiryScope], memory_scopes: usize) -> io::Result<()> {
+    let mut ids = std::collections::HashSet::new();
+    if scopes.len().saturating_add(memory_scopes) > 32
+        || scopes.iter().any(|scope| {
+            scope.credential_id.len() != 32
+                || !scope.credential_id.bytes().all(|b| b.is_ascii_hexdigit())
+                || scope.reconnect_grace_seconds > 3600
+                || !ids.insert(&scope.credential_id)
+        })
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "invalid voice session expiry configuration",
+        ));
+    }
+    Ok(())
+}
+
+enum ScheduledScope {
+    Memory(PersistentExpiryScope),
+    #[cfg(feature = "workflow-event-triggers")]
+    Voice(VoiceExpiryScope),
 }
 
 pub(crate) fn validate(scopes: &[PersistentExpiryScope]) -> io::Result<()> {
@@ -89,13 +144,30 @@ enum MaintenanceOutcome {
         complete: bool,
     },
     Review(MemoryConsolidationStep),
+    #[cfg(feature = "workflow-event-triggers")]
+    Voice(relay_core::VoiceExpiryPage),
 }
 
 async fn maintenance(
     db: &Database,
-    scope: &PersistentExpiryScope,
+    scope: &ScheduledScope,
     after: Option<String>,
 ) -> Result<MaintenanceOutcome> {
+    #[cfg(not(feature = "workflow-event-triggers"))]
+    let ScheduledScope::Memory(scope) = scope;
+    #[cfg(feature = "workflow-event-triggers")]
+    let scope = match scope {
+        ScheduledScope::Memory(scope) => scope,
+        ScheduledScope::Voice(scope) => {
+            let writer = db
+                .authenticate_transport_identity(scope.credential_id.clone(), None)
+                .await?;
+            return writer
+                .expire_voice_sessions_page(after, scope.reconnect_grace_seconds)
+                .await
+                .map(MaintenanceOutcome::Voice);
+        }
+    };
     if let Some(job) = &scope.consolidation_review {
         let writer = db
             .authenticate_transport_identity(scope.credential_id.clone(), None)
@@ -123,15 +195,19 @@ async fn maintenance(
 pub(crate) async fn run(
     db: Arc<Database>,
     scopes: Vec<PersistentExpiryScope>,
+    #[cfg(feature = "workflow-event-triggers")] voice_scopes: Vec<VoiceExpiryScope>,
     metrics: ServerMetrics,
     stop: watch::Receiver<bool>,
 ) {
-    run_periodic(db, scopes, metrics, stop, PERIOD).await;
+    let scopes = scopes.into_iter().map(ScheduledScope::Memory);
+    #[cfg(feature = "workflow-event-triggers")]
+    let scopes = scopes.chain(voice_scopes.into_iter().map(ScheduledScope::Voice));
+    run_periodic(db, scopes.collect(), metrics, stop, PERIOD).await;
 }
 
 async fn run_periodic(
     db: Arc<Database>,
-    scopes: Vec<PersistentExpiryScope>,
+    scopes: Vec<ScheduledScope>,
     metrics: ServerMetrics,
     mut stop: watch::Receiver<bool>,
     period: Duration,
@@ -140,7 +216,16 @@ async fn run_periodic(
         let _ = stop.changed().await;
         return;
     }
-    metrics.update_persistent_expiry(|m| m.configured_scopes = scopes.len());
+    metrics.update_persistent_expiry(|m| {
+        m.configured_scopes = scopes
+            .iter()
+            .filter(|scope| matches!(scope, ScheduledScope::Memory(_)))
+            .count();
+        #[cfg(feature = "workflow-event-triggers")]
+        {
+            m.voice_sessions.configured_scopes = scopes.len() - m.configured_scopes;
+        }
+    });
     let mut cursors = vec![None; scopes.len()];
     let mut next = (0..scopes.len()).cycle();
     let mut ticks = interval_at(Instant::now() + period, period);
@@ -177,18 +262,39 @@ async fn run_periodic(
                 m.consolidation_completed_reviews +=
                     u64::from(step.advanced && step.progress.complete);
             }
-            Err(Error::Unauthorized | Error::Forbidden) => m.authorization_failures += 1,
-            Err(
-                Error::Overloaded
-                | Error::GraphOverload(_)
-                | Error::ShardUnavailable
-                | Error::Conflict
-                | Error::VersionConflict
-                | Error::DeadlineExceeded
-                | Error::WriteOutcomeUnknown
-                | Error::ResyncRequired,
-            ) => m.retries += 1,
-            Err(_) => m.errors += 1,
+            #[cfg(feature = "workflow-event-triggers")]
+            Ok(MaintenanceOutcome::Voice(page)) => {
+                m.voice_sessions.pages += 1;
+                m.voice_sessions.examined += page.examined as u64;
+                m.voice_sessions.expired += page.expired as u64;
+                m.voice_sessions.skipped += page.skipped as u64;
+                cursors[index] = page.next_after;
+            }
+            Err(error) => {
+                let (authorization_failures, retries, errors) = match &scopes[index] {
+                    ScheduledScope::Memory(_) => {
+                        (&mut m.authorization_failures, &mut m.retries, &mut m.errors)
+                    }
+                    #[cfg(feature = "workflow-event-triggers")]
+                    ScheduledScope::Voice(_) => (
+                        &mut m.voice_sessions.authorization_failures,
+                        &mut m.voice_sessions.retries,
+                        &mut m.voice_sessions.errors,
+                    ),
+                };
+                match error {
+                    Error::Unauthorized | Error::Forbidden => *authorization_failures += 1,
+                    Error::Overloaded
+                    | Error::GraphOverload(_)
+                    | Error::ShardUnavailable
+                    | Error::Conflict
+                    | Error::VersionConflict
+                    | Error::DeadlineExceeded
+                    | Error::WriteOutcomeUnknown
+                    | Error::ResyncRequired => *retries += 1,
+                    _ => *errors += 1,
+                }
+            }
         });
     }
 }
@@ -198,6 +304,75 @@ mod tests {
     use super::*;
     use relay_core::Options;
     use serde_json::json;
+
+    #[cfg(feature = "workflow-event-triggers")]
+    #[tokio::test]
+    async fn voice_expiry_schedule_reauthenticates_scopes_and_records_one_committed_transition() {
+        let root = tempfile::tempdir().unwrap();
+        let db = Arc::new(Database::open(Options::new(root.path())).await.unwrap());
+        let (_, key) = db.provision_tenant("voice".into()).await.unwrap();
+        let writer = db.authenticate(&key).await.unwrap();
+        let revoked = db
+            .issue_credential(
+                writer.id().into(),
+                writer.partition_id().into(),
+                relay_core::Role::Writer,
+                Some("voice".into()),
+                60,
+            )
+            .await
+            .unwrap();
+        db.revoke_credential(revoked.id.clone()).await.unwrap();
+        writer
+            .open_voice_session("call".into(), "conversation".into(), 1)
+            .await
+            .unwrap();
+        let scopes = vec![
+            VoiceExpiryScope {
+                credential_id: writer.credential_id().into(),
+                reconnect_grace_seconds: 0,
+            },
+            VoiceExpiryScope {
+                credential_id: revoked.id,
+                reconnect_grace_seconds: 0,
+            },
+        ];
+        validate_voice(&scopes, 0).unwrap();
+        assert!(validate_voice(&scopes, 31).is_err());
+        assert!(validate_voice(&[scopes[0].clone(), scopes[0].clone()], 0).is_err());
+        let metrics = ServerMetrics::default();
+        let (trigger, stop) = watch::channel(false);
+        let task = tokio::spawn(run_periodic(
+            db.clone(),
+            scopes.into_iter().map(ScheduledScope::Voice).collect(),
+            metrics.clone(),
+            stop,
+            Duration::from_millis(25),
+        ));
+        tokio::time::timeout(Duration::from_secs(5), async {
+            loop {
+                let stats = metrics.persistent_expiry().voice_sessions;
+                if stats.expired == 1 && stats.authorization_failures != 0 {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(25)).await;
+            }
+        })
+        .await
+        .unwrap();
+        trigger.send(true).unwrap();
+        task.await.unwrap();
+        let stats = metrics.persistent_expiry();
+        assert_eq!(stats.configured_scopes, 0);
+        assert_eq!(stats.voice_sessions.configured_scopes, 2);
+        assert_eq!(stats.voice_sessions.expired, 1);
+        assert_eq!(writer.event_head().await.unwrap().sequence, 1);
+        Arc::into_inner(db)
+            .unwrap_or_else(|| panic!("scheduler retained database"))
+            .close()
+            .await
+            .unwrap();
+    }
 
     #[tokio::test]
     async fn explicit_consolidation_scope_completes_one_durable_review() {
@@ -225,7 +400,7 @@ mod tests {
         let (trigger, stop) = watch::channel(false);
         let task = tokio::spawn(run_periodic(
             db.clone(),
-            vec![scope],
+            vec![ScheduledScope::Memory(scope)],
             metrics.clone(),
             stop,
             Duration::from_millis(5),
@@ -295,7 +470,7 @@ mod tests {
         let (trigger, stop) = watch::channel(false);
         let task = tokio::spawn(run_periodic(
             db.clone(),
-            vec![scope.clone()],
+            vec![ScheduledScope::Memory(scope.clone())],
             metrics.clone(),
             stop,
             Duration::from_millis(10),

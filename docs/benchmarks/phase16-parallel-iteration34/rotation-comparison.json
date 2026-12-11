@@ -1,0 +1,286 @@
+{
+  "baseline": {
+    "capture": "docs/benchmarks/phase16-parallel-iteration33/sustained",
+    "binary_sha256": "ab7dc952e9bb0072b8e1639e1f0eacedb6330b190751243608335b2a3ced6900",
+    "workload": {
+      "backend": "native",
+      "duration_s": 1200,
+      "rate": 1300,
+      "wal_mode": "compact",
+      "shards": 4,
+      "user_partition_count": 32,
+      "workers": 64,
+      "queue_limit": 256,
+      "records_per_write": 32,
+      "tenant_policy": 0,
+      "group_us": 0
+    },
+    "clock_qualified": true,
+    "reopened_receipts": 32,
+    "fixture_counter_deltas": {
+      "rotations": 295,
+      "reclaimed_segments": 294,
+      "data_file_syncs": 2846,
+      "successful_commit_barriers": 158860
+    },
+    "sync_counter_identities": {},
+    "successor_worker_trace": {
+      "recorded_successful_preparations": 296,
+      "recorded_failed_preparations": 0,
+      "dropped_trace_records": 0
+    },
+    "excluded": {
+      "sample_active_segment_ahead_of_rotations": 5
+    },
+    "all_isolated_rotations": {
+      "intervals": 295,
+      "rotation_ns": {
+        "median_ms": 17.413209,
+        "max_ms": 69.364,
+        "max_active_s_bracket": [
+          457.941755041,
+          458.941745729
+        ],
+        "max_active_segment": 110
+      },
+      "manifest_persist_ns": {
+        "median_ms": 9.9935,
+        "max_ms": 40.306042,
+        "max_active_s_bracket": [
+          457.941755041,
+          458.941745729
+        ],
+        "max_active_segment": 110
+      },
+      "rotation_minus_manifest_ns": {
+        "median_ms": 7.361166,
+        "max_ms": 29.057958,
+        "max_active_s_bracket": [
+          457.941755041,
+          458.941745729
+        ],
+        "max_active_segment": 110
+      }
+    },
+    "rotations_with_one_reclaim": {
+      "intervals": 294,
+      "rotation_ns": {
+        "median_ms": 17.4141255,
+        "max_ms": 69.364,
+        "max_active_s_bracket": [
+          457.941755041,
+          458.941745729
+        ],
+        "max_active_segment": 110
+      },
+      "manifest_persist_ns": {
+        "median_ms": 9.994729,
+        "max_ms": 40.306042,
+        "max_active_s_bracket": [
+          457.941755041,
+          458.941745729
+        ],
+        "max_active_segment": 110
+      },
+      "rotation_minus_manifest_ns": {
+        "median_ms": 7.362437,
+        "max_ms": 29.057958,
+        "max_active_s_bracket": [
+          457.941755041,
+          458.941745729
+        ],
+        "max_active_segment": 110
+      }
+    },
+    "rotations_with_no_reclaim": {
+      "intervals": 1,
+      "rotation_ns": {
+        "median_ms": 9.909083,
+        "max_ms": 9.909083,
+        "max_active_s_bracket": [
+          2.941749354,
+          3.941736854
+        ],
+        "max_active_segment": 1
+      },
+      "manifest_persist_ns": {
+        "median_ms": 9.753958,
+        "max_ms": 9.753958,
+        "max_active_s_bracket": [
+          2.941749354,
+          3.941736854
+        ],
+        "max_active_segment": 1
+      },
+      "rotation_minus_manifest_ns": {
+        "median_ms": 0.155125,
+        "max_ms": 0.155125,
+        "max_active_s_bracket": [
+          2.941749354,
+          3.941736854
+        ],
+        "max_active_segment": 1
+      }
+    },
+    "isolated_rotation_interval_sync_histogram": []
+  },
+  "candidate": {
+    "capture": "target/phase16-iteration34/sustained",
+    "binary_sha256": "48352ae0f42972d9192bbbe52800f0a37f00ae61c8bd337de3f8d2df187330f4",
+    "workload": {
+      "backend": "native",
+      "duration_s": 1200,
+      "rate": 1300,
+      "wal_mode": "compact",
+      "shards": 4,
+      "user_partition_count": 32,
+      "workers": 64,
+      "queue_limit": 256,
+      "records_per_write": 32,
+      "tenant_policy": 0,
+      "group_us": 0
+    },
+    "clock_qualified": true,
+    "reopened_receipts": 32,
+    "fixture_counter_deltas": {
+      "rotations": 295,
+      "reclaimed_segments": 294,
+      "manifest_file_syncs": 295,
+      "segment_file_syncs": 158751,
+      "directory_syncs": 591,
+      "data_file_syncs": 2846,
+      "successful_commit_barriers": 158455
+    },
+    "sync_counter_identities": {
+      "manifest_file_syncs_minus_rotations": 0,
+      "segment_file_syncs_minus_successful_commit_barriers": 296,
+      "directory_syncs_minus_manifest_and_non_barrier_segment_syncs": 0
+    },
+    "successor_worker_trace": {
+      "recorded_successful_preparations": 296,
+      "recorded_failed_preparations": 0,
+      "dropped_trace_records": 0
+    },
+    "excluded": {
+      "interval_manifest_reclaim_or_rotation_time_without_rotation": 3,
+      "interval_with_unattributed_manifest_or_reclaim": 3
+    },
+    "all_isolated_rotations": {
+      "intervals": 292,
+      "rotation_ns": {
+        "median_ms": 11.907667,
+        "max_ms": 27.898542,
+        "max_active_s_bracket": [
+          645.937909499,
+          646.937929187
+        ],
+        "max_active_segment": 156
+      },
+      "manifest_persist_ns": {
+        "median_ms": 10.43125,
+        "max_ms": 26.509458,
+        "max_active_s_bracket": [
+          645.937909499,
+          646.937929187
+        ],
+        "max_active_segment": 156
+      },
+      "rotation_minus_manifest_ns": {
+        "median_ms": 1.451166,
+        "max_ms": 7.536209,
+        "max_active_s_bracket": [
+          637.937919312,
+          638.937935583
+        ],
+        "max_active_segment": 154
+      }
+    },
+    "rotations_with_one_reclaim": {
+      "intervals": 291,
+      "rotation_ns": {
+        "median_ms": 11.910084,
+        "max_ms": 27.898542,
+        "max_active_s_bracket": [
+          645.937909499,
+          646.937929187
+        ],
+        "max_active_segment": 156
+      },
+      "manifest_persist_ns": {
+        "median_ms": 10.432625,
+        "max_ms": 26.509458,
+        "max_active_s_bracket": [
+          645.937909499,
+          646.937929187
+        ],
+        "max_active_segment": 156
+      },
+      "rotation_minus_manifest_ns": {
+        "median_ms": 1.451166,
+        "max_ms": 7.536209,
+        "max_active_s_bracket": [
+          637.937919312,
+          638.937935583
+        ],
+        "max_active_segment": 154
+      }
+    },
+    "rotations_with_no_reclaim": {
+      "intervals": 1,
+      "rotation_ns": {
+        "median_ms": 9.971584,
+        "max_ms": 9.971584,
+        "max_active_s_bracket": [
+          2.937864812,
+          3.93785677
+        ],
+        "max_active_segment": 1
+      },
+      "manifest_persist_ns": {
+        "median_ms": 9.797875,
+        "max_ms": 9.797875,
+        "max_active_s_bracket": [
+          2.937864812,
+          3.93785677
+        ],
+        "max_active_segment": 1
+      },
+      "rotation_minus_manifest_ns": {
+        "median_ms": 0.173709,
+        "max_ms": 0.173709,
+        "max_active_s_bracket": [
+          2.937864812,
+          3.93785677
+        ],
+        "max_active_segment": 1
+      }
+    },
+    "isolated_rotation_interval_sync_histogram": [
+      {
+        "manifest_file_syncs": 1,
+        "directory_syncs": 1,
+        "intervals": 289
+      },
+      {
+        "manifest_file_syncs": 1,
+        "directory_syncs": 2,
+        "intervals": 3
+      }
+    ]
+  },
+  "workload_matches": true,
+  "candidate_minus_baseline_one_reclaim_ms": {
+    "rotation_ns": {
+      "median_ms": -5.504041500000001,
+      "max_ms": -41.465458000000005
+    },
+    "manifest_persist_ns": {
+      "median_ms": 0.4378960000000003,
+      "max_ms": -13.796584
+    },
+    "rotation_minus_manifest_ns": {
+      "median_ms": -5.911271,
+      "max_ms": -21.521749
+    }
+  }
+}

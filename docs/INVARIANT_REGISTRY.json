@@ -1,0 +1,701 @@
+{
+  "schema_version": 1,
+  "scope": "Explicit contracts and bounded evidence for selected RelayDB invariants.",
+  "entries": [
+    {
+      "id": "RDB-I-BTREE-ORDER",
+      "subsystem": "storage",
+      "preconditions": "Valid page format and comparator; transaction begins at a committed root",
+      "state_variables": "Sorted page entries, separator keys, child page IDs, root",
+      "allowed_transitions": "Insert, split, delete, merge, descend",
+      "postconditions": "Lookup and scan observe the same model ordering",
+      "safety_property": "Leaf entries are ordered and internal separators route to the correct key ranges",
+      "liveness_property": "Bounded scans either complete or return a defined resource error",
+      "failure_assumptions": "Malformed pages may be rejected; generated cases cover small maps",
+      "transaction_and_durability_boundary": "A mutation takes effect at the published transaction root",
+      "counterexample_conditions": "Keys placed on the wrong side of a separator or duplicate ordering after split",
+      "verification": "generated-test",
+      "related_regressions": [
+        "RDB-R001",
+        "RDB-R004"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/tests/model.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-BTREE-REFERENCES",
+      "subsystem": "storage",
+      "preconditions": "Well-formed snapshot or fail-closed loading",
+      "state_variables": "Page kinds, child IDs, reachable set, root",
+      "allowed_transitions": "Allocate, publish new root, prune obsolete branch",
+      "postconditions": "Every reachable child points to a valid page of the intended tree",
+      "safety_property": "Current and historical roots cannot traverse reclaimed or wrong-kind pages",
+      "liveness_property": "Dead branches become reclaimable after snapshots and durable guard release",
+      "failure_assumptions": "Positive scans do not validate arbitrary corrupted links",
+      "transaction_and_durability_boundary": "Root publication and checkpoint inclusion are separate transitions",
+      "counterexample_conditions": "Prune detaches a branch still reachable from an old root or metadata contains a dead child",
+      "verification": "scenario-test",
+      "related_regressions": [
+        "RDB-R001",
+        "RDB-R004"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/tests/power_model.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-ALLOCATOR-OWNERSHIP",
+      "subsystem": "storage",
+      "preconditions": "An allocator initialized from a valid checkpoint and WAL",
+      "state_variables": "Free IDs, newly reserved IDs, live roots, pinned roots, retired IDs",
+      "allowed_transitions": "Allocate, stage, commit, retire, reclaim",
+      "postconditions": "Each page belongs to one ownership role for mutation; shared immutable reachability can span snapshots",
+      "safety_property": "No live or pinned page ID is reused for mutable content",
+      "liveness_property": "Retired eligible pages can become reusable after pin release and frontier advance",
+      "failure_assumptions": "Bounded returned roots and size samples; no complete allocation proof",
+      "transaction_and_durability_boundary": "Newly applied WAL frames and published roots determine persisted allocation state",
+      "counterexample_conditions": "An aborted overflow image advances frontier or a pinned page is overwritten",
+      "verification": "generated-test-and-fault-injection",
+      "related_regressions": [
+        "RDB-R001",
+        "RDB-R003",
+        "RDB-R004"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/tests/model.rs",
+        "crates/relay-storage-native/tests/recovery.rs",
+        "crates/relay-storage-native/tests/power_model.rs#wal_barrier_orders_live_publication_snapshot_pins_and_recovery",
+        "crates/relay-storage-native/src/wal.rs#every_wal_byte_prefix_publishes_exactly_the_completed_commits"
+      ]
+    },
+    {
+      "id": "RDB-I-WAL-VALIDATION",
+      "subsystem": "storage",
+      "preconditions": "A supported WAL format and valid prior checkpoint",
+      "state_variables": "Frame header, size, digest, transaction ID, pending offsets, commit marker",
+      "allowed_transitions": "Read frame, validate length and checksum, stage page image, apply commit or reject",
+      "postconditions": "Only validated committed frames contribute to recovered state",
+      "safety_property": "Uncommitted proper tails cannot affect the recovered sequence or allocator frontier",
+      "liveness_property": "Recovery progresses when pending redo metadata fits the configured budget",
+      "failure_assumptions": "A modelled partial append and test corruption rather than arbitrary device behavior",
+      "transaction_and_durability_boundary": "Physical byte persistence, parser acceptance, commit publication and acknowledgement are distinct",
+      "counterexample_conditions": "Commit accepted after a truncated frame or checksum mismatch",
+      "verification": "finite-property-and-fault-injection",
+      "related_regressions": [
+        "RDB-R002",
+        "RDB-R003",
+        "RDB-R005",
+        "RDB-R037"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/src/wal.rs",
+        "crates/relay-storage-native/src/shared_wal/compact.rs",
+        "crates/relay-storage-native/src/wal.rs#every_wal_byte_prefix_publishes_exactly_the_completed_commits"
+      ]
+    },
+    {
+      "id": "RDB-I-CHECKPOINT-FRONTIER",
+      "subsystem": "storage",
+      "preconditions": "A valid shared WAL domain and per-member frontier",
+      "state_variables": "Member checkpoints, covered segment prefixes, active commits",
+      "allowed_transitions": "Freeze eligible prefix, checkpoint member, advance durable frontier, reclaim covered segments",
+      "postconditions": "Reclamation preserves every acknowledged commit outside durable checkpoints",
+      "safety_property": "A segment may be removed only when its required progress is durably covered by all contributing members",
+      "liveness_property": "Eligible prefixes eventually reclaim under healthy checkpoint progress and available device space",
+      "failure_assumptions": "Injected sync outcomes and one process; no device equivalence claim",
+      "transaction_and_durability_boundary": "Sync before frontier advancement and reclamation is part of the contract",
+      "counterexample_conditions": "Reclaim a segment containing work absent from a member checkpoint",
+      "verification": "fault-injection",
+      "related_regressions": [
+        "RDB-R038"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/src/shared_wal/domain.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-SNAPSHOT-VISIBILITY",
+      "subsystem": "storage",
+      "preconditions": "Snapshot created from a valid committed root and kept pinned",
+      "state_variables": "Snapshot root and revision, current root and revision",
+      "allowed_transitions": "Begin pin, commit new root, read via pin, checkpoint, release pin",
+      "postconditions": "The old reader still observes the version it pinned",
+      "safety_property": "No new record becomes visible in an old snapshot solely because a later commit or checkpoint completes",
+      "liveness_property": "Reader progress is bounded by its request and permit budgets",
+      "failure_assumptions": "Two pins and bounded map sizes in generated model",
+      "transaction_and_durability_boundary": "Pin precedes reads; checkpoint doesn't authorize newer visibility",
+      "counterexample_conditions": "A lookup through a pinned old root observes a post-pin insert",
+      "verification": "generated-test-and-fault-injection",
+      "related_regressions": [
+        "RDB-R001",
+        "RDB-R004",
+        "RDB-R049"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/tests/model.rs",
+        "crates/relay-storage-native/tests/power_model.rs#wal_barrier_orders_live_publication_snapshot_pins_and_recovery"
+      ]
+    },
+    {
+      "id": "RDB-I-TRANSACTION-ATOMICITY",
+      "subsystem": "storage",
+      "preconditions": "Valid authenticated partition and one target shard transaction",
+      "state_variables": "Mutation batch, authoritative rows, pending events, optional receipt, checkpoint generation",
+      "allowed_transitions": "Stage rows and events, persist receipt, publish commit or roll back",
+      "postconditions": "The observer gets all committed mutations and events or the prior state",
+      "safety_property": "A rejected batch cannot partially publish a row, receipt, or outbox event",
+      "liveness_property": "Healthy accepted writes can complete under resource limits and fair scheduling",
+      "failure_assumptions": "Cross-backend fixture through batches of four; process failures supported at tested boundaries",
+      "transaction_and_durability_boundary": "Rows, event records and receipt are included in one durable transaction",
+      "counterexample_conditions": "A conflict at an interior write emits an event or consumes a receipt",
+      "verification": "mathematical-and-finite-property",
+      "related_regressions": [
+        "RDB-R007",
+        "RDB-R021"
+      ],
+      "evidence": [
+        "crates/relay-core/tests/events.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-ADMISSION-COUNTS",
+      "subsystem": "runtime",
+      "preconditions": "Queued work is owned by one shard and admission has the queue mutex",
+      "state_variables": "Lane length, per-tenant pending count, closed state, permits",
+      "allowed_transitions": "Accept and append, reject, dequeue or close",
+      "postconditions": "Counters equal queued jobs by tenant and lane after each transition",
+      "safety_property": "Lane and tenant limits hold, and rejected work consumes no slot",
+      "liveness_property": "Successful dequeue can restore admission after saturation",
+      "failure_assumptions": "Coordinated operations under mutex, no guarantees for downstream worker rate",
+      "transaction_and_durability_boundary": "Queue admission is earlier than write-started and durability",
+      "counterexample_conditions": "Dequeue skips corresponding count decrement or a refusal reserves a slot",
+      "verification": "mathematical-and-finite-property",
+      "related_regressions": [
+        "RDB-R008",
+        "RDB-R022",
+        "RDB-R028"
+      ],
+      "evidence": [
+        "crates/relay-core/src/write_worker.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-REALTIME-FAIRNESS",
+      "subsystem": "runtime",
+      "preconditions": "The bulk lane remains nonempty at the considered selection boundaries on one shard.",
+      "state_variables": "Realtime budget, pending lanes, candidate coalesced batch",
+      "allowed_transitions": "Select a lane, form bounded group, spend request budget, reset on bulk",
+      "postconditions": "The next bulk-lane selection follows at most four newly selected real-time requests under the liveness assumptions.",
+      "safety_property": "A scheduler cannot count one coalesced group as one request against a request-level budget",
+      "liveness_property": "Worker completes groups and reaches non-voice selection boundaries. An individual bulk job may wait for FIFO predecessors. There is no wall-clock bound.",
+      "failure_assumptions": "Already executing transactions and barrier writes are non-preemptible",
+      "transaction_and_durability_boundary": "Counting is at selection, not write execution or durable acknowledgement",
+      "counterexample_conditions": "Three singles followed by 16 selected transactions under the former group boundary",
+      "verification": "counterexample-and-correction",
+      "related_regressions": [
+        "RDB-R028"
+      ],
+      "evidence": [
+        "crates/relay-core/src/write_worker.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-DEADLINE-LINEARIZATION",
+      "subsystem": "runtime",
+      "preconditions": "One shared deadline gate with atomic admission and cancellation",
+      "state_variables": "Cancelled bit, write-started bit, observed live clock",
+      "allowed_transitions": "Load, sample a live clock, compare-and-swap, retry, cancel with fetch-or, classify.",
+      "postconditions": "Canceller classification reflects whether one worker was previously admitted",
+      "safety_property": "No admission after cancellation wins; cancelling after admission leaves unknown write outcome",
+      "liveness_property": "Ambient clock and worker progress are independent of admission classification",
+      "failure_assumptions": "Bounded schedules serialize complete atomic steps and sample a monotone clock at explicit points. Device memory ordering, real clock pauses inside an atomic scheduling step, and Tokio task lifetime remain outside the scheduler.",
+      "transaction_and_durability_boundary": "Gate comes before mutation, and physical commit can complete after response deadline",
+      "counterexample_conditions": "Cancel silently reports no possible write after a worker entered, or a late worker enters after cancel",
+      "verification": "mathematical-bounded-mechanical-and-sampled-concurrency",
+      "related_regressions": [
+        "RDB-R008"
+      ],
+      "evidence": [
+        "crates/relay-core/src/request_deadline.rs",
+        "scripts/phase16/iteration12_audit.py",
+        "crates/relay-core/src/request_deadline/gate.rs",
+        "scripts/phase16/iteration13_mechanical.rs",
+        "docs/benchmarks/phase16-parallel-iteration13/mechanical/result.json"
+      ]
+    },
+    {
+      "id": "RDB-I-RECEIPT-IDENTITY",
+      "subsystem": "runtime",
+      "preconditions": "Canonical ordered mutation payload and same scoped identity",
+      "state_variables": "Fingerprint, request ID, durable receipt, published records and events",
+      "allowed_transitions": "Commit, exact retry, conflicting retry, reopen",
+      "postconditions": "Exact retry returns the persisted outcome and conflicting fingerprints reject",
+      "safety_property": "A stable identity and matching fingerprint do not reapply a committed batch",
+      "liveness_property": "Healthy service can replay while identity remains within the durable receipt retention contract",
+      "failure_assumptions": "Different canonical bytes are treated as distinct under SHA-256 collision resistance. External effects are out of scope",
+      "transaction_and_durability_boundary": "Receipt persists in the transaction that publishes mutations and outbox events",
+      "counterexample_conditions": "A lost acknowledgement followed by same identity emits a second event",
+      "verification": "mathematical-and-finite-property",
+      "related_regressions": [
+        "RDB-R007",
+        "RDB-R014",
+        "RDB-R032"
+      ],
+      "evidence": [
+        "crates/relay-core/tests/events.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-OUTBOX-SUFFIX",
+      "subsystem": "runtime",
+      "preconditions": "Valid SQLite scope and stored count of retained rows above previous floor",
+      "state_variables": "Physical sequence, local head, local floor, retained suffix, policy",
+      "allowed_transitions": "Append local or neighbor event, shrink or grow count, replay, reopen",
+      "postconditions": "Replay matches the ordered partition suffix newer than its valid cursor",
+      "safety_property": "Floor never decreases, enlarging retention cannot resurrect data, and foreign writes never enter the local suffix",
+      "liveness_property": "Replay from a valid cursor can advance through up to the bound; stale cursors request resync",
+      "failure_assumptions": "Model limits policy and history depth, single shard local scope; production adjacent tenant and actual reopen exercise floor updates",
+      "transaction_and_durability_boundary": "Record publication and updates to count and floor occur in the same SQLite transaction",
+      "counterexample_conditions": "Prune by global sequence count instead of scoped row count, or lower floor after policy growth",
+      "verification": "mathematical-model-and-finite-property",
+      "related_regressions": [
+        "RDB-R017",
+        "RDB-R018",
+        "RDB-R023",
+        "RDB-R027",
+        "RDB-R039"
+      ],
+      "evidence": [
+        "crates/relay-core/src/events.rs",
+        "crates/relay-core/tests/events.rs",
+        "scripts/phase16/iteration12_audit.py"
+      ]
+    },
+    {
+      "id": "RDB-I-LEASE-FENCING",
+      "subsystem": "runtime",
+      "preconditions": "Durable workflow job scoped to an authorized partition",
+      "state_variables": "Lease owner, generation, expiry, attempts, dependency states, terminal result",
+      "allowed_transitions": "Claim after dependency readiness, renew, expire, reclaim, finalize",
+      "postconditions": "Only current lease publishes terminal result, and dependent work observes committed prerequisites",
+      "safety_property": "A stale or unauthorized lease cannot alter durable outcomes",
+      "liveness_property": "Eligible work can be retried after bounded expiry while a worker remains available",
+      "failure_assumptions": "No external side-effect claim and no liveness when available workers continually crash",
+      "transaction_and_durability_boundary": "Lease compare-and-swap and outcome publication are durable operations against the same identity",
+      "counterexample_conditions": "Wake a dependent operation before required committed result or finalize using a reclaimed lease",
+      "verification": "scenario-test",
+      "related_regressions": [
+        "RDB-R026",
+        "RDB-R031",
+        "RDB-R032",
+        "RDB-R039"
+      ],
+      "evidence": [
+        "crates/relay-core/tests/durable_workflows.rs",
+        "crates/relay-core/tests/durable_jobs.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-AUTHORITY-SCOPE",
+      "subsystem": "authorization",
+      "preconditions": "Authenticated caller and current grant resolving to exactly one tenant and partition",
+      "state_variables": "Grant permissions, tenant, partition, protected key scope, policy and catalog generation",
+      "allowed_transitions": "Authorize, load scoped rows, apply scope fence, revoke or fail closed",
+      "postconditions": "Resource identity and output are bounded by the effective grant scope",
+      "safety_property": "No stale, neighboring or revoked authority authorizes newly processed reads or writes",
+      "liveness_property": "An authorized active grant supports valid operations under capacity limits",
+      "failure_assumptions": "Underlying broker and storage transaction honor the passed scope. Lifecycle races outside tested cases remain open",
+      "transaction_and_durability_boundary": "State transition and final check precede dispatch/publication as specified per API",
+      "counterexample_conditions": "Retrieve a neighbor's task, orphan memory or stale cached grant after recovery",
+      "verification": "scenario-and-fault-injection",
+      "related_regressions": [
+        "RDB-R009",
+        "RDB-R013",
+        "RDB-R016",
+        "RDB-R031",
+        "RDB-R033"
+      ],
+      "evidence": [
+        "crates/relay-core/src/request_deadline_tests.rs",
+        "crates/relay-core/tests/graph_scope_voice.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-VOICE-PREFIX",
+      "subsystem": "authorization",
+      "preconditions": "Active voice session and identified response generation",
+      "state_variables": "Current generation, epoch, written audio amount, acknowledged playback amount, bounded queue",
+      "allowed_transitions": "Enqueue, write current response, acknowledge written prefix, cancel old epoch",
+      "postconditions": "An accepted playback acknowledgement refers to a written prefix of the current response",
+      "safety_property": "Late generation frames and unwritten playback cannot become confirmed context",
+      "liveness_property": "Control handling retains headroom at bounded output pressure; voice progress depends on provider and sink availability",
+      "failure_assumptions": "Prior native failure still lacks a confirmed cause. Archived tests isolate transport transitions",
+      "transaction_and_durability_boundary": "A durable confirmed turn carries session identity and current epoch; transport writes and replay checks remain distinct",
+      "counterexample_conditions": "Accept playback progress beyond written PCM or attach a cancelled response",
+      "verification": "archived-scenario-and-open-failure",
+      "related_regressions": [
+        "RDB-R025",
+        "RDB-R034"
+      ],
+      "evidence": [
+        "docs/benchmarks/phase16-parallel-iteration11/voice-transport-faults/README.md"
+      ]
+    },
+    {
+      "id": "RDB-I-CONTEXT-FRESHNESS",
+      "subsystem": "authorization",
+      "preconditions": "Authorized caller and verified exact evidence references for its scope",
+      "state_variables": "Source revisions, replay watermark, expiry, consent, memory correction state",
+      "allowed_transitions": "Read and validate, replay bounded changes, revalidate or mark unavailable",
+      "postconditions": "Attachment carries fresh exact evidence of the policy-approved source at final validation",
+      "safety_property": "Removed or stale revisions, forgetting, withdrawn consent and expired sources cannot be attached",
+      "liveness_property": "Bounded checks return explicit incomplete/unavailable outcomes when conditions cannot be verified",
+      "failure_assumptions": "Sources need separate validation and no global cross-shard snapshot is assumed",
+      "transaction_and_durability_boundary": "Attachment deadline and evidence publication occur after resource-specific revalidation",
+      "counterexample_conditions": "Summary attaches after a privacy-affecting mutation, lost replay event, or unverified revision",
+      "verification": "archived-application-and-scenario",
+      "related_regressions": [
+        "RDB-R015",
+        "RDB-R019",
+        "RDB-R035",
+        "RDB-R036",
+        "RDB-R040"
+      ],
+      "evidence": [
+        "docs/benchmarks/phase16-parallel-iteration11/summary-prompt-isolated/README.md",
+        "crates/relay-core/src/graphrag/context/trace_tests.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-ALIAS-EQUIVALENCE",
+      "subsystem": "retrieval",
+      "preconditions": "An authoritative finite record and alias set within one collection",
+      "state_variables": "Forward posting relation, reverse alias relation",
+      "allowed_transitions": "Insert, update, remove, verify both directions",
+      "postconditions": "The reverse relation is the exact transpose of unique forward membership",
+      "safety_property": "A repeated reverse edge cannot mask an orphan forward edge",
+      "liveness_property": "Bounded audit work progresses for supported inputs",
+      "failure_assumptions": "Coordinate revision and retrieval authorization checked outside the pure set identity",
+      "transaction_and_durability_boundary": "Verification operates on one authoritative index snapshot",
+      "counterexample_conditions": "Duplicate reverse entry balances a missing entry by count alone",
+      "verification": "mathematical-and-finite-property",
+      "related_regressions": [
+        "RDB-R011"
+      ],
+      "evidence": [
+        "docs/fulltext/SCALABILITY.md",
+        "crates/relay-core/src/retrieval_text/tests.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-NUMERIC-EQUIVALENCE",
+      "subsystem": "retrieval",
+      "preconditions": "A valid typed query and bounded authoritative source/replay",
+      "state_variables": "Saved aggregate, changed membership, watermark, arithmetic domain",
+      "allowed_transitions": "Read, replay exact updates, choose fallback, revalidate and publish",
+      "postconditions": "Stored aggregate equals a full query at its verified horizon or the request selects fallback",
+      "safety_property": "No silent approximate conversion or stale publication on overflow, unsupported input or missing membership",
+      "liveness_property": "Eligible supported refreshes can publish or explicitly return fallback",
+      "failure_assumptions": "Differential examples are not a proof across all numeric expressions",
+      "transaction_and_durability_boundary": "Maintenance, source watermark fence, and durable publication protect the view",
+      "counterexample_conditions": "Replay an overflow-causing update or overwrite an already-competing view",
+      "verification": "differential-scenario",
+      "related_regressions": [
+        "RDB-R020",
+        "RDB-R029",
+        "RDB-R030"
+      ],
+      "evidence": [
+        "crates/relay-core/src/materialized_query.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-UNIFIED-CONTEXT",
+      "subsystem": "authorization",
+      "preconditions": "An authorized caller selects bounded source categories through the opt-in command.",
+      "state_variables": "Effective caller scope, deadline, byte and token allowance, requested identities, public event cursor, source-specific observations and revisions.",
+      "allowed_transitions": "Admit; read bounded sources; compare exact dependencies and requested revisions; reconfirm sources that can change silently; return ready, incomplete, unavailable or resync.",
+      "postconditions": "Each delivered source value belongs to the effective grant scope and the source revision reported for its verified observation.",
+      "safety_property": "An unrelated credential, stale outcome, changed dependency or cancelled task cannot supply context under an obsolete identity.",
+      "liveness_property": "A healthy request completes within its admission limits or returns an explicit incomplete, unavailable or resync outcome.",
+      "failure_assumptions": "Independent reads have separate validation boundaries. No cross-shard snapshot is assumed; concurrent mutations that invalidate a fence may require retry.",
+      "transaction_and_durability_boundary": "Sources already committed at their own publication boundaries are composed by the read-only command. Public and private checks attest independently.",
+      "counterexample_conditions": "Return a prior checkpoint's tool result after cancellation or an application summary whose exact dependency changed.",
+      "verification": "scenario-test",
+      "related_regressions": [
+        "RDB-R041"
+      ],
+      "evidence": [
+        "docs/UNIFIED_AGENT_CONTEXT.md",
+        "crates/relay-core/tests/unified_agent_context.rs#unified_context_keeps_scope_and_exact_task_source_revisions"
+      ]
+    },
+    {
+      "id": "RDB-I-REPLAY-POSITION",
+      "subsystem": "runtime",
+      "preconditions": "Replay observes one authorized stream identity, floor and head in the same storage view.",
+      "state_variables": "Wire cursor identity and signed position, backend counter bounds, retained floor and head.",
+      "allowed_transitions": "Check the three identity fields; convert the signed sequence; validate against the closed retained interval; resolve absent cursor at zero floor.",
+      "postconditions": "A valid replay begins after the exact accepted sequence within the scoped stream.",
+      "safety_property": "Foreign identities, unrepresentable positions and positions outside the retained interval require resync.",
+      "liveness_property": "A supported position can replay bounded pages while retention still permits the position.",
+      "failure_assumptions": "Scope is checked by the caller. Invalid stored bounds outside supported durable metadata and cryptographic collision assumptions are separate.",
+      "transaction_and_durability_boundary": "Replay validation runs against the same captured cursor and metadata as the event scan.",
+      "counterexample_conditions": "Accept a stale scope cursor, a negative Native position or a sequence before the scoped retained floor.",
+      "verification": "finite-production-code-and-differential",
+      "related_regressions": [
+        "RDB-R023",
+        "RDB-R027",
+        "RDB-R042"
+      ],
+      "evidence": [
+        "crates/relay-core/src/events/replay_gate.rs",
+        "crates/relay-core/tests/events.rs#replay_cursor_matrix_agrees_with_ordered_partition_history",
+        "scripts/phase16/iteration13_mechanical.rs"
+      ]
+    },
+    {
+      "id": "RDB-I-TOOL-ATTEMPT",
+      "subsystem": "authorization",
+      "preconditions": "A registered task owner requests an enabled operation under its current task version and policy.",
+      "state_variables": "Scoped call identity, request fingerprint, policy revision, task version, call revision, attempt, lease, current outcome.",
+      "allowed_transitions": "Authorize and approve, start once for a revision, complete, fail, mark unknown, reconcile, retry known failure where policy permits.",
+      "postconditions": "An approved current start alone carries an execution grant. Reconciliation and retries remain durably fenced.",
+      "safety_property": "Repeated or stale attempts cannot manufacture a second execution grant or overwrite the current outcome.",
+      "liveness_property": "An operator can resolve an unknown outcome with independent evidence. Known eligible failures can retry within the attempt limit.",
+      "failure_assumptions": "External effects can succeed despite a lost response. An application must inspect its own effects before an unknown attempt is reconciled.",
+      "transaction_and_durability_boundary": "The qualified outcome revision and execution grant are durable ledger decisions. The external tool executes outside the database transaction.",
+      "counterexample_conditions": "Two grants for one racing start or retry of an unknown attempt without reconciliation.",
+      "verification": "scenario-test",
+      "related_regressions": [
+        "RDB-R043"
+      ],
+      "evidence": [
+        "docs/AGENT_TOOL_EXECUTION.md",
+        "crates/relay-core/tests/unified_agent_context.rs#ledger_and_context_checkpoints_enforce_attempt_identity_and_freshness"
+      ]
+    },
+    {
+      "id": "RDB-I-CONTEXT-CHECKPOINT",
+      "subsystem": "authorization",
+      "preconditions": "A caller with a registered identity selects a bounded complete current context for an exact active task.",
+      "state_variables": "Agent, partition, collection, task version, declared attempt reservation, source identity/revision manifest, selector digest, budgets, checkpoint ID and expiry.",
+      "allowed_transitions": "Save a bounded reference manifest, rehydrate under current grant, compare identities, supersede, expire or reject resumption.",
+      "postconditions": "A resumed checkpoint preserves exact checked source identities and freshness under the current authority.",
+      "safety_property": "A stale task, revoked grant or changed, expired or forgotten source cannot revive a prior context payload through a saved reference.",
+      "liveness_property": "A still-fresh complete bounded checkpoint can resume for an authorized reader. Other cases return explicit resync or authorization errors.",
+      "failure_assumptions": "Source-specific reads revalidate independently. The isolation claim covers the referential manifest and task fence.",
+      "transaction_and_durability_boundary": "The reference manifest is written with a task revision fence. Tool bodies and source text remain in their authoritative stores.",
+      "counterexample_conditions": "Resume after source correction, cancellation, credential revocation or first declared dispatch and expose the prior application context.",
+      "verification": "scenario-test",
+      "related_regressions": [
+        "RDB-R041",
+        "RDB-R044",
+        "RDB-R053"
+      ],
+      "evidence": [
+        "docs/UNIFIED_AGENT_CONTEXT.md#experimental-durable-context-checkpoints",
+        "crates/relay-core/tests/unified_agent_context.rs#ledger_and_context_checkpoints_enforce_attempt_identity_and_freshness",
+        "crates/relay-server/tests/unified_agent_context.rs#unified_context_discovery_and_collection_authorization_agree",
+        "crates/relay-core/tests/agent_declarative_execution.rs#committed_receipts_control_progress"
+      ]
+    },
+    {
+      "id": "RDB-I-BOUNDED-VOICE-PROGRESS",
+      "subsystem": "runtime",
+      "preconditions": "The optional policy is active and the relevant lower lanes remain nonempty on the same healthy shard.",
+      "state_variables": "Voice, realtime and bulk FIFO queues, saturated voice and realtime selection counters, and the selected batch.",
+      "allowed_transitions": "Cap voice selections against the lower-lane budget, reset the voice counter on a lower-lane selection, cap realtime against queued bulk, reset on bulk.",
+      "postconditions": "Every nonempty lower lane can reach a selection boundary despite continuous higher-priority arrivals.",
+      "safety_property": "Four newly selected voice requests bound the path to the next non-voice selection; four newly selected realtime requests bound the path to the next bulk selection.",
+      "liveness_property": "Worker continues to finish groups; each waiting FIFO request advances as predecessor groups are selected.",
+      "failure_assumptions": "A selected group executes nonpreemptibly. Bounds count requests at selection and say nothing about wall-clock service time.",
+      "transaction_and_durability_boundary": "Grouping and budgets are operation selection only. Transactions and storage barriers execute under existing contracts.",
+      "counterexample_conditions": "A coalesced voice group overconsumes the remaining budget while background is already eligible.",
+      "verification": "finite-property",
+      "related_regressions": [
+        "RDB-R028",
+        "RDB-R045"
+      ],
+      "evidence": [
+        "crates/relay-core/src/write_worker.rs#optional_progress_bounds_continuous_voice_and_realtime"
+      ]
+    },
+    {
+      "id": "RDB-I-NATIVE-EARLY-ENCODING",
+      "subsystem": "storage",
+      "preconditions": "Early encoding explicitly enabled and authoritative shard state is readable.",
+      "state_variables": "Immutable encoded body bytes, scoped reservation, current revision, predecessor-dependent staged state, durable and published frontier.",
+      "allowed_transitions": "Encode immutable values, stage on current state, append WAL, cross barrier, publish, acknowledge or recover.",
+      "postconditions": "Equivalent acknowledged data, receipts and events for the same admitted transaction order.",
+      "safety_property": "Predecessor-dependent checks and authoritative publication occur only at their original ordered boundaries, independent of encoding completion order.",
+      "liveness_property": "Healthy writes reach publication within available memory and storage budgets. Pressure can reject preparation explicitly.",
+      "failure_assumptions": "The finite state model abstracts I/O barriers and tests local process exits. Physical durability remains separately qualified.",
+      "transaction_and_durability_boundary": "Encoding stages no visible durable state. WAL barriers and publication remain the transaction boundaries.",
+      "counterexample_conditions": "Early encoding makes stale CAS win or allows some events of an acknowledged append to be absent on recovery.",
+      "verification": "scenario-fault-injection-and-finite-model",
+      "related_regressions": [
+        "RDB-R007",
+        "RDB-R021",
+        "RDB-R046"
+      ],
+      "evidence": [
+        "scripts/phase16/model_native_preparation_i13.py",
+        "crates/relay-core/tests/native_storage.rs#early_encoding_preserves_legacy_receipts_and_concurrent_cas"
+      ]
+    },
+    {
+      "id": "RDB-I-V1-FINGERPRINT",
+      "subsystem": "runtime",
+      "preconditions": "A valid supported mutation slice and the existing v1 idempotency format.",
+      "state_variables": "Canonical field order, ordered mutation list, nested JSON values and incremental hash state.",
+      "allowed_transitions": "Traverse the same canonical keys, emit syntax and values, hash incrementally and finalize once.",
+      "postconditions": "Identical v1 digest to hashing the previous materialized canonical serialization.",
+      "safety_property": "Existing and new v1 receipt fingerprints compare exactly across the encoder boundary.",
+      "liveness_property": "Finite validated requests can complete the digest within the original admission contract.",
+      "failure_assumptions": "The semantic oracle uses the old encoder on bounded representative mutation families. Hash collision assumptions remain cryptographic.",
+      "transaction_and_durability_boundary": "Fingerprint calculation is pure and precedes staged receipt lookup and transaction publication.",
+      "counterexample_conditions": "Equivalent canonical requests hash differently when the encoded object nesting or escape representation changes.",
+      "verification": "differential",
+      "related_regressions": [
+        "RDB-R007",
+        "RDB-R047"
+      ],
+      "evidence": [
+        "crates/relay-core/src/transaction_fingerprint.rs#streamed_digest_matches_the_persisted_v1_algorithm"
+      ]
+    },
+    {
+      "id": "RDB-I-AGENT-DISPATCH-STACK",
+      "subsystem": "agent-dispatch",
+      "preconditions": "An all-feature server serves an authenticated legacy or unified agent request.",
+      "state_variables": "Selected command, enclosing asynchronous dispatcher state and optional unified-context future.",
+      "allowed_transitions": "Select the command during dispatch. Allocate the unified-context future indirectly when selected. Await unchanged authorization and source checks.",
+      "postconditions": "The exercised authenticated legacy and unified routes complete on the normal service test stack.",
+      "safety_property": "Unselected unified-context work cannot enlarge every enclosing legacy dispatcher future by its inline future storage.",
+      "liveness_property": "The dispatched future returns the documented response if its configured deadline and required resource permits allow.",
+      "failure_assumptions": "Platform thread stack and compiler future layout vary. The regression uses the default stack and checked release configuration on this host.",
+      "transaction_and_durability_boundary": "Indirect dispatch changes where the future is stored. Source authorization and durable checkpoint execution use their existing boundaries.",
+      "counterexample_conditions": "An inline future for the optional context branch inflates the shared dispatcher and overflows a nested legacy path.",
+      "verification": "scenario-test",
+      "related_regressions": [
+        "RDB-R048"
+      ],
+      "evidence": [
+        "docs/benchmarks/phase16-iteration13-agent/README.md#default-stack-agent-routes",
+        "crates/relay-cli/tests/agent_cli.rs#remote_cli_uses_structured_output_and_authorized_scope",
+        "crates/relay-server/tests/agent_api.rs#context_selects_document_and_vector_work_and_bounds_evidence"
+      ]
+    },
+    {
+      "id": "RDB-I-NATIVE-LOCAL-PUBLICATION",
+      "subsystem": "storage",
+      "preconditions": "Healthy Native local WAL and a valid prior root. The VFS implements ordered append and sync.",
+      "state_variables": "Old and staged roots, pinned generations, durable WAL bytes, engine poison state and acknowledgement.",
+      "allowed_transitions": "Stage, append, sync, publish, acknowledge, checkpoint and reopen. Failed sync poisons the live writer and may have persisted the append.",
+      "postconditions": "A success receipt names the new committed sequence. The live root remains old after ambiguity; reopened state agrees with the surviving append.",
+      "safety_property": "Unsynchronized staged values cannot appear in a new live snapshot before the barrier; reads through previously pinned roots stay stable.",
+      "liveness_property": "The writer reaches its receipt once the barrier is released and succeeds under the healthy, bounded fixture.",
+      "failure_assumptions": "Two pause points, two pin release timings, and three barrier outcomes on an in-memory positioned VFS. Real hardware and additional scheduler interleavings are outside the model.",
+      "transaction_and_durability_boundary": "WAL synchronization before root installation and receipt. Recovery has an independent physical byte boundary.",
+      "counterexample_conditions": "Before-sync snapshot sees staged values, a failed barrier publishes the live root, or reopening exposes only part of an ambiguous batch.",
+      "verification": "finite-production-fault-injection",
+      "related_regressions": [
+        "RDB-R001",
+        "RDB-R003",
+        "RDB-R049"
+      ],
+      "evidence": [
+        "crates/relay-storage-native/tests/power_model.rs#wal_barrier_orders_live_publication_snapshot_pins_and_recovery",
+        "docs/benchmarks/phase16-parallel-iteration14/verification/kernel.log",
+        "scripts/phase16/model_local_publication_i14.py",
+        "docs/benchmarks/phase16-parallel-iteration14/verification/local-publication-model.json"
+      ]
+    },
+    {
+      "id": "RDB-I-ARCHIVE-PUBLICATION",
+      "subsystem": "storage",
+      "preconditions": "A valid archive source, fresh destination and an exclusive destination lock.",
+      "state_variables": "Incomplete marker, archive manifest, per-shard files and destination directory entries.",
+      "allowed_transitions": "Reserve and mark, write and verify destination, synchronize, remove marker, synchronize destination, or quarantine and retry.",
+      "postconditions": "A clean retry yields an archive accepted by the listing check and a restored root accepting the expected credential.",
+      "safety_property": "A directory with an incomplete marker is invisible to archive discovery and is rejected by archive restore or ordinary root open.",
+      "liveness_property": "Quarantining interrupted state allows a fresh operation at the original path.",
+      "failure_assumptions": "Real child-process exits at two points per operation on this host. Directory metadata persistence under power loss is unmodeled.",
+      "transaction_and_durability_boundary": "The manifest can appear before publication. The shared destination finalizer orders directory sync, incomplete-marker removal and a final directory sync.",
+      "counterexample_conditions": "An interrupted archive with a manifest passes discovery or restore, or a partial restored root opens.",
+      "verification": "production-process-exit-fault-injection",
+      "related_regressions": [
+        "RDB-R024"
+      ],
+      "evidence": [
+        "crates/relay-core/src/backup.rs#abrupt_native_backup_and_restore_can_be_retried_at_the_same_paths",
+        "docs/benchmarks/phase16-parallel-iteration14/verification/archive-all.log"
+      ]
+    },
+    {
+      "id": "RDB-I-DECLARED-PROGRESS",
+      "subsystem": "agent-execution",
+      "preconditions": "An active declared task, admitted scope and current task version.",
+      "state_variables": "Task version, selected step, receipt count, reservation, ledger revision and policy status.",
+      "allowed_transitions": "Validate exact committed evidence, compare physical versions and append the step receipt together with the task update.",
+      "postconditions": "The new step matches committed evidence and follows the declared branch.",
+      "safety_property": "No step advances using a stale or uncommitted receipt. Only the provisioned writer can record an explicit approval.",
+      "liveness_property": "A finite valid task with available authorized operations can reach terminal state.",
+      "failure_assumptions": "Bounded declarations and fixture actors. External effects and application policy changes outside the fenced read are unmodeled.",
+      "transaction_and_durability_boundary": "One transaction compares task, ledger and policy revisions before recording the next step.",
+      "counterexample_conditions": "The task advances on a running attempt, premature approval, or receipt from another owner.",
+      "verification": "cross-backend-scenario-and-transition-argument",
+      "related_regressions": [
+        "RDB-R050"
+      ],
+      "evidence": [
+        "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+        "crates/relay-core/tests/agent_declarative_execution.rs#committed_receipts_control_progress"
+      ]
+    },
+    {
+      "id": "RDB-I-DECLARED-DELEGATION",
+      "subsystem": "agent-execution",
+      "preconditions": "An active declared task with no reservation or pending delegation.",
+      "state_variables": "Physical task row version, logical version, current owner, offered recipient and attempt reservation.",
+      "allowed_transitions": "Offer delegation or reserve an attempt using the guarded active task row. Acceptance verifies the offered recipient.",
+      "postconditions": "One of the two competing initial transitions wins from the same observed task version.",
+      "safety_property": "Pending delegation and a reserved attempt cannot coexist as two successful transitions from one task version.",
+      "liveness_property": "An eligible offered recipient can claim ownership while the offer remains active.",
+      "failure_assumptions": "Tested competition covers first dispatch and one delegation from the observed version.",
+      "transaction_and_durability_boundary": "Attempt creation and task reservation are staged together. The offer compares the same physical task row.",
+      "counterexample_conditions": "Both an offer and first dispatch return successful conflicting results.",
+      "verification": "cross-backend-scenario-and-transition-argument",
+      "related_regressions": [
+        "RDB-R051"
+      ],
+      "evidence": [
+        "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+        "crates/relay-core/tests/agent_declarative_execution.rs#dispatch_and_delegation_have_one_winner"
+      ]
+    },
+    {
+      "id": "RDB-I-DECLARED-RETENTION",
+      "subsystem": "agent-execution",
+      "preconditions": "A persisted execution attempt reaches expiry before definitive reconciliation.",
+      "state_variables": "Deadline, attempt state, guarded record revision and existing payload.",
+      "allowed_transitions": "Move an expired running attempt to unknown or retire a resolved record using its current revision.",
+      "postconditions": "Unresolved records retain evidence. Resolved records can have eligible payloads retired.",
+      "safety_property": "A sweep cannot redact a running or unknown attempt based on deadline alone.",
+      "liveness_property": "An authorized reconciliation can still complete an expired unknown attempt.",
+      "failure_assumptions": "Bounded sweeps and deterministic time fixtures. Arbitrarily delayed external systems and application choices are unmodeled.",
+      "transaction_and_durability_boundary": "Maintenance uses a version-fenced update. Reconciliation independently checks actor authority and record state.",
+      "counterexample_conditions": "The expiry scan redacts an unresolved payload or overwrites a concurrently reconciled state.",
+      "verification": "cross-backend-scenario-and-transition-argument",
+      "related_regressions": [
+        "RDB-R052"
+      ],
+      "evidence": [
+        "docs/benchmarks/phase16-iteration14-agent/README.md#invariant-arguments",
+        "crates/relay-core/tests/agent_declarative_execution.rs#expired_attempt_remains_reconcilable"
+      ]
+    }
+  ]
+}

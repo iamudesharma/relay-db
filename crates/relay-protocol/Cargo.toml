@@ -10,6 +10,9 @@ repository.workspace = true
 default = ["sqlite-backend"]
 sqlite-backend = ["relay-core/sqlite-backend"]
 graph = ["relay-core/native-multimodel"]
+unified-agent-context = ["graph", "relay-core/unified-agent-context"]
+agent-context-checkpoints = ["unified-agent-context", "relay-core/agent-context-checkpoints"]
+agent-declarative-execution = ["agent-context-checkpoints", "relay-core/agent-declarative-execution"]
 reactive-subscriptions = ["relay-core/reactive-subscriptions"]
 
 [dependencies]

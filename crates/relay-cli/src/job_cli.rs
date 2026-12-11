@@ -10,6 +10,8 @@ pub(crate) fn capabilities() -> Result<Value, serde_json::Error> {
         "durable_jobs": cfg!(feature = "durable-jobs"),
         "durable_workflows": cfg!(feature = "durable-workflows"),
         "workflow_runtime": cfg!(feature = "workflow-runtime"),
+        "agent_task_checkpoints": cfg!(feature = "agent-task-checkpoints"),
+        "agent_inbox": cfg!(feature = "agent-inbox"),
         "limits": limits,
     }))
 }
@@ -30,7 +32,18 @@ pub(crate) async fn run(
     if bytes.len() > LIMIT {
         return Err("durable job request exceeds 40 KiB".into());
     }
-    let request: relay_core::durable_jobs::JobRequest = serde_json::from_slice(&bytes)?;
+    let request: Value = serde_json::from_slice(&bytes)?;
+    if !cfg!(feature = "agent-task-checkpoints")
+        && request.get("op").and_then(Value::as_str) == Some("task_checkpoint")
+    {
+        return Err(crate::agent_cli::failure("UNSUPPORTED_CAPABILITY").into());
+    }
+    if !cfg!(feature = "agent-inbox")
+        && request.get("op").and_then(Value::as_str) == Some("agent_inbox")
+    {
+        return Err(crate::agent_cli::failure("UNSUPPORTED_CAPABILITY").into());
+    }
+    let request: relay_core::durable_jobs::JobRequest = serde_json::from_value(request)?;
     if request.is_workflow() && !cfg!(feature = "durable-workflows") {
         return Err(crate::agent_cli::failure("UNSUPPORTED_CAPABILITY").into());
     }

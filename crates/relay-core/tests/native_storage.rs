@@ -443,3 +443,105 @@ fn repeated_mutations_follow_request_order_and_roll_back_together() {
         3
     );
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn early_encoding_preserves_legacy_receipts_and_concurrent_cas() {
+    use relay_core::{Database, Options};
+
+    for &_global in &[
+        false,
+        #[cfg(feature = "native-shared-wal")]
+        true,
+    ] {
+        let directory = tempdir().unwrap();
+        let mut options = Options::new(directory.path());
+        options.native_storage = true;
+        #[cfg(feature = "native-shared-wal")]
+        if _global {
+            options.native_durability = relay_core::NativeDurability::Global;
+        }
+        let initial = vec![insert("a", 1)];
+        let db = Database::open(options.clone()).await.unwrap();
+        let (_, key) = db.provision_tenant("acme".into()).await.unwrap();
+        let tenant = db.authenticate(&key).await.unwrap();
+        tenant
+            .transact_idempotent("legacy".into(), initial.clone())
+            .await
+            .unwrap();
+        let baseline = tenant.event_head().await.unwrap();
+        drop(tenant);
+        db.close().await.unwrap();
+
+        options.native_early_document_encoding = true;
+        let db = Database::open(options.clone()).await.unwrap();
+        let tenant = db.authenticate(&key).await.unwrap();
+        tenant
+            .transact_idempotent("legacy".into(), initial)
+            .await
+            .unwrap();
+        assert_eq!(tenant.event_head().await.unwrap(), baseline);
+
+        let prior = tenant
+            .get_versioned("messages".into(), "a".into())
+            .await
+            .unwrap()
+            .unwrap();
+        let compare = |value| Mutation::CompareAndSwap {
+            collection: "messages".into(),
+            document: document("a", value),
+            expected_version: prior.version,
+        };
+        let begin = tokio::sync::Barrier::new(4);
+        let submit = |value| {
+            let begin = &begin;
+            let tenant = &tenant;
+            let mutation = compare(value);
+            async move {
+                begin.wait().await;
+                (
+                    value,
+                    tenant
+                        .transact_idempotent(format!("cas-{value}"), vec![mutation])
+                        .await,
+                )
+            }
+        };
+        let (first, second, third, fourth) =
+            tokio::join!(submit(2), submit(3), submit(4), submit(5));
+        let mut winner = None;
+        for (value, result) in [first, second, third, fourth] {
+            match result {
+                Ok(_) => assert!(winner.replace(value).is_none()),
+                Err(error) => assert!(matches!(error, Error::VersionConflict), "{error}"),
+            }
+        }
+        let winner = winner.unwrap();
+        let committed = tenant
+            .get_versioned("messages".into(), "a".into())
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(committed.document, document("a", winner));
+        assert_eq!(committed.version, prior.version + 1);
+        let cursor = tenant.event_head().await.unwrap();
+        assert_eq!(cursor.sequence, baseline.sequence + 1);
+        drop(tenant);
+        db.close().await.unwrap();
+
+        options.native_early_document_encoding = false;
+        let db = Database::open(options).await.unwrap();
+        let tenant = db.authenticate(&key).await.unwrap();
+        tenant
+            .transact_idempotent(format!("cas-{winner}"), vec![compare(winner)])
+            .await
+            .unwrap();
+        assert_eq!(tenant.event_head().await.unwrap(), cursor);
+        assert_eq!(
+            tenant
+                .get_versioned("messages".into(), "a".into())
+                .await
+                .unwrap(),
+            Some(committed),
+        );
+    }
+}

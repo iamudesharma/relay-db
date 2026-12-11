@@ -6,6 +6,13 @@ Item identifiers are stable across phases.
 
 Phase 15 audits the open items below with six evidence states. A checked item has code and local verification for its stated scope. An open item is labeled **Implemented but qualification pending**, **Partially implemented**, **Not implemented**, **Deferred research**, or **Blocked by hardware or deployment prerequisites**. Checked audit subtasks are **Implemented and verified**. Historical captures stay with their original phases. The [production acceptance gates](docs/PRODUCTION_READINESS.md) define the current tests for repeated qualification work.
 
+Iteration 13 tracks the optional Native preparation and writer policies, bounded verification, representative retrieval and durable agent execution. The evidence records which workload and release gates completed. [Iteration 13 evidence](docs/benchmarks/phase16-parallel-iteration13/README.md)
+
+Iteration 14 adds WAL timelines, actual writer wait instrumentation and
+opt-in declarative execution. Local evidence tracks regression coverage,
+retrieval scale, Voice Duplex integration and remaining qualification gates.
+[Iteration 14 evidence](docs/benchmarks/phase16-parallel-iteration14/README.md)
+
 ## Phase 0 · Correctness contracts
 
 - [x] P0-01. Define identity and routing, atomicity, durability, admission and SQL authorization.
@@ -425,6 +432,39 @@ Phase 15.3 qualification runs alongside independently reviewed engine, retrieval
 
 ### Parallel development workstreams
 
+Iteration 9 uses the existing backlog identifiers and separates spoken
+prompt attachment, evidence-fenced publication and local correctness from
+sustained voice, retrieval and deployment qualification.
+[Current workstream evidence](docs/benchmarks/phase16-parallel-iteration9/README.md)
+
+P16-01 adds bounded exact numeric materialization. P16-03 adds opt-in fenced
+voice expiry and scoped agent task checkpoints. Terminal retention,
+representative corpus qualification and sustained mixed foreground isolation
+remain open within their existing requirements.
+[Numeric and checkpoint verification](docs/benchmarks/phase16-iteration9-checkpoints-numeric/README.md)
+
+Iteration 10 extends P16-01 with opt-in adaptive materialization and P16-03
+with a gated agent inbox and bounded expiry sweeps. It uses the existing voice
+and memory lifecycle for revision-checked generated summary review. Keep
+automatic summary inclusion, inbox scheduled cleanup, terminal identity
+retention, cross-shard coordination and deployment qualification open.
+[Iteration 10 workstreams](docs/benchmarks/phase16-parallel-iteration10/README.md)
+
+Iteration 11 extends P16-02 with evidence-balanced context ranking and
+bounded summary-aware retrieval. P16-03 gains recipient-scoped inbox
+notification waits and scheduled cleanup. Keep production-corpus relevance,
+complete mixed voice isolation, terminal identity reclamation and the
+independent deployment gates open. [Iteration 11 workstreams](docs/benchmarks/phase16-parallel-iteration11/README.md)
+
+Iteration 12 corrects the shard writer's request-level fairness under bulk
+backlog and specializes two-term phrase matching. The regression and
+invariant registries record which contracts have concrete verification.
+P16-02 and P16-03 share an opt-in unified context command, and the Voice
+Duplex application uses the existing task, inbox and committed document
+paths for prompt attachment across restart. Keep production relevance,
+sustained mixed voice isolation, Native write tail qualification and the
+independent deployment gates open. [Iteration 12 evidence](docs/benchmarks/phase16-parallel-iteration12/README.md)
+
 - [ ] P16-01. **Partially implemented.** Gated covering reads, persistent optimizer hints, bounded same-shard joins and RelayQL reuse the typed query and storage paths. Persistent refresh automation, broader join indexes and scale qualification remain open under P1-12c. [Query engine](docs/PHASE16_QUERY_ENGINE.md)
 - [ ] P16-02. **Implemented but qualification pending.** Graph-to-memory, explicit source composition and optional adaptive shared candidate discovery run under the existing graph feature. The optional context token estimate includes evidence. The paired Iteration 5 control preserved ordered results and reduced logical work, with mixed p99 changes. Independent relevance and sustained concurrency remain open. [Adaptive context evidence](docs/benchmarks/phase16-iteration5-context/README.md)
 - [ ] P16-03. **Partially implemented.** Opt-in workflow polling, recurring activation, bounded terminal payload compaction, scoped workflow status replay and shared predicate evaluation extend the existing job and subscription paths. Terminal identity reclamation, broader sharing and deployed foreground isolation remain open. [Durable workflows](docs/DURABLE_WORKFLOWS.md) · [Reactive contract](docs/REACTIVE_SUBSCRIPTIONS.md)
@@ -446,3 +486,11 @@ Voice Duplex can seal fully acknowledged local-TTS segments in consented
 sessions. Haru assets, device playback, broader model concurrency, sustained
 isolation and the previously recorded production gates remain open.
 [Iteration 7 verification](docs/benchmarks/phase16-parallel-iteration7/README.md)
+
+Iteration 8 extends P16-01 with bounded incremental materialized counts and
+P16-03 with fenced voice lifecycle transitions and a foreground-write-aware
+continuation option. Voice Duplex exercises reduced setup command counts,
+grounded post-call review and signed client recovery. Observed database
+expiry still requires a known session and a caller. Acoustic playback,
+representative million-passage retrieval and dedicated release gates retain
+their own qualification. [Iteration 8 evidence](docs/benchmarks/phase16-parallel-iteration8/README.md)

@@ -424,7 +424,7 @@ impl TextIndex {
                     .ok_or_else(invalid)?;
                 position_bytes += positions.heap_bytes();
                 let positions = positions.offsets();
-                if positions.is_empty() || positions.windows(2).any(|w| w[0] >= w[1]) {
+                if positions.is_empty() || !positions.is_sorted_by(|a, b| a < b) {
                     return Err(invalid());
                 }
                 for &pos in positions {
@@ -436,6 +436,7 @@ impl TextIndex {
                 edges += 1;
             }
             if seen.contains(&false)
+                || !doc.identifiers.is_sorted_by(|a, b| a < b)
                 || !doc
                     .identifiers
                     .iter()

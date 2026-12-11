@@ -76,6 +76,25 @@ The optional `max_context_tokens` field applies to the serialized memory context
 
 Memory discovery and authoritative revision hydration share one pinned shard snapshot. Evidence, voice and graph read their own committed views. The graph witness is confirmed before delivery. When recall verifies knowledge or finalized-turn evidence, graph composition also rechecks the recorded partition event position after graph confirmation. A changed graph witness or evidence epoch returns `RESYNC_REQUIRED`. Retry with a fresh request. Voice fences are checked again before delivery. Result, path, memory, context, candidate and deadline limits apply across the request. Approximation and bounded truncation may report `complete: false`.
 
+### Evidence-balanced ranking
+
+Set `"ranking": "evidence_balanced"` to opt into bounded reordering of the
+authorized fact groups before the recall record and byte limits select the
+response. The rank blends positive exact cosine similarity (40%), relative
+lexical score in the eligible pool (25%), a graph link to the exact memory
+revision (25%), and separately verified memory provenance (10%). Lexical
+ranking uses the existing BM25 or token-overlap path. Missing signals
+contribute zero. Ties use the existing lexical-first ordering.
+
+The ranking uses only candidates admitted by the requested discovery sources
+and verified by the existing authorization, retention and revision checks.
+Conflict precedence and exact fact deduplication stay within each group.
+The reply echoes the requested rank. Discovery strategy and ranking can be
+chosen independently. An omitted ranking field uses lexical-first ranking and
+omits that field in the response. Capability discovery reports
+`evidence_balanced_context_ranking` on graph-enabled builds.
+[Independent ranking evaluation](../benchmarks/phase16-iteration11-context-relevance/README.md)
+
 [Matched controls and verification](../benchmarks/phase16-iteration3-context/README.md)
 
 ### Iteration 5 cache qualification

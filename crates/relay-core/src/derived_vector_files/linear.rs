@@ -175,8 +175,7 @@ impl LinearBuilder {
         };
         staged.verify(&mut check)?;
         drop(staged);
-        check()?;
-        fs::rename(&self.staging.0, &self.published)?;
+        self.staging.publish_checked(&self.published, check)?;
         sync_dir(
             self.published
                 .parent()

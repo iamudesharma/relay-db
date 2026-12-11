@@ -386,16 +386,16 @@ pub(crate) fn replay(
     scan(vfs, |record| {
         match record {
             Record::Image { txn, id, offset } => {
-                if let std::collections::hash_map::Entry::Vacant(entry) = pending.entry(txn) {
-                    let charge = budget
-                        .map(|b| b.reserve_class(MemoryClass::Recovery, 192))
-                        .transpose()?;
-                    entry.insert(PendingImages {
-                        positions: vec![],
-                        charge,
-                    });
-                }
-                let images = pending.get_mut(&txn).expect("pending transaction");
+                use std::collections::hash_map::Entry;
+                let images = match pending.entry(txn) {
+                    Entry::Occupied(entry) => entry.into_mut(),
+                    Entry::Vacant(entry) => entry.insert(PendingImages {
+                        positions: Vec::new(),
+                        charge: budget
+                            .map(|b| b.reserve_class(MemoryClass::Recovery, 192))
+                            .transpose()?,
+                    }),
+                };
                 if let Some(charge) = &mut images.charge {
                     charge.grow(64)?;
                 }
@@ -420,6 +420,133 @@ pub(crate) fn replay(
 mod tests {
     use super::*;
     use crate::FileVfs;
+    use std::io;
+
+    struct ReadOnlyWal<'a>(&'a [u8]);
+
+    impl Vfs for ReadOnlyWal<'_> {
+        fn read_at(&self, offset: u64, buffer: &mut [u8]) -> io::Result<()> {
+            let start = usize::try_from(offset).map_err(io::Error::other)?;
+            let bytes = self
+                .0
+                .get(start..start + buffer.len())
+                .ok_or(io::ErrorKind::UnexpectedEof)?;
+            buffer.copy_from_slice(bytes);
+            Ok(())
+        }
+
+        fn write_at(&self, _: u64, _: &[u8]) -> io::Result<()> {
+            Err(io::ErrorKind::Unsupported.into())
+        }
+
+        fn sync_all(&self) -> io::Result<()> {
+            Err(io::ErrorKind::Unsupported.into())
+        }
+
+        fn len(&self) -> io::Result<u64> {
+            Ok(self.0.len() as u64)
+        }
+
+        fn truncate(&self, _: u64) -> io::Result<()> {
+            Err(io::ErrorKind::Unsupported.into())
+        }
+    }
+
+    #[test]
+    fn every_wal_byte_prefix_publishes_exactly_the_completed_commits() {
+        let directory = tempfile::tempdir().unwrap();
+        let vfs = Arc::new(FileVfs::open(&directory.path().join("wal")).unwrap());
+        let mut wal = Wal::open(vfs, false).unwrap();
+        let first = Page::new(PageType::Leaf, 0);
+        let last = Page::new(PageType::Overflow, 0);
+        wal.append_page(11, 2, first.as_bytes()).unwrap();
+        let first_image_end = wal.buffer.len();
+        wal.append_commit(11, 9, 2, &[]).unwrap();
+        let first_commit_end = wal.buffer.len();
+        wal.append_commit(12, 10, 2, &[]).unwrap();
+        let empty_commit_end = wal.buffer.len();
+        wal.append_page(13, 3, last.as_bytes()).unwrap();
+        let last_image_end = wal.buffer.len();
+        wal.append_commit(13, 11, 3, &[2]).unwrap();
+        let ends = [
+            0,
+            first_image_end,
+            first_commit_end,
+            empty_commit_end,
+            last_image_end,
+            wal.buffer.len(),
+        ];
+
+        let expected = [
+            (first_commit_end, 9, 2, &[][..], Some((2, first.as_bytes()))),
+            (empty_commit_end, 10, 2, &[][..], None),
+            (
+                wal.buffer.len(),
+                11,
+                3,
+                &[2, 0, 0, 0][..],
+                Some((3, last.as_bytes())),
+            ),
+        ];
+        let budget = Arc::new(crate::MemoryBudget::new(1024));
+        for cut in 0..=wal.buffer.len() {
+            let prefix = ReadOnlyWal(&wal.buffer[..cut]);
+            let recovery = inspect(&prefix).unwrap();
+            let complete_frame_end = ends.iter().rfind(|&&end| end <= cut).unwrap();
+            assert_eq!(recovery.valid_end, *complete_frame_end as u64, "cut={cut}");
+            assert_eq!(recovery.bytes, cut as u64);
+            let mut callbacks = 0;
+            replay(&prefix, Some(&budget), |sequence, root, retired, images| {
+                let (end, expected_sequence, expected_root, expected_retired, image) =
+                    expected[callbacks];
+                assert!(end <= cut, "uncommitted callback at cut={cut}");
+                assert_eq!(
+                    (sequence, root, retired),
+                    (expected_sequence, expected_root, expected_retired)
+                );
+                assert_eq!(images.len(), usize::from(image.is_some()));
+                if let Some((expected_id, bytes)) = image {
+                    let (id, offset) = images[0];
+                    assert_eq!(id, expected_id);
+                    let mut actual = [0; PAGE_SIZE];
+                    prefix.read_at(offset, &mut actual)?;
+                    assert_eq!(&actual, bytes);
+                }
+                callbacks += 1;
+                Ok(())
+            })
+            .unwrap();
+            assert_eq!(
+                callbacks,
+                expected.iter().filter(|entry| entry.0 <= cut).count()
+            );
+        }
+
+        let mut corrupt = wal.buffer.clone();
+        // Mutate every payload byte of the last image and commit independently.
+        // The last transaction must remain unpublished while prior commits survive.
+        for byte in (empty_commit_end + HEADER..last_image_end)
+            .chain(last_image_end + HEADER..wal.buffer.len())
+        {
+            corrupt[byte] ^= 1;
+            let source = ReadOnlyWal(&corrupt);
+            assert!(matches!(
+                inspect(&source),
+                Err(Error::Corrupt("WAL record checksum mismatch"))
+            ));
+            let mut sequences = Vec::new();
+            let result = replay(&source, Some(&budget), |sequence, _, _, _| {
+                sequences.push(sequence);
+                Ok(())
+            });
+            assert!(matches!(
+                result,
+                Err(Error::Corrupt("WAL record checksum mismatch"))
+            ));
+            assert_eq!(sequences, [9, 10], "corrupt payload byte={byte}");
+            corrupt[byte] ^= 1;
+        }
+    }
 
     #[test]
     fn successful_frame_statistics_cover_each_serialized_byte_once() {

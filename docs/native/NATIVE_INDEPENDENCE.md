@@ -74,3 +74,11 @@ The current catalog stores a format marker, 16-byte root identity and 32-byte si
 ### Phase 15.3 independent application regression
 
 The final Apple Silicon Native-only application and extracted ZIP again passed the normal/build Cargo dependency, library, defined-symbol and file-format checks. The executable verified clean startup, authenticated retrieval and memory workflows, backup and restore, and idempotent retry after `SIGKILL` with an unread acknowledgement. The dual control confirmed SQLite WAL/FULL. The pinned legacy format 2 and 3 archives converted to format 4 and reopened with Native-only, including document, original receipt and revoked-credential checks. The current standalone Native-core selection matches the earlier eight Phase 15.2 test groups. [Executable and archive proof](../benchmarks/phase15-3-stabilization/native-independence/README.md) · [Native-only test ledger](../benchmarks/phase15-3-stabilization/verification/native-only-complete.log)
+
+## Iteration 9 local recheck
+
+The experimental Native-only release passed the normal and build dependency,
+defined-symbol, live-root inventory, archive restore and process-recovery checks
+on Apple Silicon. The dual release passed legacy archive conversion. The source
+audit matched all 41 protected Native storage, catalog and lockfile paths against
+Iteration 8. [Package and runtime audit](../benchmarks/phase16-parallel-iteration9/verification/interoperability/) · [Protected sources](../benchmarks/phase16-parallel-iteration9/source/protected-boundary.json)

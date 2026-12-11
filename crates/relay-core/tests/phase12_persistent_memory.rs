@@ -65,6 +65,155 @@ fn now() -> i64 {
 }
 
 #[tokio::test]
+async fn private_dependency_digest_covers_revisions_forgotten_rows_and_scope_bounds() {
+    async fn digest(tenant: &Tenant<'_>) -> Value {
+        memory(
+            tenant,
+            MemoryScope::Private,
+            json!({"op":"dependency_digest"}),
+        )
+        .await
+        .unwrap()["digest"]
+            .clone()
+    }
+
+    for native in backends() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Database::open(options(dir.path(), native)).await.unwrap();
+        let (_, token) = db.provision_tenant("worker".into()).await.unwrap();
+        let tenant = db.authenticate(&token).await.unwrap();
+        assert!(matches!(
+            memory(
+                &tenant,
+                MemoryScope::Shared,
+                json!({"op":"dependency_digest"})
+            )
+            .await,
+            Err(Error::Forbidden)
+        ));
+        let empty = digest(&tenant).await;
+        memory(
+            &tenant,
+            MemoryScope::Private,
+            remember("fact", "start", input("Source text")),
+        )
+        .await
+        .unwrap();
+        let remembered = digest(&tenant).await;
+        assert_ne!(empty, remembered);
+        let head = tenant.event_head().await.unwrap();
+        memory(
+            &tenant,
+            MemoryScope::Private,
+            json!({"op":"correct","id":"fact","mutation_id":"correct","expected_version":1,
+                "input":input("Corrected fact without an embedding")}),
+        )
+        .await
+        .unwrap();
+        assert_eq!(tenant.event_head().await.unwrap(), head);
+        let corrected = digest(&tenant).await;
+        assert_ne!(remembered, corrected);
+        memory(
+            &tenant,
+            MemoryScope::Private,
+            json!({"op":"forget","id":"fact","mutation_id":"forget","expected_version":2}),
+        )
+        .await
+        .unwrap();
+        let forgotten = digest(&tenant).await;
+        assert_ne!(corrected, forgotten);
+        assert_ne!(empty, forgotten);
+        for id in 0..32 {
+            let id = format!("fact-{id}");
+            memory(
+                &tenant,
+                MemoryScope::Private,
+                remember(&id, &id, input("Bounded.")),
+            )
+            .await
+            .unwrap();
+        }
+        assert!(digest(&tenant).await.is_null());
+        db.close().await.unwrap();
+    }
+}
+
+#[tokio::test]
+async fn typed_memory_lifecycle_enforces_working_retention_and_procedural_confirmation() {
+    for native in backends() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Database::open(options(dir.path(), native)).await.unwrap();
+        let (_, token) = db.provision_tenant("worker".into()).await.unwrap();
+        let tenant = db.authenticate(&token).await.unwrap();
+        let mut working = input("Recover from checkpoint.");
+        working["lifecycle"] = json!("working");
+        assert!(matches!(
+            memory(
+                &tenant,
+                MemoryScope::Private,
+                remember("working", "start", working.clone())
+            )
+            .await,
+            Err(Error::Invalid(_))
+        ));
+        let deadline = now() + 60_000;
+        working["retention_until_ms"] = json!(deadline);
+        let mut procedural = input("Run standard reconciliation.");
+        procedural["lifecycle"] = json!("procedural");
+        procedural["classification"] = json!("inferred");
+        assert!(matches!(
+            memory(
+                &tenant,
+                MemoryScope::Private,
+                remember("procedure", "propose", procedural)
+            )
+            .await,
+            Err(Error::Invalid(_))
+        ));
+        memory(
+            &tenant,
+            MemoryScope::Private,
+            remember("working", "start", working),
+        )
+        .await
+        .unwrap();
+
+        let correction = |input| {
+            json!({
+                "op": "correct", "id": "working", "expected_version": 1,
+                "mutation_id": "correction", "input": input,
+            })
+        };
+        let mut wrong = input("Ready to continue.");
+        wrong["lifecycle"] = json!("semantic");
+        assert!(matches!(
+            memory(&tenant, MemoryScope::Private, correction(wrong)).await,
+            Err(Error::Invalid(_))
+        ));
+        memory(
+            &tenant,
+            MemoryScope::Private,
+            correction(input("Ready to continue.")),
+        )
+        .await
+        .unwrap();
+        let result = memory(
+            &tenant,
+            MemoryScope::Private,
+            json!({"op": "history", "id": "working"}),
+        )
+        .await
+        .unwrap();
+        for record in result["versions"].as_array().unwrap() {
+            assert_eq!(record["lifecycle"], "working");
+            assert_eq!(record["retention_until_ms"], deadline);
+        }
+        assert_eq!(result["versions"][0]["classification"], "correction");
+        db.close().await.unwrap();
+    }
+}
+
+#[tokio::test]
 async fn interrupted_purge_clears_memory_files_without_affecting_neighbor() {
     use sha2::{Digest, Sha256};
     use std::fs;

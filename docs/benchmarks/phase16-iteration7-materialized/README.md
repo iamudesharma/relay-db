@@ -18,6 +18,17 @@ The durable event feed exposes mutation identities rather than both old and new 
 
 Three focused dual tests ran on SQLite and Native. Two of those tests ran again with SQLite disabled. They cover collection and tenant authorization, reserved namespace isolation, incomplete results, versioned definitions, runtime reopen, a deterministic source change before publication and recovery of an expired rebuild claim. The dual archive test also converts in both directions and checks a new stream identity fences the old result. The first archive assertion expected a SQLite restore to retain the old generation. SQLite rotated it, so the assertion was corrected to require a stale result on a changed restored cursor. The failure capture and corrected retry are both retained. [Early archive assertion](dual-final.log) · [Final dual checks](dual-retry.log) · [Native-only checks](native-only.log) · [Focused Clippy](clippy.log) · [Dependency check](native-dependency-check.log)
 
+## Measured fixture
+
+The matched embedded fixture creates 1,024 documents, builds a grouped aggregate and alternates inspection and live aggregation over the same source. The fixture checks every returned aggregate for equality. It recorded 36 pairs per engine and used the first six for warmup. A final durable source deletion suppressed the old result, and a rebuild published the corrected aggregate. The encoded aggregate result occupied 572 bytes on each engine. [SQLite raw samples](sqlite.jsonl) · [Native raw samples](native.jsonl) · [Summary](summary.json)
+
+| Engine | Live p50 | Live p95 | Stored p50 | Stored p95 | Define | Rebuild |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SQLite WAL/FULL | 4.337 ms | 4.578 ms | 0.291 ms | 0.425 ms | 0.813 ms | 6.101 ms |
+| Native, Global durability | 5.641 ms | 5.798 ms | 0.188 ms | 0.257 ms | 4.610 ms | 17.403 ms |
+
+This was a serial local debug-build comparison. The host load average was 8.84 over one minute and the host VM recorded 66 additional swap-in pages during the pair of runs, with unchanged swap-out counts. The fixture measures warm lookup and one explicit rebuild per engine. Concurrent rebuild impact and production latency remain open. [Host before](host-before.log) · [Host after](host-after.log) · [Exit codes](timing.status) · [Executable checksum](executable.sha256)
+
 ## Reproduction
 
 ```sh
@@ -29,9 +40,7 @@ cargo test --locked --offline --jobs 1 -p relay-core --no-default-features \
 cargo clippy --locked --offline --jobs 1 -p relay-core \
   --features materialized-queries,native-shared-wal --lib --example phase16_materialized_query -- -D warnings
 cargo build --locked --offline --jobs 1 -p relay-core \
-  --features materialized-queries,native-shared-wal --example phase16_materialized_query
+  --all-features --example phase16_materialized_query
 target/phase16-iteration3-tests/debug/examples/phase16_materialized_query sqlite
 target/phase16-iteration3-tests/debug/examples/phase16_materialized_query native
 ```
-
-The matched embedded fixture creates 1,024 documents, builds a grouped aggregate and alternates inspection and live aggregation over the same source. Each result is checked against the same expected aggregate. The final mutation verifies stale suppression and tests a rebuild.

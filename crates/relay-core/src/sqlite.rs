@@ -14,8 +14,8 @@ use crate::{
     StreamCursor, VersionedDocument, VoiceAction, VoiceResult, VoiceSession, VoiceTurn, events,
     memory,
     storage::{
-        DocumentSnapshot, GroupEntry, Idempotency, MemoryDiscovery, ReadReply, Scope, ShardReader,
-        ShardWriter,
+        DocumentReadFence, DocumentSnapshot, GroupEntry, Idempotency, MemoryDiscovery, ReadReply,
+        Scope, ShardReader, ShardWriter,
     },
     voice::SessionCoordinator,
     voice::{self, Gate},
@@ -761,6 +761,38 @@ impl ShardReader for SqliteReader {
         voice::session(&self.0, scope, id)
     }
 
+    #[cfg(feature = "workflow-event-triggers")]
+    fn voice_expiry_scan(
+        &self,
+        scope: &Scope,
+        after: &str,
+        grace_seconds: u64,
+    ) -> Result<crate::database::voice_expiry::ExpiryScan> {
+        use crate::database::voice_expiry::{ExpiryEntry, ExpiryScan, SCAN_ROWS};
+
+        let now = crate::credentials::unix_seconds()?;
+        let mut statement = self.0.prepare_cached(
+            "SELECT session_id, generation, turn_epoch, expires_at, lease_expires_at
+             FROM voice_sessions WHERE tenant_id=?1 AND partition_id=?2 AND session_id>?3
+             ORDER BY session_id LIMIT ?4",
+        )?;
+        let rows = statement.query_map(
+            params![scope.tenant, scope.partition, after, SCAN_ROWS as u32],
+            |row| {
+                Ok(ExpiryEntry {
+                    fence: SessionFence {
+                        session_id: row.get(0)?,
+                        generation: row.get(1)?,
+                        turn_epoch: row.get(2)?,
+                    },
+                    expires_at: row.get::<_, i64>(3)? as u64,
+                    lease_expires_at: row.get::<_, i64>(4)? as u64,
+                })
+            },
+        )?;
+        ExpiryScan::collect(rows.map(|row| row.map_err(Into::into)), now, grace_seconds)
+    }
+
     fn voice_check_transition(
         &self,
         scope: &Scope,
@@ -831,6 +863,39 @@ impl ShardReader for SqliteReader {
     }
 }
 
+#[cfg(feature = "workflow-event-triggers")]
+impl SqliteWriter {
+    fn voice_lifecycle(
+        &mut self,
+        scope: &Scope,
+        fence: &SessionFence,
+        transition: crate::VoiceLifecycleTransition,
+        expiry_grace: Option<u64>,
+        coordinator: &SessionCoordinator,
+    ) -> Result<bool> {
+        let tx = self
+            .0
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let Some(conversation) =
+            voice_runtime::apply_lifecycle(&tx, scope, fence, transition, expiry_grace)?
+        else {
+            return Ok(false);
+        };
+        let events = events::record_voice(
+            &tx,
+            self.2,
+            scope,
+            fence,
+            conversation,
+            transition.operation(),
+        )?;
+        tx.commit()?;
+        self.1.publish(events);
+        coordinator.invalidate(scope, fence);
+        Ok(true)
+    }
+}
+
 impl ShardWriter for SqliteWriter {
     #[cfg(feature = "native-multimodel")]
     fn check_finalized_turn(&self, scope: &Scope, fence: &SessionFence) -> Result<()> {
@@ -872,6 +937,11 @@ impl ShardWriter for SqliteWriter {
         action: VoiceAction,
         coordinator: &SessionCoordinator,
     ) -> Result<ReadReply<VoiceResult>> {
+        #[cfg(feature = "workflow-event-triggers")]
+        if let VoiceAction::SessionLifecycle { fence, transition } = action {
+            let changed = self.voice_lifecycle(scope, &fence, transition, None, coordinator)?;
+            return Ok(ReadReply::unmetered(VoiceResult::Lifecycle { changed }));
+        }
         let tx = self
             .0
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -886,6 +956,23 @@ impl ShardWriter for SqliteWriter {
         let _permit = gate.as_ref().map(|gate| gate.begin_commit()).transpose()?;
         tx.commit()?;
         Ok(ReadReply::unmetered(result))
+    }
+
+    #[cfg(feature = "workflow-event-triggers")]
+    fn voice_expire(
+        &mut self,
+        scope: &Scope,
+        fence: &SessionFence,
+        grace_seconds: u64,
+        coordinator: &SessionCoordinator,
+    ) -> Result<bool> {
+        self.voice_lifecycle(
+            scope,
+            fence,
+            crate::VoiceLifecycleTransition::Expire,
+            Some(grace_seconds),
+            coordinator,
+        )
     }
 
     fn voice_open(
@@ -978,16 +1065,34 @@ impl ShardWriter for SqliteWriter {
         Ok(())
     }
 
-    fn transact_with_space(
+    fn transact_with_fence(
         &mut self,
         scope: &Scope,
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
         disk: Option<&crate::disk_headroom::WriteGrowth>,
+        read_fence: Option<&DocumentReadFence>,
     ) -> Result<CommitReceipt> {
         let transaction = self
             .0
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if let Some(fence) = read_fence {
+            let mut query = transaction.prepare_cached(
+                "SELECT version FROM documents WHERE tenant_id=?1 AND partition_id=?2
+                 AND collection=?3 AND id=?4",
+            )?;
+            for (collection, id, expected) in fence.versions() {
+                let version: Option<i64> = query
+                    .query_row(
+                        params![scope.tenant, scope.partition, collection, id],
+                        |row| row.get(0),
+                    )
+                    .optional()?;
+                if version != Some(*expected) {
+                    return Err(Error::VersionConflict);
+                }
+            }
+        }
         let mut events = Vec::new();
         let (receipt, _space) = Self::transact_in(
             &transaction,
@@ -998,6 +1103,9 @@ impl ShardWriter for SqliteWriter {
             disk,
             &mut events,
         )?;
+        if let Some(fence) = read_fence {
+            fence.check_retained()?;
+        }
         transaction.commit()?;
         self.1.publish(events);
         Ok(receipt)

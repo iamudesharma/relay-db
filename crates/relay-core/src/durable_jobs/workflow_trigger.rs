@@ -1,6 +1,6 @@
 //! Partition-local durable event triggers and their atomic workflow checkpoints.
 use super::*;
-use crate::{ChangeEvent, EventFilter, StreamCursor};
+use crate::{ChangeEvent, EventFilter, StreamCursor, VoiceLifecycleTransition};
 
 const TRIGGERS: &str = "workflow-triggers";
 const TRIGGER_QUOTA: &str = "workflow-trigger-quota";
@@ -17,6 +17,9 @@ pub enum WorkflowTriggerEvent {
     DocumentCommitted { record_id: Option<String> },
     WorkflowTerminal { workflow_id: Option<String> },
     ConversationFinalized { session_id: Option<String> },
+    SessionEnded { session_id: Option<String> },
+    SessionExpired { session_id: Option<String> },
+    SessionCleanup { session_id: Option<String> },
 }
 
 impl WorkflowTriggerEvent {
@@ -28,10 +31,13 @@ impl WorkflowTriggerEvent {
             Self::WorkflowTerminal { workflow_id } => {
                 workflow_id.as_deref().map_or(Ok(()), validate_job_id)
             }
-            Self::ConversationFinalized { session_id } => {
+            Self::ConversationFinalized { session_id }
+            | Self::SessionEnded { session_id }
+            | Self::SessionExpired { session_id }
+            | Self::SessionCleanup { session_id } => {
                 if collection != "voice" {
                     return Err(Error::Invalid(
-                        "conversation finalization requires the voice collection",
+                        "voice trigger requires the voice collection",
                     ));
                 }
                 session_id.as_deref().map_or(Ok(()), validate_name)
@@ -45,7 +51,10 @@ impl WorkflowTriggerEvent {
             Self::WorkflowTerminal { workflow_id } => {
                 (workflow_id.clone(), Some(WORKFLOW_STATUS_TOPIC.into()))
             }
-            Self::ConversationFinalized { session_id } => (session_id.clone(), None),
+            Self::ConversationFinalized { session_id }
+            | Self::SessionEnded { session_id }
+            | Self::SessionExpired { session_id }
+            | Self::SessionCleanup { session_id } => (session_id.clone(), None),
         };
         EventFilter {
             collection: Some(collection.into()),
@@ -69,6 +78,15 @@ impl WorkflowTriggerEvent {
                     )
             }
             Self::ConversationFinalized { .. } => event.operation == "finalize_turn",
+            Self::SessionEnded { .. } => {
+                event.operation == VoiceLifecycleTransition::End.operation()
+            }
+            Self::SessionExpired { .. } => {
+                event.operation == VoiceLifecycleTransition::Expire.operation()
+            }
+            Self::SessionCleanup { .. } => {
+                event.operation == VoiceLifecycleTransition::Cleanup.operation()
+            }
         }
     }
 }

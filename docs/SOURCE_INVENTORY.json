@@ -1,0 +1,181 @@
+{
+  "components": [
+    {
+      "category": "historical_research",
+      "component": "docs/benchmarks",
+      "files": 1,
+      "lines": 44
+    },
+    {
+      "category": "historical_research",
+      "component": "experiments/native-storage",
+      "files": 33,
+      "lines": 12833
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-agent-install",
+      "files": 6,
+      "lines": 1183
+    },
+    {
+      "category": "test_source",
+      "component": "relay-agent-install",
+      "files": 1,
+      "lines": 344
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-cli",
+      "files": 4,
+      "lines": 1328
+    },
+    {
+      "category": "test_source",
+      "component": "relay-cli",
+      "files": 4,
+      "lines": 562
+    },
+    {
+      "category": "example_or_benchmark",
+      "component": "relay-client",
+      "files": 6,
+      "lines": 375
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-client",
+      "files": 2,
+      "lines": 641
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-client-native",
+      "files": 1,
+      "lines": 256
+    },
+    {
+      "category": "backend_specific_runtime",
+      "component": "relay-core",
+      "files": 17,
+      "lines": 11620
+    },
+    {
+      "category": "example_or_benchmark",
+      "component": "relay-core",
+      "files": 17,
+      "lines": 4944
+    },
+    {
+      "category": "generated_tables",
+      "component": "relay-core",
+      "files": 1,
+      "lines": 1647
+    },
+    {
+      "category": "migration_or_compatibility",
+      "component": "relay-core",
+      "files": 5,
+      "lines": 1448
+    },
+    {
+      "category": "optional_runtime",
+      "component": "relay-core",
+      "files": 30,
+      "lines": 16293
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-core",
+      "files": 66,
+      "lines": 29899
+    },
+    {
+      "category": "test_source",
+      "component": "relay-core",
+      "files": 50,
+      "lines": 24809
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-mcp",
+      "files": 3,
+      "lines": 909
+    },
+    {
+      "category": "test_source",
+      "component": "relay-mcp",
+      "files": 1,
+      "lines": 393
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-protocol",
+      "files": 1,
+      "lines": 392
+    },
+    {
+      "category": "test_source",
+      "component": "relay-protocol",
+      "files": 1,
+      "lines": 67
+    },
+    {
+      "category": "example_or_benchmark",
+      "component": "relay-server",
+      "files": 3,
+      "lines": 965
+    },
+    {
+      "category": "optional_runtime",
+      "component": "relay-server",
+      "files": 4,
+      "lines": 1558
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-server",
+      "files": 13,
+      "lines": 6013
+    },
+    {
+      "category": "test_source",
+      "component": "relay-server",
+      "files": 9,
+      "lines": 5827
+    },
+    {
+      "category": "backend_specific_runtime",
+      "component": "relay-storage-native",
+      "files": 15,
+      "lines": 10145
+    },
+    {
+      "category": "example_or_benchmark",
+      "component": "relay-storage-native",
+      "files": 3,
+      "lines": 594
+    },
+    {
+      "category": "test_source",
+      "component": "relay-storage-native",
+      "files": 11,
+      "lines": 2983
+    },
+    {
+      "category": "shared_runtime",
+      "component": "relay-studio",
+      "files": 3,
+      "lines": 1886
+    },
+    {
+      "category": "integration_or_support",
+      "component": "scripts",
+      "files": 1,
+      "lines": 352
+    }
+  ],
+  "measurement": "Tracked and non-ignored untracked Rust source in this checkout. Includes physical blank, comment and inline test lines. Categories are path-level, so shared files can contain optional or backend-specific branches. Compressed archives are excluded.",
+  "total_rust_lines": 140310,
+  "workspace_src_lines": 89603
+}

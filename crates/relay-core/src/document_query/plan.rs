@@ -508,11 +508,11 @@ impl DocumentPlan {
         })
     }
 
-    pub(super) fn scan_limit(&self) -> u32 {
+    pub(crate) fn scan_limit(&self) -> u32 {
         self.query.scan_limit
     }
 
-    pub(super) fn selection(&self) -> &DocumentSelection {
+    pub(crate) fn selection(&self) -> &DocumentSelection {
         &self.query.selection
     }
 

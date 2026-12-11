@@ -1,0 +1,43 @@
+
+target/phase16-iteration34/capacity-candidate:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100aba694 <__RNvMs2_NtCsaLOjE9VYtxK_3std2fsNtB5_4File8sync_all>:
+100aba694: d10143ff    	sub	sp, sp, #0x50
+100aba698: a9015ff8    	stp	x24, x23, [sp, #0x10]
+100aba69c: a90257f6    	stp	x22, x21, [sp, #0x20]
+100aba6a0: a9034ff4    	stp	x20, x19, [sp, #0x30]
+100aba6a4: a9047bfd    	stp	x29, x30, [sp, #0x40]
+100aba6a8: 910103fd    	add	x29, sp, #0x40
+100aba6ac: b9400013    	ldr	w19, [x0]
+100aba6b0: aa1303e0    	mov	x0, x19
+100aba6b4: 52800661    	mov	w1, #0x33               ; =51
+100aba6b8: 94018870    	bl	0x100b1c878 <dyld_stub_binder+0x100b1c878>
+100aba6bc: 3100041f    	cmn	w0, #0x1
+100aba6c0: 54000261    	b.ne	0x100aba70c <__RNvMs2_NtCsaLOjE9VYtxK_3std2fsNtB5_4File9sync_data+0x78>
+100aba6c4: 910003f5    	mov	x21, sp
+100aba6c8: 94018806    	bl	0x100b1c6e0 <dyld_stub_binder+0x100b1c6e0>
+100aba6cc: aa0003f4    	mov	x20, x0
+100aba6d0: 52800056    	mov	w22, #0x2               ; =2
+100aba6d4: 52800037    	mov	w23, #0x1               ; =1
+100aba6d8: b9400288    	ldr	w8, [x20]
+100aba6dc: aa0882c0    	orr	x0, x22, x8, lsl #32
+100aba6e0: f90007e0    	str	x0, [sp, #0x8]
+100aba6e4: b90003f7    	str	w23, [sp]
+100aba6e8: 7100111f    	cmp	w8, #0x4
+100aba6ec: 54000121    	b.ne	0x100aba710 <__RNvMs2_NtCsaLOjE9VYtxK_3std2fsNtB5_4File9sync_data+0x7c>
+100aba6f0: 910022a0    	add	x0, x21, #0x8
+100aba6f4: 97ffc192    	bl	0x100aaad3c <__RINvNtCs6sq8b9ugfBC_4core3ptr13drop_in_placeNtNtNtCsaLOjE9VYtxK_3std2io5error5ErrorEBM_>
+100aba6f8: aa1303e0    	mov	x0, x19
+100aba6fc: 52800661    	mov	w1, #0x33               ; =51
+100aba700: 9401885e    	bl	0x100b1c878 <dyld_stub_binder+0x100b1c878>
+100aba704: 3100041f    	cmn	w0, #0x1
+100aba708: 54fffe80    	b.eq	0x100aba6d8 <__RNvMs2_NtCsaLOjE9VYtxK_3std2fsNtB5_4File9sync_data+0x44>
+100aba70c: d2800000    	mov	x0, #0x0                ; =0
+100aba710: a9447bfd    	ldp	x29, x30, [sp, #0x40]
+100aba714: a9434ff4    	ldp	x20, x19, [sp, #0x30]
+100aba718: a94257f6    	ldp	x22, x21, [sp, #0x20]
+100aba71c: a9415ff8    	ldp	x24, x23, [sp, #0x10]
+100aba720: 910143ff    	add	sp, sp, #0x50
+100aba724: d65f03c0    	ret

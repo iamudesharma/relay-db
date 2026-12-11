@@ -1,0 +1,79 @@
+{
+  "quiet_host_qualified": true,
+  "clock_qualified": true,
+  "scheduled_offers": {
+    "start_epoch_us": 1796823485498849,
+    "end_epoch_us": 1796824685498849,
+    "duration_s": 1200,
+    "rate": 1300,
+    "offered": 1560000,
+    "tenant_policy": 0
+  },
+  "native_outcomes": {
+    "OK": 1559390,
+    "SCHEDULING_MISS": 608,
+    "OVERLOADED": 2
+  },
+  "generator_control": {
+    "offered": 39000,
+    "outcomes": {
+      "OK": 39000
+    },
+    "passed": true
+  },
+  "quiet_preflight": {
+    "utc": "2026-12-09T13:37:17Z",
+    "attempt": 1,
+    "idle_percent": [
+      88.54,
+      90.38,
+      90.27,
+      87.18,
+      87.66,
+      90.26
+    ],
+    "idle_min_percent": 87.18,
+    "idle_samples_at_least_60": 6,
+    "swapouts_before": 119732059,
+    "swapouts_after": 119732059,
+    "qualified": true
+  },
+  "host_paging": {
+    "samples_strictly_inside_offers": 120,
+    "bracket_samples_with_missing_counters": 0,
+    "page_size_bytes": 16384,
+    "before_offer_s": 9.659587,
+    "after_offer_s": 1.53275,
+    "max_bracket_sample_gap_s": 10.018971,
+    "host_load_1_minute": {
+      "min": 1.62646484375,
+      "median": 2.4697265625,
+      "max": 5.4248046875
+    },
+    "bracket_counter_deltas": {
+      "Pageins": 188667,
+      "Pageouts": 319,
+      "Swapins": 4676,
+      "Swapouts": 0,
+      "Compressions": 1528088,
+      "Decompressions": 1455072
+    },
+    "strictly_in_offer_counter_deltas": {
+      "Pageins": 172957,
+      "Pageouts": 310,
+      "Swapins": 4401,
+      "Swapouts": 0,
+      "Compressions": 1433936,
+      "Decompressions": 1330195
+    },
+    "samples_complete": true
+  },
+  "apfs_capture_complete": true,
+  "apfs_capture_covers_offers": true,
+  "apfs_events_by_offer_interval": {
+    "before": 0,
+    "during": 0,
+    "after": 0
+  },
+  "active_apfs_events": []
+}

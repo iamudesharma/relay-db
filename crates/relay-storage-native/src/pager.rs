@@ -1,7 +1,7 @@
 use std::{
     collections::{BTreeMap, HashMap, VecDeque},
     sync::{
-        Arc, Mutex,
+        Arc, Condvar, Mutex,
         atomic::{AtomicUsize, Ordering},
     },
     time::Instant,
@@ -13,6 +13,9 @@ use crate::{
     page::{PAGE_SIZE, Page, PageId, PageType},
     vfs::Vfs,
 };
+
+#[cfg(feature = "benchmark-trace")]
+use crate::benchmark_trace::{CheckpointDetail, PageWriteback};
 
 const FORMAT_VERSION: u32 = 2;
 const META_SLOTS: [PageId; 2] = [0, 1];
@@ -38,6 +41,51 @@ pub(crate) struct PreparedCheckpoint {
     meta: Meta,
     chain: Vec<PageId>,
     reusable: Vec<PageId>,
+    background: bool,
+}
+
+/// One FIFO dirty-page writer at a time within a shared WAL domain. A turn
+/// covers only one batch of positioned writes and never a durability barrier.
+#[derive(Default)]
+pub(crate) struct CheckpointWriteback {
+    state: Mutex<WritebackTickets>,
+    ready: Condvar,
+}
+
+#[derive(Default)]
+struct WritebackTickets {
+    next: u64,
+    serving: u64,
+}
+
+impl CheckpointWriteback {
+    fn acquire(&self) -> WritebackTurn<'_> {
+        let mut state = self.state.lock().expect("writeback ticket mutex poisoned");
+        let ticket = state.next;
+        state.next = state.next.wrapping_add(1);
+        drop(
+            self.ready
+                .wait_while(state, |state| state.serving != ticket)
+                .expect("writeback ticket mutex poisoned"),
+        );
+        WritebackTurn(self)
+    }
+}
+
+struct WritebackTurn<'a>(&'a CheckpointWriteback);
+
+impl Drop for WritebackTurn<'_> {
+    fn drop(&mut self) {
+        let mut state = self
+            .0
+            .state
+            .lock()
+            .expect("writeback ticket mutex poisoned");
+        state.serving = state.serving.wrapping_add(1);
+        if state.serving != state.next {
+            self.0.ready.notify_all();
+        }
+    }
 }
 
 impl Default for Meta {
@@ -84,12 +132,14 @@ impl CacheSegment {
 
 struct Cache {
     dirty: BTreeMap<PageId, Arc<Page>>,
+    checkpoint_dirty: BTreeMap<PageId, Arc<Page>>,
     index: CacheSegment,
     other: CacheSegment,
     recycled: Vec<Arc<Page>>,
     recycle_slots: usize,
     page_image_reuses: u64,
     page_payload_reuses: u64,
+    read_payload_reuses: u64,
     retired_dirty_images: u64,
     tree_writes: crate::TreeWriteStats,
 }
@@ -104,12 +154,14 @@ impl Cache {
         };
         Self {
             dirty: BTreeMap::new(),
+            checkpoint_dirty: BTreeMap::new(),
             index: segment(index),
             other: segment(pages - index),
             recycled: Vec::with_capacity(recycle_slots),
             recycle_slots,
             page_image_reuses: 0,
             page_payload_reuses: 0,
+            read_payload_reuses: 0,
             retired_dirty_images: 0,
             tree_writes: crate::TreeWriteStats::default(),
         }
@@ -118,9 +170,22 @@ impl Cache {
     fn get(&self, id: PageId) -> Option<Arc<Page>> {
         self.dirty
             .get(&id)
+            .or_else(|| self.checkpoint_dirty.get(&id))
             .cloned()
             .or_else(|| self.index.get(id))
             .or_else(|| self.other.get(id))
+    }
+
+    fn dirty_len(&self) -> usize {
+        self.dirty.len() + self.checkpoint_dirty.len()
+    }
+
+    fn writeback_pages(&mut self, checkpoint: bool) -> &mut BTreeMap<PageId, Arc<Page>> {
+        if checkpoint {
+            &mut self.checkpoint_dirty
+        } else {
+            &mut self.dirty
+        }
     }
 
     fn insert(&mut self, id: PageId, page: Arc<Page>) {
@@ -146,27 +211,11 @@ impl Cache {
         }
     }
 
-    fn page_image(&mut self, page: Page) -> Arc<Page> {
-        match self.recycled.pop() {
-            Some(mut image) => {
-                *Arc::get_mut(&mut image).expect("only exclusive images are recycled") = page;
-                self.page_image_reuses += 1;
-                image
-            }
-            None => Arc::new(page),
-        }
-    }
-
-    fn clone_page_image(&mut self, source: &Page) -> Arc<Page> {
-        let Some(mut image) = self.recycled.pop() else {
-            return Arc::new(source.clone());
-        };
-        Arc::get_mut(&mut image)
-            .expect("only exclusive images are recycled")
-            .copy_image(source);
+    fn take_recycled(&mut self, reuse_payload: bool) -> Option<Arc<Page>> {
+        let image = self.recycled.pop()?;
         self.page_image_reuses += 1;
-        self.page_payload_reuses += 1;
-        image
+        self.page_payload_reuses += u64::from(reuse_payload);
+        Some(image)
     }
 }
 
@@ -214,6 +263,7 @@ pub(crate) struct Pager {
     cache: Mutex<Cache>,
     allocator: Mutex<Allocator>,
     checkpoint_scratch_bytes: AtomicUsize,
+    checkpoint_writeback: Option<Arc<CheckpointWriteback>>,
 }
 
 struct Scratch<'a>(&'a AtomicUsize);
@@ -230,6 +280,7 @@ impl Pager {
         cache_pages: usize,
         budget: Option<Arc<MemoryBudget>>,
         wal_binding: Option<[u8; 16]>,
+        checkpoint_writeback: Option<Arc<CheckpointWriteback>>,
     ) -> Result<Self> {
         let length = data.len()?;
         let meta = if length == 0 {
@@ -278,6 +329,7 @@ impl Pager {
             }),
             chain: Mutex::new(chain),
             cache: Mutex::new(Cache::new(cache_pages.max(16), recycle_slots)),
+            checkpoint_writeback,
             allocator: Mutex::new(Allocator {
                 charge,
                 next_page,
@@ -362,6 +414,8 @@ impl Pager {
             // No reader or current root can reach these images. Checkpoint
             // recovery retains their full redo until the new root is durable.
             for id in &pages {
+                // The worker owns the previous cut's image even if this ID
+                // becomes reusable and receives a newer dirty image.
                 if let Some(image) = cache.dirty.remove(id) {
                     cache.retired_dirty_images += 1;
                     cache.recycle_image(image);
@@ -427,12 +481,21 @@ impl Pager {
             return Err(Error::Corrupt("attempt to read a metadata page as data"));
         }
         let began = profile.as_ref().map(|_| Instant::now());
-        let cache = self.cache.lock().expect("cache mutex poisoned");
+        let mut cache = self.cache.lock().expect("cache mutex poisoned");
         let locked = began.map(|_| Instant::now());
         if let Some(profile) = profile.as_deref_mut() {
-            profile.dirty_hits += u64::from(cache.dirty.contains_key(&id));
+            profile.dirty_hits += u64::from(
+                cache.dirty.contains_key(&id) || cache.checkpoint_dirty.contains_key(&id),
+            );
         }
         let hit = cache.get(id);
+        let recycled = if hit.is_none() && !scan {
+            let image = cache.take_recycled(true);
+            cache.read_payload_reuses += u64::from(image.is_some());
+            image
+        } else {
+            None
+        };
         drop(cache);
         if let (Some(profile), Some(began), Some(locked)) = (profile.as_deref_mut(), began, locked)
         {
@@ -446,10 +509,13 @@ impl Pager {
             }
             return Ok(page);
         }
+        // Fill an exclusive payload directly. Allocation, I/O, and validation
+        // are outside the cache mutex.
+        let mut image = recycled.unwrap_or_else(|| Arc::new(Page::read_buffer()));
+        let page = Arc::get_mut(&mut image).expect("exclusive read buffer");
         let began = profile.as_ref().map(|_| Instant::now());
-        let mut bytes = [0u8; PAGE_SIZE];
         self.data
-            .read_at(u64::from(id) * PAGE_SIZE as u64, &mut bytes)
+            .read_at(u64::from(id) * PAGE_SIZE as u64, page.read_buffer_mut())
             .map_err(|error| {
                 if error.kind() == std::io::ErrorKind::UnexpectedEof {
                     Error::Corrupt("page is beyond the end of the file")
@@ -458,27 +524,35 @@ impl Pager {
                 }
             })?;
         let validated = began.map(|_| Instant::now());
-        let image = Page::from_bytes(bytes)?;
+        page.validate()?;
         if let (Some(profile), Some(began), Some(validated)) = (profile, began, validated) {
             profile.file_reads += 1;
             profile.file_bytes += PAGE_SIZE as u64;
             profile.file_read_time += validated.duration_since(began);
             profile.page_decode += validated.elapsed();
         }
-        if scan && image.page_type() != PageType::Internal {
-            return Ok(Arc::new(image));
+        if !scan || image.page_type() == PageType::Internal {
+            self.cache
+                .lock()
+                .expect("cache mutex poisoned")
+                .insert(id, image.clone());
         }
-        let mut cache = self.cache.lock().expect("cache mutex poisoned");
-        let page = cache.page_image(image);
-        cache.insert(id, page.clone());
-        Ok(page)
+        Ok(image)
     }
 
     pub fn page_image(&self, page: Page) -> Arc<Page> {
-        self.cache
+        let recycled = self
+            .cache
             .lock()
             .expect("cache mutex poisoned")
-            .page_image(page)
+            .take_recycled(false);
+        match recycled {
+            Some(mut image) => {
+                *Arc::get_mut(&mut image).expect("only exclusive images are recycled") = page;
+                image
+            }
+            None => Arc::new(page),
+        }
     }
 
     pub fn recycle_image(&self, image: Arc<Page>) {
@@ -489,42 +563,118 @@ impl Pager {
     }
 
     pub fn clone_page_image(&self, source: &Page) -> Arc<Page> {
-        self.cache
+        let recycled = self
+            .cache
             .lock()
             .expect("cache mutex poisoned")
-            .clone_page_image(source)
+            .take_recycled(true);
+        let Some(mut image) = recycled else {
+            return Arc::new(source.clone());
+        };
+        Arc::get_mut(&mut image)
+            .expect("only exclusive images are recycled")
+            .copy_image(source);
+        image
     }
 
     /// Write a page image to the data file and publish it in the cache. The
     /// page must already be sealed.
     pub fn write_page(&self, id: PageId, page: &Page) -> Result<()> {
-        self.write_shared_page(id, self.page_image(page.clone()))
+        self.write_shared_page(
+            id,
+            self.page_image(page.clone()),
+            #[cfg(feature = "benchmark-trace")]
+            None,
+        )
     }
 
-    pub fn write_shared_page(&self, id: PageId, page: Arc<Page>) -> Result<()> {
+    pub fn write_shared_page(
+        &self,
+        id: PageId,
+        page: Arc<Page>,
+        #[cfg(feature = "benchmark-trace")] mut trace: Option<&mut PageWriteback>,
+    ) -> Result<()> {
         if id < FIRST_DATA_PAGE {
             return Err(Error::Corrupt("attempt to overwrite a metadata page"));
         }
-        self.data
-            .write_at(u64::from(id) * PAGE_SIZE as u64, page.as_bytes())?;
-        self.cache
-            .lock()
-            .expect("cache mutex poisoned")
-            .insert(id, page);
+        self.writeback_at(
+            u64::from(id) * PAGE_SIZE as u64,
+            page.as_bytes(),
+            #[cfg(feature = "benchmark-trace")]
+            trace.as_deref_mut(),
+        )?;
+        self.writeback_cache(
+            #[cfg(feature = "benchmark-trace")]
+            trace,
+            |cache| cache.insert(id, page),
+        );
         Ok(())
     }
 
+    fn writeback_at(
+        &self,
+        offset: u64,
+        buffer: &[u8],
+        #[cfg(feature = "benchmark-trace")] trace: Option<&mut PageWriteback>,
+    ) -> Result<()> {
+        #[cfg(feature = "benchmark-trace")]
+        let started = trace.is_some().then(Instant::now);
+        self.data.write_at(offset, buffer)?;
+        #[cfg(feature = "benchmark-trace")]
+        if let Some((trace, started)) = trace.zip(started) {
+            let elapsed = started.elapsed();
+            trace.pages += buffer.len() / PAGE_SIZE;
+            trace.positioned_writes += 1;
+            trace.positioned_write += elapsed;
+            trace.max_positioned_write = trace.max_positioned_write.max(elapsed);
+        }
+        Ok(())
+    }
+
+    fn writeback_cache<T>(
+        &self,
+        #[cfg(feature = "benchmark-trace")] trace: Option<&mut PageWriteback>,
+        operation: impl FnOnce(&mut Cache) -> T,
+    ) -> T {
+        #[cfg(feature = "benchmark-trace")]
+        let started = trace.is_some().then(Instant::now);
+        let mut cache = self.cache.lock().expect("cache mutex poisoned");
+        #[cfg(feature = "benchmark-trace")]
+        let acquired = started.map(|_| Instant::now());
+        let result = operation(&mut cache);
+        #[cfg(feature = "benchmark-trace")]
+        let released = acquired.map(|_| Instant::now());
+        drop(cache);
+        #[cfg(feature = "benchmark-trace")]
+        if let (Some(trace), Some(started), Some(acquired), Some(released)) =
+            (trace, started, acquired, released)
+        {
+            trace.cache_lock_wait += acquired.duration_since(started);
+            trace.cache_lock_held += released.duration_since(acquired);
+        }
+        result
+    }
+
     pub fn dirty_len(&self) -> usize {
-        self.cache.lock().expect("cache mutex poisoned").dirty.len()
+        self.cache.lock().expect("cache mutex poisoned").dirty_len()
+    }
+
+    #[cfg(all(test, feature = "shared-wal-research"))]
+    pub fn checkpoint_writeback_waiters(&self) -> u64 {
+        self.checkpoint_writeback.as_ref().map_or(0, |gate| {
+            let state = gate.state.lock().expect("writeback ticket mutex poisoned");
+            state.next.wrapping_sub(state.serving).saturating_sub(1)
+        })
     }
 
     pub fn working_set(&self) -> WorkingSet {
         let mut sample = WorkingSet::default();
         {
             let cache = self.cache.lock().expect("cache mutex poisoned");
-            sample.dirty_cache_pages = cache.dirty.len();
+            sample.dirty_cache_pages = cache.dirty_len();
             sample.page_image_reuses = cache.page_image_reuses;
             sample.page_payload_reuses = cache.page_payload_reuses;
+            sample.read_payload_reuses = cache.read_payload_reuses;
             sample.retired_dirty_images = cache.retired_dirty_images;
             sample.tree_writes = cache.tree_writes;
             sample.internal_cache_pages = cache.index.map.len();
@@ -565,8 +715,34 @@ impl Pager {
 
     /// The single committer stages dirty images. Snapshot release can remove
     /// unreferenced ones while the committer moves a copied slice to disk.
-    pub fn flush_dirty_at_most(&self, limit: usize, prefer_leaf: bool) -> Result<(usize, usize)> {
-        let target = limit.min(self.dirty_len());
+    pub fn flush_dirty_at_most(
+        &self,
+        limit: usize,
+        prefer_leaf: bool,
+        #[cfg(feature = "benchmark-trace")] trace: Option<&mut PageWriteback>,
+    ) -> Result<(usize, usize)> {
+        self.flush_pages(
+            limit,
+            prefer_leaf,
+            false,
+            #[cfg(feature = "benchmark-trace")]
+            trace,
+        )
+    }
+
+    fn flush_pages(
+        &self,
+        limit: usize,
+        prefer_leaf: bool,
+        checkpoint: bool,
+        #[cfg(feature = "benchmark-trace")] mut trace: Option<&mut PageWriteback>,
+    ) -> Result<(usize, usize)> {
+        let dirty_len = self.writeback_cache(
+            #[cfg(feature = "benchmark-trace")]
+            trace.as_deref_mut(),
+            |cache| cache.writeback_pages(checkpoint).len(),
+        );
+        let target = limit.min(dirty_len);
         if target == 0 {
             return Ok((0, 0));
         }
@@ -578,33 +754,38 @@ impl Pager {
             Ordering::Relaxed,
         );
         let _scratch = Scratch(&self.checkpoint_scratch_bytes);
+        let checkpoint_writeback = self.checkpoint_writeback.as_deref().filter(|_| checkpoint);
         let mut written = 0;
         let mut internal = 0;
         while written < target {
             images.clear();
-            {
-                let cache = self.cache.lock().expect("cache mutex poisoned");
-                let count = (target - written).min(chunk_size);
-                images.extend(
-                    cache
-                        .dirty
-                        .iter()
-                        .filter(|(_, page)| !prefer_leaf || page.page_type() != PageType::Internal)
-                        .take(count)
-                        .map(|(&id, page)| (id, page.clone())),
-                );
-                if prefer_leaf && images.len() < count {
+            self.writeback_cache(
+                #[cfg(feature = "benchmark-trace")]
+                trace.as_deref_mut(),
+                |cache| {
+                    let count = (target - written).min(chunk_size);
+                    let dirty = cache.writeback_pages(checkpoint);
                     images.extend(
-                        cache
-                            .dirty
+                        dirty
                             .iter()
-                            .filter(|(_, page)| page.page_type() == PageType::Internal)
-                            .take(count - images.len())
+                            .filter(|(_, page)| {
+                                !prefer_leaf || page.page_type() != PageType::Internal
+                            })
+                            .take(count)
                             .map(|(&id, page)| (id, page.clone())),
                     );
-                    images.sort_unstable_by_key(|(id, _)| *id);
-                }
-            }
+                    if prefer_leaf && images.len() < count {
+                        images.extend(
+                            dirty
+                                .iter()
+                                .filter(|(_, page)| page.page_type() == PageType::Internal)
+                                .take(count - images.len())
+                                .map(|(&id, page)| (id, page.clone())),
+                        );
+                        images.sort_unstable_by_key(|(id, _)| *id);
+                    }
+                },
+            );
             if images.is_empty() {
                 break;
             }
@@ -612,28 +793,82 @@ impl Pager {
                 .iter()
                 .filter(|(_, page)| page.page_type() == PageType::Internal)
                 .count();
+            #[cfg(feature = "benchmark-trace")]
+            let waiting = (checkpoint_writeback.is_some() && trace.is_some()).then(Instant::now);
+            let turn = checkpoint_writeback.map(CheckpointWriteback::acquire);
+            #[cfg(feature = "benchmark-trace")]
+            let turn_started = waiting.zip(trace.as_deref_mut()).map(|(waiting, trace)| {
+                let started = Instant::now();
+                trace.write_turns += 1;
+                trace.write_turn_wait += started.duration_since(waiting);
+                started
+            });
             for run in images.chunk_by(|(left, _), (right, _)| left.checked_add(1) == Some(*right))
             {
                 let offset = u64::from(run[0].0) * PAGE_SIZE as u64;
-                if run.len() == 1 {
-                    self.data.write_at(offset, run[0].1.as_bytes())?;
-                    continue;
-                }
-                buffer.clear();
-                for (_, page) in run {
-                    buffer.extend_from_slice(page.as_bytes());
-                }
-                self.data.write_at(offset, &buffer)?;
+                let bytes: &[u8] = if run.len() == 1 {
+                    run[0].1.as_bytes()
+                } else {
+                    buffer.clear();
+                    for (_, page) in run {
+                        buffer.extend_from_slice(page.as_bytes());
+                    }
+                    &buffer
+                };
+                self.writeback_at(
+                    offset,
+                    bytes,
+                    #[cfg(feature = "benchmark-trace")]
+                    trace.as_deref_mut(),
+                )?;
             }
-            let mut cache = self.cache.lock().expect("cache mutex poisoned");
-            for (id, _) in &images {
-                if let Some(page) = cache.dirty.remove(id) {
-                    cache.insert(*id, page);
-                }
+            #[cfg(feature = "benchmark-trace")]
+            if let Some((started, trace)) = turn_started.zip(trace.as_deref_mut()) {
+                trace.max_write_turn = trace.max_write_turn.max(started.elapsed());
             }
+            drop(turn);
+            self.writeback_cache(
+                #[cfg(feature = "benchmark-trace")]
+                trace.as_deref_mut(),
+                |cache| {
+                    for (id, _) in &images {
+                        if let Some(page) = cache.writeback_pages(checkpoint).remove(id) {
+                            cache.insert(*id, page);
+                        }
+                    }
+                },
+            );
             written += images.len();
         }
         Ok((written, internal))
+    }
+
+    fn flush_checkpoint_pages(
+        &self,
+        background: bool,
+        stats: &mut CheckpointStats,
+        #[cfg(feature = "benchmark-trace")] trace: Option<&mut CheckpointDetail>,
+    ) -> Result<()> {
+        #[cfg(feature = "benchmark-trace")]
+        let mut trace = trace.map(|detail| {
+            detail.dirty_flush.begin();
+            &mut detail.dirty_flush
+        });
+        let flushed = self.flush_pages(
+            usize::MAX,
+            false,
+            background,
+            #[cfg(feature = "benchmark-trace")]
+            trace.as_deref_mut(),
+        );
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(trace) = trace {
+            trace.finish();
+        }
+        let (dirty, internal) = flushed?;
+        stats.checkpoint_dirty_pages = dirty as u64;
+        stats.checkpoint_dirty_internal_pages = internal as u64;
+        Ok(())
     }
 
     fn sync(&self) -> Result<()> {
@@ -648,9 +883,23 @@ impl Pager {
         sequence: u64,
         minimum_active: u64,
         stats: &mut CheckpointStats,
+        #[cfg(feature = "benchmark-trace")] mut trace: Option<&mut CheckpointDetail>,
     ) -> Result<()> {
-        let prepared = self.prepare_checkpoint(root, sequence, minimum_active, false, stats)?;
-        self.finish_checkpoint(prepared, stats, true)
+        let prepared = self.prepare_checkpoint(
+            root,
+            sequence,
+            minimum_active,
+            false,
+            stats,
+            #[cfg(feature = "benchmark-trace")]
+            trace.as_deref_mut(),
+        )?;
+        self.finish_checkpoint(
+            prepared,
+            stats,
+            #[cfg(feature = "benchmark-trace")]
+            trace,
+        )
     }
 
     pub fn prepare_checkpoint(
@@ -660,14 +909,31 @@ impl Pager {
         minimum_active: u64,
         background: bool,
         stats: &mut CheckpointStats,
+        #[cfg(feature = "benchmark-trace")] mut trace: Option<&mut CheckpointDetail>,
     ) -> Result<PreparedCheckpoint> {
         let prepared = Instant::now();
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(detail) = trace.as_mut() {
+            detail.sequence = sequence;
+            detail.preparation_started = Some(prepared);
+        }
         // The committer cannot install another root during the checkpoint cut.
         // Snapshots started after the cut use this root or a newer one.
         self.release(minimum_active);
-        let (dirty, internal) = self.flush_dirty_at_most(usize::MAX, false)?;
-        stats.checkpoint_dirty_pages = dirty as u64;
-        stats.checkpoint_dirty_internal_pages = internal as u64;
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(detail) = trace.as_mut() {
+            detail.release = prepared.elapsed();
+        }
+        if !background {
+            self.flush_checkpoint_pages(
+                false,
+                stats,
+                #[cfg(feature = "benchmark-trace")]
+                trace.as_deref_mut(),
+            )?;
+        }
+        #[cfg(feature = "benchmark-trace")]
+        let allocator_started = trace.as_ref().map(|_| Instant::now());
         let old_chain = self.chain.lock().expect("chain mutex poisoned").clone();
         let (next_page, free, pinned, from_pool) = {
             let mut allocator = self.allocator.lock().expect("allocator mutex poisoned");
@@ -700,8 +966,20 @@ impl Pager {
         // On reopen no snapshots from this process survive the file lock. Persist
         // pinned IDs as reusable on recovery, while leaving them exclusively in
         // pending until the final in-process reader releases them.
-        let (head, mut reusable, chain, next_page) =
-            self.write_freelist(free, &pinned, &old_chain, next_page, from_pool)?;
+        #[cfg(feature = "benchmark-trace")]
+        let freelist_started = trace
+            .as_mut()
+            .zip(allocator_started)
+            .map(|(detail, began)| {
+                detail.allocator = began.elapsed();
+                Instant::now()
+            });
+        let freed = self.write_freelist(free, &pinned, &old_chain, next_page, from_pool);
+        #[cfg(feature = "benchmark-trace")]
+        if let Some((detail, began)) = trace.as_mut().zip(freelist_started) {
+            detail.freelist = began.elapsed();
+        }
+        let (head, mut reusable, chain, next_page) = freed?;
         if background {
             // These IDs were already free at the captured root. New commits
             // can reuse them as long as they leave their output in the WAL
@@ -714,6 +992,11 @@ impl Pager {
                 .free
                 .extend(reusable);
             reusable = old_chain;
+            // Reserve and write the freelist before transferring dirty pages.
+            // A snapshot can release a page ID for that list during preparation.
+            let mut cache = self.cache.lock().expect("cache mutex poisoned");
+            debug_assert!(cache.checkpoint_dirty.is_empty());
+            cache.checkpoint_dirty = std::mem::take(&mut cache.dirty);
         }
         stats.freelist_pages = chain.len() as u64;
         stats.prepare_ns = prepared.elapsed().as_nanos() as u64;
@@ -727,10 +1010,15 @@ impl Pager {
         meta.wal_base = sequence;
         meta.next_page = next_page;
         meta.free_head = head;
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(detail) = trace {
+            detail.preparation_finished = Some(Instant::now());
+        }
         Ok(PreparedCheckpoint {
             meta,
             chain,
             reusable,
+            background,
         })
     }
 
@@ -738,21 +1026,46 @@ impl Pager {
         &self,
         prepared: PreparedCheckpoint,
         stats: &mut CheckpointStats,
-        trim: bool,
+        #[cfg(feature = "benchmark-trace")] mut trace: Option<&mut CheckpointDetail>,
     ) -> Result<()> {
         let PreparedCheckpoint {
             meta,
             chain,
             reusable,
+            background,
         } = prepared;
+        if background {
+            self.flush_checkpoint_pages(
+                true,
+                stats,
+                #[cfg(feature = "benchmark-trace")]
+                trace.as_deref_mut(),
+            )?;
+        }
         // Tree images and the new freelist share the page file. Both must be
         // durable before even the first metadata write can reach storage.
         let began = Instant::now();
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(detail) = trace.as_mut() {
+            detail.data_sync_started = Some(began);
+        }
         let synced = self.sync();
         stats.data_sync_ns = began.elapsed().as_nanos() as u64;
         synced?;
-        self.write_meta(meta)?;
+        #[cfg(feature = "benchmark-trace")]
+        let metadata_write_started = trace.is_some().then(Instant::now);
+        let written = self.write_meta(meta);
+        #[cfg(feature = "benchmark-trace")]
+        if let Some((detail, began)) = trace.as_mut().zip(metadata_write_started) {
+            detail.metadata_write_started = Some(began);
+            detail.metadata_write = began.elapsed();
+        }
+        written?;
         let began = Instant::now();
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(detail) = trace {
+            detail.metadata_sync_started = Some(began);
+        }
         let synced = self.sync();
         stats.metadata_sync_ns = began.elapsed().as_nanos() as u64;
         synced?;
@@ -764,7 +1077,7 @@ impl Pager {
         *self.chain.lock().expect("chain mutex poisoned") = chain;
         // A background checkpoint's high-water mark can predate new commits.
         let length = u64::from(meta.next_page) * PAGE_SIZE as u64;
-        if trim && self.data.len()? > length {
+        if !background && self.data.len()? > length {
             self.data.truncate(length)?;
             self.data.sync_all()?;
         }
@@ -967,39 +1280,63 @@ mod tests {
 
     #[test]
     fn recycled_page_storage_is_bounded_and_never_aliases_a_reader() {
-        let mut cache = Cache::new(16, 1);
+        let root = tempfile::tempdir().unwrap();
+        let file = crate::vfs::open_file(&root.path().join("data")).unwrap();
+        let pager = Pager::open(file, 16, None, None, None).unwrap();
+        pager.cache.lock().unwrap().recycle_slots = 1;
         let original = Arc::new(Page::new(PageType::Leaf, 0));
         let pin = original.clone();
-        cache.recycle_image(original);
-        assert!(cache.recycled.is_empty());
+        pager.recycle_image(original);
+        assert!(pager.cache.lock().unwrap().recycled.is_empty());
 
         let reusable = Arc::new(Page::new(PageType::Leaf, 0));
         let address = Arc::as_ptr(&reusable);
-        cache.recycle_image(reusable);
-        cache.recycle_image(Arc::new(Page::new(PageType::Leaf, 0)));
-        assert_eq!(cache.recycled.len(), 1);
+        pager.recycle_image(reusable);
+        pager.recycle_image(Arc::new(Page::new(PageType::Leaf, 0)));
+        assert_eq!(pager.cache.lock().unwrap().recycled.len(), 1);
 
-        let overwritten = cache.page_image(Page::new(PageType::Internal, 1));
+        let overwritten = pager.page_image(Page::new(PageType::Internal, 1));
         assert_eq!(Arc::as_ptr(&overwritten), address);
         assert_eq!(overwritten.page_type(), PageType::Internal);
         assert_eq!(pin.page_type(), PageType::Leaf);
-        assert!(cache.recycled.is_empty());
-        assert_eq!(cache.page_image_reuses, 1);
+        assert!(pager.cache.lock().unwrap().recycled.is_empty());
+        assert_eq!(pager.working_set().page_image_reuses, 1);
 
         let payload_address = overwritten.as_bytes().as_ptr();
-        cache.recycle_image(overwritten);
+        pager.recycle_image(overwritten);
         let source = Page::new(PageType::Leaf, 0);
-        let copied = cache.clone_page_image(&source);
+        let copied = pager.clone_page_image(&source);
         assert_eq!(copied.as_bytes().as_ptr(), payload_address);
         assert_eq!(copied.as_bytes(), source.as_bytes());
-        assert_eq!(cache.page_payload_reuses, 1);
+        assert_eq!(pager.working_set().page_payload_reuses, 1);
+    }
+
+    #[test]
+    fn positioned_read_reuses_and_validates_the_exclusive_payload() {
+        let root = tempfile::tempdir().unwrap();
+        let file = crate::vfs::open_file(&root.path().join("data")).unwrap();
+        let pager = Pager::open(file.clone(), 16, None, None, None).unwrap();
+        let id = pager.allocate().unwrap();
+        let stale = Arc::new(Page::new(PageType::Internal, 1));
+        let address = stale.as_bytes().as_ptr();
+        pager.recycle_image(stale);
+        let mut disk = Page::new(PageType::Leaf, 0);
+        assert!(disk.append_leaf(b"key", b"value"));
+        disk.seal();
+        file.write_at(u64::from(id) * PAGE_SIZE as u64, disk.as_bytes())
+            .unwrap();
+        let image = pager.read_page(id).unwrap();
+        assert_eq!(image.as_bytes().as_ptr(), address);
+        assert_eq!(image.as_bytes(), disk.as_bytes());
+        assert!(Arc::ptr_eq(&image, &pager.read_page(id).unwrap()));
+        assert_eq!(pager.working_set().read_payload_reuses, 1);
     }
 
     #[test]
     fn pressure_writeback_can_retain_internal_pages_until_checkpoint() {
         let root = tempfile::tempdir().unwrap();
         let file = crate::vfs::open_file(&root.path().join("data")).unwrap();
-        let pager = Pager::open(file, 16, None, None).unwrap();
+        let pager = Pager::open(file, 16, None, None, None).unwrap();
         let branch = pager.allocate().unwrap();
         let leaf = pager.allocate().unwrap();
         let mut branch_page = Page::new(PageType::Internal, 1);
@@ -1012,12 +1349,79 @@ mod tests {
             (branch, pager.page_image(branch_page)),
             (leaf, pager.page_image(leaf_page)),
         ]));
-        assert_eq!(pager.flush_dirty_at_most(1, true).unwrap(), (1, 0));
+        assert_eq!(
+            pager
+                .flush_dirty_at_most(
+                    1,
+                    true,
+                    #[cfg(feature = "benchmark-trace")]
+                    None,
+                )
+                .unwrap(),
+            (1, 0)
+        );
         assert!(pager.cache.lock().unwrap().dirty.contains_key(&branch));
         assert_eq!(
-            pager.flush_dirty_at_most(usize::MAX, false).unwrap(),
+            pager
+                .flush_dirty_at_most(
+                    usize::MAX,
+                    false,
+                    #[cfg(feature = "benchmark-trace")]
+                    None,
+                )
+                .unwrap(),
             (1, 1)
         );
         assert_eq!(pager.read_page(leaf).unwrap().value(0), b"v");
+    }
+
+    #[test]
+    fn checkpoint_flush_keeps_a_new_dirty_image_of_a_reused_id() {
+        let root = tempfile::tempdir().unwrap();
+        let file = crate::vfs::open_file(&root.path().join("data")).unwrap();
+        let pager = Pager::open(file.clone(), 16, None, None, None).unwrap();
+        let id = pager.allocate().unwrap();
+        let leaf = |value: &[u8]| {
+            let mut page = Page::new(PageType::Leaf, 0);
+            assert!(page.append_leaf(b"k", value));
+            page.seal();
+            Arc::new(page)
+        };
+        pager.stage_dirty(HashMap::from([(id, leaf(b"captured"))]));
+        let mut stats = CheckpointStats::default();
+        let prepared = pager
+            .prepare_checkpoint(
+                id,
+                1,
+                u64::MAX,
+                true,
+                &mut stats,
+                #[cfg(feature = "benchmark-trace")]
+                None,
+            )
+            .unwrap();
+        assert_eq!(pager.read_page(id).unwrap().value(0), b"captured");
+        pager.free_after(2, vec![id]);
+        pager.release(u64::MAX);
+        assert_eq!(pager.allocate().unwrap(), id);
+        pager.stage_dirty(HashMap::from([(id, leaf(b"later"))]));
+        assert_eq!(pager.dirty_len(), 2);
+        assert_eq!(pager.read_page(id).unwrap().value(0), b"later");
+
+        pager
+            .finish_checkpoint(
+                prepared,
+                &mut stats,
+                #[cfg(feature = "benchmark-trace")]
+                None,
+            )
+            .unwrap();
+        assert_eq!(stats.checkpoint_dirty_pages, 1);
+        assert_eq!(pager.dirty_len(), 1);
+        assert_eq!(pager.read_page(id).unwrap().value(0), b"later");
+        let mut bytes = [0; PAGE_SIZE];
+        file.read_at(u64::from(id) * PAGE_SIZE as u64, &mut bytes)
+            .unwrap();
+        assert_eq!(Page::from_bytes(bytes).unwrap().value(0), b"captured");
     }
 }

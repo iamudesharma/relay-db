@@ -129,3 +129,30 @@ The Native-only package passed inspection and clean-root recovery. The Voice Dup
 ## Iteration 7 package regression
 
 The extracted Apple Silicon Native-only executable passed dependency, defined-symbol, runtime-file, backup, restore and lost-acknowledgement checks. All 41 protected kernel, catalog and lockfile paths match Iteration 6. The application and workflow diagnostics are local. Dedicated sustained performance, Linux, physical power-loss validation and explicit Native promotion remain open. SQLite WAL/FULL remains the production default. [Release verification](../benchmarks/phase16-parallel-iteration7/verification/interoperability/README.md) · [Protected paths](../benchmarks/phase16-parallel-iteration7/source/protected-boundary.json)
+
+## Iteration 10 durability and application beta
+
+The short application capacity diagnostic separated writer and coordinator
+counters and verified acknowledged sample transactions after reopen. It
+retained the original arrival contract and captured failures under load.
+Native synchronization dominated the measured coordinator interval. The
+benchmark-only 1 ms grouping and compact framing arms remain separate
+experiments. All 41 protected kernel, catalog and lockfile paths match
+Iteration 9. [Durable-write capture](../benchmarks/phase16-parallel-iteration10/native/README.md) · [Protected paths](../benchmarks/phase16-parallel-iteration10/source-verified/protected-boundary.json)
+
+The loopback beta verified Native backup and restoration of a completed
+Voice Duplex session on a disposable root. The separate five-minute Native
+four-session speech screen failed one session. Dedicated workload and
+device-durability acceptance remain open. [Controlled application beta](../VOICE_NATIVE_BETA.md) · [Speech screen](../benchmarks/phase16-parallel-iteration10/voice/README.md)
+
+## Iteration 11 compact write diagnostics
+
+The local authenticated factorial toggled compact framing and producer-side
+checksum preparation independently. Compact variants reduced logical WAL by
+about 89% per acknowledged 32-record transaction. Write p99 and acceptance
+varied across repeats. Synchronization still occupied about 94–98% of
+coordinator busy time. The bounded encoder keeps the existing compact
+format, checksum coverage and synchronization contract. Compact framing and
+prepared envelopes remain opt-in. Dedicated and physical durability
+qualification, strict sustained acceptance and explicit promotion remain
+open. [Matched captures and reopen checks](../benchmarks/phase16-parallel-iteration11/wal/README.md)

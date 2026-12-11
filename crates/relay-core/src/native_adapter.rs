@@ -35,8 +35,8 @@ use crate::{
     StreamCursor, VersionedDocument, VoiceAction, VoiceResult, VoiceSession, VoiceTurn,
     credentials::unix_seconds,
     storage::{
-        DocumentSnapshot, GroupEntry, Idempotency, MemoryDiscovery, ReadReply, Scope, ShardReader,
-        ShardWriter,
+        DocumentReadFence, DocumentSnapshot, GroupEntry, Idempotency, MemoryDiscovery, ReadReply,
+        Scope, ShardReader, ShardWriter,
     },
     voice::Gate,
     voice::SessionCoordinator,
@@ -77,6 +77,55 @@ struct PreparedDocuments {
     receipt: CommitReceipt,
     bytes: NativeDocumentBytes,
     space: Option<crate::disk_headroom::Reservation>,
+}
+
+enum DocumentPreparation<'a> {
+    CoordinatorView(Option<&'a mut EncodedDocuments>),
+    Snapshot(Option<&'a DocumentReadFence>),
+}
+
+/// The producer may encode immutable JSON while a predecessor is in its
+/// barrier. The storage thread still decides every state-dependent predicate.
+pub(crate) struct EncodedDocuments {
+    values: Vec<Option<Vec<u8>>>,
+    _charge: relay_storage_native::MemoryReservation,
+}
+
+impl EncodedDocuments {
+    pub(crate) fn try_prepare(
+        mutations: &[Mutation],
+        payload_bytes: usize,
+        budget: Option<&Arc<relay_storage_native::MemoryBudget>>,
+    ) -> Option<Self> {
+        let charge = budget?
+            .reserve_class(MemoryClass::Request, 3 * payload_bytes)
+            .ok()?;
+        let mut values = Vec::with_capacity(mutations.len());
+        for mutation in mutations {
+            let value = match mutation {
+                Mutation::Insert { document, .. }
+                | Mutation::Update { document, .. }
+                | Mutation::Upsert { document, .. }
+                | Mutation::CompareAndSwap { document, .. } => {
+                    let mut bytes = 0_i64.to_le_bytes().to_vec();
+                    serde_json::to_writer(&mut bytes, &document.body).ok()?;
+                    Some(bytes)
+                }
+                Mutation::Delete { .. } => None,
+            };
+            values.push(value);
+        }
+        Some(Self {
+            values,
+            _charge: charge,
+        })
+    }
+
+    fn take(&mut self, index: usize, version: i64) -> Option<Vec<u8>> {
+        let mut bytes = self.values[index].take()?;
+        bytes[..8].copy_from_slice(&version.to_le_bytes());
+        Some(bytes)
+    }
 }
 
 impl NativeDocumentBytes {
@@ -305,21 +354,18 @@ impl NativeShard {
     }
 
     fn stream_id(&self, scope: &Scope, generation: &str, snapshot: &Snapshot) -> Result<String> {
-        let mut digest = Sha256::new();
-        digest.update(generation.as_bytes());
-        digest.update(scope.tenant.as_bytes());
-        digest.update([0]);
-        digest.update(scope.partition.as_bytes());
-        if let Some(fence) = snapshot.get(&purge::fence_key(scope)).map_err(map_native)? {
-            if fence.len() != purge::FENCE_BYTES {
-                return Err(Error::Layout("invalid native purge cursor fence".into()));
-            }
-            // Length framing is unnecessary for the persisted fixed-width fence,
-            // but a NUL separator keeps it outside the legacy partition name.
-            digest.update([0]);
-            digest.update(fence);
+        let fence = snapshot.get(&purge::fence_key(scope)).map_err(map_native)?;
+        if fence
+            .as_ref()
+            .is_some_and(|fence| fence.len() != purge::FENCE_BYTES)
+        {
+            return Err(Error::Layout("invalid native purge cursor fence".into()));
         }
-        Ok(hex::encode(digest.finalize()))
+        Ok(crate::events::stream_identity(
+            scope,
+            generation,
+            fence.as_deref(),
+        ))
     }
 
     pub fn get(
@@ -585,7 +631,7 @@ impl NativeShard {
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
     ) -> Result<CommitReceipt> {
-        self.transact_core_with_space(scope, mutations, idempotency, None)
+        self.transact_core_with_space(scope, mutations, idempotency, None, None)
     }
 
     fn transact_core_with_space(
@@ -594,13 +640,14 @@ impl NativeShard {
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
         disk: Option<&crate::disk_headroom::WriteGrowth>,
+        read_fence: Option<&DocumentReadFence>,
     ) -> Result<CommitReceipt> {
         if mutations.is_empty() || mutations.len() > MAX_DOCUMENT_MUTATIONS {
             return Err(Error::Invalid("transaction must contain 1–32 mutations"));
         }
         let mut last = Error::Conflict;
         for _ in 0..8 {
-            match self.transact_once(scope, mutations, idempotency, disk) {
+            match self.transact_once(scope, mutations, idempotency, disk, read_fence) {
                 Ok(receipt) => return Ok(receipt),
                 Err(error @ Error::Conflict) => last = error,
                 Err(error) => return Err(error),
@@ -615,6 +662,7 @@ impl NativeShard {
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
         disk: Option<&crate::disk_headroom::WriteGrowth>,
+        read_fence: Option<&DocumentReadFence>,
     ) -> Result<CommitReceipt> {
         #[cfg(feature = "native-multimodel")]
         let _graph_work = match crate::graph_store::preparation_bytes(mutations) {
@@ -635,10 +683,13 @@ impl NativeShard {
             mutations,
             idempotency,
             |key| snapshot.get(key).map_err(map_native),
-            true,
+            DocumentPreparation::Snapshot(read_fence),
             disk,
         )?;
         if let Some(batch) = batch {
+            if let Some(fence) = read_fence {
+                fence.check_retained()?;
+            }
             self.engine
                 .commit(
                     batch,
@@ -667,7 +718,7 @@ impl NativeShard {
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
         get: impl Fn(&[u8]) -> Result<Option<Vec<u8>>>,
-        check_snapshot: bool,
+        preparation: DocumentPreparation<'_>,
         disk: Option<&crate::disk_headroom::WriteGrowth>,
     ) -> Result<PreparedDocuments> {
         if mutations.is_empty() || mutations.len() > MAX_DOCUMENT_MUTATIONS {
@@ -712,6 +763,20 @@ impl NativeShard {
 
         let mut batch = WriteBatch::new();
         let mut written = NativeDocumentBytes::default();
+        let check_snapshot = matches!(preparation, DocumentPreparation::Snapshot(_));
+        if let DocumentPreparation::Snapshot(Some(fence)) = preparation {
+            for (collection, id, expected) in fence.versions() {
+                let key = document_key(scope, collection, id);
+                let saved = get(&key)?.ok_or(Error::VersionConflict)?;
+                let version = saved
+                    .get(..8)
+                    .ok_or_else(|| Error::Layout("native document value is too short".into()))?;
+                if decode_i64(version)? != *expected {
+                    return Err(Error::VersionConflict);
+                }
+                batch.expect(key, Some(saved));
+            }
+        }
         if check_snapshot {
             batch.expect(revision_key.clone(), revision_bytes);
             batch.expect(head_key.clone(), head_bytes);
@@ -720,6 +785,10 @@ impl NativeShard {
             }
         }
 
+        let mut encoded = match preparation {
+            DocumentPreparation::CoordinatorView(encoded) => encoded,
+            DocumentPreparation::Snapshot(_) => None,
+        };
         let mut version = revision;
         let mut events = Vec::with_capacity(mutations.len());
         // Outbox records and their transaction have separate secure IDs. Fill
@@ -739,7 +808,7 @@ impl NativeShard {
         let mut index_changes = indexes::Changes::new();
         #[cfg(feature = "native-multimodel")]
         let mut graph_changes = crate::graph_store::Changes::new();
-        for (mutation, event_id) in mutations.iter().zip(event_ids) {
+        for (index, (mutation, event_id)) in mutations.iter().zip(event_ids).enumerate() {
             let (collection, id, operation, body) = match mutation {
                 Mutation::Insert {
                     collection,
@@ -873,10 +942,18 @@ impl NativeShard {
             }
             let mut labels = if let Some(body) = body {
                 version += 1;
-                #[cfg(feature = "native-multimodel")]
-                let encoded = models::encode_record(collection, version, body)?;
-                #[cfg(not(feature = "native-multimodel"))]
-                let encoded = encode_document(version, body)?;
+                let encoded = if let Some(bytes) = encoded
+                    .as_deref_mut()
+                    .and_then(|values| values.take(index, version))
+                {
+                    bytes
+                } else {
+                    #[cfg(feature = "native-multimodel")]
+                    let value = models::encode_record(collection, version, body)?;
+                    #[cfg(not(feature = "native-multimodel"))]
+                    let value = encode_document(version, body)?;
+                    value
+                };
                 written.primary += (key.len() + encoded.len()) as u64;
                 batch.put(key.clone(), encoded);
                 working.insert(key, Some((version, std::borrow::Cow::Borrowed(body))));
@@ -1021,21 +1098,7 @@ impl NativeShard {
                 has_more: false,
             }));
         }
-        let sequence = match after {
-            Some(after) => {
-                if after.shard_id != cursor.shard_id
-                    || after.generation != cursor.generation
-                    || after.stream_id != cursor.stream_id
-                    || !(floor..=head).contains(&(after.sequence.max(0) as u64))
-                    || after.sequence < 0
-                {
-                    return Err(Error::ResyncRequired);
-                }
-                after.sequence as u64
-            }
-            None if floor == 0 => 0,
-            None => return Err(Error::ResyncRequired),
-        };
+        let sequence = cursor.replay_start(after, floor, head)?;
         if sequence >= head {
             return Ok(ReadReply::unmetered(EventPage {
                 events: Vec::new(),
@@ -1076,23 +1139,7 @@ impl NativeShard {
                 let event = event_codec::decode(scope, self.shard, &prefix, &key, &value)?;
                 start = key;
                 start.push(0);
-                if filter
-                    .collection
-                    .as_ref()
-                    .is_some_and(|v| *v != event.collection)
-                    || filter
-                        .record_id
-                        .as_ref()
-                        .is_some_and(|v| *v != event.record_id)
-                    || filter
-                        .conversation_id
-                        .as_ref()
-                        .is_some_and(|v| Some(v) != event.conversation_id.as_ref())
-                    || filter
-                        .topic
-                        .as_ref()
-                        .is_some_and(|v| Some(v) != event.topic.as_ref())
-                {
+                if !filter.matches_event(&event) {
                     continue;
                 }
                 if events.len() == limit as usize {
@@ -1422,6 +1469,15 @@ impl ShardReader for NativeShard {
     fn voice_session(&self, scope: &Scope, id: &str) -> Result<VoiceSession> {
         View::new(self, scope, 8192)?.session(id)
     }
+    #[cfg(feature = "workflow-event-triggers")]
+    fn voice_expiry_scan(
+        &self,
+        scope: &Scope,
+        after: &str,
+        grace_seconds: u64,
+    ) -> Result<crate::database::voice_expiry::ExpiryScan> {
+        View::new(self, scope, 8192)?.expiry_scan(after, grace_seconds)
+    }
     fn voice_check_transition(
         &self,
         scope: &Scope,
@@ -1475,6 +1531,16 @@ impl ShardWriter for NativeShard {
     ) -> Result<ReadReply<VoiceResult>> {
         View::new(self, scope, VOICE_SCRATCH)?.action(action, coordinator)
     }
+    #[cfg(feature = "workflow-event-triggers")]
+    fn voice_expire(
+        &mut self,
+        scope: &Scope,
+        fence: &SessionFence,
+        grace_seconds: u64,
+        coordinator: &SessionCoordinator,
+    ) -> Result<bool> {
+        View::new(self, scope, 8192)?.expire(fence, grace_seconds, coordinator)
+    }
     fn voice_open(
         &mut self,
         scope: &Scope,
@@ -1513,14 +1579,15 @@ impl ShardWriter for NativeShard {
         View::new(self, scope, VOICE_SCRATCH)?.finalize(fence, turn, gate, lease, alignment)
     }
 
-    fn transact_with_space(
+    fn transact_with_fence(
         &mut self,
         scope: &Scope,
         mutations: &[Mutation],
         idempotency: Option<&Idempotency>,
         disk: Option<&crate::disk_headroom::WriteGrowth>,
+        read_fence: Option<&DocumentReadFence>,
     ) -> Result<CommitReceipt> {
-        self.transact_core_with_space(scope, mutations, idempotency, disk)
+        self.transact_core_with_space(scope, mutations, idempotency, disk, read_fence)
     }
     fn native_group_counters(&self) -> [u64; 11] {
         let wal = self.engine.wal_commit_stats();
@@ -1551,6 +1618,7 @@ impl ShardWriter for NativeShard {
             let mutations = std::mem::take(&mut entry.mutations);
             let idempotency = entry.idempotency.take();
             let disk = entry.disk.take();
+            let mut encoded = entry.encoded.take();
             let estimate = entry
                 .admitted_bytes
                 .saturating_mul(2)
@@ -1572,7 +1640,7 @@ impl ShardWriter for NativeShard {
                     &mutations,
                     idempotency.as_ref(),
                     |key| view.get(key).map_err(map_native),
-                    false,
+                    DocumentPreparation::CoordinatorView(encoded.as_deref_mut()),
                     disk.as_deref(),
                 ) {
                     Ok(PreparedDocuments {
@@ -2000,6 +2068,7 @@ mod tests {
             admitted_bytes: 1024,
             disk: None,
             _payload_charge: None,
+            encoded: None,
             idempotency,
             mutations: vec![mutation],
             result: None,

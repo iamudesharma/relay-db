@@ -967,6 +967,7 @@ mod tests {
             disk: None,
             admitted_bytes: 2048,
             _payload_charge: None,
+            encoded: None,
             mutations,
             result: None,
         });

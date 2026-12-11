@@ -4,6 +4,30 @@ The rebuildable lexical index keeps each term and literal identifier string once
 
 The runtime reserves vector storage separately and shares the remaining collection reservation between metadata and lexical work. A replacement preflights analysis and concurrent buffer growth before removing its earlier postings. Charge accounts for retained array capacity and a per-allocation allowance. Deleting the last member drops its posting list and key. Other lists retain capacity for future writes. Rebuilding compacts capacity around current members. Verification reconstructs the accounting from actual list capacities and checks forward and reverse associations plus every position. [Runtime reservation](../../crates/relay-core/src/retrieval/catalog.rs) · [Deletion and bounded query tests](../../crates/relay-core/src/retrieval_text/tests.rs)
 
+## Phrase position matching
+
+After the document-level intersection, RelayDB starts positional checks with the least frequent term in that document. The query still uses the same BM25 term frequencies and visits documents in the same order. [Phrase executor](../../crates/relay-core/src/retrieval_text/search.rs)
+
+Let `P[i]` be the ordered positions of the term at query offset `i`. A phrase of length `m` matches exactly when some start `s >= 0` satisfies `s + i ∈ P[i]` for every `0 <= i < m`. For any anchor offset `a`, every such match contributes `p = s + a` to `P[a]`. Enumerating `P[a]` therefore reaches every possible match. For each enumerated `p`, checked subtraction gives `s = p - a`, which already satisfies the requirement for `P[a]`. Checked addition and binary search enforce every other requirement. Thus every reported match is valid, including phrases that reuse a term. A one-term phrase has already matched its posting. The bound of 128 query tokens keeps query offsets representable as `u16`. The test compares 120 phrases against 364 token sequences using contiguous token windows as the oracle. [Exhaustive property test](../../crates/relay-core/src/retrieval_text/tests.rs)
+
+Two distinct terms need only one adjacent-position lookup per candidate. The executor chooses the shorter of the two position lists. For a repeated two-term phrase, any two positions whose difference is one must be neighbors in the strictly ordered list, since no integer lies between them. A scan of successive positions therefore gives the same result with no binary searches and linear worst-case work in the length of the list. The phrase predicate still runs after the same score calculation. [Position executor](../../crates/relay-core/src/retrieval_text/search.rs)
+
+For exact aliases, a valid index requires a bijection between reverse entries and posting edges. Define `R` as the set of document and alias pairs enumerated from reverse lists and `F` as the set enumerated from postings. The per-alias membership checks prove `R ⊆ F`. Strict ordering in each reverse list and unique document numbers make the measured reverse count `|R|`. The verified posting count is `|F|`. For finite sets, `R ⊆ F` and `|R| = |F|` imply `R = F`. Before the strict ordering check, a document with exact postings for `a` and `alias` could provide the reverse list `[a, a]` and pass both the membership and raw count checks. The test reproduces that counterexample by modifying the reverse list directly. [Index verifier](../../crates/relay-core/src/retrieval_text.rs) · [Counterexample and collision properties](../../crates/relay-core/src/retrieval_text/tests.rs)
+
+### Embedded release benchmark
+
+Each workload used 128 prebuilt documents and timed a phrase query capped at 128 hits. Each of five paired runs used 10 warmups and 101 timed queries per variant and workload. The table reports the median run p50 and median run p95 on an arm64 macOS development host with Rust 1.96.0. For the common-first workloads, half the documents placed the rare word immediately after the final common word and half inserted a gap. The harness checked the result counts and that each returned ID was eligible. Timings cover the in-memory lexical path through `TextIndex::search`. The baseline used the original phrase executor from `94f7e6d` in the same working tree. Build and run the harness with `cargo run --locked --release -p relay-core --example phrase_search`. [Benchmark harness](../../crates/relay-core/examples/phrase_search.rs)
+
+| Workload | Baseline p50 / p95 | With positional anchor p50 / p95 | p50 speedup |
+| --- | ---: | ---: | ---: |
+| 16,382 common positions per document, common word first | 2,078.71 / 2,171.63 µs | 13.00 / 13.67 µs | 159.90× |
+| 4,095 common positions per document, common word first | 524.96 / 560.92 µs | 11.67 / 12.58 µs | 45.00× |
+| 4,095 common positions per document, rare word first | 7.25 / 7.67 µs | 7.33 / 7.54 µs | 0.99× |
+| One common position per document, common word first | 6.38 / 6.54 µs | 6.33 / 6.71 µs | 1.01× |
+| 4,095 positions per document, query repeats the same word | 16.58 / 17.63 µs | 17.38 / 18.04 µs | 0.95× |
+
+The matched authenticated HTTP test measured the phrase change on SQLite WAL/FULL and Native global WAL. [End-to-end phrase results](../benchmarks/relaydb-followthrough/README.md#phrase-search-over-authenticated-http)
+
 ## SciFact measurements
 
 All four BM25 candidate and Phase 10 trials returned identical ordered top-ten lists across 300 judged queries over 5,183 articles. The compact engine completed both builds at a 72 MiB lexical budget. A separate 48 MiB lexical attempt twice hit admission. The reserved size fell by 81.35%. Retrieval, rankings and metadata filters use the same snapshots and policies as Phase 10. [Matched raw evidence and fingerprints](../benchmarks/phase10-1-scalable-retrieval/planner/scifact-72/manifest.json) · [Top-ten parity](../benchmarks/phase10-1-scalable-retrieval/planner/scifact-72/parity.json) · [48 MiB refusals](../benchmarks/phase10-1-scalable-retrieval/planner/scifact/summary.jsonl)

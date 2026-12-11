@@ -1,0 +1,29 @@
+--- a/scripts/phase16/capacity.py
++++ b/target/phase16-iteration33/capacity.py
+@@ -12,7 +12,9 @@
+ import sys
+ import time
+ 
++sys.path.insert(1, str(Path(__file__).resolve().parents[2] / "scripts/phase16"))
+ from capacity_clock import clock_discontinuities, clock_qualified, clock_sample, platform_clocks
++from observation_rows import ObservationRows
+ 
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+@@ -110,7 +112,7 @@
+     loop = asyncio.get_running_loop()
+     end_us = args.seconds * 1_000_000
+     n = args.seconds * args.rate
+-    observations = [None] * n
++    observations = ObservationRows(n)
+     clients = [Client(ready["port"]) for _ in range(WORKERS)] if ready else [None] * WORKERS
+     if ready:
+         await asyncio.gather(*(client.open() for client in clients))
+@@ -261,6 +263,7 @@
+         "offered": n, "dispatched": sum(row[4] is not None for row in observations),
+         "in_window": within, "drain_ok": outcome["OK"] - within, "outcomes": outcome,
+         "queue_peak": queue_peak, "workers": WORKERS, "queue_limit": QUEUE,
++        "observation_storage": "fixed_width",
+         "samples": samples,
+         "start_epoch_us": start_epoch_us,
+         **({"active_clock": active_clock, "start_active_ns": start_active_ns,

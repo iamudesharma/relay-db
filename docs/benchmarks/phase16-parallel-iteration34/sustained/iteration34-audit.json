@@ -1,0 +1,239 @@
+{
+  "binary_sha256": "48352ae0f42972d9192bbbe52800f0a37f00ae61c8bd337de3f8d2df187330f4",
+  "quiet_host_qualified": true,
+  "outcomes": {
+    "OK": 1559390,
+    "SCHEDULING_MISS": 608,
+    "OVERLOADED": 2
+  },
+  "outcomes_by_operation": {
+    "write": {
+      "OK_IN_WINDOW": 311875,
+      "SCHEDULING_MISS": 122,
+      "OK_DRAIN": 3
+    },
+    "read": {
+      "OK_IN_WINDOW": 1247512,
+      "SCHEDULING_MISS": 486,
+      "OVERLOADED": 2
+    }
+  },
+  "overall_write_p99_us": 25410,
+  "windows_below_50_ms": 116,
+  "missed_windows": [
+    {
+      "start_s": 10,
+      "end_s": 20,
+      "write_p99_us": 99824
+    },
+    {
+      "start_s": 410,
+      "end_s": 420,
+      "write_p99_us": 51188
+    },
+    {
+      "start_s": 440,
+      "end_s": 450,
+      "write_p99_us": 61768
+    },
+    {
+      "start_s": 1040,
+      "end_s": 1050,
+      "write_p99_us": 101791
+    }
+  ],
+  "worst_window": {
+    "start_s": 1040,
+    "end_s": 1050,
+    "write_p99_us": 101791
+  },
+  "reopened_receipts": 32,
+  "returned_point_reads": 1247514,
+  "response_timing_coverage": {
+    "reads_with_timing": 1247514
+  },
+  "point_read_503s": [
+    {
+      "request": 1356687,
+      "shard": 3,
+      "status": 503,
+      "code": "OVERLOADED",
+      "counters": {
+        "reader_calls": 0,
+        "reader_refused": 1,
+        "catalog_refused": 0
+      },
+      "wire_sent_active_ns": 374082931161458,
+      "wire_received_active_ns": 374083012435750,
+      "server_timing": "auth;dur=0.003, decode;dur=0.003, dispatch;dur=11.054, serialize;dur=0.001, reader_queue;dur=11.052, reader_service;dur=0.000, reader_calls;desc=\"0\", reader_refused;desc=\"1\", writer_queue;dur=0.000, writer_service;dur=0.000, writer_calls;desc=\"0\", catalog_queue;dur=0.000, catalog_service;dur=0.000, catalog_calls;desc=\"0\", catalog_refused;desc=\"0\", arrival_unix_ns;desc=\"1796824529161593000\", arrival_elapsed_ns;desc=\"1043724256584\"",
+      "scheduled_offer_us": 1043605384,
+      "dispatch_us": 1043619912,
+      "response_us": 1043701300,
+      "server_arrival_offset_ns": 1043658701292,
+      "observed_stage": "reader_admission",
+      "retained_native_overlaps": {
+        "wal": [],
+        "checkpoints": [],
+        "groups": [
+          {
+            "shard": 1,
+            "first_sequence": 67963,
+            "transactions": 4,
+            "start_offset_ns": 1043559439125,
+            "end_offset_ns": 1043625065042,
+            "wall_ns": 65625917,
+            "wal_submission_ns": 60843833,
+            "prepare_ns": 445082,
+            "stage_ns": 3617793,
+            "serialize_ns": 156375,
+            "checkpoint_wait_ns": 0,
+            "writeback_ns": 333,
+            "publish_ns": 557625
+          },
+          {
+            "shard": 2,
+            "first_sequence": 68201,
+            "transactions": 1,
+            "start_offset_ns": 1043590335500,
+            "end_offset_ns": 1043687333875,
+            "wall_ns": 96998375,
+            "wal_submission_ns": 16985542,
+            "prepare_ns": 113417,
+            "stage_ns": 79771875,
+            "serialize_ns": 112666,
+            "checkpoint_wait_ns": 0,
+            "writeback_ns": 875,
+            "publish_ns": 12583
+          }
+        ]
+      },
+      "host_samples_bracketing_request": [
+        {
+          "epoch_us": 1796824526849996,
+          "load_1_5_15": [
+            1.9833984375,
+            2.47705078125,
+            2.798828125
+          ],
+          "page_size": 16384,
+          "Pages free": 4341,
+          "Pages occupied by compressor": 341225,
+          "Decompressions": 5065954075,
+          "Compressions": 5466562778,
+          "Pageins": 374362937,
+          "Pageouts": 15693326,
+          "Swapins": 107707629,
+          "Swapouts": 119732059
+        },
+        {
+          "epoch_us": 1796824536859399,
+          "load_1_5_15": [
+            1.89892578125,
+            2.44384765625,
+            2.783203125
+          ],
+          "page_size": 16384,
+          "Pages free": 4773,
+          "Pages occupied by compressor": 324063,
+          "Decompressions": 5065998402,
+          "Compressions": 5466587341,
+          "Pageins": 374363202,
+          "Pageouts": 15693326,
+          "Swapins": 107707629,
+          "Swapouts": 119732059
+        }
+      ]
+    },
+    {
+      "request": 1356691,
+      "shard": 3,
+      "status": 503,
+      "code": "OVERLOADED",
+      "counters": {
+        "reader_calls": 0,
+        "reader_refused": 1,
+        "catalog_refused": 0
+      },
+      "wire_sent_active_ns": 374082931388583,
+      "wire_received_active_ns": 374082988293750,
+      "server_timing": "auth;dur=0.001, decode;dur=0.003, dispatch;dur=10.752, serialize;dur=0.002, reader_queue;dur=10.717, reader_service;dur=0.000, reader_calls;desc=\"0\", reader_refused;desc=\"1\", writer_queue;dur=0.000, writer_service;dur=0.000, writer_calls;desc=\"0\", catalog_queue;dur=0.000, catalog_service;dur=0.000, catalog_calls;desc=\"0\", catalog_refused;desc=\"0\", arrival_unix_ns;desc=\"1796824529161880000\", arrival_elapsed_ns;desc=\"1043724543584\"",
+      "scheduled_offer_us": 1043608461,
+      "dispatch_us": 1043620140,
+      "response_us": 1043700946,
+      "server_arrival_offset_ns": 1043658988292,
+      "observed_stage": "reader_admission",
+      "retained_native_overlaps": {
+        "wal": [],
+        "checkpoints": [],
+        "groups": [
+          {
+            "shard": 1,
+            "first_sequence": 67963,
+            "transactions": 4,
+            "start_offset_ns": 1043559439125,
+            "end_offset_ns": 1043625065042,
+            "wall_ns": 65625917,
+            "wal_submission_ns": 60843833,
+            "prepare_ns": 445082,
+            "stage_ns": 3617793,
+            "serialize_ns": 156375,
+            "checkpoint_wait_ns": 0,
+            "writeback_ns": 333,
+            "publish_ns": 557625
+          },
+          {
+            "shard": 2,
+            "first_sequence": 68201,
+            "transactions": 1,
+            "start_offset_ns": 1043590335500,
+            "end_offset_ns": 1043687333875,
+            "wall_ns": 96998375,
+            "wal_submission_ns": 16985542,
+            "prepare_ns": 113417,
+            "stage_ns": 79771875,
+            "serialize_ns": 112666,
+            "checkpoint_wait_ns": 0,
+            "writeback_ns": 875,
+            "publish_ns": 12583
+          }
+        ]
+      },
+      "host_samples_bracketing_request": [
+        {
+          "epoch_us": 1796824526849996,
+          "load_1_5_15": [
+            1.9833984375,
+            2.47705078125,
+            2.798828125
+          ],
+          "page_size": 16384,
+          "Pages free": 4341,
+          "Pages occupied by compressor": 341225,
+          "Decompressions": 5065954075,
+          "Compressions": 5466562778,
+          "Pageins": 374362937,
+          "Pageouts": 15693326,
+          "Swapins": 107707629,
+          "Swapouts": 119732059
+        },
+        {
+          "epoch_us": 1796824536859399,
+          "load_1_5_15": [
+            1.89892578125,
+            2.44384765625,
+            2.783203125
+          ],
+          "page_size": 16384,
+          "Pages free": 4773,
+          "Pages occupied by compressor": 324063,
+          "Decompressions": 5065998402,
+          "Compressions": 5466587341,
+          "Pageins": 374363202,
+          "Pageouts": 15693326,
+          "Swapins": 107707629,
+          "Swapouts": 119732059
+        }
+      ]
+    }
+  ]
+}

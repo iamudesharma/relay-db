@@ -16,10 +16,15 @@ use crate::{
     budget::MemoryReservation,
     error::Error,
     page::{Page, PageId},
-    pager::Pager,
+    pager::{CheckpointWriteback, Pager},
     vfs::{FileIoCounters, FileIoStats, MeteredVfs, Vfs, open_file, open_locked_data},
     wal::{self, CheckpointPosition, Wal, WalCommitStats},
 };
+
+#[cfg(feature = "benchmark-trace")]
+use crate::benchmark_trace;
+
+const MAX_PRESSURE_WRITEBACK_HEADROOM_PAGES: usize = 128;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Priority {
@@ -28,8 +33,7 @@ pub enum Priority {
     Bulk,
 }
 
-/// Opt-in checkpoint scheduling. The default retains immediate checkpoints
-/// and full dirty-cache flushes at the previous Phase 8.2 thresholds.
+/// Opt-in checkpoint scheduling. The default uses immediate checkpoints.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct CheckpointSchedule {
     /// Maximum pages written during an idle slice. Zero disables idle writeback.
@@ -41,8 +45,8 @@ pub struct CheckpointSchedule {
     pub max_wal_bytes: Option<u64>,
     /// Stagger soft thresholds by up to 25% below the configured values.
     pub shard_seed: Option<u64>,
-    /// Allow an ordinary shared-WAL checkpoint to run both ordered barriers
-    /// off its committer while newer commits fit in the dirty cache.
+    /// Allow an ordinary shared-WAL checkpoint to flush its dirty pages and run
+    /// both ordered barriers off its committer while newer commits fit in cache.
     pub background_sync: bool,
     /// Keep WAL-backed versions dirty until checkpoint or cache pressure.
     /// Under pressure, write leaf and overflow pages before hot internal pages.
@@ -296,6 +300,8 @@ struct Pending {
     options: CommitOptions,
     reply: mpsc::Sender<Result<Option<CommitOutcome>>>,
     reservation: Option<MemoryReservation>,
+    #[cfg(feature = "benchmark-trace")]
+    queued: Option<Instant>,
 }
 
 #[derive(Default)]
@@ -335,6 +341,11 @@ impl Queue {
         *self.tenants.entry(tenant).or_default() += 1;
         self.total += 1;
         self.bytes += pending.bytes;
+        #[cfg(feature = "benchmark-trace")]
+        let pending = Pending {
+            queued: benchmark_trace::enabled().then(Instant::now),
+            ..pending
+        };
         self.lane(pending.options.priority).push_back(pending);
         Ok(())
     }
@@ -461,6 +472,7 @@ pub struct WorkingSet {
     /// Cumulative uses of a reusable page-image allocation in this shard.
     pub page_image_reuses: u64,
     pub page_payload_reuses: u64,
+    pub read_payload_reuses: u64,
     pub retired_dirty_images: u64,
     pub tree_writes: crate::TreeWriteStats,
     pub retired_pages: usize,
@@ -501,7 +513,14 @@ struct BackgroundCheckpoint {
     commits: u64,
     wal_position: CheckpointPosition,
     started: Instant,
-    worker: JoinHandle<(Result<()>, CheckpointStats)>,
+    worker: JoinHandle<(Result<()>, CheckpointSample)>,
+}
+
+#[derive(Clone, Copy, Default)]
+struct CheckpointSample {
+    stats: CheckpointStats,
+    #[cfg(feature = "benchmark-trace")]
+    detail: Option<benchmark_trace::CheckpointDetail>,
 }
 
 struct NotifyCheckpoint<'a>(&'a Inner);
@@ -547,6 +566,8 @@ struct Inner {
     data_io: Arc<FileIoCounters>,
     wal_io: Arc<FileIoCounters>,
     live_group: LiveGroup,
+    #[cfg(feature = "benchmark-trace")]
+    trace_shard: std::sync::atomic::AtomicU32,
 }
 
 impl Inner {
@@ -590,8 +611,20 @@ impl Inner {
         let mut sample = self.checkpoint_sample(forced, deferred);
         self.checkpoint_epoch.fetch_add(1, Ordering::AcqRel);
         let result = (|| {
-            self.pager
-                .checkpoint(root, sequence, minimum_active, &mut sample)?;
+            self.pager.checkpoint(
+                root,
+                sequence,
+                minimum_active,
+                &mut sample.stats,
+                #[cfg(feature = "benchmark-trace")]
+                sample.detail.as_mut(),
+            )?;
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(detail) = sample.detail.as_mut() {
+                let completed = Instant::now();
+                detail.completion_started = Some(completed);
+                detail.publication_started = Some(completed);
+            }
             self.checkpoint_frontier.store(sequence, Ordering::Release);
             let began = Instant::now();
             let reset = self
@@ -599,13 +632,19 @@ impl Inner {
                 .lock()
                 .expect("WAL mutex poisoned")
                 .reset(defer_reclaim);
-            sample.wal_reset_ns = began.elapsed().as_nanos() as u64;
+            sample.stats.wal_reset_ns = began.elapsed().as_nanos() as u64;
             reset?;
-            sample.wal_reclaimed_bytes = self.wal_bytes.swap(0, Ordering::SeqCst);
+            sample.stats.wal_reclaimed_bytes = self.wal_bytes.swap(0, Ordering::SeqCst);
             self.commits_since_checkpoint.store(0, Ordering::SeqCst);
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(detail) = sample.detail.as_mut() {
+                detail.publication_finished = Some(Instant::now());
+            }
             Ok(())
         })();
-        self.record_checkpoint(&result, sample, started);
+        #[cfg(feature = "benchmark-trace")]
+        self.trace_maintenance("foreground_checkpoint", result.is_ok(), sample, started);
+        self.record_checkpoint(&result, sample.stats, started);
         result
     }
 
@@ -618,13 +657,17 @@ impl Inner {
         )
     }
 
-    fn checkpoint_sample(&self, forced: bool, deferred: Duration) -> CheckpointStats {
-        CheckpointStats {
-            forced: u64::from(forced),
-            deferred_ns: deferred.as_nanos() as u64,
-            foreground_requests_at_start: self.queue.lock().expect("queue mutex poisoned").total
-                as u64,
-            ..Default::default()
+    fn checkpoint_sample(&self, forced: bool, deferred: Duration) -> CheckpointSample {
+        CheckpointSample {
+            stats: CheckpointStats {
+                forced: u64::from(forced),
+                deferred_ns: deferred.as_nanos() as u64,
+                foreground_requests_at_start: self.queue.lock().expect("queue mutex poisoned").total
+                    as u64,
+                ..Default::default()
+            },
+            #[cfg(feature = "benchmark-trace")]
+            detail: benchmark_trace::enabled().then(benchmark_trace::CheckpointDetail::default),
         }
     }
 
@@ -645,24 +688,43 @@ impl Inner {
         let commits = self.commits_since_checkpoint.load(Ordering::Acquire);
         let mut sample = self.checkpoint_sample(false, deferred);
         self.checkpoint_epoch.fetch_add(1, Ordering::AcqRel);
-        let prepared =
-            match self
-                .pager
-                .prepare_checkpoint(root, sequence, minimum_active, true, &mut sample)
-            {
-                Ok(prepared) => prepared,
-                Err(error) => {
-                    let result = Err(error);
-                    self.record_checkpoint(&result, sample, started);
-                    return result.map(|()| None);
-                }
-            };
+        let prepared = match self.pager.prepare_checkpoint(
+            root,
+            sequence,
+            minimum_active,
+            true,
+            &mut sample.stats,
+            #[cfg(feature = "benchmark-trace")]
+            sample.detail.as_mut(),
+        ) {
+            Ok(prepared) => prepared,
+            Err(error) => {
+                let result = Err(error);
+                #[cfg(feature = "benchmark-trace")]
+                self.trace_maintenance("background_checkpoint", false, sample, started);
+                self.record_checkpoint(&result, sample.stats, started);
+                return result.map(|()| None);
+            }
+        };
         let inner = self.clone();
         let worker = thread::Builder::new()
             .name("relay-native-checkpoint".into())
             .spawn(move || {
                 let _notify = NotifyCheckpoint(&inner);
-                let result = inner.pager.finish_checkpoint(prepared, &mut sample, false);
+                #[cfg(feature = "benchmark-trace")]
+                if let Some(detail) = sample.detail.as_mut() {
+                    detail.worker_started = Some(Instant::now());
+                }
+                let result = inner.pager.finish_checkpoint(
+                    prepared,
+                    &mut sample.stats,
+                    #[cfg(feature = "benchmark-trace")]
+                    sample.detail.as_mut(),
+                );
+                #[cfg(feature = "benchmark-trace")]
+                if let Some(detail) = sample.detail.as_mut() {
+                    detail.worker_finished = Some(Instant::now());
+                }
                 (result, sample)
             })
             .map_err(Error::from);
@@ -670,7 +732,9 @@ impl Inner {
             Ok(worker) => worker,
             Err(error) => {
                 let result = Err(error);
-                self.record_checkpoint(&result, sample, started);
+                #[cfg(feature = "benchmark-trace")]
+                self.trace_maintenance("background_checkpoint", false, sample, started);
+                self.record_checkpoint(&result, sample.stats, started);
                 return result.map(|()| None);
             }
         };
@@ -688,26 +752,71 @@ impl Inner {
             return;
         }
         let checkpoint = pending.take().expect("checkpoint pending");
+        #[cfg(feature = "benchmark-trace")]
+        let completion_started = benchmark_trace::enabled().then(Instant::now);
         let (result, mut sample) = checkpoint
             .worker
             .join()
-            .unwrap_or_else(|_| (Err(Error::Poisoned), CheckpointStats::default()));
+            .unwrap_or_else(|_| (Err(Error::Poisoned), CheckpointSample::default()));
+        #[cfg(feature = "benchmark-trace")]
+        if let Some(detail) = sample.detail.as_mut() {
+            detail.completion_started = completion_started;
+        }
         self.checkpoint_ready.store(false, Ordering::Release);
         let result = result.and_then(|()| {
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(detail) = sample.detail.as_mut() {
+                detail.publication_started = Some(Instant::now());
+            }
             self.checkpoint_frontier
                 .store(checkpoint.sequence, Ordering::Release);
             let began = Instant::now();
             let mut wal = self.wal.lock().expect("WAL mutex poisoned");
             let reclaimed = wal.checkpoint_prefix(checkpoint.wal_position);
-            sample.wal_reset_ns = began.elapsed().as_nanos() as u64;
-            sample.wal_reclaimed_bytes = reclaimed?;
+            sample.stats.wal_reset_ns = began.elapsed().as_nanos() as u64;
+            sample.stats.wal_reclaimed_bytes = reclaimed?;
             self.wal_bytes
                 .store(wal.committed_bytes(), Ordering::Release);
             self.commits_since_checkpoint
                 .fetch_sub(checkpoint.commits, Ordering::Relaxed);
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(detail) = sample.detail.as_mut() {
+                detail.publication_finished = Some(Instant::now());
+            }
             Ok(())
         });
-        self.record_checkpoint(&result, sample, checkpoint.started);
+        #[cfg(feature = "benchmark-trace")]
+        self.trace_maintenance(
+            "background_checkpoint",
+            result.is_ok(),
+            sample,
+            checkpoint.started,
+        );
+        self.record_checkpoint(&result, sample.stats, checkpoint.started);
+    }
+
+    #[cfg(feature = "benchmark-trace")]
+    fn trace_maintenance(
+        &self,
+        kind: &'static str,
+        succeeded: bool,
+        sample: CheckpointSample,
+        started: Instant,
+    ) {
+        benchmark_trace::record(|| {
+            benchmark_trace::Record::Maintenance(benchmark_trace::Maintenance {
+                shard: self.trace_shard.load(Ordering::Relaxed),
+                kind,
+                started,
+                finished: Instant::now(),
+                forced: sample.stats.forced != 0,
+                succeeded,
+                data_sync: Duration::from_nanos(sample.stats.data_sync_ns),
+                metadata_sync: Duration::from_nanos(sample.stats.metadata_sync_ns),
+                wal_reset: Duration::from_nanos(sample.stats.wal_reset_ns),
+                checkpoint_detail: sample.detail,
+            })
+        });
     }
 
     fn record_checkpoint(&self, result: &Result<()>, sample: CheckpointStats, started: Instant) {
@@ -744,12 +853,31 @@ impl Inner {
         }
     }
 
-    fn writeback(&self, limit: usize, idle: bool) -> Result<()> {
+    fn writeback(
+        &self,
+        limit: usize,
+        idle: bool,
+        #[cfg(feature = "benchmark-trace")] trace: Option<&mut benchmark_trace::PageWriteback>,
+    ) -> Result<()> {
         let began = Instant::now();
         self.checkpoint_epoch.fetch_add(1, Ordering::AcqRel);
         let prefer_leaf = !idle && self.config.checkpoint_schedule.coalesce_dirty;
-        let result = self.pager.flush_dirty_at_most(limit, prefer_leaf);
+        let result = self.pager.flush_dirty_at_most(
+            limit,
+            prefer_leaf,
+            #[cfg(feature = "benchmark-trace")]
+            trace,
+        );
         self.checkpoint_epoch.fetch_add(1, Ordering::Release);
+        #[cfg(feature = "benchmark-trace")]
+        if idle {
+            self.trace_maintenance(
+                "idle_writeback",
+                result.is_ok(),
+                CheckpointSample::default(),
+                began,
+            );
+        }
         let (written, internal) = result?;
         let elapsed = began.elapsed().as_nanos() as u64;
         let mut metrics = self
@@ -858,7 +986,7 @@ impl Engine {
         wal_vfs: Arc<dyn Vfs>,
         config: Config,
     ) -> Result<Self> {
-        Self::open_with_wal_binding(data, wal_vfs, config, None)
+        Self::open_with_wal_binding(data, wal_vfs, config, None, None)
     }
 
     pub(crate) fn open_with_wal_binding(
@@ -866,6 +994,7 @@ impl Engine {
         wal_vfs: Arc<dyn Vfs>,
         config: Config,
         wal_binding: Option<[u8; 16]>,
+        checkpoint_writeback: Option<Arc<CheckpointWriteback>>,
     ) -> Result<Self> {
         config.validate()?;
         if data.is_empty()? && !wal_vfs.is_empty()? {
@@ -900,6 +1029,7 @@ impl Engine {
             config.cache_pages,
             config.memory_budget.clone(),
             wal_binding,
+            checkpoint_writeback,
         )?);
         let meta = pager.meta();
         let recovery = wal::inspect(&*wal_vfs)?;
@@ -971,6 +1101,8 @@ impl Engine {
                 sequence,
                 u64::MAX,
                 &mut CheckpointStats::default(),
+                #[cfg(feature = "benchmark-trace")]
+                None,
             )?;
             wal.reset(false)?;
         }
@@ -1015,6 +1147,8 @@ impl Engine {
             data_io,
             wal_io,
             live_group: LiveGroup::default(),
+            #[cfg(feature = "benchmark-trace")]
+            trace_shard: std::sync::atomic::AtomicU32::new(0),
         });
         let committer = {
             let inner = inner.clone();
@@ -1033,6 +1167,16 @@ impl Engine {
 
     fn inner(&self) -> &Arc<Inner> {
         &self.handle.inner
+    }
+
+    #[cfg(all(feature = "benchmark-trace", feature = "shared-wal-research"))]
+    pub(crate) fn set_trace_shard(&self, shard: u32) {
+        self.inner().trace_shard.store(shard, Ordering::Relaxed);
+    }
+
+    #[cfg(all(test, feature = "shared-wal-research"))]
+    pub(crate) fn checkpoint_writeback_waiters(&self) -> u64 {
+        self.inner().pager.checkpoint_writeback_waiters()
     }
 
     /// Hold a share of the database-wide admission budget through an operation.
@@ -1121,6 +1265,8 @@ impl Engine {
                 options,
                 reply,
                 reservation: None,
+                #[cfg(feature = "benchmark-trace")]
+                queued: None,
             },
         )?;
         self.inner().wake.notify_one();
@@ -1164,6 +1310,8 @@ impl Engine {
                         options: request.options,
                         reply,
                         reservation: None,
+                        #[cfg(feature = "benchmark-trace")]
+                        queued: None,
                     },
                 )?;
                 admitted += 1;
@@ -1593,7 +1741,12 @@ fn maintain_checkpoint(
         && schedule.idle_writeback_pages != 0
         && inner.pager.dirty_len() > inner.config.dirty_cache_pages / 2
         && inner
-            .writeback(schedule.idle_writeback_pages, true)
+            .writeback(
+                schedule.idle_writeback_pages,
+                true,
+                #[cfg(feature = "benchmark-trace")]
+                None,
+            )
             .is_err()
     {
         inner.poison();
@@ -1617,6 +1770,8 @@ fn commit_group(
     );
     let _working_set = ObserveGroup(&inner.live_group);
     let stage_started = Instant::now();
+    #[cfg(feature = "benchmark-trace")]
+    let trace_enabled = benchmark_trace::enabled();
     let mut callback_time = Duration::ZERO;
     let (mut root, mut sequence) = {
         let state = inner.state.lock().expect("state mutex poisoned");
@@ -1779,13 +1934,10 @@ fn commit_group(
     inner
         .prepare_ns
         .fetch_add(callback_time.as_nanos() as u64, Ordering::Relaxed);
-    inner.transaction_stage_ns.fetch_add(
-        stage_started
-            .elapsed()
-            .saturating_sub(callback_time)
-            .as_nanos() as u64,
-        Ordering::Relaxed,
-    );
+    let stage_time = stage_started.elapsed().saturating_sub(callback_time);
+    inner
+        .transaction_stage_ns
+        .fetch_add(stage_time.as_nanos() as u64, Ordering::Relaxed);
     if staged.is_empty() {
         debug_assert!(deferred.is_empty());
         return Ok(());
@@ -1812,6 +1964,7 @@ fn commit_group(
     let dirty_limit = inner.config.dirty_cache_pages;
     let write_back = dirty_limit > 0 && pages <= dirty_limit;
     let local_wal_limit = inner.config.checkpoint_schedule.max_wal_bytes;
+    let serialize_time;
     let incoming_bytes = {
         let serialize_started = Instant::now();
         let mut wal = inner.wal.lock().expect("WAL mutex poisoned");
@@ -1851,19 +2004,21 @@ fn commit_group(
             }
         }
         let incoming_bytes = wal.bytes() - start_bytes;
-        inner.wal_serialize_ns.fetch_add(
-            serialize_started.elapsed().as_nanos() as u64,
-            Ordering::Relaxed,
-        );
+        serialize_time = serialize_started.elapsed();
+        inner
+            .wal_serialize_ns
+            .fetch_add(serialize_time.as_nanos() as u64, Ordering::Relaxed);
         inner
             .live_group
             .wal_bytes
             .store(incoming_bytes, Ordering::Relaxed);
         incoming_bytes
     };
-    // While the data and metadata barriers run, newer commits may append to
-    // the shared log and enter the bounded dirty cache. They may not alter
-    // the data file until the captured checkpoint is durable.
+    // While the checkpoint writes and synchronizes its captured data, newer
+    // commits may append to the shared log and use the remaining dirty-cache
+    // slots. They may not alter the data file until the checkpoint is durable.
+    #[cfg(feature = "benchmark-trace")]
+    let checkpoint_started = (trace_enabled && background.is_some()).then(Instant::now);
     if background.is_some() {
         let would_exceed_wal = local_wal_limit
             .is_some_and(|limit| inner.wal_bytes.load(Ordering::Acquire) + incoming_bytes > limit);
@@ -1871,6 +2026,8 @@ fn commit_group(
             !write_back || pages > dirty_limit.saturating_sub(inner.pager.dirty_len());
         inner.finish_background_checkpoint(background, would_exceed_wal || would_write_data);
     }
+    #[cfg(feature = "benchmark-trace")]
+    let checkpoint_wait = checkpoint_started.map_or(Duration::ZERO, |started| started.elapsed());
     if inner.poisoned.load(Ordering::Acquire) {
         inner
             .wal
@@ -1910,31 +2067,79 @@ fn commit_group(
     // group need no positioned data-file write.
     // Flush older WAL-backed images before reusing a dirty slot. Until publication
     // these new page IDs are unreachable from every registered reader root.
+    #[cfg(feature = "benchmark-trace")]
+    let mut writeback_detail =
+        trace_enabled.then(|| benchmark_trace::Writeback::new(dirty_limit, pages));
     let write_result = (|| {
         if dirty_limit > 0 {
+            #[cfg(feature = "benchmark-trace")]
+            let cache_probe = trace_enabled.then(Instant::now);
             let dirty_pages = inner.pager.dirty_len();
             let needed = pages.saturating_sub(dirty_limit.saturating_sub(dirty_pages));
+            #[cfg(feature = "benchmark-trace")]
+            if let Some((detail, cache_probe)) = writeback_detail.as_mut().zip(cache_probe) {
+                detail.cache_probe = cache_probe.elapsed();
+                detail.dirty_before = dirty_pages;
+                detail.dirty_needed = needed;
+            }
             if needed != 0 {
                 let spare = inner.config.checkpoint_schedule.idle_writeback_pages;
-                let limit = if !write_back || spare == 0 {
-                    dirty_pages
-                } else {
-                    needed.max(spare)
+                let limit = match (write_back, spare) {
+                    // Amortize pressure flushes when idle writeback is off.
+                    (true, 0) if cfg!(feature = "bounded-pressure-writeback") => {
+                        needed.max((dirty_limit / 8).min(MAX_PRESSURE_WRITEBACK_HEADROOM_PAGES))
+                    }
+                    (false, _) | (true, 0) => dirty_pages,
+                    (true, spare) => needed.max(spare),
                 };
-                inner.writeback(limit, false)?;
+                #[cfg(feature = "benchmark-trace")]
+                let trace = writeback_detail.as_mut().map(|detail| {
+                    detail.flush_limit = limit;
+                    detail.dirty_flush.begin();
+                    &mut detail.dirty_flush
+                });
+                inner.writeback(
+                    limit,
+                    false,
+                    #[cfg(feature = "benchmark-trace")]
+                    trace,
+                )?;
+                #[cfg(feature = "benchmark-trace")]
+                if let Some(detail) = writeback_detail.as_mut() {
+                    detail.dirty_flush.finish();
+                }
             }
         }
         if !write_back {
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(detail) = writeback_detail.as_mut() {
+                detail.staged_write.begin();
+            }
             for entry in &staged {
                 for (id, page) in &entry.pages {
                     if !grouped || overlay.contains_key(id) {
-                        inner.pager.write_shared_page(*id, page.clone())?;
+                        inner.pager.write_shared_page(
+                            *id,
+                            page.clone(),
+                            #[cfg(feature = "benchmark-trace")]
+                            writeback_detail
+                                .as_mut()
+                                .map(|detail| &mut detail.staged_write),
+                        )?;
                     }
                 }
+            }
+            #[cfg(feature = "benchmark-trace")]
+            if let Some(detail) = writeback_detail.as_mut() {
+                detail.staged_write.finish();
             }
         }
         Ok(())
     })();
+    #[cfg(feature = "benchmark-trace")]
+    let writeback = writeback_detail
+        .as_ref()
+        .map_or(Duration::ZERO, |detail| detail.started.elapsed());
     if let Err(error) = write_result {
         inner
             .wal
@@ -1946,6 +2151,8 @@ fn commit_group(
         return Ok(());
     }
 
+    #[cfg(feature = "benchmark-trace")]
+    let wal_started = trace_enabled.then(Instant::now);
     let wal_bytes = {
         let priority = if staged
             .iter()
@@ -2004,9 +2211,10 @@ fn commit_group(
     if inner.crash_before_ack.load(Ordering::Acquire) == 2 {
         std::process::exit(73);
     }
+    let publish = began.elapsed();
     inner
         .publish_ns
-        .fetch_add(began.elapsed().as_nanos() as u64, Ordering::Relaxed);
+        .fetch_add(publish.as_nanos() as u64, Ordering::Relaxed);
     inner.wal_bytes.store(wal_bytes, Ordering::SeqCst);
     inner
         .commits_since_checkpoint
@@ -2016,6 +2224,30 @@ fn commit_group(
         tree_writes.record(entry.tree_writes);
     }
     inner.pager.record_tree_writes(tree_writes);
+    #[cfg(feature = "benchmark-trace")]
+    let trace = wal_started
+        .zip(writeback_detail)
+        .map(|(wal_started, writeback_detail)| benchmark_trace::Commit {
+            shard: inner.trace_shard.load(Ordering::Relaxed),
+            transactions: staged.len(),
+            first_sequence: staged[0].sequence,
+            first_queued: staged
+                .iter()
+                .filter_map(|entry| entry.pending.queued)
+                .min()
+                .unwrap_or(stage_started),
+            started: stage_started,
+            wal_started,
+            wal_finished: began,
+            finished: Instant::now(),
+            prepare: callback_time,
+            stage: stage_time,
+            serialize: serialize_time,
+            checkpoint_wait,
+            writeback,
+            writeback_detail,
+            publish,
+        });
     for mut entry in staged {
         drop(entry.pending.reservation.take());
         let _ = entry.pending.reply.send(Ok(Some(CommitOutcome {
@@ -2024,6 +2256,10 @@ fn commit_group(
     }
     for (pending, result) in deferred {
         let _ = pending.reply.send(result);
+    }
+    #[cfg(feature = "benchmark-trace")]
+    if let Some(trace) = trace {
+        benchmark_trace::record_commit(trace);
     }
     Ok(())
 }
@@ -2087,6 +2323,8 @@ mod tests {
                         options: CommitOptions::new(priority, tenant),
                         reply,
                         reservation: None,
+                        #[cfg(feature = "benchmark-trace")]
+                        queued: None,
                     },
                     &config,
                 )

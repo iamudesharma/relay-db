@@ -36,6 +36,7 @@ fn success(output: Output) -> Value {
 fn local_capabilities_follow_the_jobs_build_flag() {
     let report = success(run(&["jobs-capabilities"], None, None));
     assert_eq!(report["durable_jobs"], cfg!(feature = "durable-jobs"));
+    assert_eq!(report["agent_inbox"], cfg!(feature = "agent-inbox"));
     assert_eq!(
         report["durable_workflows"],
         cfg!(feature = "durable-workflows")
@@ -62,6 +63,65 @@ fn local_capabilities_follow_the_jobs_build_flag() {
     assert!(!denied.status.success());
     let reply: Value = serde_json::from_slice(&denied.stderr).unwrap();
     assert_eq!(reply["error"]["code"], "UNSUPPORTED_CAPABILITY");
+}
+
+#[cfg(feature = "durable-jobs")]
+#[test]
+fn local_inbox_gate_and_registered_agent_scope() {
+    let root = tempfile::tempdir().unwrap();
+    let args = [
+        "--data-dir",
+        root.path().to_str().unwrap(),
+        #[cfg(all(not(feature = "sqlite-backend"), feature = "native-storage"))]
+        "--native-storage",
+    ];
+    let invoke = |more: &[&str], key, request| {
+        let command = [args.as_slice(), more].concat();
+        run(&command, key, request)
+    };
+    success(invoke(&["init", "--shards", "1"], None, None));
+    let tenant = success(invoke(&["tenant-create", "scope"], None, None));
+    let inbox =
+        json!({"op":"agent_inbox","request":{"op":"list","task_id":"f".repeat(64),"limit":1}});
+    let denied = invoke(
+        &["jobs", "notes"],
+        tenant["api_key"].as_str(),
+        Some(inbox.clone()),
+    );
+    assert!(!denied.status.success());
+    let reply: Value = serde_json::from_slice(&denied.stderr).unwrap();
+    if !cfg!(feature = "agent-inbox") {
+        assert_eq!(reply["error"]["code"], "UNSUPPORTED_CAPABILITY");
+        return;
+    }
+    assert_eq!(reply["error"]["code"], "FORBIDDEN");
+    let agent = success(invoke(
+        &["agent-identity", "create", "scope", "default"],
+        None,
+        None,
+    ));
+    let key = success(invoke(
+        &[
+            "agent-identity",
+            "issue",
+            "scope",
+            "default",
+            agent["id"].as_str().unwrap(),
+            "--role",
+            "reader",
+            "--collection",
+            "notes",
+        ],
+        None,
+        None,
+    ));
+    let page = success(invoke(
+        &["jobs", "notes"],
+        key["api_key"].as_str(),
+        Some(inbox),
+    ));
+    assert_eq!(page["kind"], "agent_inbox");
+    assert_eq!(page["result"]["messages"], json!([]));
 }
 
 #[cfg(feature = "durable-jobs")]

@@ -15,6 +15,8 @@ mod linear;
 mod recall;
 #[cfg(feature = "native-multimodel")]
 pub(crate) use recall::valid_query as validate_recall_query;
+mod reviewed_transcript;
+pub use reviewed_transcript::ReviewedTranscript;
 mod store;
 
 use store::Store;
@@ -27,12 +29,19 @@ const MAX_HISTORY: usize = 4;
 const MAX_SCAN: u32 = 64;
 const MAX_PAGE: u32 = 32;
 
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum IntelligentContextRanking {
+    EvidenceBalanced,
+}
+
 #[derive(Clone)]
 pub(crate) struct ContextRecallPlan {
     pub graph: Option<Vec<MemoryRevisionRef>>,
     pub structured: bool,
     pub candidates: usize,
     pub adaptive: bool,
+    pub ranking: Option<IntelligentContextRanking>,
 }
 
 impl ContextRecallPlan {
@@ -123,6 +132,16 @@ pub enum MemoryPolarity {
     Negative,
 }
 
+/// Optional lifecycle policy alongside the application's existing conflict category.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MemoryLifecycle {
+    Episodic,
+    Semantic,
+    Procedural,
+    Working,
+}
+
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Hash, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum MemorySource {
@@ -140,6 +159,7 @@ pub enum MemorySource {
     Conversation {
         fence: SessionFence,
     },
+    ReviewedTranscript(Box<ReviewedTranscript>),
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -154,6 +174,8 @@ pub struct MemoryEmbedding {
 #[serde(deny_unknown_fields)]
 pub struct MemoryInput {
     pub category: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lifecycle: Option<MemoryLifecycle>,
     pub key: String,
     pub text: String,
     pub subject: Option<String>,
@@ -261,6 +283,8 @@ pub enum PersistentMemoryRequest {
     History {
         id: String,
     },
+    /// Check a bounded private memory scope for changes without returning its contents.
+    DependencyDigest {},
     List {
         after: Option<String>,
         limit: Option<u32>,
@@ -310,12 +334,15 @@ impl PersistentMemoryRequest {
     }
 
     pub fn requires_voice(&self) -> bool {
-        self.input()
-            .is_some_and(|input| matches!(input.source, MemorySource::Conversation { .. }))
-            || matches!(
-                self,
-                Self::Recall { query } if query.conversation.is_some() || query.voice_fence.is_some()
+        self.input().is_some_and(|input| {
+            matches!(
+                input.source,
+                MemorySource::Conversation { .. } | MemorySource::ReviewedTranscript(_)
             )
+        }) || matches!(
+            self,
+            Self::Recall { query } if query.conversation.is_some() || query.voice_fence.is_some()
+        )
     }
 }
 
@@ -325,6 +352,7 @@ pub enum SourceVerification {
     Supplied,
     VerifiedKnowledgeVersion,
     VerifiedFinalizedTurn,
+    VerifiedReviewedTranscript,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, Serialize)]
@@ -347,6 +375,8 @@ pub struct MemoryRecord {
     pub id: String,
     pub version: u64,
     pub category: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lifecycle: Option<MemoryLifecycle>,
     pub key: String,
     pub text: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -423,6 +453,9 @@ pub enum PersistentMemoryResult {
     },
     History {
         versions: Vec<MemoryRecord>,
+    },
+    DependencyDigest {
+        digest: Option<String>,
     },
     Page {
         records: Vec<MemoryRecord>,
@@ -534,8 +567,20 @@ impl Tenant<'_> {
     ) -> Result<PersistentMemoryResult> {
         validate_name(&collection)?;
         self.authorize(request.is_write(), Some(&collection))?;
+        if matches!(&request, PersistentMemoryRequest::DependencyDigest {})
+            && scope != MemoryScope::Private
+        {
+            return Err(Error::Forbidden);
+        }
         if (request.requires_knowledge() && !authority.knowledge)
             || (request.requires_voice() && !authority.voice)
+        {
+            return Err(Error::Forbidden);
+        }
+        if scope != MemoryScope::Private
+            && request
+                .input()
+                .is_some_and(|input| matches!(input.source, MemorySource::ReviewedTranscript(_)))
         {
             return Err(Error::Forbidden);
         }
@@ -545,6 +590,7 @@ impl Tenant<'_> {
         let label = match &request {
             PersistentMemoryRequest::Recall { .. } => Some(PermitWork::MemoryRecall),
             PersistentMemoryRequest::Inspect { .. } => Some(PermitWork::MemoryInspect),
+            PersistentMemoryRequest::DependencyDigest {} => Some(PermitWork::MemoryInspect),
             PersistentMemoryRequest::List { .. } => Some(PermitWork::MemoryList),
             PersistentMemoryRequest::History { .. } => Some(PermitWork::MemoryHistory),
             _ => None,

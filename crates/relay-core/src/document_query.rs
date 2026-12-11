@@ -152,7 +152,7 @@ pub struct DocumentProjection {
     pub fields: serde_json::Map<String, Value>,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(tag = "kind", content = "value", rename_all = "snake_case")]
 pub enum DocumentGroupKey {
     Missing,

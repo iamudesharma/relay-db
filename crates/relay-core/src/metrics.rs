@@ -47,6 +47,14 @@ impl LatencyHistogram {
         self.samples
     }
 
+    fn merge(&mut self, previous: &Self) {
+        self.samples += previous.samples;
+        self.max_us = self.max_us.max(previous.max_us);
+        for (count, prior) in self.counts.iter_mut().zip(previous.counts) {
+            *count += prior;
+        }
+    }
+
     pub fn percentile_upper_us(&self, percentile: u64) -> Option<u64> {
         if self.samples == 0 || !(1..=100).contains(&percentile) {
             return None;
@@ -118,6 +126,9 @@ pub struct WriteQueueMetrics {
     pub bulk_depth: usize,
     pub voice_depth: usize,
     pub wait: LatencyHistogram,
+    pub voice_wait: LatencyHistogram,
+    pub realtime_wait: LatencyHistogram,
+    pub bulk_wait: LatencyHistogram,
     pub document_groups: DocumentGroupMetrics,
     /// Times measured together for the slowest scheduler group in this shard.
     pub slowest_document_group: DocumentGroupMetrics,
@@ -131,28 +142,15 @@ impl WriteQueueMetrics {
             self.slowest_document_group
                 .clone_from(&previous.slowest_document_group);
         }
-        self.acknowledgement.samples += previous.acknowledgement.samples;
-        self.acknowledgement.max_us = self
-            .acknowledgement
-            .max_us
-            .max(previous.acknowledgement.max_us);
-        for (count, prior) in self
-            .acknowledgement
-            .counts
-            .iter_mut()
-            .zip(previous.acknowledgement.counts)
-        {
-            *count += prior;
-        }
+        self.acknowledgement.merge(&previous.acknowledgement);
         self.admitted += previous.admitted;
         self.rejected += previous.rejected;
         self.byte_budget_rejected += previous.byte_budget_rejected;
         self.expired_before_execution += previous.expired_before_execution;
-        self.wait.samples += previous.wait.samples;
-        self.wait.max_us = self.wait.max_us.max(previous.wait.max_us);
-        for (count, prior) in self.wait.counts.iter_mut().zip(previous.wait.counts) {
-            *count += prior;
-        }
+        self.wait.merge(&previous.wait);
+        self.voice_wait.merge(&previous.voice_wait);
+        self.realtime_wait.merge(&previous.realtime_wait);
+        self.bulk_wait.merge(&previous.bulk_wait);
     }
 }
 

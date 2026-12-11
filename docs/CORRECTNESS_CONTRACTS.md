@@ -1,5 +1,7 @@
 # RelayDB correctness contracts
 
+The [regression and invariant audit](REGRESSION_INVARIANTS.md) maps these contracts to historical failures, tests and proofs.
+
 ## Storage and routing
 
 The runtime is Rust and the initial physical engine is SQLite, bundled as C
@@ -47,12 +49,21 @@ revocation, session/identity binding and replay protection.
 ## Scheduling and shard lifecycle
 
 One writer owns each shard. Reserve capacity for real-time work, cap total
-queued bytes, apply admission per tenant, and use weighted fairness. Split bulk
-batches when the caller permits partial commits. A running write can delay the
-next high-priority job. Work budgets must distinguish queued expiration from
+queued bytes and apply admission per tenant. At selection boundaries, voice
+has priority. A continuously queued bulk request sees at most four further
+real-time selections before a bulk selection, subject to voice priority and
+the worker completing its groups. This bound counts requests within a group.
+Already selected work finishes before a new selection. Split bulk batches
+when the caller permits partial commits. Work budgets distinguish queued expiration from
 in-flight commit outcome. Interruption signals and ephemeral events run outside
 durable queues. Reject durable work before reaching a configured disk threshold
 and treat unexpected storage errors as transaction failures.
+
+Per-lane queue wait histograms count time from enqueue to selection for
+voice, realtime and bulk work. They include selections that later expire
+or fail. The histograms and aggregate survive a worker rollover. Selection
+budgets constrain request counts at boundaries. Elapsed queue wait also
+includes service time for the active group and FIFO predecessors.
 
 The lifecycle states are Unloaded, Loading, Active, Draining, Closing and
 Failed. Admission and lease acquisition are one state transition. Idle

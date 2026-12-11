@@ -190,6 +190,106 @@ fn verification_detects_missing_positions_and_orphan_postings() {
 }
 
 #[test]
+fn duplicate_reverse_alias_cannot_hide_orphan_posting() {
+    let mut index = TextIndex::new(MIB);
+    index.upsert("a", "text", &["alias".into()]).unwrap();
+    let doc = index.docs.get_mut(&0).unwrap();
+    doc.identifiers[1] = Arc::clone(&doc.identifiers[0]);
+    assert!(matches!(index.verify(), Err(Error::Layout(_))));
+}
+
+#[test]
+fn every_alias_collision_in_a_small_index_preserves_consistency() {
+    let keys = ["a", "b", "c"];
+    for id in keys {
+        for old in keys {
+            for replacement in keys {
+                let mut index = TextIndex::new(MIB);
+                for owner in keys {
+                    index.upsert(owner, "first", &[old.into()]).unwrap();
+                }
+                index
+                    .upsert(id, "second", &[replacement.into(), replacement.into()])
+                    .unwrap();
+                for query in keys {
+                    let expected: Vec<_> = keys
+                        .into_iter()
+                        .filter(|&owner| {
+                            let alias = if owner == id { replacement } else { old };
+                            owner == query || alias == query
+                        })
+                        .collect();
+                    assert_eq!(ids(&search(&index, TextMode::Identifier, query)), expected);
+                }
+                index.verify().unwrap();
+                index.remove(id);
+                index.verify().unwrap();
+            }
+        }
+    }
+}
+
+#[test]
+fn phrase_membership_matches_token_windows_exhaustively() {
+    let words = ["a", "b", "c"];
+    let sequences = |min, max| {
+        (min..=max).flat_map(|length| {
+            (0..3usize.pow(length)).map(move |mut digits| {
+                (0..length)
+                    .map(|_| {
+                        let word = words[digits % words.len()];
+                        digits /= words.len();
+                        word
+                    })
+                    .collect::<Vec<_>>()
+            })
+        })
+    };
+    let documents: Vec<_> = sequences(0, 5).collect();
+    let mut index = TextIndex::new(MIB);
+    for (id, tokens) in documents.iter().enumerate() {
+        index
+            .upsert(&id.to_string(), &tokens.join(" "), &[])
+            .unwrap();
+    }
+    let mut comparisons = 0;
+    for phrase in sequences(1, 4) {
+        let query = TextQuery {
+            text: phrase.join(" "),
+            mode: TextMode::Phrase,
+        };
+        let expected: BTreeSet<_> = documents
+            .iter()
+            .enumerate()
+            .filter(|(_, tokens)| tokens.windows(phrase.len()).any(|window| window == phrase))
+            .map(|(id, _)| id)
+            .collect();
+        let hits: Vec<_> = (0..2)
+            .flat_map(|parity| {
+                index
+                    .search(
+                        &query,
+                        256,
+                        |id| id.parse::<usize>().unwrap() % 2 == parity,
+                        || Ok(()),
+                    )
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            hits.iter()
+                .map(|h| h.id.parse::<usize>().unwrap())
+                .collect::<BTreeSet<_>>(),
+            expected,
+            "phrase {phrase:?}"
+        );
+        assert_eq!(hits.len(), expected.len());
+        comparisons += documents.len();
+    }
+    assert_eq!(comparisons, 43_680);
+}
+
+#[test]
 fn incremental_stream_matches_clean_rebuild_after_updates_and_deletes() {
     let mut index = TextIndex::new(8 * MIB);
     let mut state = BTreeMap::new();
@@ -265,28 +365,39 @@ fn scratch_and_cancelled_build_fail_before_publication() {
 
 #[test]
 fn missing_required_token_revalidates_authority_before_an_empty_reply() {
-    let index = TextIndex::new(MIB);
-    let query = TextQuery {
-        mode: TextMode::All,
-        text: "missing".into(),
-    };
-    let mut checks = 0;
-    assert!(matches!(
-        index.search(
-            &query,
-            2,
-            |_| true,
-            || {
-                checks += 1;
-                if checks > 1 {
-                    Err(Error::Forbidden)
-                } else {
-                    Ok(())
-                }
-            }
-        ),
-        Err(Error::Forbidden)
-    ));
+    let mut index = TextIndex::new(MIB);
+    index.upsert("a", "first second", &[]).unwrap();
+    for mode in [TextMode::All, TextMode::Phrase] {
+        for text in [
+            "missing",
+            "missing first",
+            "first missing second",
+            "first second missing",
+        ] {
+            let query = TextQuery {
+                mode,
+                text: text.into(),
+            };
+            let mut checks = 0;
+            assert!(matches!(
+                index.search(
+                    &query,
+                    2,
+                    |_| panic!("no candidates"),
+                    || {
+                        checks += 1;
+                        if checks > 1 {
+                            Err(Error::Forbidden)
+                        } else {
+                            Ok(())
+                        }
+                    }
+                ),
+                Err(Error::Forbidden)
+            ));
+            assert_eq!(checks, 2);
+        }
+    }
 }
 
 #[test]
